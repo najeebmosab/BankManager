@@ -1,0 +1,414 @@
+# 10 — API Contracts
+
+Status: inventory **APPROVED** (49 versioned endpoints + 1 health = 50). Field-level contracts are the design baseline; items citing an OI are **PROPOSED**. **Nothing is implemented, and no OpenAPI document has been generated.** Any additional endpoint needs a documented justification and approval.
+
+## 1. Conventions
+
+- Base path `/api/v1`. JSON UTF-8. Body limit 100 KB (PROPOSED). Timestamps ISO 8601 UTC. Money as integer agorot (`amountMinor`). IDs are 24-character hex strings.
+- All request schemas are Zod objects that **reject unknown fields**. Query parameters are allowlisted; operator-like objects are rejected.
+- Authentication: **Bearer** (access token), **Cookie** (refresh cookie plus CSRF controls), or **Public**. **Unless an endpoint states otherwise, authentication is Bearer.**
+- OpenAPI schemas are generated from the validation definitions where practical.
+- Static routes are registered before parameterized routes.
+- Documentation routes `/api/docs` and `/api/openapi.json` are planned outside this inventory (OI-14).
+
+### 1.1 Envelopes
+
+```json
+{ "success": true, "data": {} }
+```
+```json
+{ "success": true, "data": [], "pagination": { "page": 1, "pageSize": 20, "totalItems": 100, "totalPages": 5 } }
+```
+```json
+{ "success": false, "error": { "code": "INSUFFICIENT_BALANCE", "message": "Insufficient account balance.", "requestId": "req_123" } }
+```
+
+Validation errors may add `error.details: [{ "field", "message" }]` (PROPOSED). Messages never include secrets or internals.
+
+### 1.2 Lists
+
+`page` (≥1, default 1), `pageSize` (1–100, default 20), `sort` (allowlisted field), `order` (`asc` `desc`, default `desc` for `createdAt`). Every sort ends with `_id` as tie-breaker. `search` ≤100 characters, escaped. Date filters `from`, `to` are `YYYY-MM-DD` business dates with `from ≤ to` (BR-RPT-03).
+
+### 1.3 Errors common to endpoints
+
+| Applies to | Status and code |
+|---|---|
+| All | 400 `VALIDATION_ERROR`, 400 `MALFORMED_REQUEST`, 413 `PAYLOAD_TOO_LARGE`, 429 `RATE_LIMITED`, 500 `INTERNAL_ERROR`, 503 `SERVICE_UNAVAILABLE` |
+| Bearer | 401 `UNAUTHENTICATED`, 401 `TOKEN_EXPIRED`, 401 `SESSION_REVOKED` |
+| Permission-checked | 403 `FORBIDDEN` |
+| Cookie and login | 403 `CSRF_REJECTED` |
+| Transactional mutations | 409 `CONCURRENT_MODIFICATION`, 503 `TRANSACTION_OUTCOME_UNKNOWN` |
+| `:id` routes | 404 with the entity code, for example `CUSTOMER_NOT_FOUND` |
+
+Per-endpoint "Errors" lists only the additional codes.
+
+## 2. Data transfer objects
+
+| DTO | Fields |
+|---|---|
+| Me | `id, employeeNumber, firstName, lastName, email, phone, role {id, name}, permissions [key], lastLoginAt` |
+| Customer | `id, customerNumber, firstName, lastName, nationalId, email, phone, dateOfBirth, address, status, createdAt, updatedAt` (list: `nationalId` masked, no address or date of birth; OI-10) |
+| CustomerSummary | `id, customerNumber, firstName, lastName` |
+| Account | `id, accountNumber, customerId, customer?: CustomerSummary (only with customers.view), accountType, balanceMinor, currency, status, createdAt, updatedAt, closedAt` |
+| EmployeeRef | `id, employeeNumber, firstName, lastName` |
+| Transaction | `id, transactionNumber, type, source?: {id, accountNumber}, destination?: {id, accountNumber}, amountMinor, currency, description, balanceSnapshots (only with accounts.view, also in create and replay responses; OI-07), performedBy: EmployeeRef, createdAt` |
+| Employee | `id, employeeNumber, firstName, lastName, email, phone, role {id, name}, status, activationPending, lastLoginAt, createdAt, updatedAt, allowedActions [update, changeStatus, assignRole]` |
+| Role | `id, name, description, permissionKeys [], isSystemRole, assignedEmployeeCount, createdAt, updatedAt, allowedActions [update, delete]` |
+| Permission | `key, name, module, description` |
+| AuditLog | `id, employee: EmployeeRef \| null, action, entityType, entityId, changes, requestId, createdAt` |
+| Settings | `bankName, currency, timezone` (+ `updatedBy, updatedAt` with `settings.manage`) |
+
+Never returned: `passwordHash`, token hashes, `credentialToken`, `idempotencyKey`, `requestFingerprint`, internal version fields.
+
+Roles are referenced in requests by `permissionKeys`; the service maps keys to `permissionIds`.
+
+## 3. Authentication
+
+### API-01 `POST /auth/login`
+Sign in. **Auth:** Public (Origin and CSRF header checked). **Permission:** none.
+**Body:** `email` (email), `password` (string, non-empty, at most 1,024 characters; the service normalizes it and answers `INVALID_CREDENTIALS` above 72 bytes), `rememberMe` (boolean, default false).
+**Response 200:** `{ accessToken, expiresInSeconds, user: Me }` and the refresh cookie.
+**Errors:** 401 `INVALID_CREDENTIALS`.
+**Rules:** BR-AUTH-01, 02, 03, 09, BR-CON-08.
+
+### API-02 `POST /auth/logout`
+Revoke the current session. **Auth:** Cookie. **Body:** none.
+**Response 200:** `{}`; cookie cleared. Revokes the session named by any authentic token, current or superseded. Idempotent, also with a missing or invalid cookie.
+**Rules:** BR-AUTH-09.
+
+### API-03 `POST /auth/refresh`
+Rotate the refresh token and issue an access token; used for restoration and renewal. **Auth:** Cookie. **Body:** none.
+**Response 200:** `{ accessToken, expiresInSeconds, user: Me }` and a new cookie.
+**Errors:** 401 `UNAUTHENTICATED`, 401 `SESSION_REVOKED`, 401 `REFRESH_REUSE_DETECTED`, 409 `REFRESH_CONFLICT_RETRY` (no credentials, cookie untouched).
+**Rules:** BR-AUTH-03, 04, 05.
+
+### API-04 `GET /auth/me`
+Current identity and permissions. **Auth:** Bearer. **Permission:** none. **Response 200:** `Me`.
+**Rules:** BR-RBAC-02, 10.
+
+### API-05 `PATCH /auth/me`
+Update own profile. **Auth:** Bearer. **Permission:** none.
+**Body:** at least one of `firstName`, `lastName` (1–50), `phone`. Any other field, including `email`, `roleId`, `status`, `permissions`, is rejected.
+**Response 200:** `Me`.
+**Rules:** BR-EMP-08, BR-AUD-01.
+
+### API-06 `POST /auth/forgot-password`
+Request a password-reset or, for a pending employee, activation message. **Auth:** Public. **Body:** `email`.
+**Response 202:** always `{ "message": "If the account exists, instructions have been sent." }`.
+**Rules:** BR-AUTH-07, 08, 10.
+
+### API-07 `POST /auth/reset-password`
+Consume a reset or activation token and set the password. **Auth:** Public. **Body:** `token`, `newPassword`.
+**Response 200:** `{}`; all sessions revoked; no automatic sign-in.
+**Errors:** 400 `INVALID_OR_EXPIRED_TOKEN`, 400 `PASSWORD_POLICY_VIOLATION`.
+**Rules:** BR-AUTH-06, 07, 08, 09.
+
+### API-08 `POST /auth/change-password`
+Change own password. **Auth:** Bearer. **Permission:** none. **Body:** `currentPassword`, `newPassword`.
+**Response 200:** `{}`; all sessions including the current one revoked; cookie cleared.
+**Errors:** 400 `CURRENT_PASSWORD_INCORRECT`, 400 `PASSWORD_POLICY_VIOLATION`.
+**Rules:** BR-AUTH-06, 09, BR-EMP-08.
+
+## 4. Customers
+
+### API-09 `GET /customers`
+List customers. **Permission:** `customers.view`.
+**Query:** list parameters; `search` (number, name, national ID, email, phone); `status`; `from`, `to` (created); `sort`: `createdAt` `lastName` `customerNumber`.
+**Response 200:** paginated Customer (list form). **Rules:** BR-CUS-01.
+
+### API-10 `GET /customers/:id`
+**Purpose:** View one customer.
+**Permission:** `customers.view`. **Response 200:** Customer. Embeds no accounts, transactions, or audit data. **Rules:** BR-AUD-05.
+
+### API-11 `POST /customers`
+**Purpose:** Create a customer.
+**Permission:** `customers.create`.
+**Body:** `firstName, lastName, nationalId, email, phone, dateOfBirth, address` ([08 §4.1](08_DATABASE_DESIGN.md#41-customers)). Client may not set `customerNumber` or `status`.
+**Response 201:** Customer. **Errors:** 409 `DUPLICATE_NATIONAL_ID`, 500 `IDENTIFIER_GENERATION_FAILED`.
+**Rules:** BR-ID-01, BR-CUS-01, 02.
+
+### API-12 `PATCH /customers/:id`
+**Purpose:** Edit customer information.
+**Permission:** `customers.update`.
+**Body:** any of the API-11 fields (national ID editability: OI-10); at least one.
+**Response 200:** Customer. **Errors:** 409 `DUPLICATE_NATIONAL_ID`. **Rules:** BR-CUS-01, 02, BR-AUD-03.
+
+### API-13 `PATCH /customers/:id/status`
+**Purpose:** Change customer status.
+**Permission:** `customers.manageStatus`. **Body:** `status`.
+**Response 200:** Customer. **Errors:** 409 `INVALID_STATUS_TRANSITION`, 409 `CUSTOMER_HAS_OPEN_ACCOUNTS`.
+**Rules:** BR-CUS-04, 05, BR-CON-01, 02.
+
+### API-14 `GET /customers/:id/accounts`
+**Purpose:** List a customer's accounts.
+**Permission:** `customers.view` **and** `accounts.view`. **Query:** list parameters; `status`; `sort`: `createdAt`.
+**Response 200:** paginated Account. **Rules:** BR-RBAC-08.
+
+### API-15 `GET /customers/:id/transactions`
+**Purpose:** List a customer's transaction history.
+**Permission:** `customers.view` **and** `transactions.view`. **Query:** list parameters; `type`; `from`, `to`; `sort`: `createdAt` `amountMinor`.
+**Response 200:** paginated Transaction. **Rules:** BR-RBAC-08.
+
+## 5. Accounts
+
+### API-16 `GET /accounts`
+**Purpose:** List accounts.
+**Permission:** `accounts.view`. **Query:** list parameters; `search` (account number); `status`; `accountType`; `customerId`; `sort`: `createdAt` `accountNumber` `balanceMinor`.
+**Response 200:** paginated Account. **Rules:** BR-ACC-01.
+
+### API-17 `GET /accounts/:id`
+**Purpose:** View one account.
+**Permission:** `accounts.view`. **Response 200:** Account. **Rules:** BR-ACC-06.
+
+### API-18 `POST /accounts`
+**Purpose:** Open an account.
+**Permission:** `accounts.create`. **Body:** `customerId`, `accountType`.
+**Response 201:** Account with zero balance. **Errors:** 404 `CUSTOMER_NOT_FOUND`, 409 `CUSTOMER_NOT_ACTIVE`, 500 `IDENTIFIER_GENERATION_FAILED`.
+**Rules:** BR-ACC-01, 02, BR-ID-01, BR-CON-02.
+
+### API-19 `POST /accounts/:id/freeze`
+**Purpose:** Freeze an account.
+**Permission:** `accounts.freeze`. **Body:** none. **Response 200:** Account.
+**Errors:** 409 `INVALID_STATUS_TRANSITION`. **Rules:** BR-ACC-03, 07, BR-CON-03.
+
+### API-20 `POST /accounts/:id/unfreeze`
+**Purpose:** Unfreeze an account.
+**Permission:** `accounts.unfreeze`. **Body:** none. **Response 200:** Account.
+**Errors:** 409 `INVALID_STATUS_TRANSITION`. **Rules:** BR-ACC-03, 07.
+
+### API-21 `POST /accounts/:id/close`
+**Purpose:** Close an account.
+**Permission:** `accounts.close`. **Body:** none. **Response 200:** Account.
+**Errors:** 409 `INVALID_STATUS_TRANSITION`, 409 `ACCOUNT_BALANCE_NOT_ZERO`. **Rules:** BR-ACC-04, 05, 07, BR-CON-03.
+
+### API-22 `GET /accounts/:id/transactions`
+**Purpose:** List an account's transaction history.
+**Permission:** `accounts.view` **and** `transactions.view`. **Query:** as API-15.
+**Response 200:** paginated Transaction. **Rules:** BR-RBAC-08.
+
+## 6. Transactions
+
+### API-23 `GET /transactions`
+**Purpose:** List transactions.
+**Permission:** `transactions.view`. **Query:** list parameters; `search` (transaction number); `type`; `accountId`; `performedBy`; `from`, `to`; `sort`: `createdAt` `amountMinor`.
+**Response 200:** paginated Transaction. **Rules:** BR-FIN-08.
+
+### API-24 `GET /transactions/:id`
+**Purpose:** View one transaction.
+**Permission:** `transactions.view`. **Response 200:** Transaction. **Rules:** BR-FIN-08.
+
+### Financial mutation contract (API-25 to API-27)
+
+- **Header:** `Idempotency-Key: <UUID>` (required).
+- **Response 201:** Transaction. A replay returns 201 with the original Transaction and header `Idempotent-Replayed: true` (PROPOSED).
+- **Errors:** 400 `IDEMPOTENCY_KEY_REQUIRED`, 409 `IDEMPOTENCY_KEY_CONFLICT`, 404 `ACCOUNT_NOT_FOUND`, 409 `ACCOUNT_NOT_ACTIVE`, 409 `CUSTOMER_NOT_ACTIVE`, 422 `AMOUNT_EXCEEDS_LIMIT`, 503 `TRANSACTION_OUTCOME_UNKNOWN`, 500 `IDENTIFIER_GENERATION_FAILED`.
+- **Validation:** `amountMinor` positive integer (schema), maximum 100,000,000 checked by the service so that excess returns `AMOUNT_EXCEEDS_LIMIT`; `description` 1–200; no `currency` or balance fields accepted.
+- **Rules:** BR-LIM-01, BR-FIN-01..04, 08, BR-IDM-01..07, BR-CON-01, 03, 04, 06.
+- Balance and ownership details never appear in error messages.
+
+### API-25 `POST /transactions/deposit`
+**Purpose:** Deposit into an account.
+**Permission:** `transactions.deposit`. **Body:** `destinationAccountId, amountMinor, description`.
+**Additional errors:** 422 `BALANCE_LIMIT_EXCEEDED`. **Rules:** BR-FIN-05, BR-LIM-02.
+
+### API-26 `POST /transactions/withdraw`
+**Purpose:** Withdraw from an account.
+**Permission:** `transactions.withdraw`. **Body:** `sourceAccountId, amountMinor, description`.
+**Additional errors:** 422 `INSUFFICIENT_BALANCE`. **Rules:** BR-FIN-02, 06.
+
+### API-27 `POST /transactions/transfer`
+**Purpose:** Transfer between internal accounts.
+**Permission:** `transactions.transfer`. **Body:** `sourceAccountId, destinationAccountId, amountMinor, description`.
+**Additional errors:** 422 `SAME_ACCOUNT_TRANSFER`, 422 `INSUFFICIENT_BALANCE`, 422 `BALANCE_LIMIT_EXCEEDED`. **Rules:** BR-FIN-07, BR-LIM-02.
+
+## 7. Employees
+
+### API-28 `GET /employees`
+**Purpose:** List and search employees.
+**Permission:** `employees.view`. **Query:** list parameters; `search` (number, name, email); `status`; `roleId`; `sort`: `createdAt` `lastName` `employeeNumber`.
+**Response 200:** paginated Employee. **Rules:** BR-RBAC-10.
+
+### API-29 `GET /employees/:id`
+**Purpose:** View one employee.
+**Permission:** `employees.view`. **Response 200:** Employee. **Rules:** BR-RBAC-10.
+
+### API-30 `POST /employees`
+**Purpose:** Create an employee and start activation.
+**Permission:** `employees.create` **and** `employees.assignRole`.
+**Body:** `firstName, lastName, email, phone, roleId`. No password or status.
+**Response 201:** Employee (`activationPending: true`).
+**Errors:** 403 `PRIVILEGE_ESCALATION_DENIED`, 404 `ROLE_NOT_FOUND`, 409 `DUPLICATE_EMAIL`, 500 `IDENTIFIER_GENERATION_FAILED`.
+**Rules:** BR-EMP-01, 02, BR-RBAC-03, BR-AUTH-07, BR-ID-01.
+
+### API-31 `PATCH /employees/:id`
+**Purpose:** Edit employee information.
+**Permission:** `employees.update`. **Body:** any of `firstName, lastName, email, phone`.
+**Response 200:** Employee. **Errors:** 403 `PRIVILEGE_ESCALATION_DENIED`, 403 `SELF_OPERATION_FORBIDDEN` (own email), 409 `DUPLICATE_EMAIL`.
+**Rules:** BR-EMP-03, 04, 05.
+
+### API-32 `PATCH /employees/:id/status`
+**Purpose:** Activate or deactivate an employee.
+**Permission:** `employees.manageStatus`. **Body:** `status` (`active` `inactive`).
+**Response 200:** Employee. **Errors:** 403 `PRIVILEGE_ESCALATION_DENIED`, 403 `SELF_OPERATION_FORBIDDEN`, 409 `LAST_ADMINISTRATOR`, 409 `INVALID_STATUS_TRANSITION`.
+**Rules:** BR-EMP-03, 04, 06, 09, BR-RBAC-06, BR-CON-07.
+
+### API-33 `PATCH /employees/:id/role`
+**Purpose:** Assign an employee's role.
+**Permission:** `employees.assignRole`. **Body:** `roleId`.
+**Response 200:** Employee. **Errors:** 403 `PRIVILEGE_ESCALATION_DENIED`, 403 `SELF_OPERATION_FORBIDDEN`, 404 `ROLE_NOT_FOUND`, 409 `LAST_ADMINISTRATOR`.
+**Rules:** BR-EMP-03, 04, BR-RBAC-03, 06, BR-CON-05, 07.
+
+## 8. Roles and permissions
+
+### API-34 `GET /roles`
+Two documented modes.
+- **Default — Permission:** `roles.view`. **Query:** list parameters; `search`; `sort`: `name` `createdAt`. **Response 200:** paginated Role.
+- **Assignable — `?assignable=true` — Permission:** `employees.assignRole`. No other parameters. **Response 200:** unpaginated `[{ id, name, description }]` of assignable roles only.
+**Rules:** BR-RBAC-07, 10.
+
+### API-35 `GET /roles/permissions`
+Permission catalog. **Permission:** `roles.view`. **Response 200:** `Permission[]` (all 26, unpaginated). **Rules:** BR-RBAC-10.
+
+### API-36 `GET /roles/:id`
+**Purpose:** View one role.
+**Permission:** `roles.view`. **Response 200:** Role. **Rules:** BR-RBAC-10.
+
+### API-37 `POST /roles`
+**Purpose:** Create a custom role.
+**Permission:** `roles.create`. **Body:** `name`, `description?`, `permissionKeys` (unique, known keys).
+**Response 201:** Role. **Errors:** 403 `PRIVILEGE_ESCALATION_DENIED`, 409 `DUPLICATE_ROLE_NAME`.
+**Rules:** BR-RBAC-03, 09.
+
+### API-38 `PATCH /roles/:id`
+**Purpose:** Edit a role.
+**Permission:** `roles.update`. **Body:** any of `name, description, permissionKeys`.
+**Response 200:** Role. **Errors:** 403 `PRIVILEGE_ESCALATION_DENIED`, 409 `PROTECTED_ROLE`, 409 `DUPLICATE_ROLE_NAME`.
+**Rules:** BR-RBAC-02..05, BR-CON-07.
+
+### API-39 `DELETE /roles/:id`
+**Purpose:** Delete an unassigned role.
+**Permission:** `roles.delete`. **Response 200:** `{}`.
+**Errors:** 403 `PRIVILEGE_ESCALATION_DENIED`, 409 `PROTECTED_ROLE`, 409 `ROLE_IN_USE`.
+**Rules:** BR-RBAC-04, 05, 09, BR-CON-05.
+
+## 9. Dashboard
+
+### API-40 `GET /dashboard/summary`
+**Purpose:** Provide dashboard summary figures.
+**Permission:** `dashboard.view`; fields filtered per BR-RPT-05.
+**Response 200:** `{ totalBalanceMinor?, customers?: {total, byStatus}, activeAccounts?, today?: {deposits, withdrawals, transfers} }` where each activity item is `{count, amountMinor}`.
+**Errors:** 422 `AGGREGATE_OUT_OF_RANGE`. **Rules:** BR-RPT-01, 02, 03, 05, 06.
+
+### API-41 `GET /dashboard/activity`
+**Purpose:** Provide the daily activity series.
+**Permission:** `dashboard.view` **and** `transactions.view`. **Query:** `days` (7, 30, 90; default 30).
+**Response 200:** `[{ date, deposits, withdrawals, transfers }]`, one entry per business date.
+**Errors:** 422 `AGGREGATE_OUT_OF_RANGE`. **Rules:** BR-RPT-02, 03, 05.
+
+### API-42 `GET /dashboard/recent-transactions`
+**Purpose:** List recent transactions.
+**Permission:** `dashboard.view` **and** `transactions.view`. **Query:** `limit` (1–20, default 10).
+**Response 200:** `Transaction[]`. **Rules:** BR-RPT-05.
+
+## 10. Reports
+
+All: **Permission:** `reports.view` (OI-06). **Query:** `from`, `to` (required, ≤366 days). **Errors:** 422 `AGGREGATE_OUT_OF_RANGE`. **Rules:** BR-RPT-01..04, 06.
+
+### API-43 `GET /reports/financial`
+**Purpose:** Financial report.
+**Response 200:** `{ period, deposits, withdrawals, netExternalFlowMinor, transfers, daily [], currentTotalBalanceMinor, asOf }`.
+
+### API-44 `GET /reports/customers`
+**Purpose:** Customer statistics.
+**Response 200:** `{ period, currentByStatus, newCustomers: {total, daily []}, asOf }`.
+
+### API-45 `GET /reports/accounts`
+**Purpose:** Account statistics.
+**Response 200:** `{ period, currentByTypeAndStatus, currentBalanceByTypeMinor, opened, closed, asOf }`.
+
+### API-46 `GET /reports/employees`
+**Purpose:** Employee activity report.
+**Response 200:** paginated `{ employee: EmployeeRef, deposits, withdrawals, transfers }` for employees with at least one transaction in the period. **Query:** `page`, `pageSize`, `sort` (`lastName` default, `employeeNumber`), `order` (default `asc`), tie-breaker `_id` (OI-24).
+
+## 11. Audit logs
+
+### API-47 `GET /audit-logs`
+**Purpose:** Browse audit records.
+**Permission:** `auditLogs.view`. **Query:** list parameters; `entityType`; `entityId` (requires `entityType`); `action`; `employeeId`; `from`, `to`; `sort`: `createdAt`.
+**Response 200:** paginated AuditLog. Read-only; no other audit endpoint exists. **Rules:** BR-AUD-03, 05.
+
+## 12. Settings
+
+### API-48 `GET /settings`
+**Purpose:** Read the settings needed for display.
+**Auth:** Bearer. **Permission:** none (any active employee). **Response 200:** Settings. **Rules:** BR-SET-02.
+
+### API-49 `PATCH /settings`
+**Purpose:** Change the bank name.
+**Permission:** `settings.manage`. **Body:** `bankName` only; `currency` or `timezone` → 400.
+**Response 200:** Settings. **Rules:** BR-SET-01.
+
+## 13. Health
+
+### API-50 `GET /health`
+Unversioned, outside `/api/v1`. **Auth:** Public. **Response 200:** `{ "success": true, "data": { "status": "ok" } }`.
+Liveness only; no versions, hosts, or dependency details (OI-19). **Errors:** 429, 500, 503.
+
+## 14. Endpoint-to-permission matrix
+
+"Auth only" = valid session, no permission key.
+
+| ID | Method | Path | Requirement | A | M | T | C | U |
+|---|---|---|---|:-:|:-:|:-:|:-:|:-:|
+| API-01 | POST | /auth/login | Public | – | – | – | – | – |
+| API-02 | POST | /auth/logout | Cookie | – | – | – | – | – |
+| API-03 | POST | /auth/refresh | Cookie | – | – | – | – | – |
+| API-04 | GET | /auth/me | Auth only | ✓ | ✓ | ✓ | ✓ | ✓ |
+| API-05 | PATCH | /auth/me | Auth only | ✓ | ✓ | ✓ | ✓ | ✓ |
+| API-06 | POST | /auth/forgot-password | Public | – | – | – | – | – |
+| API-07 | POST | /auth/reset-password | Public + token | – | – | – | – | – |
+| API-08 | POST | /auth/change-password | Auth only | ✓ | ✓ | ✓ | ✓ | ✓ |
+| API-09 | GET | /customers | customers.view | ✓ | ✓ | ✓ | ✓ | ✓ |
+| API-10 | GET | /customers/:id | customers.view | ✓ | ✓ | ✓ | ✓ | ✓ |
+| API-11 | POST | /customers | customers.create | ✓ | ✓ | | ✓ | |
+| API-12 | PATCH | /customers/:id | customers.update | ✓ | ✓ | | ✓ | |
+| API-13 | PATCH | /customers/:id/status | customers.manageStatus | ✓ | ✓ | | ✓ | |
+| API-14 | GET | /customers/:id/accounts | customers.view + accounts.view | ✓ | ✓ | ✓ | ✓ | ✓ |
+| API-15 | GET | /customers/:id/transactions | customers.view + transactions.view | ✓ | ✓ | ✓ | ✓ | ✓ |
+| API-16 | GET | /accounts | accounts.view | ✓ | ✓ | ✓ | ✓ | ✓ |
+| API-17 | GET | /accounts/:id | accounts.view | ✓ | ✓ | ✓ | ✓ | ✓ |
+| API-18 | POST | /accounts | accounts.create | ✓ | ✓ | | ✓ | |
+| API-19 | POST | /accounts/:id/freeze | accounts.freeze | ✓ | ✓ | | ✓ | |
+| API-20 | POST | /accounts/:id/unfreeze | accounts.unfreeze | ✓ | ✓ | | ✓ | |
+| API-21 | POST | /accounts/:id/close | accounts.close | ✓ | ✓ | | ✓ | |
+| API-22 | GET | /accounts/:id/transactions | accounts.view + transactions.view | ✓ | ✓ | ✓ | ✓ | ✓ |
+| API-23 | GET | /transactions | transactions.view | ✓ | ✓ | ✓ | ✓ | ✓ |
+| API-24 | GET | /transactions/:id | transactions.view | ✓ | ✓ | ✓ | ✓ | ✓ |
+| API-25 | POST | /transactions/deposit | transactions.deposit | ✓ | ✓ | ✓ | | |
+| API-26 | POST | /transactions/withdraw | transactions.withdraw | ✓ | ✓ | ✓ | | |
+| API-27 | POST | /transactions/transfer | transactions.transfer | ✓ | ✓ | ✓ | | |
+| API-28 | GET | /employees | employees.view | ✓ | ✓ | | | |
+| API-29 | GET | /employees/:id | employees.view | ✓ | ✓ | | | |
+| API-30 | POST | /employees | employees.create + employees.assignRole | ✓ | | | | |
+| API-31 | PATCH | /employees/:id | employees.update | ✓ | ✓ | | | |
+| API-32 | PATCH | /employees/:id/status | employees.manageStatus | ✓ | ✓ | | | |
+| API-33 | PATCH | /employees/:id/role | employees.assignRole | ✓ | | | | |
+| API-34 | GET | /roles | roles.view (assignable mode: employees.assignRole) | ✓ | | | | |
+| API-35 | GET | /roles/permissions | roles.view | ✓ | | | | |
+| API-36 | GET | /roles/:id | roles.view | ✓ | | | | |
+| API-37 | POST | /roles | roles.create | ✓ | | | | |
+| API-38 | PATCH | /roles/:id | roles.update | ✓ | | | | |
+| API-39 | DELETE | /roles/:id | roles.delete | ✓ | | | | |
+| API-40 | GET | /dashboard/summary | dashboard.view (fields filtered) | ✓ | ✓ | ✓ | ✓ | ✓ |
+| API-41 | GET | /dashboard/activity | dashboard.view + transactions.view | ✓ | ✓ | ✓ | ✓ | ✓ |
+| API-42 | GET | /dashboard/recent-transactions | dashboard.view + transactions.view | ✓ | ✓ | ✓ | ✓ | ✓ |
+| API-43 | GET | /reports/financial | reports.view | ✓ | ✓ | | | ✓ |
+| API-44 | GET | /reports/customers | reports.view | ✓ | ✓ | | | ✓ |
+| API-45 | GET | /reports/accounts | reports.view | ✓ | ✓ | | | ✓ |
+| API-46 | GET | /reports/employees | reports.view | ✓ | ✓ | | | ✓ |
+| API-47 | GET | /audit-logs | auditLogs.view | ✓ | ✓ | | | ✓ |
+| API-48 | GET | /settings | Auth only | ✓ | ✓ | ✓ | ✓ | ✓ |
+| API-49 | PATCH | /settings | settings.manage | ✓ | | | | |
+| API-50 | GET | /health | Public | – | – | – | – | – |
+
+Role columns show default-role access before target-level authority rules (BR-EMP-03) are applied.

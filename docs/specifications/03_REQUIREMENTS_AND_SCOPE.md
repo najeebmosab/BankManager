@@ -1,0 +1,237 @@
+# 03 — Requirements and Scope
+
+Status: requirements are **APPROVED** unless marked **PROPOSED**. Nothing is implemented. Behavior details are in [09](09_BUSINESS_RULES.md); endpoints in [10](10_API_CONTRACTS.md); traceability in [13](13_ACCEPTANCE_CRITERIA.md).
+
+## 1. Sources and precedence
+
+1. Stage 00B owner approval (resolutions G1–G16 and additional rules) — supersedes earlier text where they differ.
+2. Master Engineering Specification.
+3. Stage 00A verified findings.
+
+## 2. Functional requirements
+
+### Authentication and self-service
+
+| ID | Requirement |
+|---|---|
+| FR-AUTH-01 | Employees sign in with email and password, optionally with Remember Me. |
+| FR-AUTH-02 | Employees sign out; the session is revoked. |
+| FR-AUTH-03 | The session is restored after page refresh and access tokens renew automatically. |
+| FR-AUTH-04 | Employees request a password reset and set a new password through a single-use link. |
+| FR-AUTH-05 | A new employee sets the initial password through an activation link (G3). |
+| FR-AUTH-06 | Employees change their own password; all their sessions are revoked (G11). |
+| FR-AUTH-07 | Employees retrieve their identity and current permissions. |
+| FR-ME-01 | Every active employee views their profile and edits first name, last name, and phone from the user menu (G9, G11). |
+
+### Dashboard
+
+| ID | Requirement |
+|---|---|
+| FR-DSH-01 | Show total customer balances, customer count, active accounts, transaction activity, charts, and recent transactions, calculated from stored data. |
+| FR-DSH-02 | Each metric, chart, list, and quick action is restricted by permission on the backend (G14). |
+
+### Customers and customer profiles
+
+| ID | Requirement |
+|---|---|
+| FR-CUS-01 | List customers with server-side search, filtering, sorting, and pagination. |
+| FR-CUS-02 | Create customers with generated unique numbers, unique national IDs, and `active` status. |
+| FR-CUS-03 | Edit customer information. |
+| FR-CUS-04 | Change customer status along allowed transitions; no permanent deletion. |
+| FR-PRF-01 | View a customer profile with personal information, linked accounts, and transaction history, each permission-checked. |
+| FR-PRF-02 | Show customer activity history only to holders of `auditLogs.view` (G12). |
+
+### Accounts
+
+| ID | Requirement |
+|---|---|
+| FR-ACC-01 | List and view accounts with their transaction history. |
+| FR-ACC-02 | Open `current` or `savings` accounts for active customers with zero balance. |
+| FR-ACC-03 | Freeze and unfreeze accounts. |
+| FR-ACC-04 | Close active, zero-balance accounts permanently. |
+
+### Financial transactions
+
+| ID | Requirement |
+|---|---|
+| FR-TXN-01 | Deposit into an account. |
+| FR-TXN-02 | Withdraw from an account with sufficient funds. |
+| FR-TXN-03 | Transfer between two different internal accounts atomically. |
+| FR-TXN-04 | List and view immutable transaction records. |
+| FR-TXN-05 | Execute every financial operation idempotently. |
+| FR-TXN-06 | Require a review step before confirming a financial operation. |
+| FR-TXN-07 | Correct mistakes only through a new compensating transaction with a description. |
+
+### Employees, roles, permissions
+
+| ID | Requirement |
+|---|---|
+| FR-EMP-01 | List, search, and view employees. |
+| FR-EMP-02 | Create an employee with a role; requires `employees.create` and `employees.assignRole` (G1). |
+| FR-EMP-03 | Edit employee information, within privilege rules (G2). |
+| FR-EMP-04 | Activate and deactivate employees; deactivation revokes sessions. |
+| FR-EMP-05 | Assign one role per employee. |
+| FR-RBAC-01 | Provide five default roles and custom role creation and editing. |
+| FR-RBAC-02 | Delete only unassigned, unprotected roles. |
+| FR-RBAC-03 | Enforce permission keys on the backend, deny by default, apply changes to subsequent requests. |
+| FR-RBAC-04 | Prevent privilege escalation and protect the System Administrator role and last active administrator (G2, G16). |
+| FR-RBAC-05 | Offer a minimal list of assignable roles to authorized assigners (G13). |
+
+### Reports, audit, settings
+
+| ID | Requirement |
+|---|---|
+| FR-RPT-01 | Financial summary with date filtering. |
+| FR-RPT-02 | Customer and account statistics. |
+| FR-RPT-03 | Employee activity. |
+| FR-AUD-01 | Record sensitive actions, including failed sign-ins, without secrets or unnecessary personal data. |
+| FR-AUD-02 | View audit logs read-only with entity, action, employee, and date filters. |
+| FR-SET-01 | Every active employee can read the minimum bank settings for display. |
+| FR-SET-02 | Holders of `settings.manage` can change the bank name only. Currency and timezone are read-only (G10). |
+
+## 3. Non-functional requirements
+
+| ID | Requirement |
+|---|---|
+| NFR-ARC-01 | Modular monolith, versioned REST under `/api/v1`, thin controllers, rules in services, `app` separate from `server`. |
+| NFR-ARC-02 | npm Workspaces, feature-based folders, strict TypeScript, no `any` shortcuts. |
+| NFR-DATA-01 | Money as integer agorot; UTC timestamps; Asia/Jerusalem for business dates. |
+| NFR-DATA-02 | MongoDB with replica-set transactions; never fall back to non-atomic financial updates. |
+| NFR-DATA-03 | Synthetic, repeatable seed data; no known administrator credentials in a public deployment. |
+| NFR-SEC-01 | Controls in [11](11_SECURITY_ARCHITECTURE.md). |
+| NFR-API-01 | Consistent envelopes, stable error codes, pagination default 20 and maximum 100, allowlisted sorting, deterministic order. |
+| NFR-API-02 | OpenAPI and Swagger UI synchronized with implementation. |
+| NFR-UX-01 | Midnight Indigo premium design, Modal First, responsive desktop/tablet/mobile. |
+| NFR-A11Y-01 | WCAG 2.2 AA, keyboard operation, focus management, reduced motion. |
+| NFR-PERF-01 | Indexed server-side queries; targets in [13 §7](13_ACCEPTANCE_CRITERIA.md#7-performance-considerations). |
+| NFR-QA-01 | Vitest, React Testing Library, Supertest, Playwright, ESLint, Prettier, GitHub Actions. |
+| NFR-DOC-01 | Specifications, ADRs, stage reports, and progress files stay current. |
+| NFR-REPO-01 | No secrets, dependencies, or generated output tracked; legacy preserved; no push without approval. |
+
+## 4. Explicit exclusions
+
+Customer-facing banking portal; multiple branches; credit cards; loans and mortgages; overdraft and credit limits; interest; advanced accounting; external bank transfers; currency exchange; real payment integrations; KYC document processing; HR attendance and leave; payroll; shifts; approval workflows; dedicated reversal workflows; permanent customer deletion; direct balance editing; transaction deletion or modification; General Preferences (removed by G10); microservices; Kubernetes; Redis; GraphQL; event sourcing; CQRS; WebSockets; unnecessary enterprise abstractions; Redux or Zustand without approval; real email sending; legacy data migration.
+
+## 5. User roles and permissions
+
+### 5.1 Permission catalog (26 keys, application-defined)
+
+| Module | Keys | Count |
+|---|---|---|
+| Customers | `customers.view` `customers.create` `customers.update` `customers.manageStatus` | 4 |
+| Accounts | `accounts.view` `accounts.create` `accounts.freeze` `accounts.unfreeze` `accounts.close` | 5 |
+| Transactions | `transactions.view` `transactions.deposit` `transactions.withdraw` `transactions.transfer` | 4 |
+| Employees | `employees.view` `employees.create` `employees.update` `employees.manageStatus` `employees.assignRole` | 5 |
+| Roles | `roles.view` `roles.create` `roles.update` `roles.delete` | 4 |
+| System | `dashboard.view` `reports.view` `auditLogs.view` `settings.manage` | 4 |
+
+### 5.2 Default role matrix
+
+A = System Administrator, M = Bank Manager, T = Bank Teller, C = Customer Service Officer, U = Auditor.
+
+| Permission | A | M | T | C | U |
+|---|:-:|:-:|:-:|:-:|:-:|
+| customers.view | ✓ | ✓ | ✓ | ✓ | ✓ |
+| customers.create | ✓ | ✓ | | ✓ | |
+| customers.update | ✓ | ✓ | | ✓ | |
+| customers.manageStatus | ✓ | ✓ | | ✓ | |
+| accounts.view | ✓ | ✓ | ✓ | ✓ | ✓ |
+| accounts.create | ✓ | ✓ | | ✓ | |
+| accounts.freeze | ✓ | ✓ | | ✓ | |
+| accounts.unfreeze | ✓ | ✓ | | ✓ | |
+| accounts.close | ✓ | ✓ | | ✓ | |
+| transactions.view | ✓ | ✓ | ✓ | ✓ | ✓ |
+| transactions.deposit | ✓ | ✓ | ✓ | | |
+| transactions.withdraw | ✓ | ✓ | ✓ | | |
+| transactions.transfer | ✓ | ✓ | ✓ | | |
+| employees.view | ✓ | ✓ | | | |
+| employees.create | ✓ | ✓ | | | |
+| employees.update | ✓ | ✓ | | | |
+| employees.manageStatus | ✓ | ✓ | | | |
+| employees.assignRole | ✓ | | | | |
+| roles.view | ✓ | | | | |
+| roles.create | ✓ | | | | |
+| roles.update | ✓ | | | | |
+| roles.delete | ✓ | | | | |
+| dashboard.view | ✓ | ✓ | ✓ | ✓ | ✓ |
+| reports.view | ✓ | ✓ | | | ✓ |
+| auditLogs.view | ✓ | ✓ | | | ✓ |
+| settings.manage | ✓ | | | | |
+| **Total** | **26** | **20** | **7** | **11** | **6** |
+
+Excluding `roles.view` from Bank Manager is **PROPOSED** (OI-01).
+
+**Consequence of G1 (APPROVED, intentional):** the default Bank Manager holds `employees.create` but not `employees.assignRole`, so cannot complete employee creation. The UI does not offer the create action to such a user. Authorization must not be weakened to change this.
+
+## 6. Approved resolutions G1–G16
+
+| ID | Decision (summary) | Specified in |
+|---|---|---|
+| G1 | Employee creation needs `employees.create` and `employees.assignRole` | BR-EMP-02; API-30 |
+| G2 | Privilege checks on target and result for all administrative employee and role operations; self-service excludes privileged fields | BR-RBAC-03/04, BR-EMP-03/04 |
+| G3 | Activation link sets the initial password | BR-AUTH-07 |
+| G4 | Token metadata embedded in `employees`; atomic single use; nine collections retained | [08](08_DATABASE_DESIGN.md); BR-AUTH-08 |
+| G5 | Explicit write conflicts through shared documents, bounded retries, revalidation | BR-CON-01..07 |
+| G6 | Random prefixed identifiers, unique indexes, bounded collision retry, no counters | BR-ID-01 |
+| G7 | Atomic refresh rotation, safe concurrent handling, client coordination is not a security boundary | BR-AUTH-04/05 |
+| G8 | bcrypt; minimum 15 characters; 72-byte UTF-8 limit; no truncation; common-password blocking | BR-AUTH-06 |
+| G9 | `PATCH /api/v1/auth/me` and `GET /health`; 49 + 1 = 50 | API-05, API-50 |
+| G10 | ILS and Asia/Jerusalem fixed and read-only; bank name editable; no General Preferences | BR-SET-01 |
+| G11 | Profile and password change for every active employee | BR-EMP-08 |
+| G12 | Customer activity from the audit-log API with `auditLogs.view` | BR-AUD-05; API-47 |
+| G13 | `GET /roles?assignable=true` minimal mode | BR-RBAC-07; API-34 |
+| G14 | Permission-aware dashboard enforced on the server | BR-RPT-05 |
+| G15 | Max transaction 100,000,000; balance 0..1,000,000,000 agorot | BR-LIM-01..03 |
+| G16 | Protected System Administrator identified by immutable system identifier | BR-RBAC-05/06 |
+
+Additional approved rules: customer lifecycle (BR-CUS-04), account lifecycle (BR-ACC-03..05), idempotency (BR-IDM), nested resource permissions (BR-RBAC-08), audit rules (BR-AUD), development email (BR-AUTH-10), synthetic data with nine-digit national IDs (BR-CUS-02).
+
+## 7. Accepted limitations
+
+- Unicode passwords are bounded by 72 UTF-8 bytes; long non-Latin passphrases may be rejected (G8).
+- A refresh response lost in transit ends the session and requires signing in again ([11 §4](11_SECURITY_ARCHITECTURE.md#4-session-lifecycle-and-refresh-rotation)).
+- In-memory rate limiting assumes a single server instance.
+- Closing the browser tab discards an unresolved financial operation; the employee must check transaction history before repeating it.
+
+## 8. Deferred
+
+| Item | Until |
+|---|---|
+| MongoDB environment selection ([ADR-011](../decisions/ADR-011-mongodb-environment-selection.md)) | Stage 02 |
+| Package versions and Node.js version policy | Stage 01 |
+| bcrypt work factor benchmark | Stage 04 |
+| Deployment target and independent final testing | After Stage 11 |
+
+## 9. Open items register
+
+All entries are **PROPOSED**: the specification does not settle them. Except for OI-27, where no rule is adopted, the proposal is written into the specifications for coherence. The owner must confirm each no later than the listed stage.
+
+| ID | Proposal | Confirm by |
+|---|---|---|
+| OI-01 | Bank Manager excludes all `roles.*` keys, including `roles.view`. | 02 |
+| OI-02 | Activation link lifetime 24 hours; an expired one is reissued by the employee through forgot-password. No new endpoint. | 04 |
+| OI-03 | Administrative employee endpoints reject self-targeted role, status, and email changes. Email change by another administrator revokes the target's sessions and tokens; deactivation clears tokens. Consequence: a sole administrator cannot change their own email. | 04 |
+| OI-04 | The protected role is entirely read-only through the API and assignable only by its holders. | 02 |
+| OI-05 | Dashboard permission map in BR-RPT-05. | 09 |
+| OI-06 | `reports.view` alone grants all four aggregate reports, including minimal employee identity in employee activity. | 09 |
+| OI-07 | Embedded summaries: account responses include the customer summary only with `customers.view`; transaction and audit responses include minimal performer identity; transaction responses include account numbers; balance snapshots need `accounts.view`. | 06 |
+| OI-08 | Refresh grace window 10 seconds issuing no credentials; MAC-protected token format. | 04 |
+| OI-09 | Rate limit values and keys in [11 §11](11_SECURITY_ARCHITECTURE.md#11-rate-limiting), including a 5-minute reissue cooldown for recovery and activation links. | 04 |
+| OI-10 | Customer field validation in [08 §4.1](08_DATABASE_DESIGN.md#41-customers): all fields required, email not unique, single-line address, no minimum age. National ID editability and list masking (masked in lists) need a decision. | 02 |
+| OI-11 | Freeze, unfreeze, and close are allowed regardless of customer status (they move no money). | 07 |
+| OI-12 | Identifier alphabet (Crockford Base32), 5 collision retries, 5 transaction attempts. | 02 |
+| OI-13 | Compromised-password blocking uses a local list only; no external breach service. This narrows the master text "common and compromised". | 04 |
+| OI-14 | `/api/docs` and `/api/openapi.json` are documentation routes outside the 50-endpoint count; disabled when `NODE_ENV=production` unless approved. | 01 |
+| OI-15 | Report range at most 366 days; dashboard activity ranges of 7, 30, or 90 days. | 09 |
+| OI-16 | Customer activity history shows events whose entity is the customer; account and transaction events are found through their own entity filters. | 06 |
+| OI-17 | Accessible color variants in [04 §2](04_DESIGN_SYSTEM.md#2-color-tokens). | 03 |
+| OI-18 | The first administrator is created by a development seed using an environment-provided password; the seed runs only in explicit development or test mode. A public-deployment bootstrap is deferred. | 04 |
+| OI-19 | `/health` is a liveness check only and reports no dependency detail. | 01 |
+| OI-20 | Role permission changes apply on the next request without revoking sessions. | 04 |
+| OI-21 | Schema additions within the nine collections listed in [08 §6](08_DATABASE_DESIGN.md#6-additions-to-the-master-field-lists). | 02 |
+| OI-22 | Default roles are seeded only on first bootstrap, so renamed or deleted roles are never recreated; later seed runs ensure only the permission catalog, the protected role, and settings. | 02 |
+| OI-23 | Authentication parameters: HS256; browser-session cookie without Remember Me; `__Secure-` cookie prefix; CSRF header `X-BankManager-CSRF`; bcrypt cost floor 12 with a target of about 250 ms; identical sign-in failure for every cause. | 04 |
+| OI-24 | Contract details: 100 KB body limit; `error.details`; `Idempotent-Replayed` header; transaction description required (1–200); search up to 100 characters; recent-transactions limit 1–20 (default 10); role name 2–60 and description up to 250; bank name 2–100; settings update metadata visible only with `settings.manage`; employee report population and sorting; 2-minute wait before an unresolved financial operation can be abandoned. | 02 |
+| OI-25 | Presentation and operations: breakpoints; line heights; development proxy; English left-to-right interface; indefinite audit retention; performance targets. | 03 |
+| OI-26 | Employees with equal permissions, including two System Administrators, may administer each other. | 05 |
+| OI-27 | **Open security issue, no rule adopted yet.** An actor with `employees.update` may change the email of an employee within their authority, take over the account through recovery, and keep that control if the employee is later given more authority. Recommended: only holders of the protected role may change another employee's email; this would still allow one System Administrator to take over another (OI-26). The owner must decide before Stage 05. | 05 |

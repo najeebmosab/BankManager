@@ -1,0 +1,212 @@
+# 13 — Acceptance Criteria and Traceability
+
+Status: criteria **APPROVED** as targets. Every application test and criterion is **NOT_TESTED**: nothing is implemented. A row becomes `PASS` only with recorded evidence in a stage report.
+
+## 1. Conventions
+
+`FR`/`NFR` → [03](03_REQUIREMENTS_AND_SCOPE.md); `BR` → [09](09_BUSINESS_RULES.md); `API` → [10](10_API_CONTRACTS.md); stages → [12](12_DEVELOPMENT_PLAN.md).
+
+## 2. Test catalog
+
+Levels: U unit, C component, I integration, E end-to-end.
+
+### Financial
+
+| ID | Scenario and expected result | Level | Stage |
+|---|---|---|---|
+| T-FIN-01 | Valid deposit raises balance exactly and records snapshot | I | 08 |
+| T-FIN-02 | Zero and negative amounts rejected, nothing changes | U, I | 08 |
+| T-FIN-03 | Valid withdrawal | I | 08 |
+| T-FIN-04 | Insufficient balance rejected, balance never negative | I | 08 |
+| T-FIN-05 | Successful transfer conserves total | I, E | 08 |
+| T-FIN-06 | Same-account transfer rejected | I | 08 |
+| T-FIN-07 | Frozen account rejected for each operation | I | 08 |
+| T-FIN-08 | Suspended customer rejected, source or destination | I | 08 |
+| T-FIN-09 | Same key and payload returns original; one execution, also after state change | I | 08 |
+| T-FIN-10 | Same key, different payload or operation conflicts; missing or malformed key rejected; a rejected request may later succeed with the same key | I | 08 |
+| T-FIN-11 | Concurrent duplicates execute once; all receive the original, including when it drained funds | I | 08 |
+| T-FIN-12 | Concurrent withdrawals never overdraw | I | 08 |
+| T-FIN-13 | Concurrent and opposing transfers keep totals; bounded retries | I | 08 |
+| T-FIN-14 | Freeze and closure races with money movement | I | 08 |
+| T-FIN-15 | Customer suspension race with money movement | I | 08 |
+| T-FIN-16 | Injected failure mid-operation, including audit failure, rolls back everything | I | 08 |
+| T-FIN-17 | Unsafe integers and aggregate overflow rejected | U, I | 08 |
+| T-FIN-18 | History and snapshots consistent | I | 08 |
+| T-FIN-19 | Balance reconciliation after mixed concurrent load | I | 08 |
+| T-FIN-20 | Closure with non-zero balance rejected | I | 07 |
+| T-FIN-21 | Exactly 100,000,000 accepted; one more rejected | U, I | 08 |
+| T-FIN-22 | Destination exactly 1,000,000,000 accepted; above rejects whole deposit or transfer | I | 08 |
+| T-FIN-23 | Fractional, string, over-precision input rejected; UI decimal parsing exact | U, C | 08 |
+| T-FIN-24 | Lost response or unknown commit retried with same key executes once | I, E | 08 |
+| T-FIN-25 | No route modifies or deletes transactions; correction is a new record | I | 08 |
+| T-FIN-26 | Closed account and inactive customer rejected | I | 08 |
+| T-FIN-27 | Unresolved operation, including a reload during the first request, keeps its key through later errors; hidden from another employee and restored when the first signs in again; abandonment only after the wait and confirmation | C, E | 08 |
+
+### Concurrency and integrity
+
+| ID | Scenario | Level | Stage |
+|---|---|---|---|
+| T-CON-01 | Account opening vs customer deactivation | I | 07 |
+| T-CON-02 | Role deletion vs assignment | I | 05 |
+| T-CON-03 | Simultaneous removal of administrators leaves at least one | I | 05 |
+| T-CON-04 | Concurrent token consumption succeeds once | I | 04 |
+| T-CON-05 | Identifier collision retries and bounded failure | U, I | 02 |
+| T-CON-06 | Sign-in racing password change, reset, deactivation, or email change leaves no surviving session | I | 04 |
+| T-CON-07 | Token issuance racing email change or deactivation leaves no usable token | I | 04, 05 |
+
+### Security
+
+| ID | Scenario | Level | Stage |
+|---|---|---|---|
+| T-SEC-01 | Invalid credentials give a generic failure and audit entry | I | 04 |
+| T-SEC-02 | Disabled or pending employee cannot sign in; deactivation revokes sessions | I | 04, 05 |
+| T-SEC-03 | Expired access token rejected | I | 04 |
+| T-SEC-04 | Invalid signature, algorithm, issuer, or audience rejected | U, I | 04 |
+| T-SEC-05 | Revoked session rejected immediately; absolute 24-hour and 7-day expiry; cookie attributes | I | 04 |
+| T-SEC-06 | Refresh replay revokes the session; logout with a superseded token and sign-in over a cookie revoke it | I | 04 |
+| T-SEC-07 | Concurrent refresh: one success, no extra credentials, multi-tab and lost response behavior | I, E | 04 |
+| T-SEC-08 | Every protected route denies unauthorized access; none is undeclared | I | 04–10 |
+| T-SEC-09 | Permission change applies to the next request | I | 04, 05 |
+| T-SEC-10 | Escalation attempts through creation, edit, email, role, status, recovery are denied | I | 05 |
+| T-SEC-11 | Protected role and last administrator cannot be removed | I | 05 |
+| T-SEC-12 | CSRF: foreign or missing Origin and header rejected | I | 04 |
+| T-SEC-13 | Operator and regex injection rejected | I | 04–10 |
+| T-SEC-14 | Mass assignment of privileged or balance fields rejected | I | 04–10 |
+| T-SEC-15 | No sensitive fields or internals in responses and logs | I | 04–10 |
+| T-SEC-16 | Reset token reuse, expiry, replacement, reissue cooldown; generic forgot response | I | 04 |
+| T-SEC-17 | Password change, reset, and email change revoke all sessions and pending tokens | I | 04, 05 |
+| T-SEC-18 | No secrets in tracked files | Scan | 01–11 |
+| T-SEC-19 | Activation lifecycle: no sign-in before, single use, expiry, reissue | I, E | 04, 05 |
+| T-SEC-20 | Password policy including 15-character, 72-byte, Unicode, and blocklist boundaries | U, I | 04 |
+| T-SEC-21 | Rate limits apply | I | 04 |
+| T-SEC-22 | Nested resources require both permissions | I | 07, 08 |
+| T-SEC-23 | Dashboard omits or denies restricted data | I | 09 |
+| T-SEC-24 | Self-service cannot change privileged fields; self-targeted admin changes denied | I | 04, 05 |
+| T-SEC-25 | Development mail adapter and seed refuse unset or non-development modes, non-loopback URL, or a path outside `.local/`; no token logged | U, I | 04 |
+| T-SEC-26 | Audit entries redacted and complete | I | 04, 10 |
+
+### Domain
+
+| ID | Scenario | Level | Stage |
+|---|---|---|---|
+| T-DOM-01 | Customer creation, validation, duplicate national ID | I, E | 06 |
+| T-DOM-02 | Allowed and rejected customer transitions, open-account block | I | 06, 07 |
+| T-DOM-03 | Account opening rules | I | 07 |
+| T-DOM-04 | Freeze, unfreeze, close lifecycle | I, E | 07 |
+| T-DOM-05 | Employee creation requires both permissions | I, C | 05 |
+| T-DOM-06 | Unique email and employee number | I | 05 |
+| T-DOM-07 | Role management, assignable mode, assigned-role deletion | I | 05 |
+| T-DOM-08 | Settings read access and read-only currency and timezone | I | 10 |
+| T-DOM-09 | Audit filtering, read-only access, atomic writes; customer activity unavailable without `auditLogs.view` | I, C | 10 |
+| T-DOM-10 | Report and dashboard calculations, transfers, DST boundaries | U, I | 09 |
+| T-DOM-11 | Pagination, filtering, sorting allowlists, deterministic order | I | 06–10 |
+| T-DOM-12 | Own profile view and update | I, E | 04, 10 |
+| T-DOM-13 | Health response is minimal | I | 01 |
+
+### User interface
+
+| ID | Scenario | Level | Stage |
+|---|---|---|---|
+| T-UI-01 | Desktop, tablet, mobile layouts without overflow or clipped dialogs | E | 03–11 |
+| T-UI-02 | Keyboard navigation | E | 03–11 |
+| T-UI-03 | Dialog focus trap and return | C, E | 03–11 |
+| T-UI-04 | Accessible labels and error association | C | 03–11 |
+| T-UI-05 | Contrast compliance | E, review | 03, 11 |
+| T-UI-06 | Reduced motion | C, E | 03, 11 |
+| T-UI-07 | Loading and empty states | C | 03–10 |
+| T-UI-08 | Error and permission-denied states | C, E | 03–10 |
+| T-UI-09 | Financial review and uncertain-outcome flow | C, E | 08 |
+| T-UI-10 | Duplicate submission prevention | C, E | 08 |
+| T-UI-11 | Permission-aware navigation and actions | C, E | 04–10 |
+| T-UI-12 | Debounced search, URL state, unsaved-change protection | C | 05–10 |
+
+## 3. Functional acceptance and traceability
+
+| AC | Requirement | Business rules | API | Tests | Stage |
+|---|---|---|---|---|---|
+| AC-FUN-01 | FR-AUTH-01..07 | BR-AUTH-01..10, BR-CON-08 | API-01..04, 06..08 | T-SEC-01..07, 16, 17, 19, 20; T-CON-06, 07 | 04, 05 |
+| AC-FUN-02 | FR-EMP-01..05 | BR-EMP-01..09 | API-28..33 | T-DOM-05, 06; T-SEC-10, 19 | 05 |
+| AC-FUN-03 | FR-RBAC-01..05 | BR-RBAC-01..10, BR-CON-05, 07 | API-34..39 | T-DOM-07; T-SEC-08..11; T-CON-02, 03 | 04, 05 |
+| AC-FUN-04 | FR-CUS-01..04 | BR-ID-01, BR-CUS-01..05 | API-09..13 | T-DOM-01, 02, 11 | 06 |
+| AC-FUN-05 | FR-PRF-01, 02 | BR-RBAC-08, BR-AUD-05 | API-10, 14, 15, 47 | T-SEC-22; T-DOM-09 | 06–08, 10 |
+| AC-FUN-06 | FR-ACC-01..04 | BR-ACC-01..07, BR-CON-02, 03 | API-16..22 | T-DOM-03, 04; T-CON-01; T-FIN-20 | 07 |
+| AC-FUN-07 | FR-TXN-01..07 | BR-FIN-01..10, BR-IDM-01..07, BR-LIM-01..03 | API-23..27 | T-FIN-01..27; T-UI-09, 10 | 08 |
+| AC-FUN-08 | FR-DSH-01, 02 | BR-RPT-01..06 | API-40..42 | T-DOM-10; T-SEC-23 | 09 |
+| AC-FUN-09 | FR-RPT-01..03 | BR-RPT-01..04, 06 | API-43..46 | T-DOM-10 | 09 |
+| AC-FUN-10 | FR-AUD-01, 02 | BR-AUD-01..06 | API-47 | T-DOM-09; T-SEC-26 | 04, 10 |
+| AC-FUN-11 | FR-SET-01, 02 | BR-SET-01, 02 | API-48, 49 | T-DOM-08 | 10 |
+| AC-FUN-12 | FR-ME-01, FR-AUTH-06 | BR-EMP-08 | API-04, 05, 08 | T-DOM-12; T-SEC-24 | 04, 10 |
+| AC-FUN-13 | NFR-ARC-01 | — | API-50 | T-DOM-13 | 01 |
+| AC-FUN-14 | NFR-ARC-01, NFR-API-01 | — | all | T-DOM-11; Stage 11 architecture review of layering, app/server separation, and envelopes | 06–11 |
+
+## 4. Financial acceptance
+
+| AC | Criterion | Requirement | Rules | API | Tests | Stage |
+|---|---|---|---|---|---|---|
+| AC-FIN-01 | No negative balance under any concurrency | FR-TXN-02, 03 | BR-FIN-02, BR-CON-04 | API-26, 27 | T-FIN-04, 12, 13 | 08 |
+| AC-FIN-02 | Atomic: no partial effect | NFR-DATA-02 | BR-FIN-04, BR-CON-06 | API-25..27 | T-FIN-16 | 08 |
+| AC-FIN-03 | Exactly-once effect per key | FR-TXN-05 | BR-IDM-01..07 | API-25..27 | T-FIN-09..11, 24, 27 | 08 |
+| AC-FIN-04 | Reconciliation holds | FR-TXN-04 | BR-FIN-10 | API-23, 24 | T-FIN-18, 19 | 08 |
+| AC-FIN-05 | State changes cannot race money movement | FR-CUS-04, FR-ACC-03, 04 | BR-CON-01, 03 | API-13, 19, 21 | T-FIN-14, 15 | 08 |
+| AC-FIN-06 | Limits enforced | NFR-DATA-01 | BR-LIM-01..03 | API-25..27 | T-FIN-17, 21..23 | 08 |
+| AC-FIN-07 | Integer money and safe persistence | NFR-DATA-01 | BR-FIN-01 | — | T-FIN-23, T-CON-05 | 02, 08 |
+| AC-FIN-08 | Ledger immutable | FR-TXN-04, 07 | BR-FIN-08, 09 | API-23, 24 | T-FIN-25 | 08 |
+
+## 5. Security acceptance
+
+| AC | Criterion | Requirement | Rules | API | Tests | Stage |
+|---|---|---|---|---|---|---|
+| AC-SEC-01 | Authentication and session controls | FR-AUTH-01..03 | BR-AUTH-01..05, 09 | API-01..03 | T-SEC-01..07, 17 | 04 |
+| AC-SEC-02 | Passwords and tokens | FR-AUTH-04..06 | BR-AUTH-06..08 | API-06..08 | T-SEC-16, 19, 20; T-CON-04 | 04 |
+| AC-SEC-03 | Deny-by-default authorization | FR-RBAC-03 | BR-RBAC-01, 02 | all protected | T-SEC-08, 09, 22 | 04–10 |
+| AC-SEC-04 | Web attack defenses | NFR-SEC-01 | — | all | T-SEC-12..15, 21 | 04–10 |
+| AC-SEC-05 | No privilege escalation | FR-RBAC-04 | BR-RBAC-03, 04, BR-EMP-03..05 | API-30..33, 37..39 | T-SEC-10, 24 | 05 |
+| AC-SEC-06 | Administrator always remains | FR-RBAC-04 | BR-RBAC-05, 06 | API-32, 33, 38, 39 | T-SEC-11; T-CON-03 | 05 |
+| AC-SEC-07 | Safe audit and mail | FR-AUD-01 | BR-AUD-01..04, BR-AUTH-10 | — | T-SEC-25, 26 | 04 |
+| AC-SEC-12 | Safe seeds and no tracked secrets | NFR-DATA-03, NFR-REPO-01 | — | — | T-SEC-18 | 02–11 |
+
+No unresolved critical or high finding at any stage gate.
+
+## 6. UI/UX and accessibility acceptance
+
+| AC | Criterion | Requirement | Rules | API | Tests | Stage |
+|---|---|---|---|---|---|---|
+| AC-UI-01 | Matches Midnight Indigo and component system | NFR-UX-01 | — | — | T-UI-05; review against [04](04_DESIGN_SYSTEM.md) | 03 |
+| AC-UI-02 | Responsive | NFR-UX-01 | — | — | T-UI-01 | 03–11 |
+| AC-UI-03 | States and Modal First behavior | NFR-UX-01 | — | — | T-UI-07, 08, 12 | 03–10 |
+| AC-UI-04 | Financial safety interactions | FR-TXN-06 | BR-IDM-07 | API-25..27 | T-UI-09, 10; T-FIN-27 | 08 |
+| AC-UI-05 | Permission-aware interface | FR-DSH-02, FR-RBAC-03 | BR-RBAC-01, BR-RPT-05 | API-04 | T-UI-11 | 04–10 |
+| AC-A11Y-01 | Keyboard and focus | NFR-A11Y-01 | — | — | T-UI-02, 03 | 03–11 |
+| AC-A11Y-02 | Labels, contrast, reduced motion, WCAG 2.2 AA | NFR-A11Y-01 | — | — | T-UI-04..06; manual audit | 03–11 |
+
+## 7. Performance considerations
+
+Targets are PROPOSED (OI-25) for the development machine with about 10,000 customers, 20,000 accounts, and 200,000 synthetic transactions. Method: a local script issues at least 200 sequential requests per endpoint after warm-up and records p95 and the machine used; no load-testing tool is added without approval. All are **NOT_TESTED**.
+
+| AC | Target | Requirement | Rules | API | Verification | Stage |
+|---|---|---|---|---|---|---|
+| AC-PERF-01 | List endpoints p95 under 500 ms, using indexes | NFR-PERF-01 | — | list endpoints | measurement and `explain` | 11 |
+| AC-PERF-02 | Report and dashboard endpoints p95 under 2 s | NFR-PERF-01 | — | API-40..46 | measurement | 11 |
+| AC-PERF-03 | Financial operations p95 under 1 s without contention | NFR-PERF-01 | — | API-25..27 | measurement | 11 |
+| AC-PERF-04 | Route-level code splitting; initial JavaScript under 300 KB compressed | NFR-PERF-01 | — | — | build output | 11 |
+
+Access-token validation reads session, employee, and role per request; this is accepted for immediate revocation and measured.
+
+## 8. Documentation acceptance
+
+| AC | Criterion | Requirement | Verification | Stage | Status |
+|---|---|---|---|---|---|
+| AC-DOC-01 | All required documents exist; links resolve | NFR-DOC-01 | Automated file and link check | 00B | Recorded in the [Stage 00B report](../reports/STAGE_00B_REPORT.md) |
+| AC-DOC-02 | IDs unique and traceable; inventories consistent | NFR-DOC-01 | Automated ID, API, and permission checks | 00B | Recorded in the same report |
+| AC-DOC-03 | Status files name the last stage, approval state, branch, blockers, and next tasks, so a new session can resume | NFR-DOC-01 | Review of both files at each gate | every stage | Recorded per stage report |
+| AC-DOC-04 | Versions, OpenAPI, and documents match the implementation | NFR-API-02, NFR-DOC-01, NFR-ARC-02, NFR-QA-01 | Type check, lint, CI, contract review | 01–11 | NOT_TESTED |
+
+## 9. Repository safety acceptance
+
+| AC | Criterion | Requirement | Verification | Stage | Status |
+|---|---|---|---|---|---|
+| AC-REPO-01 | No secrets, dependencies, builds, or legacy files tracked | NFR-REPO-01 | Staged-file review and secret scan | every stage | 00B: see report |
+| AC-REPO-02 | Independent root history on `rebuild/v2` | NFR-REPO-01 | `git log` parent and object checks | 00B | see report |
+| AC-REPO-03 | Legacy branches and files unchanged; tags correct | NFR-REPO-01 | Reference and status comparison | 00B | see report |
+| AC-REPO-04 | No push or merge without approval | NFR-REPO-01 | Remote reference comparison | every stage | see report |
+| AC-REPO-05 | Publication blocked until legacy credential remediation is confirmed | NFR-REPO-01 | Owner confirmation | before push | OWNER_ACTION_REQUIRED |
