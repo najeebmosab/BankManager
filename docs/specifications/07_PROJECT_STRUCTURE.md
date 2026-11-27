@@ -1,6 +1,6 @@
 # 07 — Project Structure
 
-Status: **APPROVED** target layout. Only documentation and repository configuration exist today. Folders are created when they receive real files, never merely to match this diagram.
+Status: **APPROVED** target layout. The Stage 01 foundation exists; feature folders do not yet. Folders are created when they receive real files, never merely to match this diagram.
 
 ## 1. npm Workspaces (Stage 01)
 
@@ -13,17 +13,25 @@ BankManager/
 ├── docs/
 │   ├── specifications/
 │   ├── decisions/
+│   ├── design/            design record; subfolders added in Stage 03
 │   ├── reports/
 │   └── progress/
 ├── .github/workflows/     CI
-├── .env.example
+├── .env.example           server settings; client settings in client/.env.example
 ├── .gitattributes
 ├── .gitignore
-├── package.json           root workspace manifest (Stage 01)
-├── package-lock.json      single lockfile (Stage 01)
+├── .editorconfig, .nvmrc, .prettierrc.json, .prettierignore
+├── eslint.config.js       one flat configuration for all workspaces
+├── playwright.config.ts
+├── tsconfig.base.json     shared strict compiler options
+├── tsconfig.json          root-level TypeScript (end-to-end tests)
+├── package.json           root workspace manifest
+├── package-lock.json      single lockfile
 ├── CLAUDE.md
 └── README.md
 ```
+
+Planned design folders: `docs/design/references/`, `wireframes/`, `high-fidelity/`, `component-catalog/`, `responsive-layouts/` ([design record](../design/README.md)).
 
 ## 2. Frontend
 
@@ -39,8 +47,11 @@ client/src/
 ├── lib/          API client, money formatting, dates
 ├── styles/       design tokens, global styles
 ├── types/        cross-feature types
+├── test/         shared test setup
 └── main.tsx
 ```
+
+The shadcn/ui configuration is `client/components.json`; the `@/` alias points to `client/src`.
 
 A feature may contain pages, components, hooks, API functions, Zod schemas, types, and tests. The employee profile page lives in `features/auth` (self-service).
 
@@ -49,16 +60,20 @@ A feature may contain pages, components, hooks, API functions, Zod schemas, type
 ```text
 server/src/
 ├── config/       environment validation, database connection
-├── modules/      auth/ · customers/ · accounts/ · transactions/ · employees/
+├── modules/      health/ · auth/ · customers/ · accounts/ · transactions/ · employees/
 │                 roles/ · dashboard/ · reports/ · audit-logs/ · settings/
 ├── middlewares/
-├── shared/       errors, envelopes, money, identifiers, transaction runner, pagination
-├── docs/         OpenAPI assembly
+├── shared/       errors, envelopes, logger, money, identifiers, transaction runner, pagination
+├── docs/         OpenAPI assembly and documentation routes
 ├── seeds/
+├── types/        type declarations
 ├── tests/        integration helpers and cross-module tests
+├── api-v1.router.ts   mounts versioned module routers under /api/v1
 ├── app.ts        builds the Express application
-└── server.ts     connects and listens
+└── server.ts     validates configuration, connects (from Stage 02), and listens
 ```
+
+`health` serves the unversioned liveness route and owns no collection.
 
 Typical module: `customer.model.ts`, `customer.routes.ts`, `customer.controller.ts`, `customer.service.ts`, `customer.schema.ts`, `customer.types.ts`.
 

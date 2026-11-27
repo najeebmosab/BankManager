@@ -17,3 +17,11 @@ Keeps continuity with the original MERN project while demonstrating current type
 
 ## Consequences
 MongoDB must run with transaction support. Additional libraries require justification and approval. Redux and Zustand are not introduced.
+
+## Stage 01 version selection
+Exact versions are pinned in the workspace manifests and `package-lock.json`; evidence is in the [Stage 01 report](../reports/STAGE_01_REPORT.md#5-dependency-versions-and-compatibility-evidence). Constraints that shaped the selection:
+
+- Node.js `^24.8.0` (24 LTS line), matching the installed runtime.
+- TypeScript 6.0, because the selected `typescript-eslint` supports versions below 6.1.
+- jsdom 29, because the current jsdom major requires a newer Node.js than 24.8.0.
+- Libraries of later stages (React Hook Form, TanStack Table, Radix, Lucide, Motion, Recharts, Mongoose, JWT, bcrypt, rate limiting) are not installed yet.

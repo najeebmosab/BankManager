@@ -1,15 +1,16 @@
 # 10 — API Contracts
 
-Status: inventory **APPROVED** (49 versioned endpoints + 1 health = 50). Field-level contracts are the design baseline; items citing an OI are **PROPOSED**. **Nothing is implemented, and no OpenAPI document has been generated.** Any additional endpoint needs a documented justification and approval.
+Status: inventory **APPROVED** (49 versioned endpoints + 1 health = 50). Field-level contracts are the design baseline; items citing an OI are **PROPOSED**. **Implemented: API-50 only** (Stage 01); the OpenAPI document describes implemented endpoints only. All other endpoints are not implemented. Any additional endpoint needs a documented justification and approval.
 
 ## 1. Conventions
 
-- Base path `/api/v1`. JSON UTF-8. Body limit 100 KB (PROPOSED). Timestamps ISO 8601 UTC. Money as integer agorot (`amountMinor`). IDs are 24-character hex strings.
+- Base path `/api/v1`. JSON UTF-8. JSON request body limit 100 KB, that is 102,400 bytes (OI-24, this part **APPROVED**); it applies to every route. Compressed request bodies (`Content-Encoding` other than `identity`) are refused with 400 `MALFORMED_REQUEST`. Timestamps ISO 8601 UTC. Money as integer agorot (`amountMinor`). IDs are 24-character hex strings.
 - All request schemas are Zod objects that **reject unknown fields**. Query parameters are allowlisted; operator-like objects are rejected.
 - Authentication: **Bearer** (access token), **Cookie** (refresh cookie plus CSRF controls), or **Public**. **Unless an endpoint states otherwise, authentication is Bearer.**
 - OpenAPI schemas are generated from the validation definitions where practical.
 - Static routes are registered before parameterized routes.
-- Documentation routes `/api/docs` and `/api/openapi.json` are planned outside this inventory (OI-14).
+- Documentation routes `/api/docs` and `/api/openapi.json` are technical routes outside this inventory (OI-14, **APPROVED**). They are served when `NODE_ENV` is `development` or `test` and are not registered in production.
+- Every response carries a server-generated `X-Request-Id` header, equal to `error.requestId` in failures.
 
 ### 1.1 Envelopes
 
@@ -39,8 +40,11 @@ Validation errors may add `error.details: [{ "field", "message" }]` (PROPOSED). 
 | Cookie and login | 403 `CSRF_REJECTED` |
 | Transactional mutations | 409 `CONCURRENT_MODIFICATION`, 503 `TRANSACTION_OUTCOME_UNKNOWN` |
 | `:id` routes | 404 with the entity code, for example `CUSTOMER_NOT_FOUND` |
+| Unmatched method or path | 404 `ROUTE_NOT_FOUND` (OI-28, **APPROVED**) |
 
 Per-endpoint "Errors" lists only the additional codes.
+
+`ROUTE_NOT_FOUND` means that no route matched. A matched `:id` route with a missing record answers with its entity code instead. No 405 is used. The request body is parsed before routing, so an oversized or malformed JSON body answers 413 or 400 even on an unmatched path.
 
 ## 2. Data transfer objects
 
@@ -352,7 +356,7 @@ All: **Permission:** `reports.view` (OI-06). **Query:** `from`, `to` (required, 
 
 ### API-50 `GET /health`
 Unversioned, outside `/api/v1`. **Auth:** Public. **Response 200:** `{ "success": true, "data": { "status": "ok" } }`.
-Liveness only; no versions, hosts, or dependency details (OI-19). **Errors:** 429, 500, 503.
+Liveness only; no versions, hosts, or dependency details (OI-19, **APPROVED**). Database readiness checks are deferred to Stage 02. Sent with `Cache-Control: no-store`. **Errors:** 429, 500, 503 (only 500 can occur until rate limiting and a database exist).
 
 ## 14. Endpoint-to-permission matrix
 

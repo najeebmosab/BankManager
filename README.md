@@ -6,27 +6,107 @@ An internal bank management system for **bank employees**, being rebuilt from a 
 
 ## Current status
 
-**Documentation stage.** No application code exists yet. There is nothing to install or run.
+**Project foundation (Stage 01).** The repository contains a runnable, empty skeleton: a React client with a temporary development page, and an Express API with a health check and API documentation. There is **no database, sign-in, or business functionality**.
 
 | Stage | Name | Status |
 |---|---|---|
 | 00A | Read-only legacy discovery | Complete (static analysis only) |
-| 00B | Repository preparation and engineering documentation | Complete; see [project status](docs/progress/PROJECT_STATUS.md) |
-| 01–11 | Implementation | Not started; each requires explicit owner approval |
+| 00B | Repository preparation and engineering documentation | Complete |
+| 01 | Project foundation | Complete and closed, verified locally; see [project status](docs/progress/PROJECT_STATUS.md), the [report](docs/reports/STAGE_01_REPORT.md), and the [closure report](docs/reports/STAGE_01_CLOSURE_REPORT.md) |
+| 02–11 | Implementation | Not started; each requires explicit owner approval |
+
+## Requirements
+
+- Node.js 24 LTS, version 24.8.0 or later. **Use the latest 24.x release** (24.22.3 on 2026-11-27): 24.8.0 has known security advisories ([closure report](docs/reports/STAGE_01_CLOSURE_REPORT.md#5-nodejs-security-assessment))
+- npm 11 or later
+- No database is needed at this stage
+
+## Local setup
+
+From the repository root (PowerShell):
+
+```powershell
+npm install
+Copy-Item .env.example .env   # server settings; contains safe local defaults, no secrets
+npm run dev                   # starts the API and the client together
+```
+
+On macOS or Linux use `cp .env.example .env`.
+
+| Address | Content |
+|---|---|
+| http://localhost:5173 | Client (temporary development page) |
+| http://127.0.0.1:3000/health | Liveness check |
+| http://127.0.0.1:3000/api/docs | Swagger UI (not available in production) |
+| http://127.0.0.1:3000/api/openapi.json | OpenAPI document (not available in production) |
+
+The API listens on `127.0.0.1` by default. Use that address rather than `localhost`, which some tools resolve to IPv6 first.
+
+Start the applications separately with `npm run dev:server` and `npm run dev:client`.
+
+## Configuration
+
+| File | Read by | Content |
+|---|---|---|
+| `.env` (from `.env.example`) | Server only | `NODE_ENV` (required), `HOST`, `PORT`, `LOG_LEVEL`, `CLIENT_ORIGIN` |
+| `client/.env` (optional, from `client/.env.example`) | Client build | `VITE_API_BASE_URL`; every `VITE_` value is public |
+
+Variables already set in the environment take precedence over `.env`. The server refuses to start with invalid configuration and names the variable without printing its value. The client does not call the API yet, so no development proxy is configured.
+
+## Commands
+
+| Command | Purpose |
+|---|---|
+| `npm run dev` / `dev:client` / `dev:server` | Development servers |
+| `npm run build` | Build both workspaces |
+| `npm run typecheck` | Strict TypeScript checks |
+| `npm run lint` | ESLint |
+| `npm run format` / `format:check` | Prettier (Markdown excluded) |
+| `npm run test` | Unit, component, and API tests |
+| `npm run test:e2e` | Playwright smoke tests (starts its own servers on ports 5174 and 3100) |
+
+After `npm run build`, `npm run start --workspace server` runs the compiled API.
+
+### Browser for end-to-end tests
+
+CI uses Playwright's own Chromium build. Installing it locally (`npx --no-install playwright install chromium`) downloads about 349 MB. To use an installed browser instead:
+
+```powershell
+$env:PLAYWRIGHT_CHANNEL = 'msedge'   # or 'chrome'
+npm run test:e2e
+```
+
+## Continuous integration
+
+[`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs on pushes to `rebuild/v2` and on pull requests. **It has not run on GitHub yet** (nothing has been pushed).
+
+| Job | Runs |
+|---|---|
+| Quality gate (Node 24.8.0 and latest 24.x) | `npm ci`, type check, lint, format check, tests, build |
+| Dependency audit | `npm audit --audit-level=info` |
+| Browser smoke tests | `npm ci`, Playwright Chromium installation, `npm run test:e2e`; uploads the report for 7 days after a failure |
+
+The workflow has read-only repository permission, keeps no checkout credentials, uses no secrets and no database, pins actions by commit, and limits every job's duration.
+
+**Dependency audit policy.** Any advisory, in any production or development dependency, at any severity, fails the audit job. Findings are not suppressed, and `--force` upgrades are not used. A fix is a reviewed dependency change with its reason recorded. If no fix exists, the job stays failed until the owner records an explicit, time-limited acceptance of that advisory in the repository and approves the way it is excluded. The audit covers known advisories only; it does not cover the Node.js runtime.
+
+## Technology stack
+
+Installed in Stage 01 (exact versions are pinned in the manifests):
+
+| Area | Packages |
+|---|---|
+| Client | React 19.3, TypeScript 6.0, Vite 8.3, Tailwind CSS 4.3, React Router 8.5, TanStack Query 5.107, Zod 4.6 |
+| Server | Express 5.3, Zod 4.6, Helmet 8.3, CORS 2.8, Swagger UI Express 5.0 |
+| Quality | Vitest 5.1, React Testing Library 16.3, Supertest 7.3, Playwright 1.65, ESLint 10.15, Prettier 3.10, GitHub Actions |
+
+Planned for later stages: shadcn/ui and Radix, TanStack Table, React Hook Form, Motion, Lucide, Recharts, MongoDB, Mongoose, JWT, bcrypt, rate limiting.
 
 ## Approved product scope
 
 Single-branch, employee-only application with: authentication, dashboard, customers and customer profiles, bank accounts, financial transactions (deposit, withdrawal, internal transfer), employees, dynamic roles and permissions, reports, audit logs, bank settings, and an employee profile.
 
 Explicitly out of scope: customer portal, multiple branches, cards, loans, overdraft, interest, advanced accounting, external transfers, currency exchange, payment integrations, KYC document processing, HR and payroll, approval or reversal workflows. See [requirements and scope](docs/specifications/03_REQUIREMENTS_AND_SCOPE.md).
-
-## Planned technology stack
-
-Not yet installed. Package versions are selected and recorded in Stage 01.
-
-- **Client:** React, TypeScript (strict), Vite, Tailwind CSS, shadcn/ui, Radix, React Router, TanStack Query and Table, React Hook Form, Zod, Motion, Lucide, Recharts
-- **Server:** Node.js, Express, TypeScript (strict), MongoDB, Mongoose, Zod, JWT access tokens with rotating refresh tokens, bcrypt, Helmet, CORS, rate limiting, OpenAPI/Swagger
-- **Engineering:** npm Workspaces, Vitest, React Testing Library, Supertest, Playwright, ESLint, Prettier, GitHub Actions
 
 ## Documentation
 
@@ -38,13 +118,14 @@ Not yet installed. Package versions are selected and recorded in Stage 01.
 | [04 Design system](docs/specifications/04_DESIGN_SYSTEM.md) | Midnight Indigo |
 | [05 UI/UX specification](docs/specifications/05_UI_UX_SPECIFICATION.md) | Shell, pages, interactions |
 | [06 System architecture](docs/specifications/06_SYSTEM_ARCHITECTURE.md) | Modular monolith |
-| [07 Project structure](docs/specifications/07_PROJECT_STRUCTURE.md) | Planned layout and conventions |
+| [07 Project structure](docs/specifications/07_PROJECT_STRUCTURE.md) | Layout and conventions |
 | [08 Database design](docs/specifications/08_DATABASE_DESIGN.md) | Nine collections |
 | [09 Business rules](docs/specifications/09_BUSINESS_RULES.md) | Identified rules |
 | [10 API contracts](docs/specifications/10_API_CONTRACTS.md) | Endpoints and permissions |
 | [11 Security architecture](docs/specifications/11_SECURITY_ARCHITECTURE.md) | Threats and controls |
 | [12 Development plan](docs/specifications/12_DEVELOPMENT_PLAN.md) | Stages 00–11 |
 | [13 Acceptance criteria](docs/specifications/13_ACCEPTANCE_CRITERIA.md) | Traceability |
+| [Design record](docs/design/README.md) | Visual references and approval process (Stage 03) |
 | [Decisions](docs/decisions/README.md) | Architecture decision records |
 
 ## Publication notice

@@ -4,6 +4,8 @@ Status: identity **APPROVED** (Premium Hybrid: premium fintech aesthetics with e
 
 Inspiration is limited to the quality level of modern financial products; proprietary interfaces and branding are not copied. Unmodified component-library defaults are not the final design.
 
+Stage 03 records research, wireframes, high-fidelity pages, the component catalog, and responsive layouts in [`docs/design/`](../design/README.md). The owner approves the visual direction before final UI implementation.
+
 ## 1. Principles
 
 1. Financial information is the most prominent content; decoration and motion never compete with it.

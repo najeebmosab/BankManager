@@ -4,22 +4,26 @@ No implementation is authorized. Wait for the owner's explicit approval.
 
 ## Owner
 
-1. Complete the legacy credential remediation and confirm it (required before any publication).
-2. Review the Stage 00B report and the specifications.
-3. Approve or change the open items due in Stage 01: **OI-14** (API documentation routes), **OI-19** (health check).
-4. Decide the Node.js version policy (24.8.0 observed locally; any update needs approval).
-5. Approve Stage 01.
+1. Give the final policy decision on refusing compressed request bodies ([closure report §12](../reports/STAGE_01_CLOSURE_REPORT.md#12-implemented-fixes)). The mitigation stays in place meanwhile.
+2. Complete the legacy credential remediation and confirm it ([closure report §21](../reports/STAGE_01_CLOSURE_REPORT.md#21-owner-actions-required); required before any publication).
+3. Decide the [Stage 02 readiness](../reports/STAGE_02_READINESS.md) items: OI-01, 04, 10, 12, 21, 22, the remaining parts of 24, the specification gaps, and the MongoDB environment.
+4. Approve Stage 02.
 
-## Stage 01 — only after approval
+## Deferred
 
-1. Verify repository, branch, and clean status.
-2. Check official compatibility; propose exact package versions and any additional library with reasons.
-3. Create npm Workspaces, client and server skeletons, environment validation, scripts, ESLint, Prettier, test runners, CI workflow file, `GET /health` (API-50), OpenAPI assembly with Swagger UI, T-DOM-13.
-4. Run build, type check, lint, tests, and dependency audit; review; report; stop.
+- Isolated Node.js 24.22.3 runtime ([closure report §6](../reports/STAGE_01_CLOSURE_REPORT.md#6-project-isolated-runtime-recommendation)). Node.js 24.8.0 is retained temporarily and its risks stay open. Revisit before connecting to any remote service, before Stage 04 authentication work, and before any deployment or publication.
+- Optional download of the Playwright Chromium build, about 349 MB (closure report §10).
 
-Details: [12_DEVELOPMENT_PLAN.md](../specifications/12_DEVELOPMENT_PLAN.md).
+## Stage 02 — only after approval
+
+1. Verify repository, branch, and status.
+2. Propose exact database-related versions and any installation, and wait for approval.
+3. Nine models, validation, indexes, replica set, transaction runner, money and identifier utilities, reference-data seeds.
+4. Tests listed for Stage 02 in [12](../specifications/12_DEVELOPMENT_PLAN.md), including T-CON-05 and T-SEC-18; review; report; stop.
 
 ## Later decisions
 
-- Stage 02: select the MongoDB environment (ADR-011) and confirm OI-01, 04, 10, 12, 21, 22, 24.
+- Before Stage 04: confirm the development proxy part of OI-25 if the client then calls the API.
+- Before the first write endpoint: decide whether non-JSON content types are refused.
 - Before Stage 05: decide the unresolved security issue **OI-27** (account takeover through an email change).
+- After the first push, if ever approved: verify the GitHub Actions jobs; they have never run.

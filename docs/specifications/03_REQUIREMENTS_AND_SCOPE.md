@@ -1,6 +1,6 @@
 # 03 — Requirements and Scope
 
-Status: requirements are **APPROVED** unless marked **PROPOSED**. Nothing is implemented. Behavior details are in [09](09_BUSINESS_RULES.md); endpoints in [10](10_API_CONTRACTS.md); traceability in [13](13_ACCEPTANCE_CRITERIA.md).
+Status: requirements are **APPROVED** unless marked **PROPOSED**. Only the Stage 01 foundation (including `GET /health`) is implemented; no business requirement is. Behavior details are in [09](09_BUSINESS_RULES.md); endpoints in [10](10_API_CONTRACTS.md); traceability in [13](13_ACCEPTANCE_CRITERIA.md).
 
 ## 1. Sources and precedence
 
@@ -198,13 +198,12 @@ Additional approved rules: customer lifecycle (BR-CUS-04), account lifecycle (BR
 | Item | Until |
 |---|---|
 | MongoDB environment selection ([ADR-011](../decisions/ADR-011-mongodb-environment-selection.md)) | Stage 02 |
-| Package versions and Node.js version policy | Stage 01 |
 | bcrypt work factor benchmark | Stage 04 |
 | Deployment target and independent final testing | After Stage 11 |
 
 ## 9. Open items register
 
-All entries are **PROPOSED**: the specification does not settle them. Except for OI-27, where no rule is adopted, the proposal is written into the specifications for coherence. The owner must confirm each no later than the listed stage.
+Entries are **PROPOSED** unless marked **APPROVED**: the specification does not settle them. Except for OI-27, where no rule is adopted, the proposal is written into the specifications for coherence. The owner must confirm each no later than the listed stage.
 
 | ID | Proposal | Confirm by |
 |---|---|---|
@@ -221,17 +220,18 @@ All entries are **PROPOSED**: the specification does not settle them. Except for
 | OI-11 | Freeze, unfreeze, and close are allowed regardless of customer status (they move no money). | 07 |
 | OI-12 | Identifier alphabet (Crockford Base32), 5 collision retries, 5 transaction attempts. | 02 |
 | OI-13 | Compromised-password blocking uses a local list only; no external breach service. This narrows the master text "common and compromised". | 04 |
-| OI-14 | `/api/docs` and `/api/openapi.json` are documentation routes outside the 50-endpoint count; disabled when `NODE_ENV=production` unless approved. | 01 |
+| OI-14 | **APPROVED** (Stage 01). `/api/docs` and `/api/openapi.json` are documentation routes outside the 50-endpoint count; enabled locally, disabled when `NODE_ENV=production` unless later approved. | 01 |
 | OI-15 | Report range at most 366 days; dashboard activity ranges of 7, 30, or 90 days. | 09 |
 | OI-16 | Customer activity history shows events whose entity is the customer; account and transaction events are found through their own entity filters. | 06 |
 | OI-17 | Accessible color variants in [04 §2](04_DESIGN_SYSTEM.md#2-color-tokens). | 03 |
 | OI-18 | The first administrator is created by a development seed using an environment-provided password; the seed runs only in explicit development or test mode. A public-deployment bootstrap is deferred. | 04 |
-| OI-19 | `/health` is a liveness check only and reports no dependency detail. | 01 |
+| OI-19 | **APPROVED** (Stage 01). `/health` is a liveness check only and reports no dependency detail; database readiness is deferred to Stage 02. | 01 |
 | OI-20 | Role permission changes apply on the next request without revoking sessions. | 04 |
 | OI-21 | Schema additions within the nine collections listed in [08 §6](08_DATABASE_DESIGN.md#6-additions-to-the-master-field-lists). | 02 |
 | OI-22 | Default roles are seeded only on first bootstrap, so renamed or deleted roles are never recreated; later seed runs ensure only the permission catalog, the protected role, and settings. | 02 |
 | OI-23 | Authentication parameters: HS256; browser-session cookie without Remember Me; `__Secure-` cookie prefix; CSRF header `X-BankManager-CSRF`; bcrypt cost floor 12 with a target of about 250 ms; identical sign-in failure for every cause. | 04 |
-| OI-24 | Contract details: 100 KB body limit; `error.details`; `Idempotent-Replayed` header; transaction description required (1–200); search up to 100 characters; recent-transactions limit 1–20 (default 10); role name 2–60 and description up to 250; bank name 2–100; settings update metadata visible only with `settings.manage`; employee report population and sorting; 2-minute wait before an unresolved financial operation can be abandoned. | 02 |
+| OI-24 | **Body limit APPROVED** (Stage 01 Closure): JSON request bodies are limited to 100 KB (102,400 bytes); a larger body answers 413 `PAYLOAD_TOO_LARGE`. **All other parts remain PROPOSED:** `error.details`; `Idempotent-Replayed` header; transaction description required (1–200); search up to 100 characters; recent-transactions limit 1–20 (default 10); role name 2–60 and description up to 250; bank name 2–100; settings update metadata visible only with `settings.manage`; employee report population and sorting; 2-minute wait before an unresolved financial operation can be abandoned. | 02 |
 | OI-25 | Presentation and operations: breakpoints; line heights; development proxy; English left-to-right interface; indefinite audit retention; performance targets. | 03 |
 | OI-26 | Employees with equal permissions, including two System Administrators, may administer each other. | 05 |
 | OI-27 | **Open security issue, no rule adopted yet.** An actor with `employees.update` may change the email of an employee within their authority, take over the account through recovery, and keep that control if the employee is later given more authority. Recommended: only holders of the protected role may change another employee's email; this would still allow one System Administrator to take over another (OI-26). The owner must decide before Stage 05. | 05 |
+| OI-28 | **APPROVED** (Stage 01 Closure). An unmatched method or path answers 404 with the code `ROUTE_NOT_FOUND` in the standard error envelope. It is distinct from the entity codes of `:id` routes. | 02 |

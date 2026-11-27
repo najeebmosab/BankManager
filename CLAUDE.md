@@ -5,12 +5,14 @@ Communicate with the owner in **Arabic**. Write code, identifiers, and documenta
 
 ## Start of every session
 
-1. Read [docs/progress/PROJECT_STATUS.md](docs/progress/PROJECT_STATUS.md).
-2. Read [docs/progress/NEXT_TASKS.md](docs/progress/NEXT_TASKS.md).
-3. Identify the currently approved stage. If no stage is approved, do not implement anything; ask the owner.
-4. Read the specifications that stage depends on (see [12_DEVELOPMENT_PLAN.md](docs/specifications/12_DEVELOPMENT_PLAN.md)).
-5. Verify the repository root, branch (`rebuild/v2` unless the owner approved another), remote, and `git status`. Stop and report unexpected changes.
-6. Stay within the approved scope.
+Recover context from the repository, not from memory of earlier conversations.
+
+1. Read [docs/progress/PROJECT_STATUS.md](docs/progress/PROJECT_STATUS.md), [docs/progress/NEXT_TASKS.md](docs/progress/NEXT_TASKS.md), and the latest report in `docs/reports/`.
+2. Identify the currently approved stage. If no stage is approved, do not implement anything; ask the owner.
+3. Read what that stage depends on (see [12_DEVELOPMENT_PLAN.md](docs/specifications/12_DEVELOPMENT_PLAN.md)): requirements, applicable [ADRs](docs/decisions/README.md), and the [open items](docs/specifications/03_REQUIREMENTS_AND_SCOPE.md#9-open-items-register) due.
+4. Verify the repository root, branch (`rebuild/v2` unless the owner approved another), remote, current commit, and `git status`, including ignored files. Stop and report unexpected changes.
+5. Identify the acceptance criteria and tests that apply to the stage ([13](docs/specifications/13_ACCEPTANCE_CRITERIA.md)).
+6. Execute only the authorized work.
 
 ## Stage workflow
 
@@ -19,7 +21,8 @@ Plan → assign agents → implement the approved scope only → run applicable 
 ## Main agent and sub-agents
 
 - The main agent owns decisions, integration, and the final report.
-- Launch sub-agents only when they add value. Give each a clear scope and file ownership; never let two agents edit the same files.
+- Launch sub-agents only when they add value. Give each a clear scope, file ownership, the relevant specifications, the constraints, and the acceptance criteria; never let two agents edit the same files.
+- The main agent owns shared root configuration and `package-lock.json`; only one dependency installation runs at a time.
 - Prefer read-only reviewers. Verify agent claims against files and command output before relying on them.
 - If sub-agents are unavailable, say so and perform sequential role-based reviews.
 
@@ -36,6 +39,10 @@ Plan → assign agents → implement the approved scope only → run applicable 
 - Never disable tests, use TypeScript `any` as a shortcut, or hide errors with unsafe assertions.
 - Never start another stage automatically.
 
+## Commands
+
+Run from the repository root: `npm run typecheck`, `lint`, `format:check`, `test`, `build`, `test:e2e`, `dev`. Setup is in the [README](README.md). Dependency versions are exact; adding or upgrading one needs approval and a recorded reason. Ask before downloading browser binaries.
+
 ## Statuses
 
 `PASS` `FAIL` `PARTIAL` `BLOCKED` `NOT_TESTED` `NOT_APPLICABLE` `DEFERRED` `OWNER_ACTION_REQUIRED`.
@@ -46,11 +53,13 @@ Decision states: `APPROVED` `PROPOSED` `DEFERRED`. Treat every `PROPOSED` item (
 | Topic | File |
 |---|---|
 | Requirements, roles, permissions, open items | `docs/specifications/03_REQUIREMENTS_AND_SCOPE.md` |
-| UI and design | `docs/specifications/04_DESIGN_SYSTEM.md`, `05_UI_UX_SPECIFICATION.md` |
+| UI and design | `docs/specifications/04_DESIGN_SYSTEM.md`, `05_UI_UX_SPECIFICATION.md`; design record and approval process in `docs/design/README.md` (Stage 03) |
 | Architecture and structure | `docs/specifications/06_SYSTEM_ARCHITECTURE.md`, `07_PROJECT_STRUCTURE.md` |
 | Data, business rules, API | `docs/specifications/08_DATABASE_DESIGN.md`, `09_BUSINESS_RULES.md`, `10_API_CONTRACTS.md` |
 | Security | `docs/specifications/11_SECURITY_ARCHITECTURE.md` |
 | Plan and acceptance | `docs/specifications/12_DEVELOPMENT_PLAN.md`, `13_ACCEPTANCE_CRITERIA.md` |
 | Decisions | `docs/decisions/` |
+
+UI work in Stage 03 and later follows the owner-approved visual direction; default component-library styling is not the final design.
 
 When code and specification disagree, stop and report it. Do not silently change either.

@@ -4,6 +4,8 @@ Status: **APPROVED** direction; items citing an OI are **PROPOSED**. Nothing is 
 
 Permission gates are a usability feature. The server enforces every rule independently.
 
+Page wireframes and high-fidelity designs are produced in Stage 03 and kept in [`docs/design/`](../design/README.md). The Stage 01 development landing page and its not-found and error pages are temporary and are not part of this design.
+
 ## 1. Application shell
 
 Dark sidebar, light content area, header with breadcrumbs and user menu, page header with title and primary actions. The user menu (every authenticated employee, G11) contains **My profile**, **Change password**, and **Sign out**. The shell shows the bank name from settings; until API-48 is delivered in Stage 10 it shows the product name.

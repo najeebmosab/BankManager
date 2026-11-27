@@ -1,6 +1,6 @@
 # 06 — System Architecture
 
-Status: **APPROVED** architecture; implementation has not started.
+Status: **APPROVED** architecture. The Stage 01 foundation implements the request ID, security headers, CORS, body limit, health route, documentation routes, versioned mount point, and error handling. Database, authentication, rate limiting, and business modules are not implemented.
 
 ## 1. Overview
 
@@ -18,7 +18,7 @@ flowchart LR
   S --> E[Mail adapter: local file in development]
 ```
 
-Same-origin deployment of client and API is preferred. In development the Vite dev server proxies `/api` (PROPOSED), so the browser sees one origin.
+Same-origin deployment of client and API is preferred. In development the Vite dev server proxies `/api` (PROPOSED, OI-25; not configured yet, because the client makes no API call before Stage 04), so the browser sees one origin.
 
 ## 2. Boundaries
 
@@ -90,7 +90,7 @@ No Redux or Zustand. Server data is not copied into global state. A single API c
 
 ## 7. Dependency strategy
 
-Use only the approved stack. In Stage 01 select stable, mutually compatible versions after checking official requirements and the local runtime, commit the lockfile, and record versions and reasons. Any additional library (for example a logger, date and timezone helper, or rate-limit package) is listed with a justification in the stage plan and approved with it. No global installations without approval.
+Use only the approved stack. Versions are stable, mutually compatible, pinned with a committed lockfile, and recorded with reasons (selected in Stage 01). Any additional library (for example a logger, date and timezone helper, or rate-limit package) is listed with a justification in the stage plan and approved with it. No global installations without approval.
 
 ## 8. Testing architecture
 

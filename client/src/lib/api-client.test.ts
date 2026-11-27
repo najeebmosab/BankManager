@@ -1,0 +1,110 @@
+import { describe, expect, it, vi } from 'vitest';
+import { z } from 'zod';
+import { createApiClient } from './api-client';
+
+const schema = z.object({ status: z.literal('ok') });
+
+function respond(status: number, body: string) {
+  return vi.fn<typeof fetch>(() => Promise.resolve(new Response(body, { status })));
+}
+
+describe('API client', () => {
+  it('requests the base URL and returns validated data', async () => {
+    const fetchImpl = respond(200, '{"success":true,"data":{"status":"ok"}}');
+
+    const data = await createApiClient('/api/v1', fetchImpl).request('/probe', { schema });
+
+    expect(data).toStrictEqual({ status: 'ok' });
+    expect(fetchImpl).toHaveBeenCalledWith('/api/v1/probe', {
+      method: 'GET',
+      headers: { Accept: 'application/json' },
+    });
+  });
+
+  it('sends a JSON body', async () => {
+    const fetchImpl = respond(201, '{"success":true,"data":{"status":"ok"}}');
+
+    await createApiClient('/api/v1', fetchImpl).request('/probe', {
+      schema,
+      method: 'POST',
+      body: { value: 1 },
+    });
+
+    expect(fetchImpl).toHaveBeenCalledWith('/api/v1/probe', {
+      method: 'POST',
+      headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+      body: '{"value":1}',
+    });
+  });
+
+  it('maps the error envelope to ApiError without retrying', async () => {
+    const fetchImpl = respond(
+      404,
+      '{"success":false,"error":{"code":"ROUTE_NOT_FOUND","message":"Missing.","requestId":"req_1"}}',
+    );
+
+    await expect(
+      createApiClient('', fetchImpl).request('/probe', { schema }),
+    ).rejects.toMatchObject({
+      status: 404,
+      code: 'ROUTE_NOT_FOUND',
+      message: 'Missing.',
+      requestId: 'req_1',
+    });
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
+  });
+
+  it.each([
+    [200, '<html></html>'],
+    [200, '{"success":true,"data":{"status":"other"}}'],
+    [200, '{"success":false}'],
+    [502, 'Bad gateway'],
+  ])('rejects an unexpected response (%i %s)', async (status, body) => {
+    await expect(
+      createApiClient('', respond(status, body)).request('/probe', { schema }),
+    ).rejects.toMatchObject({ status, code: 'INVALID_RESPONSE' });
+  });
+
+  it('reports an unreachable server', async () => {
+    const fetchImpl = vi.fn<typeof fetch>(() => Promise.reject(new TypeError('fetch failed')));
+
+    await expect(
+      createApiClient('', fetchImpl).request('/probe', { schema }),
+    ).rejects.toMatchObject({ status: 0, code: 'NETWORK_ERROR' });
+  });
+
+  it('preserves cancellation while the body is being read', async () => {
+    const controller = new AbortController();
+    const abort = new DOMException('aborted', 'AbortError');
+    const response = new Response('{}');
+    vi.spyOn(response, 'json').mockImplementation(() => {
+      controller.abort();
+      return Promise.reject(abort);
+    });
+    const fetchImpl = vi.fn<typeof fetch>(() => Promise.resolve(response));
+
+    await expect(
+      createApiClient('', fetchImpl).request('/probe', { schema, signal: controller.signal }),
+    ).rejects.toBe(abort);
+  });
+
+  it('passes the cancellation signal to the transport', async () => {
+    const { signal } = new AbortController();
+    const fetchImpl = respond(200, '{"success":true,"data":{"status":"ok"}}');
+
+    await createApiClient('', fetchImpl).request('/probe', { schema, signal });
+
+    expect(fetchImpl).toHaveBeenCalledWith('/probe', expect.objectContaining({ signal }));
+  });
+
+  it('preserves cancellation', async () => {
+    const controller = new AbortController();
+    controller.abort();
+    const abort = new DOMException('aborted', 'AbortError');
+    const fetchImpl = vi.fn<typeof fetch>(() => Promise.reject(abort));
+
+    await expect(
+      createApiClient('', fetchImpl).request('/probe', { schema, signal: controller.signal }),
+    ).rejects.toBe(abort);
+  });
+});

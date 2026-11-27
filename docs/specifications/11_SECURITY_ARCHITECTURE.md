@@ -1,6 +1,6 @@
 # 11 — Security Architecture
 
-Status: **APPROVED** controls with **PROPOSED** parameters where an OI is cited. Nothing is implemented; all verification is **NOT_TESTED**.
+Status: **APPROVED** controls with **PROPOSED** parameters where an OI is cited. Stage 01 implements only HTTP headers, CORS, the body limit, startup validation of its own variables, safe error handling, and development file-serving restrictions ([report](../reports/STAGE_01_REPORT.md#15-security-and-dependency-audit-results)). Everything else is not implemented and **NOT_TESTED**.
 
 ## 1. Threat model
 
@@ -119,6 +119,10 @@ BR-RBAC-06. Enforced server-side under the guard, counting only active, activate
 - CORS: explicit origin allowlist, credentials only for it, never wildcard or reflected origins. Same-origin deployment preferred.
 - Helmet; Content Security Policy without inline script or third-party origins (Swagger UI exceptions scoped to its route); HSTS in HTTPS deployments; `Cache-Control: no-store` on authenticated and auth responses; `Referrer-Policy: no-referrer`.
 
+### Development servers
+
+The Vite development server serves files only from the client workspace and the shared `node_modules`, and denies environment files, key material, `.git/`, `.local/`, and the workspace links under `node_modules/@bankmanager/`, which would otherwise expose server files. This protects the future mail outbox (§7). Both development servers listen on local addresses by default.
+
 ## 11. Rate limiting
 
 PROPOSED (OI-09), in memory, single instance:
@@ -139,6 +143,8 @@ The branch may share one network address, so authenticated traffic is limited pe
 Per-email limits answer without revealing existence. Proxy trust is configured explicitly. No permanent account lockout.
 
 ## 12. Injection and input handling
+
+JSON request bodies are limited to 100 KB (102,400 bytes) on every route (OI-24, this part **APPROVED**). Compressed request bodies are refused, so request data never reaches a decompressor. Other content types are not parsed. No file upload exists.
 
 Zod validation of body, query, params, and headers; strict objects; ObjectId and enum checks; reject non-string values where strings are expected (blocks operator objects); Mongoose `sanitizeFilter` and `strictQuery`, with server-built query operators (for example conditional balance and expiry filters) explicitly marked through `mongoose.trusted()` and covered by tests, never by disabling the protection; no `$where`; escaped search input; allowlisted sort fields; services build update documents from named fields only.
 

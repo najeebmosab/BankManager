@@ -13,7 +13,7 @@ A premium fintech look with enterprise usability and WCAG 2.2 AA is required.
 Unmodified component-library defaults; a Bootstrap-style template; a custom UI framework.
 
 ## Rationale
-Accessible primitives with an own visual layer give quality at reasonable cost.
+Accessible primitives with an own visual layer give quality at reasonable cost. The visual design is recorded in [`docs/design/`](../design/README.md) and approved by the owner before final UI implementation (Stage 03).
 
 ## Consequences
 Several approved colors fail contrast as normal text, so darker text variants are needed.

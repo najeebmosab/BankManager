@@ -1,0 +1,9 @@
+# Markdown is maintained by hand; reformatting the specifications is out of scope.
+*.md
+package-lock.json
+dist/
+coverage/
+playwright-report/
+test-results/
+blob-report/
+.local/

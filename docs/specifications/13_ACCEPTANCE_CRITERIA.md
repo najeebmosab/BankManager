@@ -1,6 +1,6 @@
 # 13 — Acceptance Criteria and Traceability
 
-Status: criteria **APPROVED** as targets. Every application test and criterion is **NOT_TESTED**: nothing is implemented. A row becomes `PASS` only with recorded evidence in a stage report.
+Status: criteria **APPROVED** as targets. A test or criterion is **NOT_TESTED** unless listed in §10. A row becomes `PASS` only with recorded evidence in a stage report.
 
 ## 1. Conventions
 
@@ -103,6 +103,13 @@ Levels: U unit, C component, I integration, E end-to-end.
 | T-DOM-12 | Own profile view and update | I, E | 04, 10 |
 | T-DOM-13 | Health response is minimal | I | 01 |
 
+### API foundation
+
+| ID | Scenario and expected result | Level | Stage |
+|---|---|---|---|
+| T-API-01 | A JSON body of exactly 102,400 bytes is parsed; one byte more gets 413 `PAYLOAD_TOO_LARGE` in the error envelope, on every route, without stack traces or request content; a compressed body is refused with 400 | I | 01–11 |
+| T-API-02 | An unmatched method or path gets 404 `ROUTE_NOT_FOUND` in the error envelope, with the request ID and no internal detail | I | 01–11 |
+
 ### User interface
 
 | ID | Scenario | Level | Stage |
@@ -138,6 +145,13 @@ Levels: U unit, C component, I integration, E end-to-end.
 | AC-FUN-12 | FR-ME-01, FR-AUTH-06 | BR-EMP-08 | API-04, 05, 08 | T-DOM-12; T-SEC-24 | 04, 10 |
 | AC-FUN-13 | NFR-ARC-01 | — | API-50 | T-DOM-13 | 01 |
 | AC-FUN-14 | NFR-ARC-01, NFR-API-01 | — | all | T-DOM-11; Stage 11 architecture review of layering, app/server separation, and envelopes | 06–11 |
+
+### API foundation acceptance
+
+| AC | Criterion | Requirement | Open item | Tests | Stage |
+|---|---|---|---|---|---|
+| AC-API-01 | JSON request body limit of 100 KB enforced consistently | NFR-SEC-01, NFR-API-01 | OI-24 (body limit) | T-API-01 | 01–11 |
+| AC-API-02 | Unknown routes answer safely and consistently | NFR-API-01 | OI-28 | T-API-02 | 01–11 |
 
 ## 4. Financial acceptance
 
@@ -176,6 +190,7 @@ No unresolved critical or high finding at any stage gate.
 | AC-UI-03 | States and Modal First behavior | NFR-UX-01 | — | — | T-UI-07, 08, 12 | 03–10 |
 | AC-UI-04 | Financial safety interactions | FR-TXN-06 | BR-IDM-07 | API-25..27 | T-UI-09, 10; T-FIN-27 | 08 |
 | AC-UI-05 | Permission-aware interface | FR-DSH-02, FR-RBAC-03 | BR-RBAC-01, BR-RPT-05 | API-04 | T-UI-11 | 04–10 |
+| AC-UI-06 | Design record complete and visual direction approved by the owner before final UI implementation | NFR-UX-01, NFR-DOC-01 | — | — | review of [`docs/design/`](../design/README.md) and recorded approval | 03 |
 | AC-A11Y-01 | Keyboard and focus | NFR-A11Y-01 | — | — | T-UI-02, 03 | 03–11 |
 | AC-A11Y-02 | Labels, contrast, reduced motion, WCAG 2.2 AA | NFR-A11Y-01 | — | — | T-UI-04..06; manual audit | 03–11 |
 
@@ -199,14 +214,40 @@ Access-token validation reads session, employee, and role per request; this is a
 | AC-DOC-01 | All required documents exist; links resolve | NFR-DOC-01 | Automated file and link check | 00B | Recorded in the [Stage 00B report](../reports/STAGE_00B_REPORT.md) |
 | AC-DOC-02 | IDs unique and traceable; inventories consistent | NFR-DOC-01 | Automated ID, API, and permission checks | 00B | Recorded in the same report |
 | AC-DOC-03 | Status files name the last stage, approval state, branch, blockers, and next tasks, so a new session can resume | NFR-DOC-01 | Review of both files at each gate | every stage | Recorded per stage report |
-| AC-DOC-04 | Versions, OpenAPI, and documents match the implementation | NFR-API-02, NFR-DOC-01, NFR-ARC-02, NFR-QA-01 | Type check, lint, CI, contract review | 01–11 | NOT_TESTED |
+| AC-DOC-04 | Versions, OpenAPI, and documents match the implementation | NFR-API-02, NFR-DOC-01, NFR-ARC-02, NFR-QA-01 | Type check, lint, CI, contract review | 01–11 | See §10 |
 
 ## 9. Repository safety acceptance
 
 | AC | Criterion | Requirement | Verification | Stage | Status |
 |---|---|---|---|---|---|
-| AC-REPO-01 | No secrets, dependencies, builds, or legacy files tracked | NFR-REPO-01 | Staged-file review and secret scan | every stage | 00B: see report |
+| AC-REPO-01 | No secrets, dependencies, builds, or legacy files tracked | NFR-REPO-01 | Staged-file review and secret scan | every stage | See stage reports and §10 |
 | AC-REPO-02 | Independent root history on `rebuild/v2` | NFR-REPO-01 | `git log` parent and object checks | 00B | see report |
 | AC-REPO-03 | Legacy branches and files unchanged; tags correct | NFR-REPO-01 | Reference and status comparison | 00B | see report |
 | AC-REPO-04 | No push or merge without approval | NFR-REPO-01 | Remote reference comparison | every stage | see report |
 | AC-REPO-05 | Publication blocked until legacy credential remediation is confirmed | NFR-REPO-01 | Owner confirmation | before push | OWNER_ACTION_REQUIRED |
+
+## 10. Recorded results
+
+Evidence is in the [Stage 01 report](../reports/STAGE_01_REPORT.md#17-acceptance-criteria-results).
+
+| Item | Stage | Status |
+|---|---|---|
+| T-DOM-13 | 01 | PASS |
+| T-SEC-18 | 01 (repeats through 11) | PASS for the Stage 01 file set |
+| AC-FUN-13 | 01 | PASS |
+| AC-REPO-01 | 01 | PASS for the uncommitted Stage 01 change set |
+| AC-REPO-04 | 01 | PASS: no push or merge |
+| AC-DOC-03 | 01 | PASS |
+| AC-DOC-04 | 01 | PARTIAL: verified locally; GitHub Actions NOT_TESTED |
+
+Stage 01 Closure ([closure report](../reports/STAGE_01_CLOSURE_REPORT.md#14-regression-test-results)):
+
+| Item | Stage | Status |
+|---|---|---|
+| T-API-01, AC-API-01 | 01 closure | PASS |
+| T-API-02, AC-API-02 | 01 closure | PASS; a malformed absolute-form request target is a recorded limitation |
+| T-DOM-13, AC-FUN-13 | 01 closure | PASS (repeated) |
+| T-SEC-18 | 01 closure | PASS for the final file set |
+| AC-REPO-01, AC-REPO-04 | 01 closure | PASS |
+| AC-DOC-03 | 01 closure | PASS |
+| AC-DOC-04 | 01 closure | PARTIAL: verified locally; GitHub Actions NOT_TESTED |

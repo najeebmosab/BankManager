@@ -35,11 +35,12 @@ Status: roadmap **APPROVED**. **No stage starts automatically.** Each ends with 
 - **Deliverables:** `package.json`, lockfile, `client/`, `server/`, CI configuration (not executed on GitHub until push is approved), version table.
 - **Tests:** build, type check, lint, health integration test (T-DOM-13), one smoke test per runner; dependency audit.
 - **Acceptance:** AC-FUN-13, AC-REPO-01. **Gate:** approval.
+- **Result:** see the [Stage 01 report](../reports/STAGE_01_REPORT.md) and the [closure report](../reports/STAGE_01_CLOSURE_REPORT.md), which approves the body limit (part of OI-24) and OI-28, and extends CI with the dependency audit and browser smoke tests.
 
 ### Stage 02 — Database foundation
 - **Objective:** data model with transaction support.
 - **Scope:** environment decision ([ADR-011](../decisions/ADR-011-mongodb-environment-selection.md)), nine models, validation, indexes, replica set, transaction runner, money and identifier utilities, reference-data seeds ([08 §8](08_DATABASE_DESIGN.md#8-seeds)).
-- **Dependencies:** 01; installation approval; OI-01, 04, 10, 12, 21, 22, 24.
+- **Dependencies:** 01; installation approval; OI-01, 04, 10, 12, 21, 22, and the remaining parts of 24 (see [Stage 02 readiness](../reports/STAGE_02_READINESS.md)).
 - **Agents:** Main, Database, Backend, QA.
 - **Deliverables:** models, seeds, test database harness.
 - **Tests:** constraints, indexes, rollback, identifier collision (T-CON-05), money limits (unit), seed repeatability; secret scan (T-SEC-18).
@@ -47,12 +48,21 @@ Status: roadmap **APPROVED**. **No stage starts automatically.** Each ends with 
 
 ### Stage 03 — Design system and application shell
 - **Objective:** accessible shell and component base.
-- **Scope:** tokens, typography, sidebar, header, user menu, reusable components, responsive layout, states, motion, 403 and 404.
+- **Scope:** design workflow below, then tokens, typography, sidebar, header, user menu, reusable components, responsive layout, states, motion, 403 and 404.
+- **Design workflow** (record and rules in [`docs/design/`](../design/README.md)):
+  1. professional fintech and enterprise visual research, with source attribution for every external reference;
+  2. page-level wireframes;
+  3. high-fidelity page designs;
+  4. reusable component catalog;
+  5. desktop, tablet, and mobile layouts;
+  6. accessibility and responsive design review;
+  7. **owner approval of the visual direction before final UI implementation.**
+- The Premium Hybrid and Midnight Indigo identity is unchanged. Default shadcn/ui styling is not the final design. Proprietary branding and entire third-party interfaces are not copied.
 - **Dependencies:** 01; OI-17, OI-25.
 - **Agents:** Main, Frontend, UI/UX, QA.
-- **Deliverables:** components, shell, tests.
+- **Deliverables:** approved design record, components, shell, tests.
 - **Tests:** T-UI-01..08 for the shell and components.
-- **Acceptance:** AC-UI-01..03, AC-A11Y-*. **Gate:** approval.
+- **Acceptance:** AC-UI-01..03, AC-UI-06, AC-A11Y-*. **Gate:** approval of the visual direction during the stage, and of the stage report at its end.
 
 ### Stage 04 — Authentication and authorization
 - **Objective:** secure identity, sessions, RBAC, and audit writing.
