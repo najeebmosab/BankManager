@@ -1,0 +1,804 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'"
+    />
+    <title>BankManager Midnight Indigo moodboard</title>
+    <style>
+      :root {
+        --sidebar: #111827;
+        --primary: #635bff;
+        --hover: #4f46e5;
+        --soft: #eeecff;
+        --canvas: #f8f9fc;
+        --surface: #ffffff;
+        --success: #059669;
+        --warning: #d97706;
+        --danger: #dc2626;
+        --info: #2563eb;
+        --border: #e5e7eb;
+        --muted: #64748b;
+        --text: #111827;
+        --text-2: #475569;
+        --control: #808a9d;
+        --side-text: #d1d5db;
+        --side-muted: #9ca3af;
+        --side-accent: #a5a0ff;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--canvas);
+        color: var(--text);
+        font:
+          400 0.875rem/1.45 Inter,
+          system-ui,
+          -apple-system,
+          'Segoe UI',
+          sans-serif;
+      }
+      main {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 24px 16px 48px;
+      }
+      h1 {
+        font-size: 1.75rem;
+        line-height: 2.25rem;
+        margin: 0 0 8px;
+      }
+      h2 {
+        font-size: 1.25rem;
+        line-height: 1.75rem;
+        margin: 48px 0 4px;
+      }
+      h3 {
+        font-size: 1rem;
+        line-height: 1.5rem;
+        margin: 0 0 12px;
+      }
+      p {
+        margin: 0 0 12px;
+      }
+      .sub {
+        color: var(--text-2);
+        max-width: 70ch;
+      }
+      .ref {
+        color: var(--text-2);
+        font-size: 0.75rem;
+        margin: 12px 0 0;
+      }
+      .grid {
+        display: grid;
+        gap: 16px;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+        margin-top: 16px;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 16px;
+        box-shadow: 0 1px 2px rgba(17, 24, 39, 0.06);
+        min-width: 0;
+      }
+      .swatches {
+        list-style: none;
+        padding: 0;
+        display: grid;
+        gap: 12px;
+        grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+        margin: 16px 0 0;
+      }
+      .swatches li {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      .chip {
+        height: 64px;
+        border-bottom: 1px solid var(--border);
+      }
+      .swatches div + div {
+        padding: 8px 12px;
+        font-size: 0.75rem;
+      }
+      .swatches b {
+        display: block;
+        font-size: 0.875rem;
+      }
+      .num {
+        font-variant-numeric: tabular-nums lining-nums;
+      }
+      .prop {
+        font-variant-numeric: proportional-nums;
+      }
+      .label {
+        color: var(--text-2);
+        font-size: 0.75rem;
+      }
+      .big {
+        font-size: 1.75rem;
+        line-height: 2.25rem;
+        font-weight: 600;
+        overflow-wrap: anywhere;
+      }
+      .shell {
+        display: grid;
+        grid-template-columns: 104px 1fr;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        overflow: hidden;
+        background: var(--canvas);
+      }
+      .side {
+        background: var(--sidebar);
+        color: var(--side-text);
+        padding: 12px 8px;
+        font-size: 0.75rem;
+      }
+      .side span {
+        display: block;
+        padding: 6px 8px;
+        border-left: 3px solid transparent;
+        border-radius: 4px;
+        overflow-wrap: anywhere;
+      }
+      .side .grp {
+        color: var(--side-muted);
+      }
+      .side .on {
+        border-left-color: var(--side-accent);
+        background: rgba(165, 160, 255, 0.16);
+        color: #fff;
+        font-weight: 600;
+      }
+      .content {
+        padding: 12px;
+        min-width: 0;
+      }
+      .mini {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 8px;
+        margin-bottom: 8px;
+      }
+      .scroll {
+        overflow-x: auto;
+      }
+      .scroll:focus-visible,
+      button:focus-visible,
+      summary:focus-visible {
+        outline: 2px solid var(--hover);
+        outline-offset: 2px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.8125rem;
+      }
+      caption {
+        text-align: left;
+        color: var(--text-2);
+        font-size: 0.75rem;
+        padding-bottom: 4px;
+      }
+      th,
+      td {
+        padding: 10px 8px;
+        border-bottom: 1px solid var(--border);
+        text-align: left;
+        white-space: nowrap;
+      }
+      th {
+        color: var(--text-2);
+        font-weight: 600;
+      }
+      .r {
+        text-align: right;
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        border-radius: 999px;
+        padding: 3px 10px 3px 8px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--text);
+      }
+      .badge svg {
+        width: 16px;
+        height: 16px;
+        fill: none;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        flex: none;
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+      }
+      .levels {
+        display: grid;
+        gap: 16px;
+        background: var(--canvas);
+        padding: 12px;
+        border-radius: 8px;
+      }
+      .lvl {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 12px;
+      }
+      .sm {
+        box-shadow: 0 1px 2px rgba(17, 24, 39, 0.06);
+      }
+      .md {
+        box-shadow: 0 6px 16px rgba(17, 24, 39, 0.12);
+      }
+      .lg {
+        box-shadow: 0 20px 40px rgba(17, 24, 39, 0.2);
+      }
+      button {
+        font: inherit;
+        font-weight: 600;
+        min-height: 40px;
+        padding: 8px 14px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition:
+          background-color 150ms,
+          transform 150ms;
+      }
+      .primary {
+        background: var(--primary);
+        border: 1px solid var(--primary);
+        color: #fff;
+      }
+      .primary:hover {
+        background: var(--hover);
+        border-color: var(--hover);
+      }
+      .secondary {
+        background: var(--surface);
+        border: 1px solid var(--control);
+        color: var(--text);
+      }
+      .secondary:hover {
+        background: var(--soft);
+      }
+      button:active {
+        transform: translateY(1px);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        button {
+          transition: none;
+        }
+        button:active {
+          transform: none;
+        }
+      }
+      dl {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 6px 16px;
+        margin: 0 0 12px;
+      }
+      dt {
+        color: var(--text-2);
+      }
+      dd {
+        margin: 0;
+        text-align: right;
+        font-weight: 600;
+        overflow-wrap: anywhere;
+      }
+      .notice {
+        border: 1px solid var(--warning);
+        border-left-width: 4px;
+        border-radius: 8px;
+        padding: 12px;
+        margin-bottom: 12px;
+      }
+      .steps {
+        padding-left: 20px;
+        margin: 0;
+      }
+      .steps li {
+        margin-bottom: 6px;
+      }
+      .chart {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+      .chart text {
+        fill: #475569;
+        font-size: 11px;
+      }
+      details {
+        margin-top: 8px;
+      }
+      summary {
+        cursor: pointer;
+        min-height: 24px;
+        font-weight: 600;
+      }
+      .pair {
+        display: grid;
+        gap: 12px;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+      }
+      .do,
+      .dont {
+        border: 1px solid var(--border);
+        border-top: 4px solid var(--success);
+        border-radius: 8px;
+        background: var(--surface);
+        padding: 12px;
+      }
+      .dont {
+        border-top-style: dashed;
+        border-top-color: var(--danger);
+      }
+      .do strong,
+      .dont strong {
+        display: block;
+        margin-bottom: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Midnight Indigo: visual direction</h1>
+        <p class="sub">
+          Premium Hybrid, for an internal bank management app. Original CSS sketches of principles,
+          not final page designs. All names, numbers, and amounts are synthetic. Source IDs refer to
+          sources.md in this folder.
+        </p>
+      </header>
+
+      <section aria-labelledby="s-pal">
+        <h2 id="s-pal">Palette</h2>
+        <p class="sub">
+          Approved values from specification 04. Text uses #111827 or #475569. Success and warning
+          are for icons, fills, and indicators only.
+        </p>
+        <ul class="swatches">
+          <li>
+            <div class="chip" style="background: #111827"></div>
+            <div><b>Sidebar</b><span class="num">#111827</span></div>
+          </li>
+          <li>
+            <div class="chip" style="background: #635bff"></div>
+            <div><b>Primary</b><span class="num">#635BFF</span></div>
+          </li>
+          <li>
+            <div class="chip" style="background: #4f46e5"></div>
+            <div><b>Hover</b><span class="num">#4F46E5</span></div>
+          </li>
+          <li>
+            <div class="chip" style="background: #eeecff"></div>
+            <div><b>Soft</b><span class="num">#EEECFF</span></div>
+          </li>
+          <li>
+            <div class="chip" style="background: #f8f9fc"></div>
+            <div><b>Canvas</b><span class="num">#F8F9FC</span></div>
+          </li>
+          <li>
+            <div class="chip" style="background: #ffffff"></div>
+            <div><b>Surface</b><span class="num">#FFFFFF</span></div>
+          </li>
+          <li>
+            <div class="chip" style="background: #059669"></div>
+            <div><b>Success</b><span class="num">#059669</span></div>
+          </li>
+          <li>
+            <div class="chip" style="background: #d97706"></div>
+            <div><b>Warning</b><span class="num">#D97706</span></div>
+          </li>
+          <li>
+            <div class="chip" style="background: #dc2626"></div>
+            <div><b>Danger</b><span class="num">#DC2626</span></div>
+          </li>
+          <li>
+            <div class="chip" style="background: #2563eb"></div>
+            <div><b>Info</b><span class="num">#2563EB</span></div>
+          </li>
+          <li>
+            <div class="chip" style="background: #e5e7eb"></div>
+            <div><b>Border</b><span class="num">#E5E7EB</span></div>
+          </li>
+          <li>
+            <div class="chip" style="background: #64748b"></div>
+            <div><b>Muted</b><span class="num">#64748B</span></div>
+          </li>
+        </ul>
+        <p class="ref">
+          The sketches also use proposed accessible variants from specification 04 (OI-17): control
+          border and sidebar text and accent.
+        </p>
+      </section>
+
+      <section aria-labelledby="s-pri">
+        <h2 id="s-pri">Principles</h2>
+        <div class="grid">
+          <article class="card">
+            <h3>Shell and hierarchy</h3>
+            <div
+              class="shell"
+              role="img"
+              aria-label="Sketch: dark sidebar with Overview selected, beside a light content area with a large balance and two smaller figures."
+            >
+              <div class="side">
+                <span class="grp">Workspace</span><span class="on">Overview</span
+                ><span>Customers</span><span>Accounts</span><span>Transactions</span
+                ><span class="grp">System</span><span>Reports</span>
+              </div>
+              <div class="content">
+                <div class="mini">
+                  <div class="label">Total customer balances</div>
+                  <div class="big num" style="font-size: 1.25rem">&#8362;4,218,930.50</div>
+                </div>
+                <div class="mini">
+                  <div class="label">Customers</div>
+                  <strong class="num">1,284</strong>
+                </div>
+                <div class="mini">
+                  <div class="label">Active accounts</div>
+                  <strong class="num">1,902</strong>
+                </div>
+              </div>
+            </div>
+            <p class="ref">
+              Money leads through size and position. Navigation stays visible on desktop. S21, S22,
+              S28.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>Tabular figures</h3>
+            <div class="row" style="align-items: flex-start; gap: 24px">
+              <div>
+                <div class="label">Proportional</div>
+                <div class="prop" style="text-align: right; font-size: 1.125rem">
+                  &#8362;1,111.11<br />&#8362;8,880.08<br />&#8362;47.70
+                </div>
+              </div>
+              <div>
+                <div class="label">Tabular, right aligned</div>
+                <div class="num" style="text-align: right; font-size: 1.125rem">
+                  &#8362;1,111.11<br />&#8362;8,880.08<br />&#8362;47.70
+                </div>
+              </div>
+            </div>
+            <p class="ref">
+              Two decimals, never abbreviated. The visible difference depends on the installed font.
+              Format is proposed. S11, S25, S27.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>Restrained elevation</h3>
+            <div class="levels">
+              <div class="lvl sm">Small: cards</div>
+              <div class="lvl md">Medium: menus and popovers</div>
+              <div class="lvl lg">Large: dialogs</div>
+            </div>
+            <p class="ref">One border, three shadow steps, no glow. Specification 04; S28.</p>
+          </article>
+
+          <article class="card">
+            <h3>Status: icon shape and text</h3>
+            <div class="row">
+              <span class="badge"
+                ><svg viewBox="0 0 24 24" aria-hidden="true" stroke="#059669">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="m8 12 3 3 5-6" /></svg
+                >Active</span
+              >
+              <span class="badge"
+                ><svg viewBox="0 0 24 24" aria-hidden="true" stroke="#D97706">
+                  <path d="M12 3 22 20H2Z" />
+                  <path d="M12 9v5M12 17h.01" /></svg
+                >Suspended</span
+              >
+              <span class="badge"
+                ><svg viewBox="0 0 24 24" aria-hidden="true" stroke="#2563EB">
+                  <rect x="5" y="11" width="14" height="9" rx="2" />
+                  <path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg
+                >Frozen</span
+              >
+              <span class="badge"
+                ><svg viewBox="0 0 24 24" aria-hidden="true" stroke="#64748B">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M8 12h8" /></svg
+                >Inactive</span
+              >
+              <span class="badge"
+                ><svg viewBox="0 0 24 24" aria-hidden="true" stroke="#64748B">
+                  <rect x="4" y="4" width="16" height="16" rx="2" />
+                  <path d="m9 9 6 6M15 9l-6 6" /></svg
+                >Closed</span
+              >
+              <span class="badge"
+                ><svg viewBox="0 0 24 24" aria-hidden="true" stroke="#D97706">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7v5l3 2" /></svg
+                >Awaiting activation</span
+              >
+            </div>
+            <p class="ref">
+              Color supports the meaning; it never carries it alone. Icons here are placeholders;
+              the product uses Lucide. S01, S18.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>Readable data table</h3>
+            <div
+              class="scroll"
+              tabindex="0"
+              role="region"
+              aria-label="Sample transactions, scrollable"
+            >
+              <table>
+                <caption>
+                  Recent transactions (synthetic)
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Number</th>
+                    <th scope="col">Type</th>
+                    <th scope="col" class="r">Amount</th>
+                  </tr>
+                </thead>
+                <tbody class="num">
+                  <tr>
+                    <td>TX-000184</td>
+                    <td>Deposit</td>
+                    <td class="r">&#8362;2,500.00</td>
+                  </tr>
+                  <tr>
+                    <td>TX-000183</td>
+                    <td>Transfer</td>
+                    <td class="r">&#8362;180.75</td>
+                  </tr>
+                  <tr>
+                    <td>TX-000182</td>
+                    <td>Withdrawal</td>
+                    <td class="r">&#8362;90.00</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="ref">
+              Identifier first, numbers right aligned, direction in words, scroll contained. S04,
+              S11, S16, S19.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>Chart with a table equivalent</h3>
+            <svg
+              class="chart"
+              viewBox="0 0 280 130"
+              role="img"
+              aria-label="Bar chart of three days. Deposits, solid bars, exceed withdrawals, hatched bars, on every day. Values are in the table below."
+            >
+              <defs>
+                <pattern
+                  id="hatch"
+                  width="6"
+                  height="6"
+                  patternUnits="userSpaceOnUse"
+                  patternTransform="rotate(45)"
+                >
+                  <rect width="6" height="6" fill="#FFFFFF" />
+                  <rect width="3" height="6" fill="#4F46E5" />
+                </pattern>
+              </defs>
+              <path d="M10 105h260" stroke="#808A9D" />
+              <g fill="#635BFF">
+                <rect x="30" y="45" width="24" height="60" />
+                <rect x="120" y="25" width="24" height="80" />
+                <rect x="210" y="55" width="24" height="50" />
+              </g>
+              <g fill="url(#hatch)" stroke="#4F46E5">
+                <rect x="58" y="75" width="24" height="30" />
+                <rect x="148" y="65" width="24" height="40" />
+                <rect x="238" y="85" width="24" height="20" />
+              </g>
+              <text x="40" y="122">Sun</text>
+              <text x="130" y="122">Mon</text>
+              <text x="220" y="122">Tue</text>
+            </svg>
+            <p class="label">Solid: deposits. Hatched: withdrawals.</p>
+            <details>
+              <summary>View as table</summary>
+              <div class="scroll">
+                <table class="num">
+                  <thead>
+                    <tr>
+                      <th scope="col">Day</th>
+                      <th scope="col" class="r">Deposits</th>
+                      <th scope="col" class="r">Withdrawals</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row">Sun</th>
+                      <td class="r">&#8362;6,000.00</td>
+                      <td class="r">&#8362;3,000.00</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Mon</th>
+                      <td class="r">&#8362;8,000.00</td>
+                      <td class="r">&#8362;4,000.00</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Tue</th>
+                      <td class="r">&#8362;5,000.00</td>
+                      <td class="r">&#8362;2,000.00</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </details>
+            <p class="ref">S06, S21.</p>
+          </article>
+
+          <article class="card">
+            <h3>Review before submit</h3>
+            <p><strong>Review transfer.</strong> Nothing has been sent yet.</p>
+            <div class="big num">&#8362;1,250.00</div>
+            <dl class="num">
+              <dt>From</dt>
+              <dd>Account 100-000123</dd>
+              <dt>To</dt>
+              <dd>Account 100-000456</dd>
+              <dt>Description</dt>
+              <dd>Not provided</dd>
+            </dl>
+            <div class="row">
+              <button type="button" class="secondary">Back</button
+              ><button type="button" class="primary">Confirm transfer of &#8362;1,250.00</button>
+            </div>
+            <p class="ref">
+              No predicted balance; safe choice receives initial focus. Wording and number format
+              are illustrative. S01, S02, S08.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>Unknown outcome</h3>
+            <div class="notice">
+              <div class="row">
+                <span class="badge"
+                  ><svg viewBox="0 0 24 24" aria-hidden="true" stroke="#D97706">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.7M12 17h.01" /></svg
+                  >Outcome not confirmed</span
+                >
+              </div>
+              <p style="margin: 8px 0 0">
+                The transfer of <strong class="num">&#8362;1,250.00</strong> may or may not have
+                completed. Do not enter it again as a new transaction.
+              </p>
+            </div>
+            <div class="row">
+              <button type="button" class="primary">Retry safely</button
+              ><button type="button" class="secondary">Check transaction history</button>
+            </div>
+            <p class="ref">
+              Retry reuses the same key. Nothing abandons the request while its outcome is unknown.
+              Specification 05 section 7, OI-24, decision D-13; S14, S15.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>Empty is not loading or filtered</h3>
+            <ol class="steps">
+              <li><strong>Loading:</strong> skeleton shaped like the result.</li>
+              <li>
+                <strong>No data:</strong> "No customers yet", plus the permitted create action.
+              </li>
+              <li>
+                <strong>Filtered:</strong> "No customers match these filters", plus Clear filters.
+              </li>
+              <li><strong>Error:</strong> what happened, Try again, request ID.</li>
+            </ol>
+            <p class="ref">S17, S23, S32.</p>
+          </article>
+
+          <article class="card">
+            <h3>Quiet motion</h3>
+            <p>
+              Button feedback 150ms, dropdown 150ms, dialog 220ms, page and sidebar 250ms. With
+              reduced motion, movement is removed and state changes appear at once.
+            </p>
+            <button type="button" class="primary">Try hover and press</button>
+            <p class="ref">Specification 04 section 9; S07, S26.</p>
+          </article>
+        </div>
+      </section>
+
+      <section aria-labelledby="s-do">
+        <h2 id="s-do">Do and avoid</h2>
+        <div class="grid">
+          <div class="pair" style="grid-column: 1/-1">
+            <div class="do">
+              <strong>Do</strong>Keep desktop navigation visible; use a drawer on mobile. S22
+            </div>
+            <div class="dont">
+              <strong>Avoid</strong>Hiding the desktop sidebar behind a menu button by default.
+            </div>
+          </div>
+          <div class="pair" style="grid-column: 1/-1">
+            <div class="do">
+              <strong>Do</strong>Pair every status with an icon shape and a word. S18
+            </div>
+            <div class="dont">
+              <strong>Avoid</strong>Colored dots alone, or success and warning colors as text.
+            </div>
+          </div>
+          <div class="pair" style="grid-column: 1/-1">
+            <div class="do">
+              <strong>Do</strong>Label confirmation buttons with outcomes and name the record. S20
+            </div>
+            <div class="dont"><strong>Avoid</strong>"Are you sure?" with Yes and No.</div>
+          </div>
+          <div class="pair" style="grid-column: 1/-1">
+            <div class="do">
+              <strong>Do</strong>Show unknown as its own state and retry with the same key. S14
+            </div>
+            <div class="dont">
+              <strong>Avoid</strong>Calling a timeout a failure and offering a fresh submission.
+            </div>
+          </div>
+          <div class="pair" style="grid-column: 1/-1">
+            <div class="do">
+              <strong>Do</strong>Show final amounts immediately in financial flows.
+            </div>
+            <div class="dont">
+              <strong>Avoid</strong>Count-up numbers, predicted balances, or abbreviated money.
+            </div>
+          </div>
+          <div class="pair" style="grid-column: 1/-1">
+            <div class="do">
+              <strong>Do</strong>Use bars or lines with labels and a table equivalent. S06, S21
+            </div>
+            <div class="dont">
+              <strong>Avoid</strong>Gauges, 3D effects, and series separated only by color.
+            </div>
+          </div>
+          <div class="pair" style="grid-column: 1/-1">
+            <div class="do">
+              <strong>Do</strong>Contain wide tables in their own scroll region. S01
+            </div>
+            <div class="dont">
+              <strong>Avoid</strong>Horizontal scrolling of the whole page at 320px.
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

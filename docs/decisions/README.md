@@ -15,5 +15,6 @@
 | [011](ADR-011-mongodb-environment-selection.md) | MongoDB Environment Selection | APPROVED |
 | [012](ADR-012-premium-hybrid-design-system.md) | Premium Hybrid Design System | APPROVED |
 | [013](ADR-013-controlled-phase-development.md) | Controlled Phase-by-Phase Development | APPROVED |
+| [014](ADR-014-server-side-financial-recovery.md) | Server-Side Recovery of Unresolved Financial Operations | PROPOSED |
 
 Proposed details inside approved records are tracked in the [open items register](../specifications/03_REQUIREMENTS_AND_SCOPE.md#9-open-items-register).

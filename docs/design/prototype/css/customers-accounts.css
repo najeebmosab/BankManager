@@ -1,0 +1,25 @@
+/* Customer and account screens: small additions that components.css does not cover. */
+
+/* Long names wrap inside table cells instead of widening the table. */
+.ca-name {
+  overflow-wrap: anywhere;
+}
+
+/* Compact list of accounts inside a blocked dialog. */
+.ca-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-3);
+  padding: var(--space-2) 0;
+  border-bottom: var(--border-width) solid var(--border-subtle);
+}
+
+.ca-balance {
+  container-type: inline-size;
+}
+/* A maximum balance stays on one line in a narrow card. */
+.ca-balance .money--xl {
+  font-size: clamp(var(--font-size-xl), 11cqi, var(--font-size-4xl));
+}

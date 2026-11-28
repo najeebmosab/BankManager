@@ -1,0 +1,6221 @@
+{
+  "source": "d5cc80d60061a589",
+  "screens": {
+    "AUTH-01": [
+      {
+        "id": "AUTH-01",
+        "state": "default",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "AUTH-01",
+        "state": "error",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "AUTH-01",
+        "state": "rate-limited",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "AUTH-01",
+        "state": "signed-out",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "AUTH-01",
+        "state": "session-expired",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "AUTH-01",
+        "state": "password-changed",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "AUTH-01",
+        "state": "submitting",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "AUTH-01",
+        "state": "unavailable",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "AUTH-01",
+        "state": "default",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "AUTH-01",
+        "state": "error",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "AUTH-01",
+        "state": "rate-limited",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "AUTH-01",
+        "state": "signed-out",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "AUTH-01",
+        "state": "session-expired",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "AUTH-01",
+        "state": "password-changed",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "AUTH-01",
+        "state": "submitting",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "AUTH-01",
+        "state": "unavailable",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      }
+    ],
+    "AUTH-02": [
+      {
+        "id": "AUTH-02",
+        "state": "default",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "AUTH-02",
+        "state": "submitting",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "AUTH-02",
+        "state": "sent",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "AUTH-02",
+        "state": "rate-limited",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "AUTH-02",
+        "state": "unavailable",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "AUTH-02",
+        "state": "default",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "AUTH-02",
+        "state": "submitting",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "AUTH-02",
+        "state": "sent",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "AUTH-02",
+        "state": "rate-limited",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "AUTH-02",
+        "state": "unavailable",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      }
+    ],
+    "AUTH-03": [
+      {
+        "id": "AUTH-03",
+        "state": "default",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "AUTH-03",
+        "state": "submitting",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "AUTH-03",
+        "state": "policy-error",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "AUTH-03",
+        "state": "byte-limit",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "AUTH-03",
+        "state": "invalid",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "AUTH-03",
+        "state": "success",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "AUTH-03",
+        "state": "rate-limited",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "AUTH-03",
+        "state": "unavailable",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "AUTH-03",
+        "state": "default",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "AUTH-03",
+        "state": "submitting",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "AUTH-03",
+        "state": "policy-error",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "AUTH-03",
+        "state": "byte-limit",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "AUTH-03",
+        "state": "invalid",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "AUTH-03",
+        "state": "success",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "AUTH-03",
+        "state": "rate-limited",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "AUTH-03",
+        "state": "unavailable",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      }
+    ],
+    "AUTH-04": [
+      {
+        "id": "AUTH-04",
+        "state": "default",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "AUTH-04",
+        "state": "submitting",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "AUTH-04",
+        "state": "policy-error",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "AUTH-04",
+        "state": "byte-limit",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "AUTH-04",
+        "state": "invalid",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "AUTH-04",
+        "state": "success",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "AUTH-04",
+        "state": "rate-limited",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "AUTH-04",
+        "state": "unavailable",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "AUTH-04",
+        "state": "default",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "AUTH-04",
+        "state": "submitting",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "AUTH-04",
+        "state": "policy-error",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "AUTH-04",
+        "state": "byte-limit",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "AUTH-04",
+        "state": "invalid",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "AUTH-04",
+        "state": "success",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "AUTH-04",
+        "state": "rate-limited",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "AUTH-04",
+        "state": "unavailable",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      }
+    ],
+    "AUTH-05": [
+      {
+        "id": "AUTH-05",
+        "state": "default",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "AUTH-05",
+        "state": "no-return-route",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "AUTH-05",
+        "state": "submitting",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "AUTH-05",
+        "state": "default",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "AUTH-05",
+        "state": "no-return-route",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "AUTH-05",
+        "state": "submitting",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      }
+    ],
+    "SHL-01": [
+      {
+        "id": "SHL-01",
+        "state": "default",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "SHL-01",
+        "state": "default",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      }
+    ],
+    "SHL-02": [
+      {
+        "id": "SHL-02",
+        "state": "default",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "SHL-02",
+        "state": "default",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      }
+    ],
+    "SHL-03": [
+      {
+        "id": "SHL-03",
+        "state": "default",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "SHL-03",
+        "state": "default",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      }
+    ],
+    "SHL-04": [
+      {
+        "id": "SHL-04",
+        "state": "default",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "SHL-04",
+        "state": "default",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      }
+    ],
+    "SHL-05": [
+      {
+        "id": "SHL-05",
+        "state": "default",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "SHL-05",
+        "state": "offline",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "SHL-05",
+        "state": "permissions-changed",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "SHL-05",
+        "state": "unresolved-operation",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "SHL-05",
+        "state": "inline-alerts",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "SHL-05",
+        "state": "default",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "SHL-05",
+        "state": "offline",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "SHL-05",
+        "state": "permissions-changed",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "SHL-05",
+        "state": "unresolved-operation",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "SHL-05",
+        "state": "inline-alerts",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      }
+    ],
+    "SYS-403": [
+      {
+        "id": "SYS-403",
+        "state": "default",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "SYS-403",
+        "state": "default",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      }
+    ],
+    "SYS-404": [
+      {
+        "id": "SYS-404",
+        "state": "default",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "SYS-404",
+        "state": "default",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      }
+    ],
+    "SYS-500": [
+      {
+        "id": "SYS-500",
+        "state": "default",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "SYS-500",
+        "state": "retrying",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "SYS-500",
+        "state": "non-retryable",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "SYS-500",
+        "state": "default",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "SYS-500",
+        "state": "retrying",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "SYS-500",
+        "state": "non-retryable",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      }
+    ],
+    "SYS-503": [
+      {
+        "id": "SYS-503",
+        "state": "default",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "SYS-503",
+        "state": "retrying",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "SYS-503",
+        "state": "default",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "SYS-503",
+        "state": "retrying",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      }
+    ],
+    "SYS-NET": [
+      {
+        "id": "SYS-NET",
+        "state": "default",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "SYS-NET",
+        "state": "retrying",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "SYS-NET",
+        "state": "unconfirmed-change",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "SYS-NET",
+        "state": "default",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "SYS-NET",
+        "state": "retrying",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "SYS-NET",
+        "state": "unconfirmed-change",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      }
+    ],
+    "SYS-LOAD": [
+      {
+        "id": "SYS-LOAD",
+        "state": "default",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "SYS-LOAD",
+        "state": "slow",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "SYS-LOAD",
+        "state": "failed",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "SYS-LOAD",
+        "state": "default",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "SYS-LOAD",
+        "state": "slow",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "SYS-LOAD",
+        "state": "failed",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      }
+    ],
+    "SYS-STATES": [
+      {
+        "id": "SYS-STATES",
+        "state": "default",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "SYS-STATES",
+        "state": "loading",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "SYS-STATES",
+        "state": "empty",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "SYS-STATES",
+        "state": "no-results",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "SYS-STATES",
+        "state": "error",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "SYS-STATES",
+        "state": "updating",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "SYS-STATES",
+        "state": "default",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "SYS-STATES",
+        "state": "loading",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "SYS-STATES",
+        "state": "empty",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "SYS-STATES",
+        "state": "no-results",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "SYS-STATES",
+        "state": "error",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "SYS-STATES",
+        "state": "updating",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      }
+    ],
+    "DSH-01": [
+      {
+        "id": "DSH-01",
+        "state": "default",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "DSH-01",
+        "state": "loading",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "DSH-01",
+        "state": "empty",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "DSH-01",
+        "state": "error",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "DSH-01",
+        "state": "partial-error",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "DSH-01",
+        "state": "out-of-range",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "DSH-01",
+        "state": "proposed-distribution",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "DSH-01",
+        "state": "default",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "DSH-01",
+        "state": "loading",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "DSH-01",
+        "state": "empty",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "DSH-01",
+        "state": "error",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "DSH-01",
+        "state": "partial-error",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "DSH-01",
+        "state": "out-of-range",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "DSH-01",
+        "state": "proposed-distribution",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      }
+    ],
+    "CUS-01": [
+      {
+        "id": "CUS-01",
+        "state": "default",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "CUS-01",
+        "state": "loading",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "CUS-01",
+        "state": "empty",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "CUS-01",
+        "state": "no-results",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "CUS-01",
+        "state": "error",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "CUS-01",
+        "state": "updating",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "CUS-01",
+        "state": "default",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "CUS-01",
+        "state": "loading",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "CUS-01",
+        "state": "empty",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "CUS-01",
+        "state": "no-results",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "CUS-01",
+        "state": "error",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "CUS-01",
+        "state": "updating",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      }
+    ],
+    "CUS-02": [
+      {
+        "id": "CUS-02",
+        "state": "default",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "CUS-02",
+        "state": "suspended",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "CUS-02",
+        "state": "inactive",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "CUS-02",
+        "state": "long-content",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "CUS-02",
+        "state": "loading",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "CUS-02",
+        "state": "error",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "CUS-02",
+        "state": "not-found",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "CUS-02",
+        "state": "default",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "CUS-02",
+        "state": "suspended",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "CUS-02",
+        "state": "inactive",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "CUS-02",
+        "state": "long-content",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "CUS-02",
+        "state": "loading",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "CUS-02",
+        "state": "error",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "CUS-02",
+        "state": "not-found",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      }
+    ],
+    "CUS-03": [
+      {
+        "id": "CUS-03",
+        "state": "default",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "CUS-03",
+        "state": "loading",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "CUS-03",
+        "state": "empty",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "CUS-03",
+        "state": "no-results",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "CUS-03",
+        "state": "error",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "CUS-03",
+        "state": "updating",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "CUS-03",
+        "state": "default",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "CUS-03",
+        "state": "loading",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "CUS-03",
+        "state": "empty",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "CUS-03",
+        "state": "no-results",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "CUS-03",
+        "state": "error",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "CUS-03",
+        "state": "updating",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      }
+    ],
+    "CUS-04": [
+      {
+        "id": "CUS-04",
+        "state": "default",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "CUS-04",
+        "state": "loading",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "CUS-04",
+        "state": "empty",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "CUS-04",
+        "state": "no-results",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "CUS-04",
+        "state": "error",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "CUS-04",
+        "state": "updating",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "CUS-04",
+        "state": "default",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "CUS-04",
+        "state": "loading",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "CUS-04",
+        "state": "empty",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "CUS-04",
+        "state": "no-results",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "CUS-04",
+        "state": "error",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "CUS-04",
+        "state": "updating",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      }
+    ],
+    "CUS-05": [
+      {
+        "id": "CUS-05",
+        "state": "default",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "CUS-05",
+        "state": "loading",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "CUS-05",
+        "state": "empty",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "CUS-05",
+        "state": "no-results",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "CUS-05",
+        "state": "error",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "CUS-05",
+        "state": "updating",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "CUS-05",
+        "state": "default",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "CUS-05",
+        "state": "loading",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "CUS-05",
+        "state": "empty",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "CUS-05",
+        "state": "no-results",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "CUS-05",
+        "state": "error",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "CUS-05",
+        "state": "updating",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      }
+    ],
+    "CUS-D1": [
+      {
+        "id": "CUS-D1",
+        "state": "default",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "CUS-D1",
+        "state": "validation-errors",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "CUS-D1",
+        "state": "duplicate-national-id",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "CUS-D1",
+        "state": "submitting",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "CUS-D1",
+        "state": "concurrent",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "CUS-D1",
+        "state": "outcome-unknown",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "CUS-D1",
+        "state": "outcome-checked",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "CUS-D1",
+        "state": "server-error",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "CUS-D1",
+        "state": "default",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "CUS-D1",
+        "state": "validation-errors",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "CUS-D1",
+        "state": "duplicate-national-id",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "CUS-D1",
+        "state": "submitting",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "CUS-D1",
+        "state": "concurrent",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "CUS-D1",
+        "state": "outcome-unknown",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "CUS-D1",
+        "state": "outcome-checked",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "CUS-D1",
+        "state": "server-error",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      }
+    ],
+    "CUS-D2": [
+      {
+        "id": "CUS-D2",
+        "state": "default",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "CUS-D2",
+        "state": "loading",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "CUS-D2",
+        "state": "load-error",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "CUS-D2",
+        "state": "validation-errors",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "CUS-D2",
+        "state": "duplicate-national-id",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "CUS-D2",
+        "state": "submitting",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "CUS-D2",
+        "state": "concurrent",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "CUS-D2",
+        "state": "outcome-unknown",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "CUS-D2",
+        "state": "outcome-checked",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "CUS-D2",
+        "state": "server-error",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "CUS-D2",
+        "state": "default",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "CUS-D2",
+        "state": "loading",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "CUS-D2",
+        "state": "load-error",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "CUS-D2",
+        "state": "validation-errors",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "CUS-D2",
+        "state": "duplicate-national-id",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "CUS-D2",
+        "state": "submitting",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "CUS-D2",
+        "state": "concurrent",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "CUS-D2",
+        "state": "outcome-unknown",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "CUS-D2",
+        "state": "outcome-checked",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "CUS-D2",
+        "state": "server-error",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      }
+    ],
+    "CUS-D3": [
+      {
+        "id": "CUS-D3",
+        "state": "default",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "CUS-D3",
+        "state": "invalid-transition",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "CUS-D3",
+        "state": "submitting",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "CUS-D3",
+        "state": "concurrent",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "CUS-D3",
+        "state": "outcome-unknown",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "CUS-D3",
+        "state": "outcome-checked",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "CUS-D3",
+        "state": "default",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "CUS-D3",
+        "state": "invalid-transition",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "CUS-D3",
+        "state": "submitting",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "CUS-D3",
+        "state": "concurrent",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "CUS-D3",
+        "state": "outcome-unknown",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "CUS-D3",
+        "state": "outcome-checked",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      }
+    ],
+    "CUS-D4": [
+      {
+        "id": "CUS-D4",
+        "state": "default",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "CUS-D4",
+        "state": "invalid-transition",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "CUS-D4",
+        "state": "submitting",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "CUS-D4",
+        "state": "concurrent",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "CUS-D4",
+        "state": "outcome-unknown",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "CUS-D4",
+        "state": "outcome-checked",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "CUS-D4",
+        "state": "default",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "CUS-D4",
+        "state": "invalid-transition",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "CUS-D4",
+        "state": "submitting",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "CUS-D4",
+        "state": "concurrent",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "CUS-D4",
+        "state": "outcome-unknown",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "CUS-D4",
+        "state": "outcome-checked",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      }
+    ],
+    "CUS-D5": [
+      {
+        "id": "CUS-D5",
+        "state": "default",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "CUS-D5",
+        "state": "blocked-open-accounts",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "CUS-D5",
+        "state": "blocked-no-account-access",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "CUS-D5",
+        "state": "invalid-transition",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "CUS-D5",
+        "state": "submitting",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "CUS-D5",
+        "state": "concurrent",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "CUS-D5",
+        "state": "outcome-unknown",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "CUS-D5",
+        "state": "outcome-checked",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "CUS-D5",
+        "state": "default",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "CUS-D5",
+        "state": "blocked-open-accounts",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "CUS-D5",
+        "state": "blocked-no-account-access",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "CUS-D5",
+        "state": "invalid-transition",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "CUS-D5",
+        "state": "submitting",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "CUS-D5",
+        "state": "concurrent",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "CUS-D5",
+        "state": "outcome-unknown",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "CUS-D5",
+        "state": "outcome-checked",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      }
+    ],
+    "ACC-01": [
+      {
+        "id": "ACC-01",
+        "state": "default",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ACC-01",
+        "state": "customer-filtered",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ACC-01",
+        "state": "loading",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ACC-01",
+        "state": "empty",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ACC-01",
+        "state": "no-results",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ACC-01",
+        "state": "error",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ACC-01",
+        "state": "updating",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ACC-01",
+        "state": "default",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "ACC-01",
+        "state": "customer-filtered",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "ACC-01",
+        "state": "loading",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "ACC-01",
+        "state": "empty",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "ACC-01",
+        "state": "no-results",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "ACC-01",
+        "state": "error",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "ACC-01",
+        "state": "updating",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      }
+    ],
+    "ACC-02": [
+      {
+        "id": "ACC-02",
+        "state": "default",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ACC-02",
+        "state": "long-content",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ACC-02",
+        "state": "loading",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ACC-02",
+        "state": "error",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ACC-02",
+        "state": "not-found",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ACC-02",
+        "state": "default",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "ACC-02",
+        "state": "long-content",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "ACC-02",
+        "state": "loading",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "ACC-02",
+        "state": "error",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "ACC-02",
+        "state": "not-found",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      }
+    ],
+    "ACC-03": [
+      {
+        "id": "ACC-03",
+        "state": "default",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ACC-03",
+        "state": "loading",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ACC-03",
+        "state": "empty",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ACC-03",
+        "state": "no-results",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ACC-03",
+        "state": "error",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ACC-03",
+        "state": "updating",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ACC-03",
+        "state": "default",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "ACC-03",
+        "state": "loading",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "ACC-03",
+        "state": "empty",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "ACC-03",
+        "state": "no-results",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "ACC-03",
+        "state": "error",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "ACC-03",
+        "state": "updating",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      }
+    ],
+    "ACC-04": [
+      {
+        "id": "ACC-04",
+        "state": "frozen",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ACC-04",
+        "state": "closed",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ACC-04",
+        "state": "customer-suspended",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ACC-04",
+        "state": "customer-inactive",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ACC-04",
+        "state": "frozen",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "ACC-04",
+        "state": "closed",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "ACC-04",
+        "state": "customer-suspended",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "ACC-04",
+        "state": "customer-inactive",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      }
+    ],
+    "ACC-D1": [
+      {
+        "id": "ACC-D1",
+        "state": "default",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ACC-D1",
+        "state": "preselected",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ACC-D1",
+        "state": "no-matches",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ACC-D1",
+        "state": "customer-not-active",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ACC-D1",
+        "state": "customer-not-found",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ACC-D1",
+        "state": "submitting",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ACC-D1",
+        "state": "concurrent",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ACC-D1",
+        "state": "outcome-unknown",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ACC-D1",
+        "state": "outcome-checked",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ACC-D1",
+        "state": "server-error",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ACC-D1",
+        "state": "default",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "ACC-D1",
+        "state": "preselected",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "ACC-D1",
+        "state": "no-matches",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "ACC-D1",
+        "state": "customer-not-active",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "ACC-D1",
+        "state": "customer-not-found",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "ACC-D1",
+        "state": "submitting",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "ACC-D1",
+        "state": "concurrent",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "ACC-D1",
+        "state": "outcome-unknown",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "ACC-D1",
+        "state": "outcome-checked",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "ACC-D1",
+        "state": "server-error",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      }
+    ],
+    "ACC-D2": [
+      {
+        "id": "ACC-D2",
+        "state": "default",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ACC-D2",
+        "state": "invalid-transition",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ACC-D2",
+        "state": "submitting",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ACC-D2",
+        "state": "concurrent",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ACC-D2",
+        "state": "outcome-unknown",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ACC-D2",
+        "state": "outcome-checked",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ACC-D2",
+        "state": "default",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "ACC-D2",
+        "state": "invalid-transition",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "ACC-D2",
+        "state": "submitting",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "ACC-D2",
+        "state": "concurrent",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "ACC-D2",
+        "state": "outcome-unknown",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "ACC-D2",
+        "state": "outcome-checked",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      }
+    ],
+    "ACC-D3": [
+      {
+        "id": "ACC-D3",
+        "state": "default",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ACC-D3",
+        "state": "invalid-transition",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ACC-D3",
+        "state": "submitting",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ACC-D3",
+        "state": "concurrent",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ACC-D3",
+        "state": "outcome-unknown",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ACC-D3",
+        "state": "outcome-checked",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ACC-D3",
+        "state": "default",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "ACC-D3",
+        "state": "invalid-transition",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "ACC-D3",
+        "state": "submitting",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "ACC-D3",
+        "state": "concurrent",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "ACC-D3",
+        "state": "outcome-unknown",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "ACC-D3",
+        "state": "outcome-checked",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      }
+    ],
+    "ACC-D4": [
+      {
+        "id": "ACC-D4",
+        "state": "default",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ACC-D4",
+        "state": "blocked-balance",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ACC-D4",
+        "state": "blocked-frozen",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ACC-D4",
+        "state": "invalid-transition",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ACC-D4",
+        "state": "submitting",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ACC-D4",
+        "state": "concurrent",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ACC-D4",
+        "state": "outcome-unknown",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ACC-D4",
+        "state": "outcome-checked",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ACC-D4",
+        "state": "default",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "ACC-D4",
+        "state": "blocked-balance",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "ACC-D4",
+        "state": "blocked-frozen",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "ACC-D4",
+        "state": "invalid-transition",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "ACC-D4",
+        "state": "submitting",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "ACC-D4",
+        "state": "concurrent",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "ACC-D4",
+        "state": "outcome-unknown",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "ACC-D4",
+        "state": "outcome-checked",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      }
+    ],
+    "TXN-01": [
+      {
+        "id": "TXN-01",
+        "state": "default",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "TXN-01",
+        "state": "loading",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "TXN-01",
+        "state": "empty",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "TXN-01",
+        "state": "no-results",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "TXN-01",
+        "state": "error",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "TXN-01",
+        "state": "updating",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "TXN-01",
+        "state": "unresolved",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "TXN-01",
+        "state": "default",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "TXN-01",
+        "state": "loading",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "TXN-01",
+        "state": "empty",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "TXN-01",
+        "state": "no-results",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "TXN-01",
+        "state": "error",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "TXN-01",
+        "state": "updating",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "TXN-01",
+        "state": "unresolved",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      }
+    ],
+    "TXN-02": [
+      {
+        "id": "TXN-02",
+        "state": "default",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "TXN-02",
+        "state": "loading",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "TXN-02",
+        "state": "not-found",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "TXN-02",
+        "state": "default",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "TXN-02",
+        "state": "loading",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "TXN-02",
+        "state": "not-found",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      }
+    ],
+    "TXN-D1": [
+      {
+        "id": "TXN-D1",
+        "state": "default",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "TXN-D1",
+        "state": "filled",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "TXN-D1",
+        "state": "invalid",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "TXN-D1",
+        "state": "review",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "TXN-D1",
+        "state": "submitting",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "TXN-D1",
+        "state": "success",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "TXN-D1",
+        "state": "replayed",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "TXN-D1",
+        "state": "completed-on-retry",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "TXN-D1",
+        "state": "unknown",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "TXN-D1",
+        "state": "unknown-retrying",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "TXN-D1",
+        "state": "unknown-retry-refused",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "TXN-D1",
+        "state": "account-not-active",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "TXN-D1",
+        "state": "customer-not-active",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "TXN-D1",
+        "state": "account-not-found",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "TXN-D1",
+        "state": "amount-limit",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "TXN-D1",
+        "state": "concurrent",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "TXN-D1",
+        "state": "rate-limited",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "TXN-D1",
+        "state": "key-conflict",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "TXN-D1",
+        "state": "with-unresolved",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "TXN-D1",
+        "state": "unresolved-match",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "TXN-D1",
+        "state": "balance-limit",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "TXN-D1",
+        "state": "default",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "TXN-D1",
+        "state": "filled",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "TXN-D1",
+        "state": "invalid",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "TXN-D1",
+        "state": "review",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "TXN-D1",
+        "state": "submitting",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "TXN-D1",
+        "state": "success",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "TXN-D1",
+        "state": "replayed",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "TXN-D1",
+        "state": "completed-on-retry",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "TXN-D1",
+        "state": "unknown",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "TXN-D1",
+        "state": "unknown-retrying",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "TXN-D1",
+        "state": "unknown-retry-refused",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "TXN-D1",
+        "state": "account-not-active",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "TXN-D1",
+        "state": "customer-not-active",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "TXN-D1",
+        "state": "account-not-found",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "TXN-D1",
+        "state": "amount-limit",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "TXN-D1",
+        "state": "concurrent",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "TXN-D1",
+        "state": "rate-limited",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "TXN-D1",
+        "state": "key-conflict",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "TXN-D1",
+        "state": "with-unresolved",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "TXN-D1",
+        "state": "unresolved-match",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "TXN-D1",
+        "state": "balance-limit",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      }
+    ],
+    "TXN-D2": [
+      {
+        "id": "TXN-D2",
+        "state": "default",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "TXN-D2",
+        "state": "filled",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "TXN-D2",
+        "state": "invalid",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "TXN-D2",
+        "state": "review",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "TXN-D2",
+        "state": "submitting",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "TXN-D2",
+        "state": "success",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "TXN-D2",
+        "state": "replayed",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "TXN-D2",
+        "state": "completed-on-retry",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "TXN-D2",
+        "state": "unknown",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "TXN-D2",
+        "state": "unknown-retrying",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "TXN-D2",
+        "state": "unknown-retry-refused",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "TXN-D2",
+        "state": "account-not-active",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "TXN-D2",
+        "state": "customer-not-active",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "TXN-D2",
+        "state": "account-not-found",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "TXN-D2",
+        "state": "amount-limit",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "TXN-D2",
+        "state": "concurrent",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "TXN-D2",
+        "state": "rate-limited",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "TXN-D2",
+        "state": "key-conflict",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "TXN-D2",
+        "state": "with-unresolved",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "TXN-D2",
+        "state": "unresolved-match",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "TXN-D2",
+        "state": "insufficient-funds",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "TXN-D2",
+        "state": "default",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "TXN-D2",
+        "state": "filled",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "TXN-D2",
+        "state": "invalid",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "TXN-D2",
+        "state": "review",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "TXN-D2",
+        "state": "submitting",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "TXN-D2",
+        "state": "success",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "TXN-D2",
+        "state": "replayed",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "TXN-D2",
+        "state": "completed-on-retry",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "TXN-D2",
+        "state": "unknown",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "TXN-D2",
+        "state": "unknown-retrying",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "TXN-D2",
+        "state": "unknown-retry-refused",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "TXN-D2",
+        "state": "account-not-active",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "TXN-D2",
+        "state": "customer-not-active",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "TXN-D2",
+        "state": "account-not-found",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "TXN-D2",
+        "state": "amount-limit",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "TXN-D2",
+        "state": "concurrent",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "TXN-D2",
+        "state": "rate-limited",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "TXN-D2",
+        "state": "key-conflict",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "TXN-D2",
+        "state": "with-unresolved",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "TXN-D2",
+        "state": "unresolved-match",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "TXN-D2",
+        "state": "insufficient-funds",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      }
+    ],
+    "TXN-D3": [
+      {
+        "id": "TXN-D3",
+        "state": "default",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "TXN-D3",
+        "state": "filled",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "TXN-D3",
+        "state": "invalid",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "TXN-D3",
+        "state": "review",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "TXN-D3",
+        "state": "submitting",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "TXN-D3",
+        "state": "success",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "TXN-D3",
+        "state": "replayed",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "TXN-D3",
+        "state": "completed-on-retry",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "TXN-D3",
+        "state": "unknown",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "TXN-D3",
+        "state": "unknown-retrying",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "TXN-D3",
+        "state": "unknown-retry-refused",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "TXN-D3",
+        "state": "account-not-active",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "TXN-D3",
+        "state": "customer-not-active",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "TXN-D3",
+        "state": "account-not-found",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "TXN-D3",
+        "state": "amount-limit",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "TXN-D3",
+        "state": "concurrent",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "TXN-D3",
+        "state": "rate-limited",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "TXN-D3",
+        "state": "key-conflict",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "TXN-D3",
+        "state": "with-unresolved",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "TXN-D3",
+        "state": "unresolved-match",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "TXN-D3",
+        "state": "insufficient-funds",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "TXN-D3",
+        "state": "balance-limit",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "TXN-D3",
+        "state": "same-account",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "TXN-D3",
+        "state": "default",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "TXN-D3",
+        "state": "filled",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "TXN-D3",
+        "state": "invalid",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "TXN-D3",
+        "state": "review",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "TXN-D3",
+        "state": "submitting",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "TXN-D3",
+        "state": "success",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "TXN-D3",
+        "state": "replayed",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "TXN-D3",
+        "state": "completed-on-retry",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "TXN-D3",
+        "state": "unknown",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "TXN-D3",
+        "state": "unknown-retrying",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "TXN-D3",
+        "state": "unknown-retry-refused",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "TXN-D3",
+        "state": "account-not-active",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "TXN-D3",
+        "state": "customer-not-active",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "TXN-D3",
+        "state": "account-not-found",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "TXN-D3",
+        "state": "amount-limit",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "TXN-D3",
+        "state": "concurrent",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "TXN-D3",
+        "state": "rate-limited",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "TXN-D3",
+        "state": "key-conflict",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "TXN-D3",
+        "state": "with-unresolved",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "TXN-D3",
+        "state": "unresolved-match",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "TXN-D3",
+        "state": "insufficient-funds",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "TXN-D3",
+        "state": "balance-limit",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "TXN-D3",
+        "state": "same-account",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      }
+    ],
+    "TXN-03": [
+      {
+        "id": "TXN-03",
+        "state": "default",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "TXN-03",
+        "state": "history-viewed",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "TXN-03",
+        "state": "retry-refused",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "TXN-03",
+        "state": "overdue",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "TXN-03",
+        "state": "no-history-access",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "TXN-03",
+        "state": "no-account-access",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "TXN-03",
+        "state": "several",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "TXN-03",
+        "state": "resolved",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "TXN-03",
+        "state": "resolved-now",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "TXN-03",
+        "state": "default",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "TXN-03",
+        "state": "history-viewed",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "TXN-03",
+        "state": "retry-refused",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "TXN-03",
+        "state": "overdue",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "TXN-03",
+        "state": "no-history-access",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "TXN-03",
+        "state": "no-account-access",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "TXN-03",
+        "state": "several",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "TXN-03",
+        "state": "resolved",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "TXN-03",
+        "state": "resolved-now",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      }
+    ],
+    "EMP-01": [
+      {
+        "id": "EMP-01",
+        "state": "default",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "EMP-01",
+        "state": "loading",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "EMP-01",
+        "state": "updating",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "EMP-01",
+        "state": "no-results",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "EMP-01",
+        "state": "error",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "EMP-01",
+        "state": "default",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "EMP-01",
+        "state": "loading",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "EMP-01",
+        "state": "updating",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "EMP-01",
+        "state": "no-results",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "EMP-01",
+        "state": "error",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      }
+    ],
+    "EMP-02": [
+      {
+        "id": "EMP-02",
+        "state": "default",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "EMP-02",
+        "state": "activated",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "EMP-02",
+        "state": "inactive",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "EMP-02",
+        "state": "default",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "EMP-02",
+        "state": "activated",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "EMP-02",
+        "state": "inactive",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      }
+    ],
+    "EMP-D0": [
+      {
+        "id": "EMP-D0",
+        "state": "default",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "EMP-D0",
+        "state": "own-record",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "EMP-D0",
+        "state": "no-authority",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "EMP-D0",
+        "state": "loading",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "EMP-D0",
+        "state": "not-found",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "EMP-D0",
+        "state": "error",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "EMP-D0",
+        "state": "default",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "EMP-D0",
+        "state": "own-record",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "EMP-D0",
+        "state": "no-authority",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "EMP-D0",
+        "state": "loading",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "EMP-D0",
+        "state": "not-found",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "EMP-D0",
+        "state": "error",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      }
+    ],
+    "EMP-D1": [
+      {
+        "id": "EMP-D1",
+        "state": "default",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "EMP-D1",
+        "state": "validation",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "EMP-D1",
+        "state": "duplicate-email",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "EMP-D1",
+        "state": "privilege-escalation",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "EMP-D1",
+        "state": "role-not-found",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "EMP-D1",
+        "state": "roles-loading",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "EMP-D1",
+        "state": "roles-error",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "EMP-D1",
+        "state": "concurrent",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "EMP-D1",
+        "state": "submitting",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "EMP-D1",
+        "state": "outcome-unknown",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "EMP-D1",
+        "state": "default",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "EMP-D1",
+        "state": "validation",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "EMP-D1",
+        "state": "duplicate-email",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "EMP-D1",
+        "state": "privilege-escalation",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "EMP-D1",
+        "state": "role-not-found",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "EMP-D1",
+        "state": "roles-loading",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "EMP-D1",
+        "state": "roles-error",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "EMP-D1",
+        "state": "concurrent",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "EMP-D1",
+        "state": "submitting",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "EMP-D1",
+        "state": "outcome-unknown",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      }
+    ],
+    "EMP-D2": [
+      {
+        "id": "EMP-D2",
+        "state": "default",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "EMP-D2",
+        "state": "validation",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "EMP-D2",
+        "state": "privilege-escalation",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "EMP-D2",
+        "state": "concurrent",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "EMP-D2",
+        "state": "submitting",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "EMP-D2",
+        "state": "outcome-unknown",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "EMP-D2",
+        "state": "default",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "EMP-D2",
+        "state": "validation",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "EMP-D2",
+        "state": "privilege-escalation",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "EMP-D2",
+        "state": "concurrent",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "EMP-D2",
+        "state": "submitting",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "EMP-D2",
+        "state": "outcome-unknown",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      }
+    ],
+    "EMP-D3": [
+      {
+        "id": "EMP-D3",
+        "state": "default",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "EMP-D3",
+        "state": "self",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "EMP-D3",
+        "state": "privilege-escalation",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "EMP-D3",
+        "state": "last-administrator",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "EMP-D3",
+        "state": "role-not-found",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "EMP-D3",
+        "state": "roles-error",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "EMP-D3",
+        "state": "concurrent",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "EMP-D3",
+        "state": "submitting",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "EMP-D3",
+        "state": "outcome-unknown",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "EMP-D3",
+        "state": "default",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "EMP-D3",
+        "state": "self",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "EMP-D3",
+        "state": "privilege-escalation",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "EMP-D3",
+        "state": "last-administrator",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "EMP-D3",
+        "state": "role-not-found",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "EMP-D3",
+        "state": "roles-error",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "EMP-D3",
+        "state": "concurrent",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "EMP-D3",
+        "state": "submitting",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "EMP-D3",
+        "state": "outcome-unknown",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      }
+    ],
+    "EMP-D4": [
+      {
+        "id": "EMP-D4",
+        "state": "default",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "EMP-D4",
+        "state": "self",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "EMP-D4",
+        "state": "privilege-escalation",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "EMP-D4",
+        "state": "last-administrator",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "EMP-D4",
+        "state": "invalid-transition",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "EMP-D4",
+        "state": "concurrent",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "EMP-D4",
+        "state": "submitting",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "EMP-D4",
+        "state": "outcome-unknown",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "EMP-D4",
+        "state": "default",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "EMP-D4",
+        "state": "self",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "EMP-D4",
+        "state": "privilege-escalation",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "EMP-D4",
+        "state": "last-administrator",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "EMP-D4",
+        "state": "invalid-transition",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "EMP-D4",
+        "state": "concurrent",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "EMP-D4",
+        "state": "submitting",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "EMP-D4",
+        "state": "outcome-unknown",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      }
+    ],
+    "EMP-D5": [
+      {
+        "id": "EMP-D5",
+        "state": "default",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "EMP-D5",
+        "state": "never-activated",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "EMP-D5",
+        "state": "privilege-escalation",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "EMP-D5",
+        "state": "invalid-transition",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "EMP-D5",
+        "state": "concurrent",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "EMP-D5",
+        "state": "submitting",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "EMP-D5",
+        "state": "outcome-unknown",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "EMP-D5",
+        "state": "default",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "EMP-D5",
+        "state": "never-activated",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "EMP-D5",
+        "state": "privilege-escalation",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "EMP-D5",
+        "state": "invalid-transition",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "EMP-D5",
+        "state": "concurrent",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "EMP-D5",
+        "state": "submitting",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "EMP-D5",
+        "state": "outcome-unknown",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      }
+    ],
+    "ROL-01": [
+      {
+        "id": "ROL-01",
+        "state": "default",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ROL-01",
+        "state": "loading",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ROL-01",
+        "state": "updating",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ROL-01",
+        "state": "no-results",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ROL-01",
+        "state": "error",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ROL-01",
+        "state": "default",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "ROL-01",
+        "state": "loading",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "ROL-01",
+        "state": "updating",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "ROL-01",
+        "state": "no-results",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "ROL-01",
+        "state": "error",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      }
+    ],
+    "ROL-02": [
+      {
+        "id": "ROL-02",
+        "state": "default",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ROL-02",
+        "state": "protected",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ROL-02",
+        "state": "unassigned",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ROL-02",
+        "state": "loading",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ROL-02",
+        "state": "not-found",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ROL-02",
+        "state": "error",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ROL-02",
+        "state": "default",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "ROL-02",
+        "state": "protected",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "ROL-02",
+        "state": "unassigned",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "ROL-02",
+        "state": "loading",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "ROL-02",
+        "state": "not-found",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "ROL-02",
+        "state": "error",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      }
+    ],
+    "ROL-03": [
+      {
+        "id": "ROL-03",
+        "state": "default",
+        "width": 390,
+        "height": 844,
+        "issues": [
+          {
+            "type": "table-scrolls",
+            "detail": "502px"
+          },
+          {
+            "type": "table-scrolls",
+            "detail": "496px"
+          },
+          {
+            "type": "table-scrolls",
+            "detail": "514px"
+          },
+          {
+            "type": "table-scrolls",
+            "detail": "504px"
+          },
+          {
+            "type": "table-scrolls",
+            "detail": "496px"
+          },
+          {
+            "type": "table-scrolls",
+            "detail": "503px"
+          }
+        ]
+      },
+      {
+        "id": "ROL-03",
+        "state": "loading",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ROL-03",
+        "state": "error",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ROL-03",
+        "state": "default",
+        "width": 820,
+        "height": 1180,
+        "issues": [
+          {
+            "type": "table-scrolls",
+            "detail": "160px"
+          },
+          {
+            "type": "table-scrolls",
+            "detail": "154px"
+          },
+          {
+            "type": "table-scrolls",
+            "detail": "172px"
+          },
+          {
+            "type": "table-scrolls",
+            "detail": "162px"
+          },
+          {
+            "type": "table-scrolls",
+            "detail": "154px"
+          },
+          {
+            "type": "table-scrolls",
+            "detail": "161px"
+          }
+        ]
+      },
+      {
+        "id": "ROL-03",
+        "state": "loading",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "ROL-03",
+        "state": "error",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      }
+    ],
+    "ROL-D1": [
+      {
+        "id": "ROL-D1",
+        "state": "default",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ROL-D1",
+        "state": "limited-actor",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ROL-D1",
+        "state": "validation",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ROL-D1",
+        "state": "duplicate-name",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ROL-D1",
+        "state": "privilege-escalation",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ROL-D1",
+        "state": "concurrent",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ROL-D1",
+        "state": "submitting",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ROL-D1",
+        "state": "outcome-unknown",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ROL-D1",
+        "state": "default",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "ROL-D1",
+        "state": "limited-actor",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "ROL-D1",
+        "state": "validation",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "ROL-D1",
+        "state": "duplicate-name",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "ROL-D1",
+        "state": "privilege-escalation",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "ROL-D1",
+        "state": "concurrent",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "ROL-D1",
+        "state": "submitting",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "ROL-D1",
+        "state": "outcome-unknown",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      }
+    ],
+    "ROL-D2": [
+      {
+        "id": "ROL-D2",
+        "state": "default",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ROL-D2",
+        "state": "limited-actor",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ROL-D2",
+        "state": "validation",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ROL-D2",
+        "state": "duplicate-name",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ROL-D2",
+        "state": "privilege-escalation",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ROL-D2",
+        "state": "protected",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ROL-D2",
+        "state": "concurrent",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ROL-D2",
+        "state": "submitting",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ROL-D2",
+        "state": "outcome-unknown",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ROL-D2",
+        "state": "default",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "ROL-D2",
+        "state": "limited-actor",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "ROL-D2",
+        "state": "validation",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "ROL-D2",
+        "state": "duplicate-name",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "ROL-D2",
+        "state": "privilege-escalation",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "ROL-D2",
+        "state": "protected",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "ROL-D2",
+        "state": "concurrent",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "ROL-D2",
+        "state": "submitting",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "ROL-D2",
+        "state": "outcome-unknown",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      }
+    ],
+    "ROL-D3": [
+      {
+        "id": "ROL-D3",
+        "state": "default",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ROL-D3",
+        "state": "role-in-use",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ROL-D3",
+        "state": "protected",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ROL-D3",
+        "state": "privilege-escalation",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ROL-D3",
+        "state": "concurrent",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ROL-D3",
+        "state": "submitting",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ROL-D3",
+        "state": "outcome-unknown",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "ROL-D3",
+        "state": "default",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "ROL-D3",
+        "state": "role-in-use",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "ROL-D3",
+        "state": "protected",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "ROL-D3",
+        "state": "privilege-escalation",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "ROL-D3",
+        "state": "concurrent",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "ROL-D3",
+        "state": "submitting",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "ROL-D3",
+        "state": "outcome-unknown",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      }
+    ],
+    "RPT-01": [
+      {
+        "id": "RPT-01",
+        "state": "default",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "RPT-01",
+        "state": "loading",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "RPT-01",
+        "state": "updating",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "RPT-01",
+        "state": "empty",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "RPT-01",
+        "state": "range-too-long",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "RPT-01",
+        "state": "range-invalid",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "RPT-01",
+        "state": "error",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "RPT-01",
+        "state": "out-of-range",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "RPT-01",
+        "state": "default",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "RPT-01",
+        "state": "loading",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "RPT-01",
+        "state": "updating",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "RPT-01",
+        "state": "empty",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "RPT-01",
+        "state": "range-too-long",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "RPT-01",
+        "state": "range-invalid",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "RPT-01",
+        "state": "error",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "RPT-01",
+        "state": "out-of-range",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      }
+    ],
+    "RPT-02": [
+      {
+        "id": "RPT-02",
+        "state": "default",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "RPT-02",
+        "state": "loading",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "RPT-02",
+        "state": "updating",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "RPT-02",
+        "state": "empty",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "RPT-02",
+        "state": "range-too-long",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "RPT-02",
+        "state": "range-invalid",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "RPT-02",
+        "state": "error",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "RPT-02",
+        "state": "out-of-range",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "RPT-02",
+        "state": "default",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "RPT-02",
+        "state": "loading",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "RPT-02",
+        "state": "updating",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "RPT-02",
+        "state": "empty",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "RPT-02",
+        "state": "range-too-long",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "RPT-02",
+        "state": "range-invalid",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "RPT-02",
+        "state": "error",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "RPT-02",
+        "state": "out-of-range",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      }
+    ],
+    "RPT-03": [
+      {
+        "id": "RPT-03",
+        "state": "default",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "RPT-03",
+        "state": "loading",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "RPT-03",
+        "state": "updating",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "RPT-03",
+        "state": "empty",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "RPT-03",
+        "state": "range-too-long",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "RPT-03",
+        "state": "range-invalid",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "RPT-03",
+        "state": "error",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "RPT-03",
+        "state": "out-of-range",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "RPT-03",
+        "state": "default",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "RPT-03",
+        "state": "loading",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "RPT-03",
+        "state": "updating",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "RPT-03",
+        "state": "empty",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "RPT-03",
+        "state": "range-too-long",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "RPT-03",
+        "state": "range-invalid",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "RPT-03",
+        "state": "error",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "RPT-03",
+        "state": "out-of-range",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      }
+    ],
+    "RPT-04": [
+      {
+        "id": "RPT-04",
+        "state": "default",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "RPT-04",
+        "state": "loading",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "RPT-04",
+        "state": "updating",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "RPT-04",
+        "state": "empty",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "RPT-04",
+        "state": "range-too-long",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "RPT-04",
+        "state": "range-invalid",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "RPT-04",
+        "state": "error",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "RPT-04",
+        "state": "out-of-range",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "RPT-04",
+        "state": "default",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "RPT-04",
+        "state": "loading",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "RPT-04",
+        "state": "updating",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "RPT-04",
+        "state": "empty",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "RPT-04",
+        "state": "range-too-long",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "RPT-04",
+        "state": "range-invalid",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "RPT-04",
+        "state": "error",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "RPT-04",
+        "state": "out-of-range",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      }
+    ],
+    "AUD-01": [
+      {
+        "id": "AUD-01",
+        "state": "default",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "AUD-01",
+        "state": "loading",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "AUD-01",
+        "state": "updating",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "AUD-01",
+        "state": "by-employee",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "AUD-01",
+        "state": "no-results",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "AUD-01",
+        "state": "range-invalid",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "AUD-01",
+        "state": "error",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "AUD-01",
+        "state": "default",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "AUD-01",
+        "state": "loading",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "AUD-01",
+        "state": "updating",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "AUD-01",
+        "state": "by-employee",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "AUD-01",
+        "state": "no-results",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "AUD-01",
+        "state": "range-invalid",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "AUD-01",
+        "state": "error",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      }
+    ],
+    "AUD-02": [
+      {
+        "id": "AUD-02",
+        "state": "default",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "AUD-02",
+        "state": "redacted",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "AUD-02",
+        "state": "unauthenticated",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "AUD-02",
+        "state": "no-changes",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "AUD-02",
+        "state": "default",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "AUD-02",
+        "state": "redacted",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "AUD-02",
+        "state": "unauthenticated",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "AUD-02",
+        "state": "no-changes",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      }
+    ],
+    "SET-01": [
+      {
+        "id": "SET-01",
+        "state": "default",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "SET-01",
+        "state": "loading",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "SET-01",
+        "state": "error",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "SET-01",
+        "state": "validation",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "SET-01",
+        "state": "submitting",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "SET-01",
+        "state": "save-error",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "SET-01",
+        "state": "outcome-unknown",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "SET-01",
+        "state": "saved",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "SET-01",
+        "state": "default",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "SET-01",
+        "state": "loading",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "SET-01",
+        "state": "error",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "SET-01",
+        "state": "validation",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "SET-01",
+        "state": "submitting",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "SET-01",
+        "state": "save-error",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "SET-01",
+        "state": "outcome-unknown",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "SET-01",
+        "state": "saved",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      }
+    ],
+    "PRF-01": [
+      {
+        "id": "PRF-01",
+        "state": "default",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "PRF-01",
+        "state": "loading",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "PRF-01",
+        "state": "error",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "PRF-01",
+        "state": "validation",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "PRF-01",
+        "state": "submitting",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "PRF-01",
+        "state": "save-error",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "PRF-01",
+        "state": "outcome-unknown",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "PRF-01",
+        "state": "saved",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "PRF-01",
+        "state": "default",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "PRF-01",
+        "state": "loading",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "PRF-01",
+        "state": "error",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "PRF-01",
+        "state": "validation",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "PRF-01",
+        "state": "submitting",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "PRF-01",
+        "state": "save-error",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "PRF-01",
+        "state": "outcome-unknown",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "PRF-01",
+        "state": "saved",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      }
+    ],
+    "PRF-02": [
+      {
+        "id": "PRF-02",
+        "state": "default",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "PRF-02",
+        "state": "current-incorrect",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "PRF-02",
+        "state": "policy-violation",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "PRF-02",
+        "state": "too-long",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "PRF-02",
+        "state": "rate-limited",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "PRF-02",
+        "state": "submitting",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "PRF-02",
+        "state": "server-error",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "PRF-02",
+        "state": "outcome-unknown",
+        "width": 390,
+        "height": 844,
+        "issues": []
+      },
+      {
+        "id": "PRF-02",
+        "state": "default",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "PRF-02",
+        "state": "current-incorrect",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "PRF-02",
+        "state": "policy-violation",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "PRF-02",
+        "state": "too-long",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "PRF-02",
+        "state": "rate-limited",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "PRF-02",
+        "state": "submitting",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "PRF-02",
+        "state": "server-error",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      },
+      {
+        "id": "PRF-02",
+        "state": "outcome-unknown",
+        "width": 820,
+        "height": 1180,
+        "issues": []
+      }
+    ]
+  },
+  "errors": [],
+  "generated": "2026-11-28T19:44:03.052Z"
+}

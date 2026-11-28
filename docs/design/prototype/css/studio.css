@@ -1,0 +1,166 @@
+/* Design Studio chrome. Deliberately quiet so the product preview stays the subject. */
+.studio {
+  display: grid;
+  grid-template-columns: 18rem minmax(0, 1fr);
+  height: 100vh;
+  height: 100dvh;
+}
+.studio__nav {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--surface);
+  border-right: var(--border-width) solid var(--border);
+}
+.studio__brand {
+  padding: var(--space-4);
+  border-bottom: var(--border-width) solid var(--border);
+}
+.studio__brand h1 {
+  font-size: var(--font-size-lg);
+  line-height: var(--font-leading-lg);
+}
+.studio__brand p {
+  color: var(--text-muted);
+  font-size: var(--font-size-xs);
+}
+.studio__filter {
+  flex: none;
+  margin: var(--space-3) var(--space-4) 0;
+  height: var(--size-control-md);
+  padding: 0 var(--space-3);
+  border: var(--border-width) solid var(--control-border);
+  border-radius: var(--border-radius-control);
+}
+.studio__list {
+  overflow-y: auto;
+  padding: var(--space-2) var(--space-2) var(--space-8);
+}
+.studio__list h2 {
+  margin: var(--space-3) var(--space-2) var(--space-1);
+  color: var(--text-muted);
+  font-size: var(--font-size-2xs);
+  line-height: var(--font-leading-xs);
+  letter-spacing: var(--font-tracking-wide);
+  text-transform: uppercase;
+}
+.studio__list a {
+  display: flex;
+  gap: var(--space-2);
+  align-items: baseline;
+  min-height: var(--size-control-sm);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--border-radius-sm);
+  color: var(--text);
+  text-decoration: none;
+}
+.studio__list a:hover {
+  background: var(--neutral-soft);
+}
+.studio__list a[aria-current='true'] {
+  background: var(--primary-soft);
+  color: var(--primary-soft-text);
+  font-weight: var(--font-weight-medium);
+}
+.studio__list code {
+  flex: none;
+  width: 5.5rem;
+  color: var(--text-secondary);
+  font-size: var(--font-size-2xs);
+}
+.studio__main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+.studio__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--surface);
+  border-bottom: var(--border-width) solid var(--border);
+}
+.studio__bar label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  color: var(--text-secondary);
+  font-size: var(--font-size-xs);
+}
+.studio__bar select,
+.studio__bar button,
+.studio__bar .studio__open {
+  max-width: 16rem;
+  height: var(--size-control-sm);
+  padding: 0 var(--space-3);
+  border: var(--border-width) solid var(--control-border);
+  border-radius: var(--border-radius-sm);
+  background: var(--surface);
+}
+.studio__bar button[aria-pressed='true'] {
+  background: var(--primary-soft);
+  border-color: var(--primary-hover);
+  color: var(--primary-soft-text);
+}
+.studio__open {
+  display: inline-flex;
+  align-items: center;
+  color: var(--primary-text);
+  text-decoration: none;
+}
+.studio__info {
+  padding: var(--space-2) var(--space-4);
+  border-bottom: var(--border-width) solid var(--border);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+}
+.studio__info p {
+  max-width: none;
+}
+.studio__stage {
+  display: flex;
+  flex: 1;
+  gap: var(--space-4);
+  align-items: flex-start;
+  min-height: 0;
+  overflow: auto;
+  padding: var(--space-4);
+}
+.device {
+  flex: none;
+  margin: 0 auto;
+}
+.device figcaption {
+  margin-bottom: var(--space-2);
+  color: var(--text-secondary);
+  font-size: var(--font-size-xs);
+}
+.device__box {
+  overflow: hidden;
+  border: var(--border-width) solid var(--control-border);
+  border-radius: var(--border-radius-control);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+}
+.device iframe {
+  display: block;
+  border: 0;
+  transform-origin: 0 0;
+}
+@media (max-width: 767.98px) {
+  .studio {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 14rem minmax(0, 1fr);
+  }
+  .studio__nav {
+    border-right: 0;
+    border-bottom: var(--border-width) solid var(--border);
+  }
+  .studio__brand {
+    padding-block: var(--space-2);
+  }
+}

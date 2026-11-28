@@ -1,12 +1,17 @@
 # Next Tasks
 
-Stage 02 is closed. The Stage 03 design closure is in progress. No production implementation is authorized.
+Stage 02 is closed. The Stage 03 design is visually approved and closed ([closure](../reports/STAGE_03_FINAL_CLOSURE.md); against its original plan: PARTIAL). No production implementation is authorized.
+
+**Exact next stage:** 03B — Production design system and application shell ([plan](STAGE_03B_PLAN.md)), on the owner's instruction. It needs approval of its dependency list. Stage 04 comes after it.
 
 ## Owner
 
 1. Rotate the local database credentials ([security checkpoint §2](../reports/FINAL_SECURITY_CHECKPOINT.md#2-secrets-folder-violation-and-rotation)).
 2. Complete the legacy credential remediation and confirm it ([closure report §21](../reports/STAGE_01_CLOSURE_REPORT.md#21-owner-actions-required); required before any publication).
-3. Do not push until publication is approved.
+3. Open the Design Studio and inspect the changed `TXN-03` and unknown-outcome dialogs ([change history](../design/DESIGN_APPROVAL_STATUS.md#change-history)).
+4. Say whether to start Stage 03B.
+5. Before Stage 08: decide [ADR-014](../decisions/ADR-014-server-side-financial-recovery.md), the recovery access rule of D-07, D-08, D-12, Q-11, and Q-12. Before Stage 05: say which rule holds for Q-03.
+6. Do not push until publication is approved.
 
 ## Carried to later stages
 

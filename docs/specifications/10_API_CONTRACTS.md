@@ -207,7 +207,7 @@ List customers. **Permission:** `customers.view`.
 - **Response 201:** Transaction. A replay returns 201 with the original Transaction and header `Idempotent-Replayed: true` (OI-24; exposed through CORS where needed).
 - **Errors:** 400 `IDEMPOTENCY_KEY_REQUIRED`, 409 `IDEMPOTENCY_KEY_CONFLICT`, 404 `ACCOUNT_NOT_FOUND`, 409 `ACCOUNT_NOT_ACTIVE`, 409 `CUSTOMER_NOT_ACTIVE`, 422 `AMOUNT_EXCEEDS_LIMIT`, 503 `TRANSACTION_OUTCOME_UNKNOWN`, 500 `IDENTIFIER_GENERATION_FAILED`.
 - **Validation:** `amountMinor` positive integer (schema), maximum 100,000,000 checked by the service so that excess returns `AMOUNT_EXCEEDS_LIMIT`; `description` 1–200; no `currency` or balance fields accepted.
-- **Rules:** BR-LIM-01, BR-FIN-01..04, 08, BR-IDM-01..07, BR-CON-01, 03, 04, 06.
+- **Rules:** BR-LIM-01, BR-FIN-01..04, 08, BR-IDM-01..08, BR-CON-01, 03, 04, 06.
 - Balance and ownership details never appear in error messages.
 
 ### API-25 `POST /transactions/deposit`

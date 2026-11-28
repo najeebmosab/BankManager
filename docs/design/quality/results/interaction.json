@@ -1,0 +1,3205 @@
+{
+  "source": "d5cc80d60061a589",
+  "groups": {
+    "dialogs": 120,
+    "shell": 11,
+    "focusVisibility": 22,
+    "forms": 38,
+    "financial": 48,
+    "recovery": 108,
+    "fixes": 10,
+    "review": 15,
+    "studio": 8,
+    "permissions": 16,
+    "motion": 2
+  },
+  "results": [
+    {
+      "group": "dialogs",
+      "id": "CUS-D1",
+      "name": "initial focus inside dialog",
+      "pass": true,
+      "detail": "<input class=\"input\" type=\"text\" id=\"field-firstName-46\" name=\"firstName\" required=\"\" aria-describedby=\"field-firstName-",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "CUS-D1",
+      "name": "Tab stays inside dialog",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "CUS-D1",
+      "name": "background inert",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "CUS-D1",
+      "name": "labelled by its title",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "CUS-D1",
+      "name": "Escape closes",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "CUS-D2",
+      "name": "initial focus inside dialog",
+      "pass": true,
+      "detail": "<input class=\"input\" type=\"text\" value=\"Layla\" id=\"field-firstName-1\" name=\"firstName\" required=\"\" aria-describedby=\"fie",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "CUS-D2",
+      "name": "Tab stays inside dialog",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "CUS-D2",
+      "name": "background inert",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "CUS-D2",
+      "name": "labelled by its title",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "CUS-D2",
+      "name": "Escape closes",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "CUS-D3",
+      "name": "initial focus inside dialog",
+      "pass": true,
+      "detail": "<h2 id=\"dialog-title\" tabindex=\"-1\">Suspend customer</h2>",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "CUS-D3",
+      "name": "Tab stays inside dialog",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "CUS-D3",
+      "name": "background inert",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "CUS-D3",
+      "name": "labelled by its title",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "CUS-D3",
+      "name": "Escape closes",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "CUS-D4",
+      "name": "initial focus inside dialog",
+      "pass": true,
+      "detail": "<h2 id=\"dialog-title\" tabindex=\"-1\">Reactivate customer</h2>",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "CUS-D4",
+      "name": "Tab stays inside dialog",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "CUS-D4",
+      "name": "background inert",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "CUS-D4",
+      "name": "labelled by its title",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "CUS-D4",
+      "name": "Escape closes",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "CUS-D5",
+      "name": "initial focus inside dialog",
+      "pass": true,
+      "detail": "<h2 id=\"dialog-title\" tabindex=\"-1\">Deactivate customer</h2>",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "CUS-D5",
+      "name": "Tab stays inside dialog",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "CUS-D5",
+      "name": "background inert",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "CUS-D5",
+      "name": "labelled by its title",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "CUS-D5",
+      "name": "Escape closes",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "ACC-D1",
+      "name": "initial focus inside dialog",
+      "pass": true,
+      "detail": "<input class=\"input\" type=\"search\" value=\"\" id=\"field-customerSearch-45\" name=\"customerSearch\" aria-describedby=\"field-c",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "ACC-D1",
+      "name": "Tab stays inside dialog",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "ACC-D1",
+      "name": "background inert",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "ACC-D1",
+      "name": "labelled by its title",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "ACC-D1",
+      "name": "Escape closes",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "ACC-D2",
+      "name": "initial focus inside dialog",
+      "pass": true,
+      "detail": "<h2 id=\"dialog-title\" tabindex=\"-1\">Freeze account</h2>",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "ACC-D2",
+      "name": "Tab stays inside dialog",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "ACC-D2",
+      "name": "background inert",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "ACC-D2",
+      "name": "labelled by its title",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "ACC-D2",
+      "name": "Escape closes",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "ACC-D3",
+      "name": "initial focus inside dialog",
+      "pass": true,
+      "detail": "<h2 id=\"dialog-title\" tabindex=\"-1\">Unfreeze account</h2>",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "ACC-D3",
+      "name": "Tab stays inside dialog",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "ACC-D3",
+      "name": "background inert",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "ACC-D3",
+      "name": "labelled by its title",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "ACC-D3",
+      "name": "Escape closes",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "ACC-D4",
+      "name": "initial focus inside dialog",
+      "pass": true,
+      "detail": "<h2 id=\"dialog-title\" tabindex=\"-1\">Close account</h2>",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "ACC-D4",
+      "name": "Tab stays inside dialog",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "ACC-D4",
+      "name": "background inert",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "ACC-D4",
+      "name": "labelled by its title",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "ACC-D4",
+      "name": "Escape closes",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "TXN-02",
+      "name": "initial focus inside dialog",
+      "pass": true,
+      "detail": "<h2 id=\"dialog-title\" tabindex=\"-1\">Transfer TRX-JQ33R28A</h2>",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "TXN-02",
+      "name": "Tab stays inside dialog",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "TXN-02",
+      "name": "background inert",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "TXN-02",
+      "name": "labelled by its title",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "TXN-02",
+      "name": "Escape closes",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "TXN-D1",
+      "name": "initial focus inside dialog",
+      "pass": true,
+      "detail": "<input class=\"input\" type=\"search\" inputmode=\"text\" aria-label=\"Find destination account by account number\" placeholder=",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "TXN-D1",
+      "name": "Tab stays inside dialog",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "TXN-D1",
+      "name": "background inert",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "TXN-D1",
+      "name": "labelled by its title",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "TXN-D1",
+      "name": "Escape closes",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "TXN-D2",
+      "name": "initial focus inside dialog",
+      "pass": true,
+      "detail": "<input class=\"input\" type=\"search\" inputmode=\"text\" aria-label=\"Find source account by account number\" placeholder=\"Find",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "TXN-D2",
+      "name": "Tab stays inside dialog",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "TXN-D2",
+      "name": "background inert",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "TXN-D2",
+      "name": "labelled by its title",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "TXN-D2",
+      "name": "Escape closes",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "TXN-D3",
+      "name": "initial focus inside dialog",
+      "pass": true,
+      "detail": "<input class=\"input\" type=\"search\" inputmode=\"text\" aria-label=\"Find source account by account number\" placeholder=\"Find",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "TXN-D3",
+      "name": "Tab stays inside dialog",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "TXN-D3",
+      "name": "background inert",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "TXN-D3",
+      "name": "labelled by its title",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "TXN-D3",
+      "name": "Escape closes",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "EMP-D0",
+      "name": "initial focus inside dialog",
+      "pass": true,
+      "detail": "<h2 id=\"dialog-title\" tabindex=\"-1\">Employee details</h2>",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "EMP-D0",
+      "name": "Tab stays inside dialog",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "EMP-D0",
+      "name": "background inert",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "EMP-D0",
+      "name": "labelled by its title",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "EMP-D0",
+      "name": "Escape closes",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "EMP-D1",
+      "name": "initial focus inside dialog",
+      "pass": true,
+      "detail": "<input class=\"input\" type=\"text\" value=\"\" id=\"field-firstName-25\" name=\"firstName\" required=\"\" aria-describedby=\"field-f",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "EMP-D1",
+      "name": "Tab stays inside dialog",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "EMP-D1",
+      "name": "background inert",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "EMP-D1",
+      "name": "labelled by its title",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "EMP-D1",
+      "name": "Escape closes",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "EMP-D2",
+      "name": "initial focus inside dialog",
+      "pass": true,
+      "detail": "<input class=\"input\" type=\"text\" value=\"Michal\" id=\"field-firstName-25\" name=\"firstName\" required=\"\" aria-describedby=\"f",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "EMP-D2",
+      "name": "Tab stays inside dialog",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "EMP-D2",
+      "name": "background inert",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "EMP-D2",
+      "name": "labelled by its title",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "EMP-D2",
+      "name": "Escape closes",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "EMP-D3",
+      "name": "initial focus inside dialog",
+      "pass": true,
+      "detail": "<select class=\"input\" id=\"field-roleId-25\" name=\"roleId\" required=\"\" aria-describedby=\"field-roleId-25-hint field-roleId",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "EMP-D3",
+      "name": "Tab stays inside dialog",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "EMP-D3",
+      "name": "background inert",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "EMP-D3",
+      "name": "labelled by its title",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "EMP-D3",
+      "name": "Escape closes",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "EMP-D4",
+      "name": "initial focus inside dialog",
+      "pass": true,
+      "detail": "<h2 id=\"dialog-title\" tabindex=\"-1\">Deactivate employee?</h2>",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "EMP-D4",
+      "name": "Tab stays inside dialog",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "EMP-D4",
+      "name": "background inert",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "EMP-D4",
+      "name": "labelled by its title",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "EMP-D4",
+      "name": "Escape closes",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "EMP-D5",
+      "name": "initial focus inside dialog",
+      "pass": true,
+      "detail": "<h2 id=\"dialog-title\" tabindex=\"-1\">Activate employee?</h2>",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "EMP-D5",
+      "name": "Tab stays inside dialog",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "EMP-D5",
+      "name": "background inert",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "EMP-D5",
+      "name": "labelled by its title",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "EMP-D5",
+      "name": "Escape closes",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "ROL-D1",
+      "name": "initial focus inside dialog",
+      "pass": true,
+      "detail": "<input class=\"input\" type=\"text\" value=\"\" id=\"field-name-17\" name=\"name\" required=\"\" aria-describedby=\"field-name-17-hin",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "ROL-D1",
+      "name": "Tab stays inside dialog",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "ROL-D1",
+      "name": "background inert",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "ROL-D1",
+      "name": "labelled by its title",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "ROL-D1",
+      "name": "Escape closes",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "ROL-D2",
+      "name": "initial focus inside dialog",
+      "pass": true,
+      "detail": "<input class=\"input\" type=\"text\" value=\"Branch Support\" id=\"field-name-17\" name=\"name\" required=\"\" aria-describedby=\"fie",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "ROL-D2",
+      "name": "Tab stays inside dialog",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "ROL-D2",
+      "name": "background inert",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "ROL-D2",
+      "name": "labelled by its title",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "ROL-D2",
+      "name": "Escape closes",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "ROL-D3",
+      "name": "initial focus inside dialog",
+      "pass": true,
+      "detail": "<h2 id=\"dialog-title\" tabindex=\"-1\">Delete role?</h2>",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "ROL-D3",
+      "name": "Tab stays inside dialog",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "ROL-D3",
+      "name": "background inert",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "ROL-D3",
+      "name": "labelled by its title",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "ROL-D3",
+      "name": "Escape closes",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "AUD-02",
+      "name": "initial focus inside dialog",
+      "pass": true,
+      "detail": "<h2 id=\"dialog-title\" tabindex=\"-1\">Audit entry</h2>",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "AUD-02",
+      "name": "Tab stays inside dialog",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "AUD-02",
+      "name": "background inert",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "AUD-02",
+      "name": "labelled by its title",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "AUD-02",
+      "name": "Escape closes",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "PRF-02",
+      "name": "initial focus inside dialog",
+      "pass": true,
+      "detail": "<input class=\"input\" type=\"password\" id=\"field-currentPassword-4\" name=\"currentPassword\" required=\"\" aria-describedby=\"f",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "PRF-02",
+      "name": "Tab stays inside dialog",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "PRF-02",
+      "name": "background inert",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "PRF-02",
+      "name": "labelled by its title",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "dialogs",
+      "id": "PRF-02",
+      "name": "Escape closes",
+      "pass": true,
+      "detail": "",
+      "run": "dialogs"
+    },
+    {
+      "group": "keyboard",
+      "id": "CUS-D1",
+      "name": "dirty form asks before closing",
+      "pass": true,
+      "detail": "",
+      "run": "shell"
+    },
+    {
+      "group": "keyboard",
+      "id": "CUS-D1",
+      "name": "keep editing preserves input",
+      "pass": true,
+      "detail": "",
+      "run": "shell"
+    },
+    {
+      "group": "keyboard",
+      "id": "TXN-01",
+      "name": "focus returns to the dialog trigger",
+      "pass": true,
+      "detail": "<button class=\"button button--primary\" type=\"button\" data-go=\"TXN-D1\"><svg class=\"icon icon--sm\" viewBox=\"0 0 24 24\" fil",
+      "run": "shell"
+    },
+    {
+      "group": "keyboard",
+      "id": "CUS-01",
+      "name": "skip link is the first Tab stop",
+      "pass": true,
+      "detail": "",
+      "run": "shell"
+    },
+    {
+      "group": "keyboard",
+      "id": "CUS-01",
+      "name": "skip link moves focus to main content and keeps the page",
+      "pass": true,
+      "detail": "<main id=\"main\" class=\"main\" tabindex=\"-1\">\n<div class=\"page page--wide enter\">\n\n\n<div class=\"stack\"><header class=\"page",
+      "run": "shell"
+    },
+    {
+      "group": "keyboard",
+      "id": "shell",
+      "name": "user menu opens on the first item and arrows move",
+      "pass": true,
+      "detail": "",
+      "run": "shell"
+    },
+    {
+      "group": "keyboard",
+      "id": "shell",
+      "name": "Escape closes the menu and returns focus",
+      "pass": true,
+      "detail": "",
+      "run": "shell"
+    },
+    {
+      "group": "keyboard",
+      "id": "shell",
+      "name": "drawer takes focus",
+      "pass": true,
+      "detail": "",
+      "run": "shell"
+    },
+    {
+      "group": "keyboard",
+      "id": "shell",
+      "name": "Tab stays in the drawer",
+      "pass": true,
+      "detail": "",
+      "run": "shell"
+    },
+    {
+      "group": "keyboard",
+      "id": "shell",
+      "name": "Escape closes the drawer and returns focus",
+      "pass": true,
+      "detail": "",
+      "run": "shell"
+    },
+    {
+      "group": "keyboard",
+      "id": "shell",
+      "name": "navigation moves focus to the new heading",
+      "pass": true,
+      "detail": "<h1 tabindex=\"-1\">Accounts</h1>",
+      "run": "shell"
+    },
+    {
+      "group": "focus",
+      "id": "AUTH-01",
+      "name": "focus visible and not obscured at 1440px (first 60 stops)",
+      "pass": true,
+      "detail": "",
+      "run": "focusVisibility"
+    },
+    {
+      "group": "focus",
+      "id": "AUTH-01",
+      "name": "focus visible and not obscured at 390px (first 60 stops)",
+      "pass": true,
+      "detail": "",
+      "run": "focusVisibility"
+    },
+    {
+      "group": "focus",
+      "id": "DSH-01",
+      "name": "focus visible and not obscured at 1440px (first 60 stops)",
+      "pass": true,
+      "detail": "",
+      "run": "focusVisibility"
+    },
+    {
+      "group": "focus",
+      "id": "DSH-01",
+      "name": "focus visible and not obscured at 390px (first 60 stops)",
+      "pass": true,
+      "detail": "",
+      "run": "focusVisibility"
+    },
+    {
+      "group": "focus",
+      "id": "CUS-01",
+      "name": "focus visible and not obscured at 1440px (first 60 stops)",
+      "pass": true,
+      "detail": "",
+      "run": "focusVisibility"
+    },
+    {
+      "group": "focus",
+      "id": "CUS-01",
+      "name": "focus visible and not obscured at 390px (first 60 stops)",
+      "pass": true,
+      "detail": "",
+      "run": "focusVisibility"
+    },
+    {
+      "group": "focus",
+      "id": "ACC-02",
+      "name": "focus visible and not obscured at 1440px (first 60 stops)",
+      "pass": true,
+      "detail": "",
+      "run": "focusVisibility"
+    },
+    {
+      "group": "focus",
+      "id": "ACC-02",
+      "name": "focus visible and not obscured at 390px (first 60 stops)",
+      "pass": true,
+      "detail": "",
+      "run": "focusVisibility"
+    },
+    {
+      "group": "focus",
+      "id": "TXN-01",
+      "name": "focus visible and not obscured at 1440px (first 60 stops)",
+      "pass": true,
+      "detail": "",
+      "run": "focusVisibility"
+    },
+    {
+      "group": "focus",
+      "id": "TXN-01",
+      "name": "focus visible and not obscured at 390px (first 60 stops)",
+      "pass": true,
+      "detail": "",
+      "run": "focusVisibility"
+    },
+    {
+      "group": "focus",
+      "id": "ROL-03",
+      "name": "focus visible and not obscured at 1440px (first 60 stops)",
+      "pass": true,
+      "detail": "",
+      "run": "focusVisibility"
+    },
+    {
+      "group": "focus",
+      "id": "ROL-03",
+      "name": "focus visible and not obscured at 390px (first 60 stops)",
+      "pass": true,
+      "detail": "",
+      "run": "focusVisibility"
+    },
+    {
+      "group": "focus",
+      "id": "SET-01",
+      "name": "focus visible and not obscured at 1440px (first 60 stops)",
+      "pass": true,
+      "detail": "",
+      "run": "focusVisibility"
+    },
+    {
+      "group": "focus",
+      "id": "SET-01",
+      "name": "focus visible and not obscured at 390px (first 60 stops)",
+      "pass": true,
+      "detail": "",
+      "run": "focusVisibility"
+    },
+    {
+      "group": "focus",
+      "id": "CUS-D1",
+      "name": "focus visible and not obscured at 1440px (first 60 stops)",
+      "pass": true,
+      "detail": "",
+      "run": "focusVisibility"
+    },
+    {
+      "group": "focus",
+      "id": "CUS-D1",
+      "name": "focus visible and not obscured at 390px (first 60 stops)",
+      "pass": true,
+      "detail": "",
+      "run": "focusVisibility"
+    },
+    {
+      "group": "focus",
+      "id": "ROL-D1",
+      "name": "focus visible and not obscured at 1440px (first 60 stops)",
+      "pass": true,
+      "detail": "",
+      "run": "focusVisibility"
+    },
+    {
+      "group": "focus",
+      "id": "ROL-D1",
+      "name": "focus visible and not obscured at 390px (first 60 stops)",
+      "pass": true,
+      "detail": "",
+      "run": "focusVisibility"
+    },
+    {
+      "group": "focus",
+      "id": "TXN-D3",
+      "name": "state=filled: focus visible and not obscured at 1440px (first 60 stops)",
+      "pass": true,
+      "detail": "",
+      "run": "focusVisibility"
+    },
+    {
+      "group": "focus",
+      "id": "TXN-D3",
+      "name": "state=filled: focus visible and not obscured at 390px (first 60 stops)",
+      "pass": true,
+      "detail": "",
+      "run": "focusVisibility"
+    },
+    {
+      "group": "focus",
+      "id": "TXN-D2",
+      "name": "state=unknown: focus visible and not obscured at 1440px (first 60 stops)",
+      "pass": true,
+      "detail": "",
+      "run": "focusVisibility"
+    },
+    {
+      "group": "focus",
+      "id": "TXN-D2",
+      "name": "state=unknown: focus visible and not obscured at 390px (first 60 stops)",
+      "pass": true,
+      "detail": "",
+      "run": "focusVisibility"
+    },
+    {
+      "group": "forms",
+      "id": "AUTH-01",
+      "name": "empty required input is refused with a message",
+      "pass": true,
+      "detail": "{\"invalid\":2,\"messages\":2,\"focusOk\":true,\"busy\":false}",
+      "run": "forms"
+    },
+    {
+      "group": "forms",
+      "id": "AUTH-01",
+      "name": "focus moves to a problem field",
+      "pass": true,
+      "detail": "",
+      "run": "forms"
+    },
+    {
+      "group": "forms",
+      "id": "AUTH-02",
+      "name": "empty required input is refused with a message",
+      "pass": true,
+      "detail": "{\"invalid\":1,\"messages\":1,\"focusOk\":true,\"busy\":false}",
+      "run": "forms"
+    },
+    {
+      "group": "forms",
+      "id": "AUTH-02",
+      "name": "focus moves to a problem field",
+      "pass": true,
+      "detail": "",
+      "run": "forms"
+    },
+    {
+      "group": "forms",
+      "id": "AUTH-03",
+      "name": "empty required input is refused with a message",
+      "pass": true,
+      "detail": "{\"invalid\":2,\"messages\":2,\"focusOk\":true,\"busy\":false}",
+      "run": "forms"
+    },
+    {
+      "group": "forms",
+      "id": "AUTH-03",
+      "name": "focus moves to a problem field",
+      "pass": true,
+      "detail": "",
+      "run": "forms"
+    },
+    {
+      "group": "forms",
+      "id": "AUTH-04",
+      "name": "empty required input is refused with a message",
+      "pass": true,
+      "detail": "{\"invalid\":2,\"messages\":2,\"focusOk\":true,\"busy\":false}",
+      "run": "forms"
+    },
+    {
+      "group": "forms",
+      "id": "AUTH-04",
+      "name": "focus moves to a problem field",
+      "pass": true,
+      "detail": "",
+      "run": "forms"
+    },
+    {
+      "group": "forms",
+      "id": "AUTH-05",
+      "name": "empty required input is refused with a message",
+      "pass": true,
+      "detail": "{\"invalid\":2,\"messages\":2,\"focusOk\":true,\"busy\":false}",
+      "run": "forms"
+    },
+    {
+      "group": "forms",
+      "id": "AUTH-05",
+      "name": "focus moves to a problem field",
+      "pass": true,
+      "detail": "",
+      "run": "forms"
+    },
+    {
+      "group": "forms",
+      "id": "CUS-D1",
+      "name": "empty required input is refused with a message",
+      "pass": true,
+      "detail": "{\"invalid\":7,\"messages\":7,\"focusOk\":true,\"busy\":false}",
+      "run": "forms"
+    },
+    {
+      "group": "forms",
+      "id": "CUS-D1",
+      "name": "focus moves to a problem field",
+      "pass": true,
+      "detail": "",
+      "run": "forms"
+    },
+    {
+      "group": "forms",
+      "id": "CUS-D2",
+      "name": "empty required input is refused with a message",
+      "pass": true,
+      "detail": "{\"invalid\":7,\"messages\":7,\"focusOk\":true,\"busy\":false}",
+      "run": "forms"
+    },
+    {
+      "group": "forms",
+      "id": "CUS-D2",
+      "name": "focus moves to a problem field",
+      "pass": true,
+      "detail": "",
+      "run": "forms"
+    },
+    {
+      "group": "forms",
+      "id": "ACC-D1",
+      "name": "empty required input is refused with a message",
+      "pass": true,
+      "detail": "{\"invalid\":2,\"messages\":2,\"focusOk\":true,\"busy\":false}",
+      "run": "forms"
+    },
+    {
+      "group": "forms",
+      "id": "ACC-D1",
+      "name": "focus moves to a problem field",
+      "pass": true,
+      "detail": "",
+      "run": "forms"
+    },
+    {
+      "group": "forms",
+      "id": "TXN-D1",
+      "name": "empty required input is refused with a message",
+      "pass": true,
+      "detail": "{\"invalid\":6,\"messages\":2,\"focusOk\":true,\"busy\":false}",
+      "run": "forms"
+    },
+    {
+      "group": "forms",
+      "id": "TXN-D1",
+      "name": "focus moves to a problem field",
+      "pass": true,
+      "detail": "",
+      "run": "forms"
+    },
+    {
+      "group": "forms",
+      "id": "TXN-D2",
+      "name": "empty required input is refused with a message",
+      "pass": true,
+      "detail": "{\"invalid\":6,\"messages\":2,\"focusOk\":true,\"busy\":false}",
+      "run": "forms"
+    },
+    {
+      "group": "forms",
+      "id": "TXN-D2",
+      "name": "focus moves to a problem field",
+      "pass": true,
+      "detail": "",
+      "run": "forms"
+    },
+    {
+      "group": "forms",
+      "id": "TXN-D3",
+      "name": "empty required input is refused with a message",
+      "pass": true,
+      "detail": "{\"invalid\":10,\"messages\":2,\"focusOk\":true,\"busy\":false}",
+      "run": "forms"
+    },
+    {
+      "group": "forms",
+      "id": "TXN-D3",
+      "name": "focus moves to a problem field",
+      "pass": true,
+      "detail": "",
+      "run": "forms"
+    },
+    {
+      "group": "forms",
+      "id": "EMP-D1",
+      "name": "empty required input is refused with a message",
+      "pass": true,
+      "detail": "{\"invalid\":5,\"messages\":5,\"focusOk\":true,\"busy\":false}",
+      "run": "forms"
+    },
+    {
+      "group": "forms",
+      "id": "EMP-D1",
+      "name": "focus moves to a problem field",
+      "pass": true,
+      "detail": "",
+      "run": "forms"
+    },
+    {
+      "group": "forms",
+      "id": "EMP-D2",
+      "name": "empty required input is refused with a message",
+      "pass": true,
+      "detail": "{\"invalid\":3,\"messages\":3,\"focusOk\":true,\"busy\":false}",
+      "run": "forms"
+    },
+    {
+      "group": "forms",
+      "id": "EMP-D2",
+      "name": "focus moves to a problem field",
+      "pass": true,
+      "detail": "",
+      "run": "forms"
+    },
+    {
+      "group": "forms",
+      "id": "EMP-D3",
+      "name": "empty required input is refused with a message",
+      "pass": true,
+      "detail": "{\"invalid\":1,\"messages\":1,\"focusOk\":true,\"busy\":false}",
+      "run": "forms"
+    },
+    {
+      "group": "forms",
+      "id": "EMP-D3",
+      "name": "focus moves to a problem field",
+      "pass": true,
+      "detail": "",
+      "run": "forms"
+    },
+    {
+      "group": "forms",
+      "id": "ROL-D1",
+      "name": "empty required input is refused with a message",
+      "pass": true,
+      "detail": "{\"invalid\":1,\"messages\":1,\"focusOk\":true,\"busy\":false}",
+      "run": "forms"
+    },
+    {
+      "group": "forms",
+      "id": "ROL-D1",
+      "name": "focus moves to a problem field",
+      "pass": true,
+      "detail": "",
+      "run": "forms"
+    },
+    {
+      "group": "forms",
+      "id": "ROL-D2",
+      "name": "empty required input is refused with a message",
+      "pass": true,
+      "detail": "{\"invalid\":1,\"messages\":1,\"focusOk\":true,\"busy\":false}",
+      "run": "forms"
+    },
+    {
+      "group": "forms",
+      "id": "ROL-D2",
+      "name": "focus moves to a problem field",
+      "pass": true,
+      "detail": "",
+      "run": "forms"
+    },
+    {
+      "group": "forms",
+      "id": "SET-01",
+      "name": "empty required input is refused with a message",
+      "pass": true,
+      "detail": "{\"invalid\":1,\"messages\":1,\"focusOk\":true,\"busy\":false}",
+      "run": "forms"
+    },
+    {
+      "group": "forms",
+      "id": "SET-01",
+      "name": "focus moves to a problem field",
+      "pass": true,
+      "detail": "",
+      "run": "forms"
+    },
+    {
+      "group": "forms",
+      "id": "PRF-01",
+      "name": "empty required input is refused with a message",
+      "pass": true,
+      "detail": "{\"invalid\":3,\"messages\":3,\"focusOk\":true,\"busy\":false}",
+      "run": "forms"
+    },
+    {
+      "group": "forms",
+      "id": "PRF-01",
+      "name": "focus moves to a problem field",
+      "pass": true,
+      "detail": "",
+      "run": "forms"
+    },
+    {
+      "group": "forms",
+      "id": "PRF-02",
+      "name": "empty required input is refused with a message",
+      "pass": true,
+      "detail": "{\"invalid\":3,\"messages\":3,\"focusOk\":true,\"busy\":false}",
+      "run": "forms"
+    },
+    {
+      "group": "forms",
+      "id": "PRF-02",
+      "name": "focus moves to a problem field",
+      "pass": true,
+      "detail": "",
+      "run": "forms"
+    },
+    {
+      "group": "financial",
+      "id": "TXN-D1",
+      "name": "a new entry is empty: no account, amount, or description",
+      "pass": true,
+      "detail": "",
+      "run": "financial"
+    },
+    {
+      "group": "financial",
+      "id": "TXN-D1",
+      "name": "one pass reports every missing account with the other fields",
+      "pass": true,
+      "detail": "",
+      "run": "financial"
+    },
+    {
+      "group": "financial",
+      "id": "TXN-D1",
+      "name": "review shows the formatted amount",
+      "pass": true,
+      "detail": "",
+      "run": "financial"
+    },
+    {
+      "group": "financial",
+      "id": "TXN-D1",
+      "name": "confirm button names the amount",
+      "pass": true,
+      "detail": "",
+      "run": "financial"
+    },
+    {
+      "group": "financial",
+      "id": "TXN-D1",
+      "name": "confirm button is not focused on review",
+      "pass": true,
+      "detail": "",
+      "run": "financial"
+    },
+    {
+      "group": "financial",
+      "id": "TXN-D1",
+      "name": "no enabled action while sending",
+      "pass": true,
+      "detail": "",
+      "run": "financial"
+    },
+    {
+      "group": "financial",
+      "id": "TXN-D1",
+      "name": "one confirmation reaches a receipt",
+      "pass": true,
+      "detail": "",
+      "run": "financial"
+    },
+    {
+      "group": "financial",
+      "id": "TXN-D1",
+      "name": "three decimals is refused",
+      "pass": true,
+      "detail": "",
+      "run": "financial"
+    },
+    {
+      "group": "financial",
+      "id": "TXN-D1",
+      "name": "zero is refused",
+      "pass": true,
+      "detail": "",
+      "run": "financial"
+    },
+    {
+      "group": "financial",
+      "id": "TXN-D1",
+      "name": "negative is refused",
+      "pass": true,
+      "detail": "",
+      "run": "financial"
+    },
+    {
+      "group": "financial",
+      "id": "TXN-D1",
+      "name": "exponent is refused",
+      "pass": true,
+      "detail": "",
+      "run": "financial"
+    },
+    {
+      "group": "financial",
+      "id": "TXN-D1",
+      "name": "above the transaction limit is refused",
+      "pass": true,
+      "detail": "",
+      "run": "financial"
+    },
+    {
+      "group": "financial",
+      "id": "TXN-D1",
+      "name": "unknown never reports failure",
+      "pass": true,
+      "detail": "",
+      "run": "financial"
+    },
+    {
+      "group": "financial",
+      "id": "TXN-D1",
+      "name": "unknown offers no new submission",
+      "pass": true,
+      "detail": "",
+      "run": "financial"
+    },
+    {
+      "group": "financial",
+      "id": "TXN-D1",
+      "name": "unknown-retry-refused never reports failure",
+      "pass": true,
+      "detail": "",
+      "run": "financial"
+    },
+    {
+      "group": "financial",
+      "id": "TXN-D1",
+      "name": "unknown-retry-refused offers no new submission",
+      "pass": true,
+      "detail": "",
+      "run": "financial"
+    },
+    {
+      "group": "financial",
+      "id": "TXN-D2",
+      "name": "a new entry is empty: no account, amount, or description",
+      "pass": true,
+      "detail": "",
+      "run": "financial"
+    },
+    {
+      "group": "financial",
+      "id": "TXN-D2",
+      "name": "one pass reports every missing account with the other fields",
+      "pass": true,
+      "detail": "",
+      "run": "financial"
+    },
+    {
+      "group": "financial",
+      "id": "TXN-D2",
+      "name": "review shows the formatted amount",
+      "pass": true,
+      "detail": "",
+      "run": "financial"
+    },
+    {
+      "group": "financial",
+      "id": "TXN-D2",
+      "name": "confirm button names the amount",
+      "pass": true,
+      "detail": "",
+      "run": "financial"
+    },
+    {
+      "group": "financial",
+      "id": "TXN-D2",
+      "name": "confirm button is not focused on review",
+      "pass": true,
+      "detail": "",
+      "run": "financial"
+    },
+    {
+      "group": "financial",
+      "id": "TXN-D2",
+      "name": "no enabled action while sending",
+      "pass": true,
+      "detail": "",
+      "run": "financial"
+    },
+    {
+      "group": "financial",
+      "id": "TXN-D2",
+      "name": "one confirmation reaches a receipt",
+      "pass": true,
+      "detail": "",
+      "run": "financial"
+    },
+    {
+      "group": "financial",
+      "id": "TXN-D2",
+      "name": "three decimals is refused",
+      "pass": true,
+      "detail": "",
+      "run": "financial"
+    },
+    {
+      "group": "financial",
+      "id": "TXN-D2",
+      "name": "zero is refused",
+      "pass": true,
+      "detail": "",
+      "run": "financial"
+    },
+    {
+      "group": "financial",
+      "id": "TXN-D2",
+      "name": "negative is refused",
+      "pass": true,
+      "detail": "",
+      "run": "financial"
+    },
+    {
+      "group": "financial",
+      "id": "TXN-D2",
+      "name": "exponent is refused",
+      "pass": true,
+      "detail": "",
+      "run": "financial"
+    },
+    {
+      "group": "financial",
+      "id": "TXN-D2",
+      "name": "above the transaction limit is refused",
+      "pass": true,
+      "detail": "",
+      "run": "financial"
+    },
+    {
+      "group": "financial",
+      "id": "TXN-D2",
+      "name": "unknown never reports failure",
+      "pass": true,
+      "detail": "",
+      "run": "financial"
+    },
+    {
+      "group": "financial",
+      "id": "TXN-D2",
+      "name": "unknown offers no new submission",
+      "pass": true,
+      "detail": "",
+      "run": "financial"
+    },
+    {
+      "group": "financial",
+      "id": "TXN-D2",
+      "name": "unknown-retry-refused never reports failure",
+      "pass": true,
+      "detail": "",
+      "run": "financial"
+    },
+    {
+      "group": "financial",
+      "id": "TXN-D2",
+      "name": "unknown-retry-refused offers no new submission",
+      "pass": true,
+      "detail": "",
+      "run": "financial"
+    },
+    {
+      "group": "financial",
+      "id": "TXN-D3",
+      "name": "a new entry is empty: no account, amount, or description",
+      "pass": true,
+      "detail": "",
+      "run": "financial"
+    },
+    {
+      "group": "financial",
+      "id": "TXN-D3",
+      "name": "one pass reports every missing account with the other fields",
+      "pass": true,
+      "detail": "",
+      "run": "financial"
+    },
+    {
+      "group": "financial",
+      "id": "TXN-D3",
+      "name": "review shows the formatted amount",
+      "pass": true,
+      "detail": "",
+      "run": "financial"
+    },
+    {
+      "group": "financial",
+      "id": "TXN-D3",
+      "name": "confirm button names the amount",
+      "pass": true,
+      "detail": "",
+      "run": "financial"
+    },
+    {
+      "group": "financial",
+      "id": "TXN-D3",
+      "name": "confirm button is not focused on review",
+      "pass": true,
+      "detail": "",
+      "run": "financial"
+    },
+    {
+      "group": "financial",
+      "id": "TXN-D3",
+      "name": "no enabled action while sending",
+      "pass": true,
+      "detail": "",
+      "run": "financial"
+    },
+    {
+      "group": "financial",
+      "id": "TXN-D3",
+      "name": "one confirmation reaches a receipt",
+      "pass": true,
+      "detail": "",
+      "run": "financial"
+    },
+    {
+      "group": "financial",
+      "id": "TXN-D3",
+      "name": "three decimals is refused",
+      "pass": true,
+      "detail": "",
+      "run": "financial"
+    },
+    {
+      "group": "financial",
+      "id": "TXN-D3",
+      "name": "zero is refused",
+      "pass": true,
+      "detail": "",
+      "run": "financial"
+    },
+    {
+      "group": "financial",
+      "id": "TXN-D3",
+      "name": "negative is refused",
+      "pass": true,
+      "detail": "",
+      "run": "financial"
+    },
+    {
+      "group": "financial",
+      "id": "TXN-D3",
+      "name": "exponent is refused",
+      "pass": true,
+      "detail": "",
+      "run": "financial"
+    },
+    {
+      "group": "financial",
+      "id": "TXN-D3",
+      "name": "above the transaction limit is refused",
+      "pass": true,
+      "detail": "",
+      "run": "financial"
+    },
+    {
+      "group": "financial",
+      "id": "TXN-D3",
+      "name": "unknown never reports failure",
+      "pass": true,
+      "detail": "",
+      "run": "financial"
+    },
+    {
+      "group": "financial",
+      "id": "TXN-D3",
+      "name": "unknown offers no new submission",
+      "pass": true,
+      "detail": "",
+      "run": "financial"
+    },
+    {
+      "group": "financial",
+      "id": "TXN-D3",
+      "name": "unknown-retry-refused never reports failure",
+      "pass": true,
+      "detail": "",
+      "run": "financial"
+    },
+    {
+      "group": "financial",
+      "id": "TXN-D3",
+      "name": "unknown-retry-refused offers no new submission",
+      "pass": true,
+      "detail": "",
+      "run": "financial"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-D1",
+      "name": "unknown: never says it was not performed, and is not red",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-D1",
+      "name": "unknown-retrying: never says it was not performed, and is not red",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-D1",
+      "name": "unknown-retry-refused: never says it was not performed, and is not red",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-D1",
+      "name": "with-unresolved: never says it was not performed, and is not red",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-D1",
+      "name": "unresolved-match: never says it was not performed, and is not red",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-D2",
+      "name": "unknown: never says it was not performed, and is not red",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-D2",
+      "name": "unknown-retrying: never says it was not performed, and is not red",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-D2",
+      "name": "unknown-retry-refused: never says it was not performed, and is not red",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-D2",
+      "name": "with-unresolved: never says it was not performed, and is not red",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-D2",
+      "name": "unresolved-match: never says it was not performed, and is not red",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-D3",
+      "name": "unknown: never says it was not performed, and is not red",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-D3",
+      "name": "unknown-retrying: never says it was not performed, and is not red",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-D3",
+      "name": "unknown-retry-refused: never says it was not performed, and is not red",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-D3",
+      "name": "with-unresolved: never says it was not performed, and is not red",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-D3",
+      "name": "unresolved-match: never says it was not performed, and is not red",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-01",
+      "name": "unresolved: never says it was not performed, and is not red",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-03",
+      "name": "default: never says it was not performed, and is not red",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-03",
+      "name": "history-viewed: never says it was not performed, and is not red",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-03",
+      "name": "retry-refused: never says it was not performed, and is not red",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-03",
+      "name": "overdue: never says it was not performed, and is not red",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-03",
+      "name": "no-history-access: never says it was not performed, and is not red",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-03",
+      "name": "no-account-access: never says it was not performed, and is not red",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-03",
+      "name": "several: never says it was not performed, and is not red",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-D2",
+      "name": "closing the unknown dialog keeps the warning",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "DSH-01",
+      "name": "warning follows the employee to this page",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "CUS-01",
+      "name": "warning follows the employee to this page",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "ACC-01",
+      "name": "warning follows the employee to this page",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "PRF-01",
+      "name": "warning follows the employee to this page",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-D2",
+      "name": "acknowledgement is required while an entry is unresolved",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-D2",
+      "name": "a replacement of the unresolved operation cannot be confirmed",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-D2",
+      "name": "a different operation reaches review with a reminder",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-03",
+      "name": "default: offers no manual resolution",
+      "pass": true,
+      "detail": "Check history, Retry safely",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-03",
+      "name": "history-viewed: offers no manual resolution",
+      "pass": true,
+      "detail": "Check history, Retry safely",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-03",
+      "name": "overdue: offers no manual resolution",
+      "pass": true,
+      "detail": "Check history, Retry safely",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-03",
+      "name": "no-history-access: offers no manual resolution",
+      "pass": true,
+      "detail": "Retry safely",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-03",
+      "name": "no-account-access: offers no manual resolution",
+      "pass": true,
+      "detail": "Check history, Retry safely",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-03",
+      "name": "history viewed: says that history does not settle the request",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-D1",
+      "name": "unknown: offers no way to abandon or discard the request",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-D1",
+      "name": "unknown-retrying: offers no way to abandon or discard the request",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-D1",
+      "name": "unknown-retry-refused: offers no way to abandon or discard the request",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-D1",
+      "name": "with-unresolved: offers no way to abandon or discard the request",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-D1",
+      "name": "unresolved-match: offers no way to abandon or discard the request",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-D2",
+      "name": "unknown: offers no way to abandon or discard the request",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-D2",
+      "name": "unknown-retrying: offers no way to abandon or discard the request",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-D2",
+      "name": "unknown-retry-refused: offers no way to abandon or discard the request",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-D2",
+      "name": "with-unresolved: offers no way to abandon or discard the request",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-D2",
+      "name": "unresolved-match: offers no way to abandon or discard the request",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-D3",
+      "name": "unknown: offers no way to abandon or discard the request",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-D3",
+      "name": "unknown-retrying: offers no way to abandon or discard the request",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-D3",
+      "name": "unknown-retry-refused: offers no way to abandon or discard the request",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-D3",
+      "name": "with-unresolved: offers no way to abandon or discard the request",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-D3",
+      "name": "unresolved-match: offers no way to abandon or discard the request",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-01",
+      "name": "unresolved: offers no way to abandon or discard the request",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-03",
+      "name": "default: offers no way to abandon or discard the request",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-03",
+      "name": "history-viewed: offers no way to abandon or discard the request",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-03",
+      "name": "retry-refused: offers no way to abandon or discard the request",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-03",
+      "name": "overdue: offers no way to abandon or discard the request",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-03",
+      "name": "no-history-access: offers no way to abandon or discard the request",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-03",
+      "name": "no-account-access: offers no way to abandon or discard the request",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-03",
+      "name": "several: offers no way to abandon or discard the request",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-03",
+      "name": "overdue and not found: still unresolved, and says that waiting proves nothing",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-03",
+      "name": "overdue: the page warning remains afterwards",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-D2",
+      "name": "overdue: a replacement is still refused",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-03",
+      "name": "without history access: retry offered, no history control",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-03",
+      "name": "auditor: page reachable, retry not offered",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-03",
+      "name": "support: page reachable, retry not offered",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-D2",
+      "name": "review refuses a replacement however it is reached",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-D2",
+      "name": "state=unknown: says retrying performs it now",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-03",
+      "name": "default: says this performs it now",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-D2",
+      "name": "state=replayed: says original result",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-D2",
+      "name": "state=completed-on-retry: says Performed by this retry",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-03",
+      "name": "state=resolved: says had been completed",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-03",
+      "name": "state=resolved-now: says by this retry",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-03",
+      "name": "entry=deposit: says Unresolved deposit",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-D1",
+      "name": "unknown deposit: the same operation cannot be confirmed again",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-D1",
+      "name": "unknown deposit: recovery opens that deposit",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-D1",
+      "name": "unknown deposit: its retry resolves that deposit and clears the warning",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-D3",
+      "name": "unknown transfer: the same operation cannot be confirmed again",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-D3",
+      "name": "unknown transfer: recovery opens that transfer",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-D3",
+      "name": "unknown transfer: its retry resolves that transfer and clears the warning",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-03",
+      "name": "several: returning from history opens the chosen entry, still unresolved",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "DSH-01",
+      "name": "several: the warning remains for the other entry",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-03",
+      "name": "several: the other entry is still unresolved",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-D2",
+      "name": "Back while sending offers no unsent review",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-D2",
+      "name": "Back while sending leaves the entry unresolved",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-D2",
+      "name": "earlier history offers no unsent review",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-D2",
+      "name": "Back from the receipt offers no unsent review",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-D2",
+      "name": "a reload while sending shows an unconfirmed outcome",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-D2",
+      "name": "Back after that reload offers no unsent review",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-D2",
+      "name": "reload: the unconfirmed outcome shows the amount that was sent",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-D2",
+      "name": "a second reload keeps the page warning",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-D2",
+      "name": "reload: the sent operation still cannot be confirmed again",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-03",
+      "name": "reload: recovery shows the sent amount",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-03",
+      "name": "Back to a resolved entry neither reopens it nor offers a retry",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-D2",
+      "name": "Back to an earlier receipt never reports the open or an unsent request as recorded",
+      "pass": true,
+      "detail": "New withdrawal\n\nStep 1 of 3. You will re / Withdrawal completed\nDetails\nReview\n3\nRe / New withdrawal\n\nStep 1 of 3. You will re / New withdrawal\n\nStep 1 of 3. You will re",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-D2",
+      "name": "reload on a receipt: it shows its own amount while the other stays unresolved",
+      "pass": true,
+      "detail": "Withdrawal completed\nDetails\nReview\n3\nResult\n\nWithdrawal of ₪50.00 was recorded.\n\nTransaction \nTRX-N8RW5MCZ\n\nOperation\nW",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-03",
+      "name": "old history addresses leave a newer request unresolved",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-D2",
+      "name": "lost typed values are not offered for confirmation",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-D2",
+      "name": "an unknown request address shows no receipt",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-D2",
+      "name": "a reload during a retry shows the unconfirmed outcome, not an endless retry",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-D2",
+      "name": "operation-only role: retry offered, history not offered",
+      "pass": true,
+      "detail": ", Resolve later, Retry safely",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-D2",
+      "name": "operation-only role: receipt has no transaction link",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-03",
+      "name": "operation-only role: can retry from recovery",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-D2",
+      "name": "two requests of one kind have different transaction numbers",
+      "pass": true,
+      "detail": "TRX-N8RW5MC3 TRX-N8RW5MCZ",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-D2",
+      "name": "concurrent: a sent, unresolved request stays unconfirmed",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-D2",
+      "name": "rate-limited: a sent, unresolved request stays unconfirmed",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-D2",
+      "name": "insufficient-funds: a sent, unresolved request stays unconfirmed",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "recovery",
+      "id": "TXN-03",
+      "name": "a resolved address leaves a stored open request unresolved",
+      "pass": true,
+      "detail": "",
+      "run": "recovery"
+    },
+    {
+      "group": "fixes",
+      "id": "TXN-D1",
+      "name": "account picker does not depend on customer status",
+      "pass": true,
+      "detail": "",
+      "run": "fixes"
+    },
+    {
+      "group": "fixes",
+      "id": "ACC-01",
+      "name": "every active account offers the money actions",
+      "pass": true,
+      "detail": "",
+      "run": "fixes"
+    },
+    {
+      "group": "fixes",
+      "id": "ACC-03",
+      "name": "history amounts are signed",
+      "pass": true,
+      "detail": "−₪3,080.00 +₪7,400.00 +₪8,290.78",
+      "run": "fixes"
+    },
+    {
+      "group": "fixes",
+      "id": "ROL-D2",
+      "name": "beyond authority offers only Close",
+      "pass": true,
+      "detail": "",
+      "run": "fixes"
+    },
+    {
+      "group": "fixes",
+      "id": "ROL-D3",
+      "name": "beyond authority offers only Close",
+      "pass": true,
+      "detail": "",
+      "run": "fixes"
+    },
+    {
+      "group": "fixes",
+      "id": "EMP-D3",
+      "name": "beyond authority offers only Close",
+      "pass": true,
+      "detail": "",
+      "run": "fixes"
+    },
+    {
+      "group": "fixes",
+      "id": "EMP-D3",
+      "name": "a direct address to the own record offers only Close",
+      "pass": true,
+      "detail": "",
+      "run": "fixes"
+    },
+    {
+      "group": "fixes",
+      "id": "ROL-D1",
+      "name": "creating a role may be corrected and resubmitted",
+      "pass": true,
+      "detail": "",
+      "run": "fixes"
+    },
+    {
+      "group": "fixes",
+      "id": "EMP-02",
+      "name": "wording stays within the specification",
+      "pass": true,
+      "detail": "",
+      "run": "fixes"
+    },
+    {
+      "group": "fixes",
+      "id": "PRF-02",
+      "name": "wording stays within the specification",
+      "pass": true,
+      "detail": "",
+      "run": "fixes"
+    },
+    {
+      "group": "review",
+      "id": "CUS-01",
+      "name": "focus returns to the row menu that opened the dialog at 1440px",
+      "pass": true,
+      "detail": "{\"tag\":\"BUTTON\",\"menu\":\"menu-9\",\"go\":\"\",\"visible\":true}",
+      "run": "review"
+    },
+    {
+      "group": "review",
+      "id": "CUS-01",
+      "name": "focus returns to the row menu that opened the dialog at 390px",
+      "pass": true,
+      "detail": "{\"tag\":\"BUTTON\",\"menu\":\"menu-29\",\"go\":\"\",\"visible\":true}",
+      "run": "review"
+    },
+    {
+      "group": "review",
+      "id": "TXN-01",
+      "name": "a click anywhere on a row opens it",
+      "pass": true,
+      "detail": "",
+      "run": "review"
+    },
+    {
+      "group": "review",
+      "id": "TXN-01",
+      "name": "the sample list is newest first",
+      "pass": true,
+      "detail": "",
+      "run": "review"
+    },
+    {
+      "group": "review",
+      "id": "TXN-D2",
+      "name": "unknown: a click outside the dialog does not close it",
+      "pass": true,
+      "detail": "",
+      "run": "review"
+    },
+    {
+      "group": "review",
+      "id": "TXN-D2",
+      "name": "success: a click outside the dialog does not close it",
+      "pass": true,
+      "detail": "",
+      "run": "review"
+    },
+    {
+      "group": "review",
+      "id": "TXN-D2",
+      "name": "review: a click outside the dialog does not close it",
+      "pass": true,
+      "detail": "",
+      "run": "review"
+    },
+    {
+      "group": "review",
+      "id": "TXN-D2",
+      "name": "unresolved-match: a click outside the dialog does not close it",
+      "pass": true,
+      "detail": "",
+      "run": "review"
+    },
+    {
+      "group": "review",
+      "id": "TXN-D3",
+      "name": "a search never hides the selected account",
+      "pass": true,
+      "detail": "",
+      "run": "review"
+    },
+    {
+      "group": "review",
+      "id": "TXN-D3",
+      "name": "the receipt opens the same transaction, with the same amount",
+      "pass": true,
+      "detail": "TRX-N9TX6HB4",
+      "run": "review"
+    },
+    {
+      "group": "review",
+      "id": "TXN-D2",
+      "name": "the tab-closing warning is visible without scrolling at 1440x900",
+      "pass": true,
+      "detail": "",
+      "run": "review"
+    },
+    {
+      "group": "review",
+      "id": "TXN-D2",
+      "name": "processing is written into the persistent live region",
+      "pass": true,
+      "detail": "",
+      "run": "review"
+    },
+    {
+      "group": "review",
+      "id": "TXN-D2",
+      "name": "the result is written into the persistent live region",
+      "pass": true,
+      "detail": "",
+      "run": "review"
+    },
+    {
+      "group": "review",
+      "id": "shell",
+      "name": "the tablet rail offers the labelled drawer",
+      "pass": true,
+      "detail": "",
+      "run": "review"
+    },
+    {
+      "group": "review",
+      "id": "shell",
+      "name": "the tablet drawer shows navigation names",
+      "pass": true,
+      "detail": "",
+      "run": "review"
+    },
+    {
+      "group": "studio",
+      "id": "index",
+      "name": "address values outside the lists are ignored and nothing is injected",
+      "pass": true,
+      "detail": "",
+      "run": "studio"
+    },
+    {
+      "group": "studio",
+      "id": "index",
+      "name": "state, role, and viewport controls drive the preview",
+      "pass": true,
+      "detail": "app.html#/TXN-D1?role=teller&state=review",
+      "run": "studio"
+    },
+    {
+      "group": "studio",
+      "id": "index",
+      "name": "compare shows three sizes",
+      "pass": true,
+      "detail": "",
+      "run": "studio"
+    },
+    {
+      "group": "studio",
+      "id": "index",
+      "name": "grayscale structure reaches the preview",
+      "pass": true,
+      "detail": "",
+      "run": "studio"
+    },
+    {
+      "group": "studio",
+      "id": "index",
+      "name": "the filter narrows the screen list",
+      "pass": true,
+      "detail": "",
+      "run": "studio"
+    },
+    {
+      "group": "studio",
+      "id": "index",
+      "name": "selecting a screen updates the preview",
+      "pass": true,
+      "detail": "",
+      "run": "studio"
+    },
+    {
+      "group": "studio",
+      "id": "index",
+      "name": "the preview renders the screen",
+      "pass": true,
+      "detail": "Unresolved withdrawal",
+      "run": "studio"
+    },
+    {
+      "group": "studio",
+      "id": "index",
+      "name": "document links are listed",
+      "pass": true,
+      "detail": "file:///C:/Dev/BankManager/docs/design/references/visual-moodboard.html, file:///C:/Dev/BankManager/docs/design/wireframes/index.html, file:///C:/Dev/BankManager/docs/design/high-fidelity/index.html",
+      "run": "studio"
+    },
+    {
+      "group": "permissions",
+      "id": "matrix",
+      "name": "the specification matrix has 26 permissions",
+      "pass": true,
+      "detail": "",
+      "run": "permissions"
+    },
+    {
+      "group": "permissions",
+      "id": "admin",
+      "name": "prototype role equals the specification matrix",
+      "pass": true,
+      "detail": "26/26",
+      "run": "permissions"
+    },
+    {
+      "group": "permissions",
+      "id": "manager",
+      "name": "prototype role equals the specification matrix",
+      "pass": true,
+      "detail": "20/20",
+      "run": "permissions"
+    },
+    {
+      "group": "permissions",
+      "id": "teller",
+      "name": "prototype role equals the specification matrix",
+      "pass": true,
+      "detail": "7/7",
+      "run": "permissions"
+    },
+    {
+      "group": "permissions",
+      "id": "cso",
+      "name": "prototype role equals the specification matrix",
+      "pass": true,
+      "detail": "11/11",
+      "run": "permissions"
+    },
+    {
+      "group": "permissions",
+      "id": "auditor",
+      "name": "prototype role equals the specification matrix",
+      "pass": true,
+      "detail": "6/6",
+      "run": "permissions"
+    },
+    {
+      "group": "permissions",
+      "id": "manager",
+      "name": "no control leads to a screen the role may not open",
+      "pass": true,
+      "detail": "",
+      "run": "permissions"
+    },
+    {
+      "group": "permissions",
+      "id": "manager",
+      "name": "screens without permission show a refusal",
+      "pass": true,
+      "detail": "",
+      "run": "permissions"
+    },
+    {
+      "group": "permissions",
+      "id": "teller",
+      "name": "no control leads to a screen the role may not open",
+      "pass": true,
+      "detail": "",
+      "run": "permissions"
+    },
+    {
+      "group": "permissions",
+      "id": "teller",
+      "name": "screens without permission show a refusal",
+      "pass": true,
+      "detail": "",
+      "run": "permissions"
+    },
+    {
+      "group": "permissions",
+      "id": "cso",
+      "name": "no control leads to a screen the role may not open",
+      "pass": true,
+      "detail": "",
+      "run": "permissions"
+    },
+    {
+      "group": "permissions",
+      "id": "cso",
+      "name": "screens without permission show a refusal",
+      "pass": true,
+      "detail": "",
+      "run": "permissions"
+    },
+    {
+      "group": "permissions",
+      "id": "auditor",
+      "name": "no control leads to a screen the role may not open",
+      "pass": true,
+      "detail": "",
+      "run": "permissions"
+    },
+    {
+      "group": "permissions",
+      "id": "auditor",
+      "name": "screens without permission show a refusal",
+      "pass": true,
+      "detail": "",
+      "run": "permissions"
+    },
+    {
+      "group": "permissions",
+      "id": "support",
+      "name": "no control leads to a screen the role may not open",
+      "pass": true,
+      "detail": "",
+      "run": "permissions"
+    },
+    {
+      "group": "permissions",
+      "id": "support",
+      "name": "screens without permission show a refusal",
+      "pass": true,
+      "detail": "",
+      "run": "permissions"
+    },
+    {
+      "group": "motion",
+      "id": "reduce",
+      "name": "every animation and transition collapses",
+      "pass": true,
+      "detail": "longest 0.001s",
+      "run": "motion"
+    },
+    {
+      "group": "motion",
+      "id": "no-preference",
+      "name": "motion is present and no longer than the longest token (1.5s loop)",
+      "pass": true,
+      "detail": "longest 1.4s",
+      "run": "motion"
+    }
+  ],
+  "errors": [],
+  "complete": true,
+  "generated": "2026-11-28T19:06:18.302Z"
+}

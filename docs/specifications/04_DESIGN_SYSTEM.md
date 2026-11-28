@@ -1,6 +1,6 @@
 # 04 — Design System: Midnight Indigo
 
-Status: identity **APPROVED** (Premium Hybrid: premium fintech aesthetics with enterprise usability). Accessible color variants are **PROPOSED** (OI-17). No component is implemented. Built in Stage 03.
+Status: identity **APPROVED** (Premium Hybrid: premium fintech aesthetics with enterprise usability). Accessible color variants are **APPROVED** (OI-17, 2026-11-28). The visual design is approved and recorded in the [design master reference](../design/DESIGN_MASTER_REFERENCE.md), which is binding for implementation. No component is implemented; Stage 03B builds them.
 
 Inspiration is limited to the quality level of modern financial products; proprietary interfaces and branding are not copied. Unmodified component-library defaults are not the final design.
 
@@ -46,7 +46,7 @@ Stage 03 records research, wireframes, high-fidelity pages, the component catalo
 
 White text on `#635BFF` is 4.70 (passes), on `#059669` 3.77 and `#D97706` 3.19 (fail), on `#DC2626` 4.83 (passes). `#E5E7EB` on white is 1.24, so it cannot be the only boundary of a control.
 
-### 2.3 Accessible variants (PROPOSED)
+### 2.3 Accessible variants (APPROVED, 2026-11-28)
 
 | Token | Value | Contrast | Use |
 |---|---|---|---|
@@ -78,7 +78,7 @@ Inter (or an approved compatible alternative), self-hosted so the Content Securi
 | Body | 14px / 400 | 20px |
 | Secondary | 12px / 400 | 16px |
 
-Sizes are implemented in `rem` so browser zoom and font settings are respected. Line heights are PROPOSED.
+Sizes are implemented in `rem` so browser zoom and font settings are respected. Line heights are APPROVED (2026-11-28).
 
 ## 4. Spacing, layout, borders, shadows
 
@@ -134,7 +134,7 @@ With `prefers-reduced-motion: reduce`, transforms, staggers, chart entrance, and
 
 ## 10. Responsive principles
 
-| Range (PROPOSED breakpoints) | Behavior |
+| Range (breakpoints APPROVED, 2026-11-28) | Behavior |
 |---|---|
 | ≥1024px desktop | Full sidebar, spacious content |
 | 768–1023px tablet | Collapsible icon sidebar |

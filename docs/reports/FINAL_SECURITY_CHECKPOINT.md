@@ -51,4 +51,4 @@ A separate issue of the legacy repository ([audit §7](../specifications/02_LEGA
 | The development maintenance and administrator users are trusted accounts | |
 | No TLS, authentication, or authorization in the application yet | Stage 04 onwards; remote deployment needs separate approval |
 | Earlier committed reports contain a local account name | Review before any publication |
-| Financial recovery after a closed tab is not guaranteed | A design and Stage 08 matter, to be addressed in the Stage 03 design closure |
+| Financial recovery after a closed tab is not guaranteed | Rules amended on 2026-11-28; the server mechanism is PROPOSED in [ADR-014](../decisions/ADR-014-server-side-financial-recovery.md) and needs the owner before Stage 08 ([design closure](STAGE_03_FINAL_CLOSURE.md)) |

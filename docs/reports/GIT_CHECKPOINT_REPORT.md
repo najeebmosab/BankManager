@@ -1,5 +1,63 @@
 # Git checkpoint report
 
-Date: 2026-11-28. Branch `rebuild/v2`. Local commits only; nothing fetched, pulled, merged, or pushed.
+Date: 2026-11-28. Branch `rebuild/v2`. Local commits only; nothing was fetched, pulled, merged, rebased, or pushed.
 
-The checks and hashes of the checkpoint are completed after the commits are created.
+## 1. Commits
+
+| Order | Hash | Message | Content |
+|---|---|---|---|
+| Base | `1f1dc85d36f7f9a1591b0d671d5170f53fdd0d5e` | `chore: complete and stabilize BankManager v2 foundation` | Stage 01 |
+| 1 | `7302fc8e639aa32377450953204e54fe3bd18543` | `feat: complete and stabilize database foundation` | Stage 02: 129 files (31 modified, 98 added) |
+| 2 | recorded in §6 | `docs: finalize approved product design and implementation references` | Stage 03 design and closure |
+
+A small third commit records the hash of commit 2 in this file; a commit cannot contain its own hash.
+
+## 2. Separation of shared documents
+
+`CLAUDE.md`, `README.md`, project status, next tasks, specifications, and decisions carry changes of both stages. For commit 1 they held the Stage 02 state only; the Stage 03 content was added afterwards for commit 2. All of `docs/design/`, the Stage 03 records and reports, and `STAGE_02_BASELINE.sha256` (the file hashes used during Stage 03 to show Stage 02 files unchanged) are in commit 2. Application code is identical in both commits.
+
+## 3. Checks before committing
+
+| Check | Commit 1 | Commit 2 |
+|---|---|---|
+| Staged inventory reviewed; no unrelated, generated build, dependency, database, log, key, or environment file | PASS | PASS: only `docs/`, `CLAUDE.md`, `README.md` |
+| Pattern scan of staged content (private keys, credential URLs, tokens, assigned secrets, profile paths, personal email) | PASS: 7 matches, all synthetic test fixtures, inspected | PASS: 0 matches |
+| Links in staged Markdown resolve to tracked files | PASS | PASS |
+| Protected secrets folder accessed by the scan | No | No |
+| Independent documentation and Git review | Done; 1 Medium and 3 Low fixed | Done; see §5 |
+| Type check, lint, format check, tests, build, audit | PASS | PASS: rerun |
+| Database tests (704) and browser tests (5) | PASS | Evidence of commit 1 reused: application code unchanged |
+
+The scan is pattern based and cannot prove that no secret exists. It covered the staged content of these commits, not earlier history. Commit author metadata contains the owner's Git identity.
+
+## 4. Storage of the visual package
+
+| Item | Value |
+|---|---|
+| Staged in commit 2 | 1,183 files, about 58.7 MB, of which 877 JPEG captures (about 52 MB) |
+| Largest file | `docs/design/quality/results/layout.json`, 779 KB; far below GitHub's file limits |
+| Decision | Commit directly: the approved captures are the binding visual reference and stay available offline. Nothing was discarded |
+| Cost | Each full regeneration that is committed adds up to about 50 MB to history, permanently |
+| Rule going forward | Commit captures only for an approved design version; verify other runs without committing them |
+| Alternative | Git LFS needs installation and owner approval; moving to it later without rewriting history affects new versions only |
+
+## 5. Review of commit 2
+
+Independent read-only review of the staged files: no Critical or High finding. Counts were checked against the manifest, results, and files.
+
+| Finding | Severity | Disposition |
+|---|---|---|
+| Wording could read the unseen 0.2.0 safety change as approved | Medium | Fixed in the approval status, master reference, closure, project status, and `CLAUDE.md` |
+| Staged file count off by one | Low | Fixed |
+| Stage 03 scope line did not mention the move to 03B | Low | Fixed |
+| Review result stated before this section was written | Low | This section |
+
+The reviewer executed nothing; smoke, dialog-state, undetermined-item, pixel-comparison, link, test, and audit results rest on the runs recorded in the closure. Link check after all reports existed: 3,760 links, 0 broken; every design reference linked from the master reference.
+
+## 6. Result
+
+Both commits were created after their checks. The hash of commit 2 and the final repository state are added by the follow-up commit.
+
+## 7. GitHub publication readiness
+
+**BLOCKED.** The legacy credential exposure needs the owner's remediation and confirmation; publication is not approved; earlier committed reports contain a local account name; GitHub Actions has never run. The configured `origin` has not been fetched or pushed.

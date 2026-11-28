@@ -14,7 +14,8 @@ An internal bank management system for **bank employees**, being rebuilt from a 
 | 00B | Repository preparation and engineering documentation | Complete |
 | 01 | Project foundation | Complete and closed, verified locally; see [project status](docs/progress/PROJECT_STATUS.md), the [report](docs/reports/STAGE_01_REPORT.md), and the [closure report](docs/reports/STAGE_01_CLOSURE_REPORT.md) |
 | 02 | Database foundation | Closed, verified locally: [report](docs/reports/STAGE_02_REPORT.md), [final closure](docs/reports/STAGE_02_FINAL_CLOSURE.md) |
-| 03 | Design | Closure in progress |
+| 03 | Design | Visual design approved; production part PARTIAL: [closure](docs/reports/STAGE_03_FINAL_CLOSURE.md) |
+| 03B | Production design system and application shell | Planned, not started |
 | 04–11 | Implementation | Not started; each requires explicit owner approval |
 
 ## Requirements

@@ -49,7 +49,7 @@ Status: roadmap **APPROVED**. **No stage starts automatically.** Each ends with 
 
 ### Stage 03 — Design system and application shell
 - **Objective:** accessible shell and component base.
-- **Scope:** design workflow below, then tokens, typography, sidebar, header, user menu, reusable components, responsive layout, states, motion, 403 and 404.
+- **Scope:** design workflow below, then tokens, typography, sidebar, header, user menu, reusable components, responsive layout, states, motion, 403 and 404 (everything after the design workflow moved to Stage 03B).
 - **Design workflow** (record and rules in [`docs/design/`](../design/README.md)):
   1. professional fintech and enterprise visual research, with source attribution for every external reference;
   2. page-level wireframes;
@@ -61,14 +61,23 @@ Status: roadmap **APPROVED**. **No stage starts automatically.** Each ends with 
 - The Premium Hybrid and Midnight Indigo identity is unchanged. Default shadcn/ui styling is not the final design. Proprietary branding and entire third-party interfaces are not copied.
 - **Dependencies:** 01; OI-17, OI-25.
 - **Agents:** Main, Frontend, UI/UX, QA.
-- **Deliverables:** approved design record, components, shell, tests.
+- **Deliverables:** approved design record. Components, shell, and their tests moved to Stage 03B.
+- **Acceptance:** AC-UI-06. **Gate:** approval of the visual direction.
+- **Result:** design only, by the owner's instruction; visual direction approved on 2026-11-28. See the [final closure](../reports/STAGE_03_FINAL_CLOSURE.md). The production part of this stage is carried by Stage 03B.
+
+### Stage 03B — Production design system and application shell
+- **Objective:** accessible production shell and component base that matches the approved design.
+- **Scope:** tokens, Tailwind CSS, shadcn/ui and Radix, shell, navigation, layouts, reusable components, states, motion, 403 and 404. No business feature, authentication, or API change. Plan: [Stage 03B plan](../progress/STAGE_03B_PLAN.md).
+- **Dependencies:** 03; dependency installation approval.
+- **Agents:** Main, Frontend, UI/UX, QA.
+- **Deliverables:** components, shell, visual comparison record, tests, report.
 - **Tests:** T-UI-01..08 for the shell and components.
-- **Acceptance:** AC-UI-01..03, AC-UI-06, AC-A11Y-*. **Gate:** approval of the visual direction during the stage, and of the stage report at its end.
+- **Acceptance:** AC-UI-01..03, AC-A11Y-*. **Gate:** approval.
 
 ### Stage 04 — Authentication and authorization
 - **Objective:** secure identity, sessions, RBAC, and audit writing.
 - **Scope:** API-01..08, session rotation, password recovery, activation consumption, permission middleware, authority policy, protected routes and gates, **audit writer**, development mail adapter, auth pages, development administrator seed.
-- **Dependencies:** 02, 03; OI-02, 03, 08, 09, 13, 18, 20, 23.
+- **Dependencies:** 02, 03B; OI-02, 03, 08, 09, 13, 18, 20, 23.
 - **Agents:** Main, Backend, Frontend, Database, Security, QA.
 - **Deliverables:** auth module, middleware, auth UI.
 - **Tests:** T-SEC-01..09, 12..21, 24..26; T-CON-04, 06, 07; T-DOM-12; T-UI-11.
@@ -105,7 +114,7 @@ Status: roadmap **APPROVED**. **No stage starts automatically.** Each ends with 
 ### Stage 08 — Financial transactions
 - **Objective:** correct, atomic, idempotent money movement.
 - **Scope:** API-15, API-23..27, review dialogs, history.
-- **Dependencies:** 07.
+- **Dependencies:** 07; owner decisions on [ADR-014](../decisions/ADR-014-server-side-financial-recovery.md), D-08, D-12, the recovery access rule of D-07, Q-11, and Q-12.
 - **Agents:** Main, Backend, Database, Frontend, Security, QA.
 - **Deliverables:** transactions module, review dialogs, history, ledger-based synthetic seed, tests, OpenAPI entries, report.
 - **Tests:** T-FIN-01..27; T-SEC-22; T-DOM-11; T-UI-09, 10, 11; reconciliation.

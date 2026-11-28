@@ -54,6 +54,23 @@ Run from the repository root: `npm run typecheck`, `lint`, `format:check`, `test
 - Money is stored as int64 through `shared/money.ts` only.
 - Database guarantees are proven against the real replica set (`npm run test:db`), not mocks.
 
+## Frontend work and the design reference (mandatory)
+
+The owner approved the visual design on 2026-11-28. It is binding for every frontend task. Exception: the later financial safety change on `TXN-03` and `TXN-D1` to `TXN-D3` has not been approved yet; confirm it with the owner before implementing those screens.
+
+Before implementing any page or component:
+
+1. Read its business specification.
+2. Read [the design master reference](docs/design/DESIGN_MASTER_REFERENCE.md) and [approval status](docs/design/DESIGN_APPROVAL_STATUS.md).
+3. Locate the page in `docs/design/DESIGN_MANIFEST.json`.
+4. Inspect its visual and responsive references and its page specification, and open the screen in `docs/design/prototype/index.html`.
+5. Reuse the approved tokens and components.
+6. Implement the approved layout and interaction.
+7. Compare the render with the reference, and verify responsive behaviour and accessibility.
+8. Report every deviation.
+
+No independent redesign. Material changes need owner approval. Visual approval does not approve the undecided financial, security, or architectural items listed in the approval status. Prototype code is not production code and proves no financial guarantee. Details: [implementation guide](docs/design/handoff/IMPLEMENTATION_GUIDE.md).
+
 ## Statuses
 
 `PASS` `FAIL` `PARTIAL` `BLOCKED` `NOT_TESTED` `NOT_APPLICABLE` `DEFERRED` `OWNER_ACTION_REQUIRED`.

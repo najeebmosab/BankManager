@@ -110,21 +110,22 @@ stateDiagram-v2
   Submitting --> Rejected: business error while no attempt is unresolved
   Submitting --> Unknown: network error, timeout, 5xx
   Unknown --> Submitting: retry with the SAME key
-  Unknown --> Success: transaction returned or found in history
-  Unknown --> Entry: abandoned after a history check and explicit confirmation
+  Unknown --> Success: transaction returned for the same key
   Rejected --> Entry: new key on next confirmation
   Success --> [*]
 ```
 
 - Amounts are typed as decimal ILS and converted to agorot by string parsing, never floating-point arithmetic; more than two decimals is rejected.
 - Review shows operation, account number(s), customer name(s) when permitted, formatted amount, and description. It never presents a predicted balance as a result.
-- One key is created per reviewed payload and kept until a definitive outcome. In the Unknown state the dialog explains that the outcome is uncertain, offers retry with the same key, and links to transaction history. It never silently creates a new key.
-- Once an attempt is unresolved, only a returned transaction or the user's check of transaction history resolves it. `CONCURRENT_MODIFICATION`, `RATE_LIMITED`, 401, 403, or any other error on a retry keeps the same key (BR-IDM-07). Abandoning it requires an explicit confirmation after viewing history.
+- One key is created per reviewed payload and kept until a definitive outcome. In the Unknown state the dialog explains that the outcome is uncertain, offers retry with the same key, and links to transaction history for information. It never silently creates a new key. If the durable write of the entry cannot be confirmed, the request is not sent.
+- Once an attempt is unresolved, only a transaction returned by the server for the same key resolves it (BR-IDM-07). `CONCURRENT_MODIFICATION`, `RATE_LIMITED`, 401, 403, or any other error on a retry keeps the same key. A history check resolves nothing, and no action abandons or completes the entry by hand.
 - The key, payload, and employee ID are stored for the browser tab session **before the first request is sent**. Any stored entry without a definitive result is unresolved, including after a reload or crash during that first request.
 - A stored entry is bound to its employee. It is never shown or submitted under another identity, and it is kept, hidden, until that employee resolves it; sign-out, identity change, and the cache clearing in §8 do not remove it.
-- Abandonment is offered no sooner than 2 minutes after the last attempt (OI-24), because a request still in progress may not appear in history yet, and the confirmation says so.
-- Closing the tab discards the entry; the review step then relies on the employee checking history (accepted limitation).
+- Elapsed time, absence from history, a similar historical record, a reload, a closed tab, sign-out, or session interruption never authorize a new key or a replacement operation (BR-IDM-08). Two minutes after the last attempt the guidance escalates; nothing else changes (OI-24).
+- The tab-session store does not survive closing the tab, and the approved API cannot recover the key afterwards. This is a **known gap, not an accepted release of the operation**: it must be settled before Stage 08 ([ADR-014](../decisions/ADR-014-server-side-financial-recovery.md), **PROPOSED**). The interface warns that closing the tab cancels nothing.
 - Duplicate submission is prevented in the UI; safety does not depend on it.
+
+Amended on 2026-11-28 by the owner's financial safety instruction: the abandonment path and resolution by a history check were removed.
 
 ## 8. Interaction states
 

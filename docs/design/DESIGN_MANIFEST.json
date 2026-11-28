@@ -1,0 +1,4267 @@
+{
+  "name": "BankManager design manifest",
+  "version": "0.2.0",
+  "generated": "2026-11-28",
+  "approval": "VISUAL_DESIGN_APPROVED",
+  "approvalRecord": "DESIGN_APPROVAL_STATUS.md",
+  "approvalMeaning": {
+    "VISUAL_APPROVED": "The owner inspected the design and approved its visual direction on 2026-11-28. Financial, security, and architectural decisions are not approved by this.",
+    "VISUAL_APPROVED_THEN_CHANGED": "Approved visually, then changed on 2026-11-28 for financial safety; the owner has not inspected the change."
+  },
+  "master": "DESIGN_MASTER_REFERENCE.md",
+  "prototype": "prototype/index.html",
+  "tokens": "tokens/design-tokens.json",
+  "qaStatusMeaning": {
+    "PASS": "Automated layout, touch-emulation, and axe checks found nothing, and captures of every state at 1440 and of the default state at 390 were inspected by eye. It is not an accessibility conformance claim or a device test.",
+    "PARTIAL": "Automated checks found nothing; the captures needed for PASS were not all inspected by eye.",
+    "FAIL": "An automated check reports an open finding.",
+    "NOT_TESTED": "Checks have not run."
+  },
+  "screens": {
+    "AUTH-01": {
+      "name": "Sign in",
+      "area": "Authentication",
+      "kind": "page",
+      "route": "/login",
+      "parent": null,
+      "prototype": "prototype/app.html#/AUTH-01",
+      "businessSpecification": {
+        "rules": ["BR-AUTH-01", "BR-AUTH-02", "BR-AUTH-03", "BR-AUTH-09"],
+        "api": ["API-01"]
+      },
+      "permissions": [],
+      "specification": "page-specifications/AUTH-01-sign-in.md",
+      "wireframes": [
+        "wireframes/AUTH-01-sign-in-desktop.svg",
+        "wireframes/AUTH-01-sign-in-mobile.svg"
+      ],
+      "highFidelity": [
+        "screenshots/AUTH-01/default-1440.jpg",
+        "screenshots/AUTH-01/default-390.jpg",
+        "screenshots/AUTH-01/error-1440.jpg",
+        "screenshots/AUTH-01/password-changed-1440.jpg",
+        "screenshots/AUTH-01/rate-limited-1440.jpg",
+        "screenshots/AUTH-01/session-expired-1440.jpg",
+        "screenshots/AUTH-01/signed-out-1440.jpg",
+        "screenshots/AUTH-01/submitting-1440.jpg",
+        "screenshots/AUTH-01/unavailable-1440.jpg"
+      ],
+      "responsive": [
+        "responsive-layouts/captures/AUTH-01/320x568.jpg",
+        "responsive-layouts/captures/AUTH-01/360x800.jpg",
+        "responsive-layouts/captures/AUTH-01/375x667.jpg",
+        "responsive-layouts/captures/AUTH-01/390x844.jpg",
+        "responsive-layouts/captures/AUTH-01/414x896.jpg",
+        "responsive-layouts/captures/AUTH-01/430x932.jpg",
+        "responsive-layouts/captures/AUTH-01/480x854.jpg",
+        "responsive-layouts/captures/AUTH-01/600x960.jpg",
+        "responsive-layouts/captures/AUTH-01/640x900.jpg",
+        "responsive-layouts/captures/AUTH-01/768x1024.jpg",
+        "responsive-layouts/captures/AUTH-01/820x1180.jpg",
+        "responsive-layouts/captures/AUTH-01/1024x768.jpg",
+        "responsive-layouts/captures/AUTH-01/1280x720.jpg",
+        "responsive-layouts/captures/AUTH-01/1366x768.jpg",
+        "responsive-layouts/captures/AUTH-01/1440x900.jpg",
+        "responsive-layouts/captures/AUTH-01/1536x864.jpg",
+        "responsive-layouts/captures/AUTH-01/1920x1080.jpg",
+        "responsive-layouts/captures/AUTH-01/2560x1440.jpg",
+        "responsive-layouts/captures/AUTH-01/3440x1440.jpg",
+        "responsive-layouts/captures/AUTH-01/3840x2160.jpg"
+      ],
+      "components": ["AuthLayout", "TextField", "PasswordField", "Checkbox", "Button", "Alert"],
+      "interactionSpecifications": ["interaction-specifications/global-interaction.md"],
+      "states": [
+        "default",
+        "error",
+        "rate-limited",
+        "signed-out",
+        "session-expired",
+        "password-changed",
+        "submitting",
+        "unavailable"
+      ],
+      "qa": {
+        "status": "PASS",
+        "layout": {
+          "renders": 64,
+          "hard": 0
+        },
+        "axe": {
+          "scans": 16,
+          "violations": 0
+        },
+        "touchEmulation": {
+          "renders": 16,
+          "hard": 0
+        },
+        "visuallyInspected": {
+          "widths": [
+            320, 360, 375, 390, 414, 430, 480, 600, 640, 768, 820, 1024, 1280, 1366, 1440, 1536,
+            1920, 2560, 3440, 3840
+          ]
+        }
+      },
+      "ownerApproval": "VISUAL_APPROVED"
+    },
+    "AUTH-02": {
+      "name": "Forgot password",
+      "area": "Authentication",
+      "kind": "page",
+      "route": "/forgot-password",
+      "parent": null,
+      "prototype": "prototype/app.html#/AUTH-02",
+      "businessSpecification": {
+        "rules": ["BR-AUTH-07", "BR-AUTH-08", "BR-AUTH-10"],
+        "api": ["API-06"]
+      },
+      "permissions": [],
+      "specification": "page-specifications/AUTH-02-forgot-password.md",
+      "wireframes": [
+        "wireframes/AUTH-02-forgot-password-desktop.svg",
+        "wireframes/AUTH-02-forgot-password-mobile.svg"
+      ],
+      "highFidelity": [
+        "screenshots/AUTH-02/default-1440.jpg",
+        "screenshots/AUTH-02/default-390.jpg",
+        "screenshots/AUTH-02/rate-limited-1440.jpg",
+        "screenshots/AUTH-02/sent-1440.jpg",
+        "screenshots/AUTH-02/submitting-1440.jpg",
+        "screenshots/AUTH-02/unavailable-1440.jpg"
+      ],
+      "responsive": [],
+      "components": ["AuthLayout", "TextField", "Button", "Alert"],
+      "interactionSpecifications": ["interaction-specifications/global-interaction.md"],
+      "states": ["default", "submitting", "sent", "rate-limited", "unavailable"],
+      "qa": {
+        "status": "PASS",
+        "layout": {
+          "renders": 52,
+          "hard": 0
+        },
+        "axe": {
+          "scans": 10,
+          "violations": 0
+        },
+        "touchEmulation": {
+          "renders": 10,
+          "hard": 0
+        },
+        "visuallyInspected": {
+          "widths": [390, 1440]
+        }
+      },
+      "ownerApproval": "VISUAL_APPROVED"
+    },
+    "AUTH-03": {
+      "name": "Reset password",
+      "area": "Authentication",
+      "kind": "page",
+      "route": "/reset-password",
+      "parent": null,
+      "prototype": "prototype/app.html#/AUTH-03",
+      "businessSpecification": {
+        "rules": ["BR-AUTH-06", "BR-AUTH-07", "BR-AUTH-08", "BR-AUTH-09"],
+        "api": ["API-07"]
+      },
+      "permissions": [],
+      "specification": "page-specifications/AUTH-03-reset-password.md",
+      "wireframes": [
+        "wireframes/AUTH-03-reset-password-desktop.svg",
+        "wireframes/AUTH-03-reset-password-mobile.svg"
+      ],
+      "highFidelity": [
+        "screenshots/AUTH-03/byte-limit-1440.jpg",
+        "screenshots/AUTH-03/default-1440.jpg",
+        "screenshots/AUTH-03/default-390.jpg",
+        "screenshots/AUTH-03/invalid-1440.jpg",
+        "screenshots/AUTH-03/policy-error-1440.jpg",
+        "screenshots/AUTH-03/rate-limited-1440.jpg",
+        "screenshots/AUTH-03/submitting-1440.jpg",
+        "screenshots/AUTH-03/success-1440.jpg",
+        "screenshots/AUTH-03/unavailable-1440.jpg"
+      ],
+      "responsive": [],
+      "components": ["AuthLayout", "PasswordField", "Button", "Alert"],
+      "interactionSpecifications": ["interaction-specifications/global-interaction.md"],
+      "states": [
+        "default",
+        "submitting",
+        "policy-error",
+        "byte-limit",
+        "invalid",
+        "success",
+        "rate-limited",
+        "unavailable"
+      ],
+      "qa": {
+        "status": "PASS",
+        "layout": {
+          "renders": 64,
+          "hard": 0
+        },
+        "axe": {
+          "scans": 16,
+          "violations": 0
+        },
+        "touchEmulation": {
+          "renders": 16,
+          "hard": 0
+        },
+        "visuallyInspected": {
+          "widths": [390, 1440]
+        }
+      },
+      "ownerApproval": "VISUAL_APPROVED"
+    },
+    "AUTH-04": {
+      "name": "Account activation",
+      "area": "Authentication",
+      "kind": "page",
+      "route": "/reset-password",
+      "parent": null,
+      "prototype": "prototype/app.html#/AUTH-04",
+      "businessSpecification": {
+        "rules": ["BR-AUTH-06", "BR-AUTH-07", "BR-AUTH-08", "BR-AUTH-09"],
+        "api": ["API-07"]
+      },
+      "permissions": [],
+      "specification": "page-specifications/AUTH-04-account-activation.md",
+      "wireframes": [
+        "wireframes/AUTH-04-account-activation-desktop.svg",
+        "wireframes/AUTH-04-account-activation-mobile.svg"
+      ],
+      "highFidelity": [
+        "screenshots/AUTH-04/byte-limit-1440.jpg",
+        "screenshots/AUTH-04/default-1440.jpg",
+        "screenshots/AUTH-04/default-390.jpg",
+        "screenshots/AUTH-04/invalid-1440.jpg",
+        "screenshots/AUTH-04/policy-error-1440.jpg",
+        "screenshots/AUTH-04/rate-limited-1440.jpg",
+        "screenshots/AUTH-04/submitting-1440.jpg",
+        "screenshots/AUTH-04/success-1440.jpg",
+        "screenshots/AUTH-04/unavailable-1440.jpg"
+      ],
+      "responsive": [],
+      "components": ["AuthLayout", "PasswordField", "Button", "Alert"],
+      "interactionSpecifications": ["interaction-specifications/global-interaction.md"],
+      "states": [
+        "default",
+        "submitting",
+        "policy-error",
+        "byte-limit",
+        "invalid",
+        "success",
+        "rate-limited",
+        "unavailable"
+      ],
+      "qa": {
+        "status": "PASS",
+        "layout": {
+          "renders": 64,
+          "hard": 0
+        },
+        "axe": {
+          "scans": 16,
+          "violations": 0
+        },
+        "touchEmulation": {
+          "renders": 16,
+          "hard": 0
+        },
+        "visuallyInspected": {
+          "widths": [390, 1440]
+        }
+      },
+      "ownerApproval": "VISUAL_APPROVED"
+    },
+    "AUTH-05": {
+      "name": "Session expired",
+      "area": "Authentication",
+      "kind": "page",
+      "route": "/login (after a definitive 401)",
+      "parent": null,
+      "prototype": "prototype/app.html#/AUTH-05",
+      "businessSpecification": {
+        "rules": ["BR-AUTH-03", "BR-AUTH-05", "BR-IDM-07"],
+        "api": ["API-01", "API-03"]
+      },
+      "permissions": [],
+      "specification": "page-specifications/AUTH-05-session-expired.md",
+      "wireframes": [
+        "wireframes/AUTH-05-session-expired-desktop.svg",
+        "wireframes/AUTH-05-session-expired-mobile.svg"
+      ],
+      "highFidelity": [
+        "screenshots/AUTH-05/default-1440.jpg",
+        "screenshots/AUTH-05/default-390.jpg",
+        "screenshots/AUTH-05/no-return-route-1440.jpg",
+        "screenshots/AUTH-05/submitting-1440.jpg"
+      ],
+      "responsive": [],
+      "components": ["AuthLayout", "Alert", "TextField", "PasswordField", "Checkbox", "Button"],
+      "interactionSpecifications": ["interaction-specifications/global-interaction.md"],
+      "states": ["default", "no-return-route", "submitting"],
+      "qa": {
+        "status": "PASS",
+        "layout": {
+          "renders": 44,
+          "hard": 0
+        },
+        "axe": {
+          "scans": 6,
+          "violations": 0
+        },
+        "touchEmulation": {
+          "renders": 6,
+          "hard": 0
+        },
+        "visuallyInspected": {
+          "widths": [390, 1440]
+        }
+      },
+      "ownerApproval": "VISUAL_APPROVED"
+    },
+    "SHL-01": {
+      "name": "Shell with expanded sidebar",
+      "area": "Shell",
+      "kind": "page",
+      "route": "every authenticated page",
+      "parent": null,
+      "prototype": "prototype/app.html#/SHL-01",
+      "businessSpecification": {
+        "rules": ["BR-RBAC-02", "BR-RBAC-10"],
+        "api": ["API-04", "API-48"]
+      },
+      "permissions": [],
+      "specification": "page-specifications/SHL-01-shell-with-expanded-sidebar.md",
+      "wireframes": [
+        "wireframes/SHL-01-shell-with-expanded-sidebar-desktop.svg",
+        "wireframes/SHL-01-shell-with-expanded-sidebar-mobile.svg"
+      ],
+      "highFidelity": ["screenshots/SHL-01/default-1440.jpg", "screenshots/SHL-01/default-390.jpg"],
+      "responsive": [],
+      "components": ["AppShell", "SidebarNav", "Topbar", "Breadcrumbs", "UserMenu"],
+      "interactionSpecifications": ["interaction-specifications/global-interaction.md"],
+      "states": ["default"],
+      "qa": {
+        "status": "PASS",
+        "layout": {
+          "renders": 36,
+          "hard": 0
+        },
+        "axe": {
+          "scans": 2,
+          "violations": 0
+        },
+        "touchEmulation": {
+          "renders": 2,
+          "hard": 0
+        },
+        "visuallyInspected": {
+          "widths": [390, 1440]
+        }
+      },
+      "ownerApproval": "VISUAL_APPROVED"
+    },
+    "SHL-02": {
+      "name": "Shell with collapsed sidebar",
+      "area": "Shell",
+      "kind": "page",
+      "route": "every authenticated page",
+      "parent": null,
+      "prototype": "prototype/app.html#/SHL-02",
+      "businessSpecification": {
+        "rules": ["BR-RBAC-02", "BR-RBAC-10"],
+        "api": ["API-04", "API-48"]
+      },
+      "permissions": [],
+      "specification": "page-specifications/SHL-02-shell-with-collapsed-sidebar.md",
+      "wireframes": [
+        "wireframes/SHL-02-shell-with-collapsed-sidebar-desktop.svg",
+        "wireframes/SHL-02-shell-with-collapsed-sidebar-mobile.svg"
+      ],
+      "highFidelity": ["screenshots/SHL-02/default-1440.jpg", "screenshots/SHL-02/default-390.jpg"],
+      "responsive": [],
+      "components": ["AppShell", "SidebarNav", "Topbar", "Breadcrumbs", "UserMenu"],
+      "interactionSpecifications": ["interaction-specifications/global-interaction.md"],
+      "states": ["default"],
+      "qa": {
+        "status": "PASS",
+        "layout": {
+          "renders": 36,
+          "hard": 0
+        },
+        "axe": {
+          "scans": 2,
+          "violations": 0
+        },
+        "touchEmulation": {
+          "renders": 2,
+          "hard": 0
+        },
+        "visuallyInspected": {
+          "widths": [390, 1440]
+        }
+      },
+      "ownerApproval": "VISUAL_APPROVED"
+    },
+    "SHL-03": {
+      "name": "Navigation drawer",
+      "area": "Shell",
+      "kind": "page",
+      "route": "every authenticated page",
+      "parent": null,
+      "prototype": "prototype/app.html#/SHL-03",
+      "businessSpecification": {
+        "rules": ["BR-RBAC-02", "BR-RBAC-10"],
+        "api": ["API-04", "API-48"]
+      },
+      "permissions": [],
+      "specification": "page-specifications/SHL-03-navigation-drawer.md",
+      "wireframes": [
+        "wireframes/SHL-03-navigation-drawer-desktop.svg",
+        "wireframes/SHL-03-navigation-drawer-mobile.svg"
+      ],
+      "highFidelity": ["screenshots/SHL-03/default-1440.jpg", "screenshots/SHL-03/default-390.jpg"],
+      "responsive": [],
+      "components": ["AppShell", "SidebarNav", "Topbar", "Breadcrumbs", "UserMenu"],
+      "interactionSpecifications": ["interaction-specifications/global-interaction.md"],
+      "states": ["default"],
+      "qa": {
+        "status": "PASS",
+        "layout": {
+          "renders": 36,
+          "hard": 0
+        },
+        "axe": {
+          "scans": 2,
+          "violations": 0
+        },
+        "touchEmulation": {
+          "renders": 2,
+          "hard": 0
+        },
+        "visuallyInspected": {
+          "widths": [390, 1440]
+        }
+      },
+      "ownerApproval": "VISUAL_APPROVED"
+    },
+    "SHL-04": {
+      "name": "User menu",
+      "area": "Shell",
+      "kind": "page",
+      "route": "every authenticated page",
+      "parent": null,
+      "prototype": "prototype/app.html#/SHL-04",
+      "businessSpecification": {
+        "rules": ["BR-AUTH-09"],
+        "api": ["API-02", "API-04"]
+      },
+      "permissions": [],
+      "specification": "page-specifications/SHL-04-user-menu.md",
+      "wireframes": [
+        "wireframes/SHL-04-user-menu-desktop.svg",
+        "wireframes/SHL-04-user-menu-mobile.svg"
+      ],
+      "highFidelity": ["screenshots/SHL-04/default-1440.jpg", "screenshots/SHL-04/default-390.jpg"],
+      "responsive": [],
+      "components": ["AppShell", "SidebarNav", "Topbar", "Breadcrumbs", "UserMenu"],
+      "interactionSpecifications": ["interaction-specifications/global-interaction.md"],
+      "states": ["default"],
+      "qa": {
+        "status": "PASS",
+        "layout": {
+          "renders": 36,
+          "hard": 0
+        },
+        "axe": {
+          "scans": 2,
+          "violations": 0
+        },
+        "touchEmulation": {
+          "renders": 2,
+          "hard": 0
+        },
+        "visuallyInspected": {
+          "widths": [390, 1440]
+        }
+      },
+      "ownerApproval": "VISUAL_APPROVED"
+    },
+    "SHL-05": {
+      "name": "Global feedback",
+      "area": "Shell",
+      "kind": "page",
+      "route": "every authenticated page",
+      "parent": null,
+      "prototype": "prototype/app.html#/SHL-05",
+      "businessSpecification": {
+        "rules": ["BR-RBAC-10", "BR-IDM-07"],
+        "api": ["API-04"]
+      },
+      "permissions": [],
+      "specification": "page-specifications/SHL-05-global-feedback.md",
+      "wireframes": [
+        "wireframes/SHL-05-global-feedback-desktop.svg",
+        "wireframes/SHL-05-global-feedback-mobile.svg"
+      ],
+      "highFidelity": [
+        "screenshots/SHL-05/default-1440.jpg",
+        "screenshots/SHL-05/default-390.jpg",
+        "screenshots/SHL-05/inline-alerts-1440.jpg",
+        "screenshots/SHL-05/offline-1440.jpg",
+        "screenshots/SHL-05/permissions-changed-1440.jpg",
+        "screenshots/SHL-05/unresolved-operation-1440.jpg"
+      ],
+      "responsive": [],
+      "components": ["Toast", "Alert", "Banner"],
+      "interactionSpecifications": ["interaction-specifications/global-interaction.md"],
+      "states": [
+        "default",
+        "offline",
+        "permissions-changed",
+        "unresolved-operation",
+        "inline-alerts"
+      ],
+      "qa": {
+        "status": "PASS",
+        "layout": {
+          "renders": 52,
+          "hard": 0
+        },
+        "axe": {
+          "scans": 10,
+          "violations": 0
+        },
+        "touchEmulation": {
+          "renders": 10,
+          "hard": 0
+        },
+        "visuallyInspected": {
+          "widths": [390, 1440]
+        }
+      },
+      "ownerApproval": "VISUAL_APPROVED"
+    },
+    "SYS-403": {
+      "name": "Access denied",
+      "area": "System",
+      "kind": "page",
+      "route": "/403",
+      "parent": null,
+      "prototype": "prototype/app.html#/SYS-403",
+      "businessSpecification": {
+        "rules": ["BR-RBAC-01", "BR-RBAC-02"],
+        "api": ["API-04"]
+      },
+      "permissions": [],
+      "specification": "page-specifications/SYS-403-access-denied.md",
+      "wireframes": [
+        "wireframes/SYS-403-access-denied-desktop.svg",
+        "wireframes/SYS-403-access-denied-mobile.svg"
+      ],
+      "highFidelity": [
+        "screenshots/SYS-403/default-1440.jpg",
+        "screenshots/SYS-403/default-390.jpg"
+      ],
+      "responsive": [],
+      "components": ["EmptyState", "Button"],
+      "interactionSpecifications": ["interaction-specifications/global-interaction.md"],
+      "states": ["default"],
+      "qa": {
+        "status": "PASS",
+        "layout": {
+          "renders": 36,
+          "hard": 0
+        },
+        "axe": {
+          "scans": 2,
+          "violations": 0
+        },
+        "touchEmulation": {
+          "renders": 2,
+          "hard": 0
+        },
+        "visuallyInspected": {
+          "widths": [390, 1440]
+        }
+      },
+      "ownerApproval": "VISUAL_APPROVED"
+    },
+    "SYS-404": {
+      "name": "Not found",
+      "area": "System",
+      "kind": "page",
+      "route": "* (unknown route)",
+      "parent": null,
+      "prototype": "prototype/app.html#/SYS-404",
+      "businessSpecification": {
+        "rules": [],
+        "api": []
+      },
+      "permissions": [],
+      "specification": "page-specifications/SYS-404-not-found.md",
+      "wireframes": [
+        "wireframes/SYS-404-not-found-desktop.svg",
+        "wireframes/SYS-404-not-found-mobile.svg"
+      ],
+      "highFidelity": [
+        "screenshots/SYS-404/default-1440.jpg",
+        "screenshots/SYS-404/default-390.jpg"
+      ],
+      "responsive": [],
+      "components": ["EmptyState", "Button"],
+      "interactionSpecifications": ["interaction-specifications/global-interaction.md"],
+      "states": ["default"],
+      "qa": {
+        "status": "PASS",
+        "layout": {
+          "renders": 36,
+          "hard": 0
+        },
+        "axe": {
+          "scans": 2,
+          "violations": 0
+        },
+        "touchEmulation": {
+          "renders": 2,
+          "hard": 0
+        },
+        "visuallyInspected": {
+          "widths": [390, 1440]
+        }
+      },
+      "ownerApproval": "VISUAL_APPROVED"
+    },
+    "SYS-500": {
+      "name": "Unexpected error",
+      "area": "System",
+      "kind": "page",
+      "route": "in place of a page that failed",
+      "parent": null,
+      "prototype": "prototype/app.html#/SYS-500",
+      "businessSpecification": {
+        "rules": ["BR-IDM-07"],
+        "api": []
+      },
+      "permissions": [],
+      "specification": "page-specifications/SYS-500-unexpected-error.md",
+      "wireframes": [
+        "wireframes/SYS-500-unexpected-error-desktop.svg",
+        "wireframes/SYS-500-unexpected-error-mobile.svg"
+      ],
+      "highFidelity": [
+        "screenshots/SYS-500/default-1440.jpg",
+        "screenshots/SYS-500/default-390.jpg",
+        "screenshots/SYS-500/non-retryable-1440.jpg",
+        "screenshots/SYS-500/retrying-1440.jpg"
+      ],
+      "responsive": [],
+      "components": ["EmptyState", "Button"],
+      "interactionSpecifications": ["interaction-specifications/global-interaction.md"],
+      "states": ["default", "retrying", "non-retryable"],
+      "qa": {
+        "status": "PASS",
+        "layout": {
+          "renders": 44,
+          "hard": 0
+        },
+        "axe": {
+          "scans": 6,
+          "violations": 0
+        },
+        "touchEmulation": {
+          "renders": 6,
+          "hard": 0
+        },
+        "visuallyInspected": {
+          "widths": [390, 1440]
+        }
+      },
+      "ownerApproval": "VISUAL_APPROVED"
+    },
+    "SYS-503": {
+      "name": "Server unavailable",
+      "area": "System",
+      "kind": "page",
+      "route": "in place of the application",
+      "parent": null,
+      "prototype": "prototype/app.html#/SYS-503",
+      "businessSpecification": {
+        "rules": [],
+        "api": ["API-03"]
+      },
+      "permissions": [],
+      "specification": "page-specifications/SYS-503-server-unavailable.md",
+      "wireframes": [
+        "wireframes/SYS-503-server-unavailable-desktop.svg",
+        "wireframes/SYS-503-server-unavailable-mobile.svg"
+      ],
+      "highFidelity": [
+        "screenshots/SYS-503/default-1440.jpg",
+        "screenshots/SYS-503/default-390.jpg",
+        "screenshots/SYS-503/retrying-1440.jpg"
+      ],
+      "responsive": [],
+      "components": ["EmptyState", "Button"],
+      "interactionSpecifications": ["interaction-specifications/global-interaction.md"],
+      "states": ["default", "retrying"],
+      "qa": {
+        "status": "PASS",
+        "layout": {
+          "renders": 40,
+          "hard": 0
+        },
+        "axe": {
+          "scans": 4,
+          "violations": 0
+        },
+        "touchEmulation": {
+          "renders": 4,
+          "hard": 0
+        },
+        "visuallyInspected": {
+          "widths": [390, 1440]
+        }
+      },
+      "ownerApproval": "VISUAL_APPROVED"
+    },
+    "SYS-NET": {
+      "name": "Network failure",
+      "area": "System",
+      "kind": "page",
+      "route": "where a request got no response",
+      "parent": null,
+      "prototype": "prototype/app.html#/SYS-NET",
+      "businessSpecification": {
+        "rules": ["BR-IDM-07"],
+        "api": []
+      },
+      "permissions": [],
+      "specification": "page-specifications/SYS-NET-network-failure.md",
+      "wireframes": [
+        "wireframes/SYS-NET-network-failure-desktop.svg",
+        "wireframes/SYS-NET-network-failure-mobile.svg"
+      ],
+      "highFidelity": [
+        "screenshots/SYS-NET/default-1440.jpg",
+        "screenshots/SYS-NET/default-390.jpg",
+        "screenshots/SYS-NET/retrying-1440.jpg",
+        "screenshots/SYS-NET/unconfirmed-change-1440.jpg"
+      ],
+      "responsive": [],
+      "components": ["EmptyState", "Button"],
+      "interactionSpecifications": ["interaction-specifications/global-interaction.md"],
+      "states": ["default", "retrying", "unconfirmed-change"],
+      "qa": {
+        "status": "PASS",
+        "layout": {
+          "renders": 44,
+          "hard": 0
+        },
+        "axe": {
+          "scans": 6,
+          "violations": 0
+        },
+        "touchEmulation": {
+          "renders": 6,
+          "hard": 0
+        },
+        "visuallyInspected": {
+          "widths": [390, 1440]
+        }
+      },
+      "ownerApproval": "VISUAL_APPROVED"
+    },
+    "SYS-LOAD": {
+      "name": "Session restore loading",
+      "area": "System",
+      "kind": "page",
+      "route": "application start",
+      "parent": null,
+      "prototype": "prototype/app.html#/SYS-LOAD",
+      "businessSpecification": {
+        "rules": ["BR-AUTH-03", "BR-AUTH-04", "BR-AUTH-05"],
+        "api": ["API-03"]
+      },
+      "permissions": [],
+      "specification": "page-specifications/SYS-LOAD-session-restore-loading.md",
+      "wireframes": [
+        "wireframes/SYS-LOAD-session-restore-loading-desktop.svg",
+        "wireframes/SYS-LOAD-session-restore-loading-mobile.svg"
+      ],
+      "highFidelity": [
+        "screenshots/SYS-LOAD/default-1440.jpg",
+        "screenshots/SYS-LOAD/default-390.jpg",
+        "screenshots/SYS-LOAD/failed-1440.jpg",
+        "screenshots/SYS-LOAD/slow-1440.jpg"
+      ],
+      "responsive": [],
+      "components": ["BareLayout", "Spinner", "Skeleton"],
+      "interactionSpecifications": ["interaction-specifications/global-interaction.md"],
+      "states": ["default", "slow", "failed"],
+      "qa": {
+        "status": "PASS",
+        "layout": {
+          "renders": 44,
+          "hard": 0
+        },
+        "axe": {
+          "scans": 6,
+          "violations": 0
+        },
+        "touchEmulation": {
+          "renders": 6,
+          "hard": 0
+        },
+        "visuallyInspected": {
+          "widths": [390, 1440]
+        }
+      },
+      "ownerApproval": "VISUAL_APPROVED"
+    },
+    "SYS-STATES": {
+      "name": "Shared state patterns",
+      "area": "System",
+      "kind": "page",
+      "route": "reference: used inside every page",
+      "parent": null,
+      "prototype": "prototype/app.html#/SYS-STATES",
+      "businessSpecification": {
+        "rules": [],
+        "api": []
+      },
+      "permissions": [],
+      "specification": "page-specifications/SYS-STATES-shared-state-patterns.md",
+      "wireframes": [
+        "wireframes/SYS-STATES-shared-state-patterns-desktop.svg",
+        "wireframes/SYS-STATES-shared-state-patterns-mobile.svg"
+      ],
+      "highFidelity": [
+        "screenshots/SYS-STATES/default-1440.jpg",
+        "screenshots/SYS-STATES/default-390.jpg",
+        "screenshots/SYS-STATES/empty-1440.jpg",
+        "screenshots/SYS-STATES/error-1440.jpg",
+        "screenshots/SYS-STATES/loading-1440.jpg",
+        "screenshots/SYS-STATES/no-results-1440.jpg",
+        "screenshots/SYS-STATES/updating-1440.jpg"
+      ],
+      "responsive": [],
+      "components": ["Skeleton", "EmptyState", "ErrorState", "Alert", "Toast", "DataTable"],
+      "interactionSpecifications": ["interaction-specifications/global-interaction.md"],
+      "states": ["default", "loading", "empty", "no-results", "error", "updating"],
+      "qa": {
+        "status": "PASS",
+        "layout": {
+          "renders": 56,
+          "hard": 0
+        },
+        "axe": {
+          "scans": 12,
+          "violations": 0
+        },
+        "touchEmulation": {
+          "renders": 12,
+          "hard": 0
+        },
+        "visuallyInspected": {
+          "widths": [390, 1440]
+        }
+      },
+      "ownerApproval": "VISUAL_APPROVED"
+    },
+    "DSH-01": {
+      "name": "Overview",
+      "area": "Dashboard",
+      "kind": "page",
+      "route": "/",
+      "parent": null,
+      "prototype": "prototype/app.html#/DSH-01",
+      "businessSpecification": {
+        "rules": ["BR-RPT-01", "BR-RPT-02", "BR-RPT-03", "BR-RPT-05", "BR-RPT-06", "BR-FIN-01"],
+        "api": ["API-40", "API-41", "API-42"]
+      },
+      "permissions": ["dashboard.view"],
+      "specification": "page-specifications/DSH-01-overview.md",
+      "wireframes": [
+        "wireframes/DSH-01-overview-desktop.svg",
+        "wireframes/DSH-01-overview-mobile.svg"
+      ],
+      "highFidelity": [
+        "screenshots/DSH-01/default-1440.jpg",
+        "screenshots/DSH-01/default-390.jpg",
+        "screenshots/DSH-01/empty-1440.jpg",
+        "screenshots/DSH-01/error-1440.jpg",
+        "screenshots/DSH-01/loading-1440.jpg",
+        "screenshots/DSH-01/out-of-range-1440.jpg",
+        "screenshots/DSH-01/partial-error-1440.jpg",
+        "screenshots/DSH-01/proposed-distribution-1440.jpg"
+      ],
+      "responsive": [
+        "responsive-layouts/captures/DSH-01/320x568.jpg",
+        "responsive-layouts/captures/DSH-01/360x800.jpg",
+        "responsive-layouts/captures/DSH-01/375x667.jpg",
+        "responsive-layouts/captures/DSH-01/390x844.jpg",
+        "responsive-layouts/captures/DSH-01/414x896.jpg",
+        "responsive-layouts/captures/DSH-01/430x932.jpg",
+        "responsive-layouts/captures/DSH-01/480x854.jpg",
+        "responsive-layouts/captures/DSH-01/600x960.jpg",
+        "responsive-layouts/captures/DSH-01/640x900.jpg",
+        "responsive-layouts/captures/DSH-01/768x1024.jpg",
+        "responsive-layouts/captures/DSH-01/820x1180.jpg",
+        "responsive-layouts/captures/DSH-01/1024x768.jpg",
+        "responsive-layouts/captures/DSH-01/1280x720.jpg",
+        "responsive-layouts/captures/DSH-01/1366x768.jpg",
+        "responsive-layouts/captures/DSH-01/1440x900.jpg",
+        "responsive-layouts/captures/DSH-01/1536x864.jpg",
+        "responsive-layouts/captures/DSH-01/1920x1080.jpg",
+        "responsive-layouts/captures/DSH-01/2560x1440.jpg",
+        "responsive-layouts/captures/DSH-01/3440x1440.jpg",
+        "responsive-layouts/captures/DSH-01/3840x2160.jpg"
+      ],
+      "components": [
+        "PageHeader",
+        "QuickActions",
+        "StatCard",
+        "ActivityChart",
+        "Distribution",
+        "DataTable",
+        "TransactionBadge",
+        "Skeleton",
+        "ErrorState",
+        "EmptyState"
+      ],
+      "interactionSpecifications": ["interaction-specifications/global-interaction.md"],
+      "states": [
+        "default",
+        "loading",
+        "empty",
+        "error",
+        "partial-error",
+        "out-of-range",
+        "proposed-distribution"
+      ],
+      "qa": {
+        "status": "PASS",
+        "layout": {
+          "renders": 60,
+          "hard": 0
+        },
+        "axe": {
+          "scans": 14,
+          "violations": 0
+        },
+        "touchEmulation": {
+          "renders": 14,
+          "hard": 0
+        },
+        "visuallyInspected": {
+          "widths": [
+            320, 360, 375, 390, 414, 430, 480, 600, 640, 768, 820, 1024, 1280, 1366, 1440, 1536,
+            1920, 2560, 3440, 3840
+          ]
+        }
+      },
+      "ownerApproval": "VISUAL_APPROVED"
+    },
+    "CUS-01": {
+      "name": "Customer list",
+      "area": "Customers",
+      "kind": "page",
+      "route": "/customers",
+      "parent": null,
+      "prototype": "prototype/app.html#/CUS-01",
+      "businessSpecification": {
+        "rules": ["BR-CUS-01", "BR-CUS-04"],
+        "api": ["API-09"]
+      },
+      "permissions": ["customers.view"],
+      "specification": "page-specifications/CUS-01-customer-list.md",
+      "wireframes": [
+        "wireframes/CUS-01-customer-list-desktop.svg",
+        "wireframes/CUS-01-customer-list-mobile.svg"
+      ],
+      "highFidelity": [
+        "screenshots/CUS-01/default-1440.jpg",
+        "screenshots/CUS-01/default-390.jpg",
+        "screenshots/CUS-01/empty-1440.jpg",
+        "screenshots/CUS-01/error-1440.jpg",
+        "screenshots/CUS-01/loading-1440.jpg",
+        "screenshots/CUS-01/no-results-1440.jpg",
+        "screenshots/CUS-01/updating-1440.jpg"
+      ],
+      "responsive": [
+        "responsive-layouts/captures/CUS-01/320x568.jpg",
+        "responsive-layouts/captures/CUS-01/360x800.jpg",
+        "responsive-layouts/captures/CUS-01/375x667.jpg",
+        "responsive-layouts/captures/CUS-01/390x844.jpg",
+        "responsive-layouts/captures/CUS-01/414x896.jpg",
+        "responsive-layouts/captures/CUS-01/430x932.jpg",
+        "responsive-layouts/captures/CUS-01/480x854.jpg",
+        "responsive-layouts/captures/CUS-01/600x960.jpg",
+        "responsive-layouts/captures/CUS-01/640x900.jpg",
+        "responsive-layouts/captures/CUS-01/768x1024.jpg",
+        "responsive-layouts/captures/CUS-01/820x1180.jpg",
+        "responsive-layouts/captures/CUS-01/1024x768.jpg",
+        "responsive-layouts/captures/CUS-01/1280x720.jpg",
+        "responsive-layouts/captures/CUS-01/1366x768.jpg",
+        "responsive-layouts/captures/CUS-01/1440x900.jpg",
+        "responsive-layouts/captures/CUS-01/1536x864.jpg",
+        "responsive-layouts/captures/CUS-01/1920x1080.jpg",
+        "responsive-layouts/captures/CUS-01/2560x1440.jpg",
+        "responsive-layouts/captures/CUS-01/3440x1440.jpg",
+        "responsive-layouts/captures/CUS-01/3840x2160.jpg"
+      ],
+      "components": ["PageHeader", "FilterBar", "DataTable", "StatusBadge", "Menu", "Pagination"],
+      "interactionSpecifications": ["interaction-specifications/global-interaction.md"],
+      "states": ["default", "loading", "empty", "no-results", "error", "updating"],
+      "qa": {
+        "status": "PASS",
+        "layout": {
+          "renders": 56,
+          "hard": 0
+        },
+        "axe": {
+          "scans": 12,
+          "violations": 0
+        },
+        "touchEmulation": {
+          "renders": 12,
+          "hard": 0
+        },
+        "visuallyInspected": {
+          "widths": [
+            320, 360, 375, 390, 414, 430, 480, 600, 640, 768, 820, 1024, 1280, 1366, 1440, 1536,
+            1920, 2560, 3440, 3840
+          ]
+        }
+      },
+      "ownerApproval": "VISUAL_APPROVED"
+    },
+    "CUS-02": {
+      "name": "Customer profile: personal information",
+      "area": "Customers",
+      "kind": "page",
+      "route": "/customers/:id",
+      "parent": null,
+      "prototype": "prototype/app.html#/CUS-02",
+      "businessSpecification": {
+        "rules": ["BR-CUS-01", "BR-CUS-04", "BR-CUS-05", "BR-RBAC-08", "BR-AUD-05"],
+        "api": ["API-10"]
+      },
+      "permissions": ["customers.view"],
+      "specification": "page-specifications/CUS-02-customer-profile-personal-information.md",
+      "wireframes": [
+        "wireframes/CUS-02-customer-profile-personal-information-desktop.svg",
+        "wireframes/CUS-02-customer-profile-personal-information-mobile.svg"
+      ],
+      "highFidelity": [
+        "screenshots/CUS-02/default-1440.jpg",
+        "screenshots/CUS-02/default-390.jpg",
+        "screenshots/CUS-02/error-1440.jpg",
+        "screenshots/CUS-02/inactive-1440.jpg",
+        "screenshots/CUS-02/loading-1440.jpg",
+        "screenshots/CUS-02/long-content-1440.jpg",
+        "screenshots/CUS-02/not-found-1440.jpg",
+        "screenshots/CUS-02/suspended-1440.jpg"
+      ],
+      "responsive": [
+        "responsive-layouts/captures/CUS-02/320x568.jpg",
+        "responsive-layouts/captures/CUS-02/360x800.jpg",
+        "responsive-layouts/captures/CUS-02/375x667.jpg",
+        "responsive-layouts/captures/CUS-02/390x844.jpg",
+        "responsive-layouts/captures/CUS-02/414x896.jpg",
+        "responsive-layouts/captures/CUS-02/430x932.jpg",
+        "responsive-layouts/captures/CUS-02/480x854.jpg",
+        "responsive-layouts/captures/CUS-02/600x960.jpg",
+        "responsive-layouts/captures/CUS-02/640x900.jpg",
+        "responsive-layouts/captures/CUS-02/768x1024.jpg",
+        "responsive-layouts/captures/CUS-02/820x1180.jpg",
+        "responsive-layouts/captures/CUS-02/1024x768.jpg",
+        "responsive-layouts/captures/CUS-02/1280x720.jpg",
+        "responsive-layouts/captures/CUS-02/1366x768.jpg",
+        "responsive-layouts/captures/CUS-02/1440x900.jpg",
+        "responsive-layouts/captures/CUS-02/1536x864.jpg",
+        "responsive-layouts/captures/CUS-02/1920x1080.jpg",
+        "responsive-layouts/captures/CUS-02/2560x1440.jpg",
+        "responsive-layouts/captures/CUS-02/3440x1440.jpg",
+        "responsive-layouts/captures/CUS-02/3840x2160.jpg"
+      ],
+      "components": ["PageHeader", "StatusBadge", "Alert", "Tabs", "Card", "Details", "CopyButton"],
+      "interactionSpecifications": ["interaction-specifications/global-interaction.md"],
+      "states": [
+        "default",
+        "suspended",
+        "inactive",
+        "long-content",
+        "loading",
+        "error",
+        "not-found"
+      ],
+      "qa": {
+        "status": "PASS",
+        "layout": {
+          "renders": 60,
+          "hard": 0
+        },
+        "axe": {
+          "scans": 14,
+          "violations": 0
+        },
+        "touchEmulation": {
+          "renders": 14,
+          "hard": 0
+        },
+        "visuallyInspected": {
+          "widths": [
+            320, 360, 375, 390, 414, 430, 480, 600, 640, 768, 820, 1024, 1280, 1366, 1440, 1536,
+            1920, 2560, 3440, 3840
+          ]
+        }
+      },
+      "ownerApproval": "VISUAL_APPROVED"
+    },
+    "CUS-03": {
+      "name": "Customer profile: accounts",
+      "area": "Customers",
+      "kind": "page",
+      "route": "/customers/:id?section=accounts",
+      "parent": null,
+      "prototype": "prototype/app.html#/CUS-03",
+      "businessSpecification": {
+        "rules": ["BR-ACC-01", "BR-ACC-02", "BR-CUS-05", "BR-RBAC-08"],
+        "api": ["API-10", "API-14"]
+      },
+      "permissions": ["customers.view", "accounts.view"],
+      "specification": "page-specifications/CUS-03-customer-profile-accounts.md",
+      "wireframes": [
+        "wireframes/CUS-03-customer-profile-accounts-desktop.svg",
+        "wireframes/CUS-03-customer-profile-accounts-mobile.svg"
+      ],
+      "highFidelity": [
+        "screenshots/CUS-03/default-1440.jpg",
+        "screenshots/CUS-03/default-390.jpg",
+        "screenshots/CUS-03/empty-1440.jpg",
+        "screenshots/CUS-03/error-1440.jpg",
+        "screenshots/CUS-03/loading-1440.jpg",
+        "screenshots/CUS-03/no-results-1440.jpg",
+        "screenshots/CUS-03/updating-1440.jpg"
+      ],
+      "responsive": [],
+      "components": ["Tabs", "FilterBar", "DataTable", "StatusBadge", "Money", "Pagination"],
+      "interactionSpecifications": ["interaction-specifications/global-interaction.md"],
+      "states": ["default", "loading", "empty", "no-results", "error", "updating"],
+      "qa": {
+        "status": "PASS",
+        "layout": {
+          "renders": 56,
+          "hard": 0
+        },
+        "axe": {
+          "scans": 12,
+          "violations": 0
+        },
+        "touchEmulation": {
+          "renders": 12,
+          "hard": 0
+        },
+        "visuallyInspected": {
+          "widths": [390, 1440]
+        }
+      },
+      "ownerApproval": "VISUAL_APPROVED"
+    },
+    "CUS-04": {
+      "name": "Customer profile: transactions",
+      "area": "Customers",
+      "kind": "page",
+      "route": "/customers/:id?section=transactions",
+      "parent": null,
+      "prototype": "prototype/app.html#/CUS-04",
+      "businessSpecification": {
+        "rules": ["BR-RBAC-08", "BR-FIN-08"],
+        "api": ["API-10", "API-15"]
+      },
+      "permissions": ["customers.view", "transactions.view"],
+      "specification": "page-specifications/CUS-04-customer-profile-transactions.md",
+      "wireframes": [
+        "wireframes/CUS-04-customer-profile-transactions-desktop.svg",
+        "wireframes/CUS-04-customer-profile-transactions-mobile.svg"
+      ],
+      "highFidelity": [
+        "screenshots/CUS-04/default-1440.jpg",
+        "screenshots/CUS-04/default-390.jpg",
+        "screenshots/CUS-04/empty-1440.jpg",
+        "screenshots/CUS-04/error-1440.jpg",
+        "screenshots/CUS-04/loading-1440.jpg",
+        "screenshots/CUS-04/no-results-1440.jpg",
+        "screenshots/CUS-04/updating-1440.jpg"
+      ],
+      "responsive": [],
+      "components": ["Tabs", "FilterBar", "DataTable", "StatusBadge", "Money", "Pagination"],
+      "interactionSpecifications": ["interaction-specifications/global-interaction.md"],
+      "states": ["default", "loading", "empty", "no-results", "error", "updating"],
+      "qa": {
+        "status": "PASS",
+        "layout": {
+          "renders": 56,
+          "hard": 0
+        },
+        "axe": {
+          "scans": 12,
+          "violations": 0
+        },
+        "touchEmulation": {
+          "renders": 12,
+          "hard": 0
+        },
+        "visuallyInspected": {
+          "widths": [390, 1440]
+        }
+      },
+      "ownerApproval": "VISUAL_APPROVED"
+    },
+    "CUS-05": {
+      "name": "Customer profile: activity",
+      "area": "Customers",
+      "kind": "page",
+      "route": "/customers/:id?section=activity",
+      "parent": null,
+      "prototype": "prototype/app.html#/CUS-05",
+      "businessSpecification": {
+        "rules": ["BR-AUD-03", "BR-AUD-05", "BR-RBAC-08"],
+        "api": ["API-10", "API-47"]
+      },
+      "permissions": ["customers.view", "auditLogs.view"],
+      "specification": "page-specifications/CUS-05-customer-profile-activity.md",
+      "wireframes": [
+        "wireframes/CUS-05-customer-profile-activity-desktop.svg",
+        "wireframes/CUS-05-customer-profile-activity-mobile.svg"
+      ],
+      "highFidelity": [
+        "screenshots/CUS-05/default-1440.jpg",
+        "screenshots/CUS-05/default-390.jpg",
+        "screenshots/CUS-05/empty-1440.jpg",
+        "screenshots/CUS-05/error-1440.jpg",
+        "screenshots/CUS-05/loading-1440.jpg",
+        "screenshots/CUS-05/no-results-1440.jpg",
+        "screenshots/CUS-05/updating-1440.jpg"
+      ],
+      "responsive": [],
+      "components": ["Tabs", "FilterBar", "DataTable", "Pagination"],
+      "interactionSpecifications": ["interaction-specifications/global-interaction.md"],
+      "states": ["default", "loading", "empty", "no-results", "error", "updating"],
+      "qa": {
+        "status": "PASS",
+        "layout": {
+          "renders": 56,
+          "hard": 0
+        },
+        "axe": {
+          "scans": 12,
+          "violations": 0
+        },
+        "touchEmulation": {
+          "renders": 12,
+          "hard": 0
+        },
+        "visuallyInspected": {
+          "widths": [390, 1440]
+        }
+      },
+      "ownerApproval": "VISUAL_APPROVED"
+    },
+    "CUS-D1": {
+      "name": "Add customer",
+      "area": "Customers",
+      "kind": "dialog",
+      "route": "dialog on /customers",
+      "parent": "CUS-01",
+      "prototype": "prototype/app.html#/CUS-D1",
+      "businessSpecification": {
+        "rules": ["BR-ID-01", "BR-CUS-01", "BR-CUS-02"],
+        "api": ["API-11", "API-09"]
+      },
+      "permissions": ["customers.create"],
+      "specification": "page-specifications/CUS-D1-add-customer.md",
+      "wireframes": [
+        "wireframes/CUS-D1-add-customer-desktop.svg",
+        "wireframes/CUS-D1-add-customer-mobile.svg"
+      ],
+      "highFidelity": [
+        "screenshots/CUS-D1/concurrent-1440.jpg",
+        "screenshots/CUS-D1/default-1440.jpg",
+        "screenshots/CUS-D1/default-390.jpg",
+        "screenshots/CUS-D1/duplicate-national-id-1440.jpg",
+        "screenshots/CUS-D1/outcome-checked-1440.jpg",
+        "screenshots/CUS-D1/outcome-unknown-1440.jpg",
+        "screenshots/CUS-D1/server-error-1440.jpg",
+        "screenshots/CUS-D1/submitting-1440.jpg",
+        "screenshots/CUS-D1/validation-errors-1440.jpg"
+      ],
+      "responsive": [
+        "responsive-layouts/captures/CUS-D1/320x568.jpg",
+        "responsive-layouts/captures/CUS-D1/360x800.jpg",
+        "responsive-layouts/captures/CUS-D1/375x667.jpg",
+        "responsive-layouts/captures/CUS-D1/390x844.jpg",
+        "responsive-layouts/captures/CUS-D1/414x896.jpg",
+        "responsive-layouts/captures/CUS-D1/430x932.jpg",
+        "responsive-layouts/captures/CUS-D1/480x854.jpg",
+        "responsive-layouts/captures/CUS-D1/600x960.jpg",
+        "responsive-layouts/captures/CUS-D1/640x900.jpg",
+        "responsive-layouts/captures/CUS-D1/768x1024.jpg",
+        "responsive-layouts/captures/CUS-D1/820x1180.jpg",
+        "responsive-layouts/captures/CUS-D1/1024x768.jpg",
+        "responsive-layouts/captures/CUS-D1/1280x720.jpg",
+        "responsive-layouts/captures/CUS-D1/1366x768.jpg",
+        "responsive-layouts/captures/CUS-D1/1440x900.jpg",
+        "responsive-layouts/captures/CUS-D1/1536x864.jpg",
+        "responsive-layouts/captures/CUS-D1/1920x1080.jpg",
+        "responsive-layouts/captures/CUS-D1/2560x1440.jpg",
+        "responsive-layouts/captures/CUS-D1/3440x1440.jpg",
+        "responsive-layouts/captures/CUS-D1/3840x2160.jpg"
+      ],
+      "components": ["Dialog", "FormField", "ErrorSummary", "Alert", "Button"],
+      "interactionSpecifications": [
+        "interaction-specifications/global-interaction.md",
+        "interaction-specifications/dialogs-and-forms.md"
+      ],
+      "states": [
+        "default",
+        "validation-errors",
+        "duplicate-national-id",
+        "submitting",
+        "concurrent",
+        "outcome-unknown",
+        "outcome-checked",
+        "server-error"
+      ],
+      "qa": {
+        "status": "PASS",
+        "layout": {
+          "renders": 106,
+          "hard": 0
+        },
+        "axe": {
+          "scans": 16,
+          "violations": 0
+        },
+        "touchEmulation": {
+          "renders": 16,
+          "hard": 0
+        },
+        "visuallyInspected": {
+          "widths": [
+            320, 360, 375, 390, 414, 430, 480, 600, 640, 768, 820, 1024, 1280, 1366, 1440, 1536,
+            1920, 2560, 3440, 3840
+          ]
+        }
+      },
+      "ownerApproval": "VISUAL_APPROVED"
+    },
+    "CUS-D2": {
+      "name": "Edit customer",
+      "area": "Customers",
+      "kind": "dialog",
+      "route": "dialog on /customers/:id",
+      "parent": "CUS-02",
+      "prototype": "prototype/app.html#/CUS-D2",
+      "businessSpecification": {
+        "rules": ["BR-CUS-02", "BR-AUD-03"],
+        "api": ["API-10", "API-12"]
+      },
+      "permissions": ["customers.view", "customers.update"],
+      "specification": "page-specifications/CUS-D2-edit-customer.md",
+      "wireframes": [
+        "wireframes/CUS-D2-edit-customer-desktop.svg",
+        "wireframes/CUS-D2-edit-customer-mobile.svg"
+      ],
+      "highFidelity": [
+        "screenshots/CUS-D2/concurrent-1440.jpg",
+        "screenshots/CUS-D2/default-1440.jpg",
+        "screenshots/CUS-D2/default-390.jpg",
+        "screenshots/CUS-D2/duplicate-national-id-1440.jpg",
+        "screenshots/CUS-D2/load-error-1440.jpg",
+        "screenshots/CUS-D2/loading-1440.jpg",
+        "screenshots/CUS-D2/outcome-checked-1440.jpg",
+        "screenshots/CUS-D2/outcome-unknown-1440.jpg",
+        "screenshots/CUS-D2/server-error-1440.jpg",
+        "screenshots/CUS-D2/submitting-1440.jpg",
+        "screenshots/CUS-D2/validation-errors-1440.jpg"
+      ],
+      "responsive": [],
+      "components": ["Dialog", "FormField", "ErrorSummary", "Alert", "Button"],
+      "interactionSpecifications": [
+        "interaction-specifications/global-interaction.md",
+        "interaction-specifications/dialogs-and-forms.md"
+      ],
+      "states": [
+        "default",
+        "loading",
+        "load-error",
+        "validation-errors",
+        "duplicate-national-id",
+        "submitting",
+        "concurrent",
+        "outcome-unknown",
+        "outcome-checked",
+        "server-error"
+      ],
+      "qa": {
+        "status": "PASS",
+        "layout": {
+          "renders": 126,
+          "hard": 0
+        },
+        "axe": {
+          "scans": 20,
+          "violations": 0
+        },
+        "touchEmulation": {
+          "renders": 20,
+          "hard": 0
+        },
+        "visuallyInspected": {
+          "widths": [390, 1440]
+        }
+      },
+      "ownerApproval": "VISUAL_APPROVED"
+    },
+    "CUS-D3": {
+      "name": "Suspend customer",
+      "area": "Customers",
+      "kind": "dialog",
+      "route": "dialog on /customers/:id",
+      "parent": "CUS-02",
+      "prototype": "prototype/app.html#/CUS-D3",
+      "businessSpecification": {
+        "rules": ["BR-CUS-04", "BR-CUS-05", "BR-CON-01"],
+        "api": ["API-13"]
+      },
+      "permissions": ["customers.view", "customers.manageStatus"],
+      "specification": "page-specifications/CUS-D3-suspend-customer.md",
+      "wireframes": [
+        "wireframes/CUS-D3-suspend-customer-desktop.svg",
+        "wireframes/CUS-D3-suspend-customer-mobile.svg"
+      ],
+      "highFidelity": [
+        "screenshots/CUS-D3/concurrent-1440.jpg",
+        "screenshots/CUS-D3/default-1440.jpg",
+        "screenshots/CUS-D3/default-390.jpg",
+        "screenshots/CUS-D3/invalid-transition-1440.jpg",
+        "screenshots/CUS-D3/outcome-checked-1440.jpg",
+        "screenshots/CUS-D3/outcome-unknown-1440.jpg",
+        "screenshots/CUS-D3/submitting-1440.jpg"
+      ],
+      "responsive": [],
+      "components": ["AlertDialog", "Subject", "StatusBadge", "Alert", "Button"],
+      "interactionSpecifications": [
+        "interaction-specifications/global-interaction.md",
+        "interaction-specifications/dialogs-and-forms.md"
+      ],
+      "states": [
+        "default",
+        "invalid-transition",
+        "submitting",
+        "concurrent",
+        "outcome-unknown",
+        "outcome-checked"
+      ],
+      "qa": {
+        "status": "PASS",
+        "layout": {
+          "renders": 86,
+          "hard": 0
+        },
+        "axe": {
+          "scans": 12,
+          "violations": 0
+        },
+        "touchEmulation": {
+          "renders": 12,
+          "hard": 0
+        },
+        "visuallyInspected": {
+          "widths": [390, 1440]
+        }
+      },
+      "ownerApproval": "VISUAL_APPROVED"
+    },
+    "CUS-D4": {
+      "name": "Reactivate customer",
+      "area": "Customers",
+      "kind": "dialog",
+      "route": "dialog on /customers/:id",
+      "parent": "CUS-02",
+      "prototype": "prototype/app.html#/CUS-D4",
+      "businessSpecification": {
+        "rules": ["BR-CUS-04", "BR-ACC-05"],
+        "api": ["API-13"]
+      },
+      "permissions": ["customers.view", "customers.manageStatus"],
+      "specification": "page-specifications/CUS-D4-reactivate-customer.md",
+      "wireframes": [
+        "wireframes/CUS-D4-reactivate-customer-desktop.svg",
+        "wireframes/CUS-D4-reactivate-customer-mobile.svg"
+      ],
+      "highFidelity": [
+        "screenshots/CUS-D4/concurrent-1440.jpg",
+        "screenshots/CUS-D4/default-1440.jpg",
+        "screenshots/CUS-D4/default-390.jpg",
+        "screenshots/CUS-D4/invalid-transition-1440.jpg",
+        "screenshots/CUS-D4/outcome-checked-1440.jpg",
+        "screenshots/CUS-D4/outcome-unknown-1440.jpg",
+        "screenshots/CUS-D4/submitting-1440.jpg"
+      ],
+      "responsive": [],
+      "components": ["AlertDialog", "Subject", "StatusBadge", "Alert", "Button"],
+      "interactionSpecifications": [
+        "interaction-specifications/global-interaction.md",
+        "interaction-specifications/dialogs-and-forms.md"
+      ],
+      "states": [
+        "default",
+        "invalid-transition",
+        "submitting",
+        "concurrent",
+        "outcome-unknown",
+        "outcome-checked"
+      ],
+      "qa": {
+        "status": "PASS",
+        "layout": {
+          "renders": 86,
+          "hard": 0
+        },
+        "axe": {
+          "scans": 12,
+          "violations": 0
+        },
+        "touchEmulation": {
+          "renders": 12,
+          "hard": 0
+        },
+        "visuallyInspected": {
+          "widths": [390, 1440]
+        }
+      },
+      "ownerApproval": "VISUAL_APPROVED"
+    },
+    "CUS-D5": {
+      "name": "Deactivate customer",
+      "area": "Customers",
+      "kind": "dialog",
+      "route": "dialog on /customers/:id",
+      "parent": "CUS-02",
+      "prototype": "prototype/app.html#/CUS-D5",
+      "businessSpecification": {
+        "rules": ["BR-CUS-03", "BR-CUS-04", "BR-CON-02", "BR-RBAC-08"],
+        "api": ["API-13", "API-14"]
+      },
+      "permissions": ["customers.view", "customers.manageStatus"],
+      "specification": "page-specifications/CUS-D5-deactivate-customer.md",
+      "wireframes": [
+        "wireframes/CUS-D5-deactivate-customer-desktop.svg",
+        "wireframes/CUS-D5-deactivate-customer-mobile.svg"
+      ],
+      "highFidelity": [
+        "screenshots/CUS-D5/blocked-no-account-access-1440.jpg",
+        "screenshots/CUS-D5/blocked-open-accounts-1440.jpg",
+        "screenshots/CUS-D5/concurrent-1440.jpg",
+        "screenshots/CUS-D5/default-1440.jpg",
+        "screenshots/CUS-D5/default-390.jpg",
+        "screenshots/CUS-D5/invalid-transition-1440.jpg",
+        "screenshots/CUS-D5/outcome-checked-1440.jpg",
+        "screenshots/CUS-D5/outcome-unknown-1440.jpg",
+        "screenshots/CUS-D5/submitting-1440.jpg"
+      ],
+      "responsive": [],
+      "components": ["AlertDialog", "Subject", "StatusBadge", "Alert", "Button"],
+      "interactionSpecifications": [
+        "interaction-specifications/global-interaction.md",
+        "interaction-specifications/dialogs-and-forms.md"
+      ],
+      "states": [
+        "default",
+        "blocked-open-accounts",
+        "blocked-no-account-access",
+        "invalid-transition",
+        "submitting",
+        "concurrent",
+        "outcome-unknown",
+        "outcome-checked"
+      ],
+      "qa": {
+        "status": "PASS",
+        "layout": {
+          "renders": 106,
+          "hard": 0
+        },
+        "axe": {
+          "scans": 16,
+          "violations": 0
+        },
+        "touchEmulation": {
+          "renders": 16,
+          "hard": 0
+        },
+        "visuallyInspected": {
+          "widths": [390, 1440]
+        }
+      },
+      "ownerApproval": "VISUAL_APPROVED"
+    },
+    "ACC-01": {
+      "name": "Account list",
+      "area": "Accounts",
+      "kind": "page",
+      "route": "/accounts",
+      "parent": null,
+      "prototype": "prototype/app.html#/ACC-01",
+      "businessSpecification": {
+        "rules": ["BR-ACC-01", "BR-ACC-06", "BR-RBAC-08"],
+        "api": ["API-16"]
+      },
+      "permissions": ["accounts.view"],
+      "specification": "page-specifications/ACC-01-account-list.md",
+      "wireframes": [
+        "wireframes/ACC-01-account-list-desktop.svg",
+        "wireframes/ACC-01-account-list-mobile.svg"
+      ],
+      "highFidelity": [
+        "screenshots/ACC-01/customer-filtered-1440.jpg",
+        "screenshots/ACC-01/default-1440.jpg",
+        "screenshots/ACC-01/default-390.jpg",
+        "screenshots/ACC-01/empty-1440.jpg",
+        "screenshots/ACC-01/error-1440.jpg",
+        "screenshots/ACC-01/loading-1440.jpg",
+        "screenshots/ACC-01/no-results-1440.jpg",
+        "screenshots/ACC-01/updating-1440.jpg"
+      ],
+      "responsive": [],
+      "components": ["PageHeader", "FilterBar", "DataTable", "StatusBadge", "Money", "Pagination"],
+      "interactionSpecifications": ["interaction-specifications/global-interaction.md"],
+      "states": [
+        "default",
+        "customer-filtered",
+        "loading",
+        "empty",
+        "no-results",
+        "error",
+        "updating"
+      ],
+      "qa": {
+        "status": "PASS",
+        "layout": {
+          "renders": 60,
+          "hard": 0
+        },
+        "axe": {
+          "scans": 14,
+          "violations": 0
+        },
+        "touchEmulation": {
+          "renders": 14,
+          "hard": 0
+        },
+        "visuallyInspected": {
+          "widths": [390, 1440]
+        }
+      },
+      "ownerApproval": "VISUAL_APPROVED"
+    },
+    "ACC-02": {
+      "name": "Account details",
+      "area": "Accounts",
+      "kind": "page",
+      "route": "/accounts/:id",
+      "parent": null,
+      "prototype": "prototype/app.html#/ACC-02",
+      "businessSpecification": {
+        "rules": ["BR-ACC-05", "BR-ACC-06", "BR-ACC-07", "BR-CUS-05", "BR-FIN-03", "BR-RBAC-08"],
+        "api": ["API-17", "API-10"]
+      },
+      "permissions": ["accounts.view"],
+      "specification": "page-specifications/ACC-02-account-details.md",
+      "wireframes": [
+        "wireframes/ACC-02-account-details-desktop.svg",
+        "wireframes/ACC-02-account-details-mobile.svg"
+      ],
+      "highFidelity": [
+        "screenshots/ACC-02/default-1440.jpg",
+        "screenshots/ACC-02/default-390.jpg",
+        "screenshots/ACC-02/error-1440.jpg",
+        "screenshots/ACC-02/loading-1440.jpg",
+        "screenshots/ACC-02/long-content-1440.jpg",
+        "screenshots/ACC-02/not-found-1440.jpg"
+      ],
+      "responsive": [
+        "responsive-layouts/captures/ACC-02/320x568.jpg",
+        "responsive-layouts/captures/ACC-02/360x800.jpg",
+        "responsive-layouts/captures/ACC-02/375x667.jpg",
+        "responsive-layouts/captures/ACC-02/390x844.jpg",
+        "responsive-layouts/captures/ACC-02/414x896.jpg",
+        "responsive-layouts/captures/ACC-02/430x932.jpg",
+        "responsive-layouts/captures/ACC-02/480x854.jpg",
+        "responsive-layouts/captures/ACC-02/600x960.jpg",
+        "responsive-layouts/captures/ACC-02/640x900.jpg",
+        "responsive-layouts/captures/ACC-02/768x1024.jpg",
+        "responsive-layouts/captures/ACC-02/820x1180.jpg",
+        "responsive-layouts/captures/ACC-02/1024x768.jpg",
+        "responsive-layouts/captures/ACC-02/1280x720.jpg",
+        "responsive-layouts/captures/ACC-02/1366x768.jpg",
+        "responsive-layouts/captures/ACC-02/1440x900.jpg",
+        "responsive-layouts/captures/ACC-02/1536x864.jpg",
+        "responsive-layouts/captures/ACC-02/1920x1080.jpg",
+        "responsive-layouts/captures/ACC-02/2560x1440.jpg",
+        "responsive-layouts/captures/ACC-02/3440x1440.jpg",
+        "responsive-layouts/captures/ACC-02/3840x2160.jpg"
+      ],
+      "components": ["PageHeader", "StatusBadge", "Alert", "Tabs", "Card", "Money", "Details"],
+      "interactionSpecifications": ["interaction-specifications/global-interaction.md"],
+      "states": ["default", "long-content", "loading", "error", "not-found"],
+      "qa": {
+        "status": "PASS",
+        "layout": {
+          "renders": 52,
+          "hard": 0
+        },
+        "axe": {
+          "scans": 10,
+          "violations": 0
+        },
+        "touchEmulation": {
+          "renders": 10,
+          "hard": 0
+        },
+        "visuallyInspected": {
+          "widths": [
+            320, 360, 375, 390, 414, 430, 480, 600, 640, 768, 820, 1024, 1280, 1366, 1440, 1536,
+            1920, 2560, 3440, 3840
+          ]
+        }
+      },
+      "ownerApproval": "VISUAL_APPROVED"
+    },
+    "ACC-03": {
+      "name": "Account transaction history",
+      "area": "Accounts",
+      "kind": "page",
+      "route": "/accounts/:id?section=transactions",
+      "parent": null,
+      "prototype": "prototype/app.html#/ACC-03",
+      "businessSpecification": {
+        "rules": ["BR-RBAC-08", "BR-FIN-08", "BR-ACC-06"],
+        "api": ["API-17", "API-22", "API-10"]
+      },
+      "permissions": ["accounts.view", "transactions.view"],
+      "specification": "page-specifications/ACC-03-account-transaction-history.md",
+      "wireframes": [
+        "wireframes/ACC-03-account-transaction-history-desktop.svg",
+        "wireframes/ACC-03-account-transaction-history-mobile.svg"
+      ],
+      "highFidelity": [
+        "screenshots/ACC-03/default-1440.jpg",
+        "screenshots/ACC-03/default-390.jpg",
+        "screenshots/ACC-03/empty-1440.jpg",
+        "screenshots/ACC-03/error-1440.jpg",
+        "screenshots/ACC-03/loading-1440.jpg",
+        "screenshots/ACC-03/no-results-1440.jpg",
+        "screenshots/ACC-03/updating-1440.jpg"
+      ],
+      "responsive": [],
+      "components": ["Tabs", "Subject", "FilterBar", "DataTable", "Money", "Pagination"],
+      "interactionSpecifications": ["interaction-specifications/global-interaction.md"],
+      "states": ["default", "loading", "empty", "no-results", "error", "updating"],
+      "qa": {
+        "status": "PASS",
+        "layout": {
+          "renders": 56,
+          "hard": 0
+        },
+        "axe": {
+          "scans": 12,
+          "violations": 0
+        },
+        "touchEmulation": {
+          "renders": 12,
+          "hard": 0
+        },
+        "visuallyInspected": {
+          "widths": [390, 1440]
+        }
+      },
+      "ownerApproval": "VISUAL_APPROVED"
+    },
+    "ACC-04": {
+      "name": "Account unavailable-state explanations",
+      "area": "Accounts",
+      "kind": "state",
+      "route": "on /accounts/:id",
+      "parent": null,
+      "prototype": "prototype/app.html#/ACC-04",
+      "businessSpecification": {
+        "rules": ["BR-ACC-03", "BR-ACC-04", "BR-ACC-05", "BR-ACC-07", "BR-CUS-05"],
+        "api": ["API-17", "API-10"]
+      },
+      "permissions": ["accounts.view"],
+      "specification": "page-specifications/ACC-04-account-unavailable-state-explanations.md",
+      "wireframes": [
+        "wireframes/ACC-04-account-unavailable-state-explanations-desktop.svg",
+        "wireframes/ACC-04-account-unavailable-state-explanations-mobile.svg"
+      ],
+      "highFidelity": [
+        "screenshots/ACC-04/closed-1440.jpg",
+        "screenshots/ACC-04/customer-inactive-1440.jpg",
+        "screenshots/ACC-04/customer-suspended-1440.jpg",
+        "screenshots/ACC-04/default-1440.jpg",
+        "screenshots/ACC-04/default-390.jpg"
+      ],
+      "responsive": [],
+      "components": ["Alert", "StatusBadge", "Card", "Money", "Details"],
+      "interactionSpecifications": ["interaction-specifications/global-interaction.md"],
+      "states": ["frozen", "closed", "customer-suspended", "customer-inactive"],
+      "qa": {
+        "status": "PASS",
+        "layout": {
+          "renders": 48,
+          "hard": 0
+        },
+        "axe": {
+          "scans": 8,
+          "violations": 0
+        },
+        "touchEmulation": {
+          "renders": 8,
+          "hard": 0
+        },
+        "visuallyInspected": {
+          "widths": [390, 1440]
+        }
+      },
+      "ownerApproval": "VISUAL_APPROVED"
+    },
+    "ACC-D1": {
+      "name": "Open account",
+      "area": "Accounts",
+      "kind": "dialog",
+      "route": "dialog on /accounts or /customers/:id",
+      "parent": "ACC-01",
+      "prototype": "prototype/app.html#/ACC-D1",
+      "businessSpecification": {
+        "rules": ["BR-ID-01", "BR-ACC-01", "BR-ACC-02", "BR-CON-02"],
+        "api": ["API-09", "API-14", "API-18"]
+      },
+      "permissions": ["accounts.create", "customers.view"],
+      "specification": "page-specifications/ACC-D1-open-account.md",
+      "wireframes": [
+        "wireframes/ACC-D1-open-account-desktop.svg",
+        "wireframes/ACC-D1-open-account-mobile.svg"
+      ],
+      "highFidelity": [
+        "screenshots/ACC-D1/concurrent-1440.jpg",
+        "screenshots/ACC-D1/customer-not-active-1440.jpg",
+        "screenshots/ACC-D1/customer-not-found-1440.jpg",
+        "screenshots/ACC-D1/default-1440.jpg",
+        "screenshots/ACC-D1/default-390.jpg",
+        "screenshots/ACC-D1/no-matches-1440.jpg",
+        "screenshots/ACC-D1/outcome-checked-1440.jpg",
+        "screenshots/ACC-D1/outcome-unknown-1440.jpg",
+        "screenshots/ACC-D1/preselected-1440.jpg",
+        "screenshots/ACC-D1/server-error-1440.jpg",
+        "screenshots/ACC-D1/submitting-1440.jpg"
+      ],
+      "responsive": [],
+      "components": ["Dialog", "FormField", "Select", "Subject", "Alert", "Button"],
+      "interactionSpecifications": [
+        "interaction-specifications/global-interaction.md",
+        "interaction-specifications/dialogs-and-forms.md"
+      ],
+      "states": [
+        "default",
+        "preselected",
+        "no-matches",
+        "customer-not-active",
+        "customer-not-found",
+        "submitting",
+        "concurrent",
+        "outcome-unknown",
+        "outcome-checked",
+        "server-error"
+      ],
+      "qa": {
+        "status": "PASS",
+        "layout": {
+          "renders": 126,
+          "hard": 0
+        },
+        "axe": {
+          "scans": 20,
+          "violations": 0
+        },
+        "touchEmulation": {
+          "renders": 20,
+          "hard": 0
+        },
+        "visuallyInspected": {
+          "widths": [390, 1440]
+        }
+      },
+      "ownerApproval": "VISUAL_APPROVED"
+    },
+    "ACC-D2": {
+      "name": "Freeze account",
+      "area": "Accounts",
+      "kind": "dialog",
+      "route": "dialog on /accounts/:id",
+      "parent": "ACC-02",
+      "prototype": "prototype/app.html#/ACC-D2",
+      "businessSpecification": {
+        "rules": ["BR-ACC-03", "BR-ACC-07", "BR-CON-03"],
+        "api": ["API-19"]
+      },
+      "permissions": ["accounts.view", "accounts.freeze"],
+      "specification": "page-specifications/ACC-D2-freeze-account.md",
+      "wireframes": [
+        "wireframes/ACC-D2-freeze-account-desktop.svg",
+        "wireframes/ACC-D2-freeze-account-mobile.svg"
+      ],
+      "highFidelity": [
+        "screenshots/ACC-D2/concurrent-1440.jpg",
+        "screenshots/ACC-D2/default-1440.jpg",
+        "screenshots/ACC-D2/default-390.jpg",
+        "screenshots/ACC-D2/invalid-transition-1440.jpg",
+        "screenshots/ACC-D2/outcome-checked-1440.jpg",
+        "screenshots/ACC-D2/outcome-unknown-1440.jpg",
+        "screenshots/ACC-D2/submitting-1440.jpg"
+      ],
+      "responsive": [],
+      "components": ["AlertDialog", "Subject", "StatusBadge", "Money", "Alert", "Button"],
+      "interactionSpecifications": [
+        "interaction-specifications/global-interaction.md",
+        "interaction-specifications/dialogs-and-forms.md"
+      ],
+      "states": [
+        "default",
+        "invalid-transition",
+        "submitting",
+        "concurrent",
+        "outcome-unknown",
+        "outcome-checked"
+      ],
+      "qa": {
+        "status": "PASS",
+        "layout": {
+          "renders": 86,
+          "hard": 0
+        },
+        "axe": {
+          "scans": 12,
+          "violations": 0
+        },
+        "touchEmulation": {
+          "renders": 12,
+          "hard": 0
+        },
+        "visuallyInspected": {
+          "widths": [390, 1440]
+        }
+      },
+      "ownerApproval": "VISUAL_APPROVED"
+    },
+    "ACC-D3": {
+      "name": "Unfreeze account",
+      "area": "Accounts",
+      "kind": "dialog",
+      "route": "dialog on /accounts/:id",
+      "parent": "ACC-02",
+      "prototype": "prototype/app.html#/ACC-D3",
+      "businessSpecification": {
+        "rules": ["BR-ACC-03", "BR-ACC-07"],
+        "api": ["API-20"]
+      },
+      "permissions": ["accounts.view", "accounts.unfreeze"],
+      "specification": "page-specifications/ACC-D3-unfreeze-account.md",
+      "wireframes": [
+        "wireframes/ACC-D3-unfreeze-account-desktop.svg",
+        "wireframes/ACC-D3-unfreeze-account-mobile.svg"
+      ],
+      "highFidelity": [
+        "screenshots/ACC-D3/concurrent-1440.jpg",
+        "screenshots/ACC-D3/default-1440.jpg",
+        "screenshots/ACC-D3/default-390.jpg",
+        "screenshots/ACC-D3/invalid-transition-1440.jpg",
+        "screenshots/ACC-D3/outcome-checked-1440.jpg",
+        "screenshots/ACC-D3/outcome-unknown-1440.jpg",
+        "screenshots/ACC-D3/submitting-1440.jpg"
+      ],
+      "responsive": [],
+      "components": ["AlertDialog", "Subject", "StatusBadge", "Money", "Alert", "Button"],
+      "interactionSpecifications": [
+        "interaction-specifications/global-interaction.md",
+        "interaction-specifications/dialogs-and-forms.md"
+      ],
+      "states": [
+        "default",
+        "invalid-transition",
+        "submitting",
+        "concurrent",
+        "outcome-unknown",
+        "outcome-checked"
+      ],
+      "qa": {
+        "status": "PASS",
+        "layout": {
+          "renders": 86,
+          "hard": 0
+        },
+        "axe": {
+          "scans": 12,
+          "violations": 0
+        },
+        "touchEmulation": {
+          "renders": 12,
+          "hard": 0
+        },
+        "visuallyInspected": {
+          "widths": [390, 1440]
+        }
+      },
+      "ownerApproval": "VISUAL_APPROVED"
+    },
+    "ACC-D4": {
+      "name": "Close account",
+      "area": "Accounts",
+      "kind": "dialog",
+      "route": "dialog on /accounts/:id",
+      "parent": "ACC-02",
+      "prototype": "prototype/app.html#/ACC-D4",
+      "businessSpecification": {
+        "rules": ["BR-ACC-04", "BR-ACC-05", "BR-ACC-06", "BR-ACC-07", "BR-CON-03"],
+        "api": ["API-21", "API-10"]
+      },
+      "permissions": ["accounts.view", "accounts.close"],
+      "specification": "page-specifications/ACC-D4-close-account.md",
+      "wireframes": [
+        "wireframes/ACC-D4-close-account-desktop.svg",
+        "wireframes/ACC-D4-close-account-mobile.svg"
+      ],
+      "highFidelity": [
+        "screenshots/ACC-D4/blocked-balance-1440.jpg",
+        "screenshots/ACC-D4/blocked-frozen-1440.jpg",
+        "screenshots/ACC-D4/concurrent-1440.jpg",
+        "screenshots/ACC-D4/default-1440.jpg",
+        "screenshots/ACC-D4/default-390.jpg",
+        "screenshots/ACC-D4/invalid-transition-1440.jpg",
+        "screenshots/ACC-D4/outcome-checked-1440.jpg",
+        "screenshots/ACC-D4/outcome-unknown-1440.jpg",
+        "screenshots/ACC-D4/submitting-1440.jpg"
+      ],
+      "responsive": [],
+      "components": ["AlertDialog", "Subject", "StatusBadge", "Money", "Alert", "Button"],
+      "interactionSpecifications": [
+        "interaction-specifications/global-interaction.md",
+        "interaction-specifications/dialogs-and-forms.md"
+      ],
+      "states": [
+        "default",
+        "blocked-balance",
+        "blocked-frozen",
+        "invalid-transition",
+        "submitting",
+        "concurrent",
+        "outcome-unknown",
+        "outcome-checked"
+      ],
+      "qa": {
+        "status": "PASS",
+        "layout": {
+          "renders": 106,
+          "hard": 0
+        },
+        "axe": {
+          "scans": 16,
+          "violations": 0
+        },
+        "touchEmulation": {
+          "renders": 16,
+          "hard": 0
+        },
+        "visuallyInspected": {
+          "widths": [390, 1440]
+        }
+      },
+      "ownerApproval": "VISUAL_APPROVED"
+    },
+    "TXN-01": {
+      "name": "Transactions list",
+      "area": "Transactions",
+      "kind": "page",
+      "route": "/transactions",
+      "parent": null,
+      "prototype": "prototype/app.html#/TXN-01",
+      "businessSpecification": {
+        "rules": ["BR-FIN-08", "BR-RBAC-08", "BR-IDM-07"],
+        "api": ["API-23"]
+      },
+      "permissions": ["transactions.view"],
+      "specification": "page-specifications/TXN-01-transactions-list.md",
+      "wireframes": [
+        "wireframes/TXN-01-transactions-list-desktop.svg",
+        "wireframes/TXN-01-transactions-list-mobile.svg"
+      ],
+      "highFidelity": [
+        "screenshots/TXN-01/default-1440.jpg",
+        "screenshots/TXN-01/default-390-touch.jpg",
+        "screenshots/TXN-01/default-390.jpg",
+        "screenshots/TXN-01/empty-1440.jpg",
+        "screenshots/TXN-01/empty-390-touch.jpg",
+        "screenshots/TXN-01/error-1440.jpg",
+        "screenshots/TXN-01/error-390-touch.jpg",
+        "screenshots/TXN-01/loading-1440.jpg",
+        "screenshots/TXN-01/loading-390-touch.jpg",
+        "screenshots/TXN-01/no-results-1440.jpg",
+        "screenshots/TXN-01/no-results-390-touch.jpg",
+        "screenshots/TXN-01/unresolved-1440.jpg",
+        "screenshots/TXN-01/unresolved-390-touch.jpg",
+        "screenshots/TXN-01/updating-1440.jpg",
+        "screenshots/TXN-01/updating-390-touch.jpg"
+      ],
+      "responsive": [
+        "responsive-layouts/captures/TXN-01/320x568.jpg",
+        "responsive-layouts/captures/TXN-01/360x800.jpg",
+        "responsive-layouts/captures/TXN-01/375x667.jpg",
+        "responsive-layouts/captures/TXN-01/390x844.jpg",
+        "responsive-layouts/captures/TXN-01/414x896.jpg",
+        "responsive-layouts/captures/TXN-01/430x932.jpg",
+        "responsive-layouts/captures/TXN-01/480x854.jpg",
+        "responsive-layouts/captures/TXN-01/600x960.jpg",
+        "responsive-layouts/captures/TXN-01/640x900.jpg",
+        "responsive-layouts/captures/TXN-01/768x1024.jpg",
+        "responsive-layouts/captures/TXN-01/820x1180.jpg",
+        "responsive-layouts/captures/TXN-01/1024x768.jpg",
+        "responsive-layouts/captures/TXN-01/1280x720.jpg",
+        "responsive-layouts/captures/TXN-01/1366x768.jpg",
+        "responsive-layouts/captures/TXN-01/1440x900.jpg",
+        "responsive-layouts/captures/TXN-01/1536x864.jpg",
+        "responsive-layouts/captures/TXN-01/1920x1080.jpg",
+        "responsive-layouts/captures/TXN-01/2560x1440.jpg",
+        "responsive-layouts/captures/TXN-01/3440x1440.jpg",
+        "responsive-layouts/captures/TXN-01/3840x2160.jpg"
+      ],
+      "components": [
+        "PageHeader",
+        "Alert",
+        "FilterBar",
+        "DateRange",
+        "DataTable",
+        "StatusBadge",
+        "Pagination",
+        "EmptyState",
+        "ErrorState",
+        "LoadingSkeleton"
+      ],
+      "interactionSpecifications": [
+        "interaction-specifications/global-interaction.md",
+        "interaction-specifications/financial-flows.md"
+      ],
+      "states": ["default", "loading", "empty", "no-results", "error", "updating", "unresolved"],
+      "qa": {
+        "status": "PASS",
+        "layout": {
+          "renders": 96,
+          "hard": 0
+        },
+        "axe": {
+          "scans": 14,
+          "violations": 0
+        },
+        "touchEmulation": {
+          "renders": 14,
+          "hard": 0
+        },
+        "visuallyInspected": {
+          "widths": [
+            320, 360, 375, 390, 414, 430, 480, 600, 640, 768, 820, 1024, 1280, 1366, 1440, 1536,
+            1920, 2560, 3440, 3840
+          ]
+        }
+      },
+      "ownerApproval": "VISUAL_APPROVED"
+    },
+    "TXN-02": {
+      "name": "Transaction details",
+      "area": "Transactions",
+      "kind": "dialog",
+      "route": "dialog on /transactions",
+      "parent": "TXN-01",
+      "prototype": "prototype/app.html#/TXN-02",
+      "businessSpecification": {
+        "rules": ["BR-FIN-08", "BR-FIN-09"],
+        "api": ["API-24"]
+      },
+      "permissions": ["transactions.view"],
+      "specification": "page-specifications/TXN-02-transaction-details.md",
+      "wireframes": [
+        "wireframes/TXN-02-transaction-details-desktop.svg",
+        "wireframes/TXN-02-transaction-details-mobile.svg"
+      ],
+      "highFidelity": [
+        "screenshots/TXN-02/default-1440.jpg",
+        "screenshots/TXN-02/default-390-touch.jpg",
+        "screenshots/TXN-02/default-390.jpg",
+        "screenshots/TXN-02/loading-1440.jpg",
+        "screenshots/TXN-02/loading-390-touch.jpg",
+        "screenshots/TXN-02/not-found-1440.jpg",
+        "screenshots/TXN-02/not-found-390-touch.jpg"
+      ],
+      "responsive": [],
+      "components": ["FormDialog", "ReviewSummary", "DescriptionList", "StatusBadge"],
+      "interactionSpecifications": [
+        "interaction-specifications/global-interaction.md",
+        "interaction-specifications/dialogs-and-forms.md",
+        "interaction-specifications/financial-flows.md"
+      ],
+      "states": ["default", "loading", "not-found"],
+      "qa": {
+        "status": "PASS",
+        "layout": {
+          "renders": 56,
+          "hard": 0
+        },
+        "axe": {
+          "scans": 6,
+          "violations": 0
+        },
+        "touchEmulation": {
+          "renders": 6,
+          "hard": 0
+        },
+        "visuallyInspected": {
+          "widths": [390, 1440]
+        }
+      },
+      "ownerApproval": "VISUAL_APPROVED"
+    },
+    "TXN-D1": {
+      "name": "Deposit workflow",
+      "area": "Transactions",
+      "kind": "dialog",
+      "route": "dialog on /transactions and /accounts/:id",
+      "parent": "TXN-01",
+      "prototype": "prototype/app.html#/TXN-D1",
+      "businessSpecification": {
+        "rules": [
+          "BR-FIN-05",
+          "BR-LIM-01",
+          "BR-FIN-01",
+          "BR-FIN-03",
+          "BR-IDM-01",
+          "BR-IDM-04",
+          "BR-IDM-07",
+          "BR-IDM-08",
+          "BR-RBAC-01"
+        ],
+        "api": ["API-25", "API-16"]
+      },
+      "permissions": ["transactions.deposit", "accounts.view"],
+      "specification": "page-specifications/TXN-D1-deposit-workflow.md",
+      "wireframes": [
+        "wireframes/TXN-D1-deposit-workflow-desktop.svg",
+        "wireframes/TXN-D1-deposit-workflow-mobile.svg"
+      ],
+      "highFidelity": [
+        "screenshots/TXN-D1/account-not-active-1440.jpg",
+        "screenshots/TXN-D1/account-not-active-390-touch.jpg",
+        "screenshots/TXN-D1/account-not-found-1440.jpg",
+        "screenshots/TXN-D1/account-not-found-390-touch.jpg",
+        "screenshots/TXN-D1/amount-limit-1440.jpg",
+        "screenshots/TXN-D1/amount-limit-390-touch.jpg",
+        "screenshots/TXN-D1/balance-limit-1440.jpg",
+        "screenshots/TXN-D1/balance-limit-390-touch.jpg",
+        "screenshots/TXN-D1/completed-on-retry-1440.jpg",
+        "screenshots/TXN-D1/completed-on-retry-390-touch.jpg",
+        "screenshots/TXN-D1/concurrent-1440.jpg",
+        "screenshots/TXN-D1/concurrent-390-touch.jpg",
+        "screenshots/TXN-D1/customer-not-active-1440.jpg",
+        "screenshots/TXN-D1/customer-not-active-390-touch.jpg",
+        "screenshots/TXN-D1/default-1440.jpg",
+        "screenshots/TXN-D1/default-390-touch.jpg",
+        "screenshots/TXN-D1/default-390.jpg",
+        "screenshots/TXN-D1/filled-1440.jpg",
+        "screenshots/TXN-D1/filled-390-touch.jpg",
+        "screenshots/TXN-D1/invalid-1440.jpg",
+        "screenshots/TXN-D1/invalid-390-touch.jpg",
+        "screenshots/TXN-D1/key-conflict-1440.jpg",
+        "screenshots/TXN-D1/key-conflict-390-touch.jpg",
+        "screenshots/TXN-D1/rate-limited-1440.jpg",
+        "screenshots/TXN-D1/rate-limited-390-touch.jpg",
+        "screenshots/TXN-D1/replayed-1440.jpg",
+        "screenshots/TXN-D1/replayed-390-touch.jpg",
+        "screenshots/TXN-D1/review-1440.jpg",
+        "screenshots/TXN-D1/review-390-touch.jpg",
+        "screenshots/TXN-D1/submitting-1440.jpg",
+        "screenshots/TXN-D1/submitting-390-touch.jpg",
+        "screenshots/TXN-D1/success-1440.jpg",
+        "screenshots/TXN-D1/success-390-touch.jpg",
+        "screenshots/TXN-D1/unknown-1440.jpg",
+        "screenshots/TXN-D1/unknown-390-touch.jpg",
+        "screenshots/TXN-D1/unknown-retry-refused-1440.jpg",
+        "screenshots/TXN-D1/unknown-retry-refused-390-touch.jpg",
+        "screenshots/TXN-D1/unknown-retrying-1440.jpg",
+        "screenshots/TXN-D1/unknown-retrying-390-touch.jpg",
+        "screenshots/TXN-D1/unresolved-match-1440.jpg",
+        "screenshots/TXN-D1/unresolved-match-390-touch.jpg",
+        "screenshots/TXN-D1/with-unresolved-1440.jpg",
+        "screenshots/TXN-D1/with-unresolved-390-touch.jpg"
+      ],
+      "responsive": [],
+      "components": [
+        "FormDialog",
+        "Steps",
+        "AccountPicker",
+        "MoneyInput",
+        "TextArea",
+        "ReviewSummary",
+        "Alert",
+        "Button"
+      ],
+      "interactionSpecifications": [
+        "interaction-specifications/global-interaction.md",
+        "interaction-specifications/dialogs-and-forms.md",
+        "interaction-specifications/financial-flows.md"
+      ],
+      "states": [
+        "default",
+        "filled",
+        "invalid",
+        "review",
+        "submitting",
+        "success",
+        "replayed",
+        "completed-on-retry",
+        "unknown",
+        "unknown-retrying",
+        "unknown-retry-refused",
+        "account-not-active",
+        "customer-not-active",
+        "account-not-found",
+        "amount-limit",
+        "concurrent",
+        "rate-limited",
+        "key-conflict",
+        "with-unresolved",
+        "unresolved-match",
+        "balance-limit"
+      ],
+      "qa": {
+        "status": "PASS",
+        "layout": {
+          "renders": 236,
+          "hard": 0
+        },
+        "axe": {
+          "scans": 42,
+          "violations": 0
+        },
+        "touchEmulation": {
+          "renders": 42,
+          "hard": 0
+        },
+        "visuallyInspected": {
+          "widths": [390, 1440]
+        }
+      },
+      "ownerApproval": "VISUAL_APPROVED_THEN_CHANGED"
+    },
+    "TXN-D2": {
+      "name": "Withdrawal workflow",
+      "area": "Transactions",
+      "kind": "dialog",
+      "route": "dialog on /transactions and /accounts/:id",
+      "parent": "TXN-01",
+      "prototype": "prototype/app.html#/TXN-D2",
+      "businessSpecification": {
+        "rules": [
+          "BR-FIN-06",
+          "BR-LIM-01",
+          "BR-FIN-01",
+          "BR-FIN-03",
+          "BR-IDM-01",
+          "BR-IDM-04",
+          "BR-IDM-07",
+          "BR-IDM-08",
+          "BR-RBAC-01"
+        ],
+        "api": ["API-26", "API-16"]
+      },
+      "permissions": ["transactions.withdraw", "accounts.view"],
+      "specification": "page-specifications/TXN-D2-withdrawal-workflow.md",
+      "wireframes": [
+        "wireframes/TXN-D2-withdrawal-workflow-desktop.svg",
+        "wireframes/TXN-D2-withdrawal-workflow-mobile.svg"
+      ],
+      "highFidelity": [
+        "screenshots/TXN-D2/account-not-active-1440.jpg",
+        "screenshots/TXN-D2/account-not-active-390-touch.jpg",
+        "screenshots/TXN-D2/account-not-found-1440.jpg",
+        "screenshots/TXN-D2/account-not-found-390-touch.jpg",
+        "screenshots/TXN-D2/amount-limit-1440.jpg",
+        "screenshots/TXN-D2/amount-limit-390-touch.jpg",
+        "screenshots/TXN-D2/completed-on-retry-1440.jpg",
+        "screenshots/TXN-D2/completed-on-retry-390-touch.jpg",
+        "screenshots/TXN-D2/concurrent-1440.jpg",
+        "screenshots/TXN-D2/concurrent-390-touch.jpg",
+        "screenshots/TXN-D2/customer-not-active-1440.jpg",
+        "screenshots/TXN-D2/customer-not-active-390-touch.jpg",
+        "screenshots/TXN-D2/default-1440.jpg",
+        "screenshots/TXN-D2/default-390-touch.jpg",
+        "screenshots/TXN-D2/default-390.jpg",
+        "screenshots/TXN-D2/filled-1440.jpg",
+        "screenshots/TXN-D2/filled-390-touch.jpg",
+        "screenshots/TXN-D2/insufficient-funds-1440.jpg",
+        "screenshots/TXN-D2/insufficient-funds-390-touch.jpg",
+        "screenshots/TXN-D2/invalid-1440.jpg",
+        "screenshots/TXN-D2/invalid-390-touch.jpg",
+        "screenshots/TXN-D2/key-conflict-1440.jpg",
+        "screenshots/TXN-D2/key-conflict-390-touch.jpg",
+        "screenshots/TXN-D2/rate-limited-1440.jpg",
+        "screenshots/TXN-D2/rate-limited-390-touch.jpg",
+        "screenshots/TXN-D2/replayed-1440.jpg",
+        "screenshots/TXN-D2/replayed-390-touch.jpg",
+        "screenshots/TXN-D2/review-1440.jpg",
+        "screenshots/TXN-D2/review-390-touch.jpg",
+        "screenshots/TXN-D2/submitting-1440.jpg",
+        "screenshots/TXN-D2/submitting-390-touch.jpg",
+        "screenshots/TXN-D2/success-1440.jpg",
+        "screenshots/TXN-D2/success-390-touch.jpg",
+        "screenshots/TXN-D2/unknown-1440.jpg",
+        "screenshots/TXN-D2/unknown-390-touch.jpg",
+        "screenshots/TXN-D2/unknown-retry-refused-1440.jpg",
+        "screenshots/TXN-D2/unknown-retry-refused-390-touch.jpg",
+        "screenshots/TXN-D2/unknown-retrying-1440.jpg",
+        "screenshots/TXN-D2/unknown-retrying-390-touch.jpg",
+        "screenshots/TXN-D2/unresolved-match-1440.jpg",
+        "screenshots/TXN-D2/unresolved-match-390-touch.jpg",
+        "screenshots/TXN-D2/with-unresolved-1440.jpg",
+        "screenshots/TXN-D2/with-unresolved-390-touch.jpg"
+      ],
+      "responsive": [],
+      "components": [
+        "FormDialog",
+        "Steps",
+        "AccountPicker",
+        "MoneyInput",
+        "TextArea",
+        "ReviewSummary",
+        "Alert",
+        "Button"
+      ],
+      "interactionSpecifications": [
+        "interaction-specifications/global-interaction.md",
+        "interaction-specifications/dialogs-and-forms.md",
+        "interaction-specifications/financial-flows.md"
+      ],
+      "states": [
+        "default",
+        "filled",
+        "invalid",
+        "review",
+        "submitting",
+        "success",
+        "replayed",
+        "completed-on-retry",
+        "unknown",
+        "unknown-retrying",
+        "unknown-retry-refused",
+        "account-not-active",
+        "customer-not-active",
+        "account-not-found",
+        "amount-limit",
+        "concurrent",
+        "rate-limited",
+        "key-conflict",
+        "with-unresolved",
+        "unresolved-match",
+        "insufficient-funds"
+      ],
+      "qa": {
+        "status": "PASS",
+        "layout": {
+          "renders": 236,
+          "hard": 0
+        },
+        "axe": {
+          "scans": 42,
+          "violations": 0
+        },
+        "touchEmulation": {
+          "renders": 42,
+          "hard": 0
+        },
+        "visuallyInspected": {
+          "widths": [390, 1440]
+        }
+      },
+      "ownerApproval": "VISUAL_APPROVED_THEN_CHANGED"
+    },
+    "TXN-D3": {
+      "name": "Internal transfer workflow",
+      "area": "Transactions",
+      "kind": "dialog",
+      "route": "dialog on /transactions and /accounts/:id",
+      "parent": "TXN-01",
+      "prototype": "prototype/app.html#/TXN-D3",
+      "businessSpecification": {
+        "rules": [
+          "BR-FIN-07",
+          "BR-LIM-01",
+          "BR-FIN-01",
+          "BR-FIN-03",
+          "BR-IDM-01",
+          "BR-IDM-04",
+          "BR-IDM-07",
+          "BR-IDM-08",
+          "BR-RBAC-01"
+        ],
+        "api": ["API-27", "API-16"]
+      },
+      "permissions": ["transactions.transfer", "accounts.view"],
+      "specification": "page-specifications/TXN-D3-internal-transfer-workflow.md",
+      "wireframes": [
+        "wireframes/TXN-D3-internal-transfer-workflow-desktop.svg",
+        "wireframes/TXN-D3-internal-transfer-workflow-mobile.svg"
+      ],
+      "highFidelity": [
+        "screenshots/TXN-D3/account-not-active-1440.jpg",
+        "screenshots/TXN-D3/account-not-active-390-touch.jpg",
+        "screenshots/TXN-D3/account-not-found-1440.jpg",
+        "screenshots/TXN-D3/account-not-found-390-touch.jpg",
+        "screenshots/TXN-D3/amount-limit-1440.jpg",
+        "screenshots/TXN-D3/amount-limit-390-touch.jpg",
+        "screenshots/TXN-D3/balance-limit-1440.jpg",
+        "screenshots/TXN-D3/balance-limit-390-touch.jpg",
+        "screenshots/TXN-D3/completed-on-retry-1440.jpg",
+        "screenshots/TXN-D3/completed-on-retry-390-touch.jpg",
+        "screenshots/TXN-D3/concurrent-1440.jpg",
+        "screenshots/TXN-D3/concurrent-390-touch.jpg",
+        "screenshots/TXN-D3/customer-not-active-1440.jpg",
+        "screenshots/TXN-D3/customer-not-active-390-touch.jpg",
+        "screenshots/TXN-D3/default-1440.jpg",
+        "screenshots/TXN-D3/default-390-touch.jpg",
+        "screenshots/TXN-D3/default-390.jpg",
+        "screenshots/TXN-D3/filled-1440.jpg",
+        "screenshots/TXN-D3/filled-390-touch.jpg",
+        "screenshots/TXN-D3/insufficient-funds-1440.jpg",
+        "screenshots/TXN-D3/insufficient-funds-390-touch.jpg",
+        "screenshots/TXN-D3/invalid-1440.jpg",
+        "screenshots/TXN-D3/invalid-390-touch.jpg",
+        "screenshots/TXN-D3/key-conflict-1440.jpg",
+        "screenshots/TXN-D3/key-conflict-390-touch.jpg",
+        "screenshots/TXN-D3/rate-limited-1440.jpg",
+        "screenshots/TXN-D3/rate-limited-390-touch.jpg",
+        "screenshots/TXN-D3/replayed-1440.jpg",
+        "screenshots/TXN-D3/replayed-390-touch.jpg",
+        "screenshots/TXN-D3/review-1440.jpg",
+        "screenshots/TXN-D3/review-390-touch.jpg",
+        "screenshots/TXN-D3/same-account-1440.jpg",
+        "screenshots/TXN-D3/same-account-390-touch.jpg",
+        "screenshots/TXN-D3/submitting-1440.jpg",
+        "screenshots/TXN-D3/submitting-390-touch.jpg",
+        "screenshots/TXN-D3/success-1440.jpg",
+        "screenshots/TXN-D3/success-390-touch.jpg",
+        "screenshots/TXN-D3/unknown-1440.jpg",
+        "screenshots/TXN-D3/unknown-390-touch.jpg",
+        "screenshots/TXN-D3/unknown-retry-refused-1440.jpg",
+        "screenshots/TXN-D3/unknown-retry-refused-390-touch.jpg",
+        "screenshots/TXN-D3/unknown-retrying-1440.jpg",
+        "screenshots/TXN-D3/unknown-retrying-390-touch.jpg",
+        "screenshots/TXN-D3/unresolved-match-1440.jpg",
+        "screenshots/TXN-D3/unresolved-match-390-touch.jpg",
+        "screenshots/TXN-D3/with-unresolved-1440.jpg",
+        "screenshots/TXN-D3/with-unresolved-390-touch.jpg"
+      ],
+      "responsive": [
+        "responsive-layouts/captures/TXN-D3/320x568.jpg",
+        "responsive-layouts/captures/TXN-D3/360x800.jpg",
+        "responsive-layouts/captures/TXN-D3/375x667.jpg",
+        "responsive-layouts/captures/TXN-D3/390x844.jpg",
+        "responsive-layouts/captures/TXN-D3/414x896.jpg",
+        "responsive-layouts/captures/TXN-D3/430x932.jpg",
+        "responsive-layouts/captures/TXN-D3/480x854.jpg",
+        "responsive-layouts/captures/TXN-D3/600x960.jpg",
+        "responsive-layouts/captures/TXN-D3/640x900.jpg",
+        "responsive-layouts/captures/TXN-D3/768x1024.jpg",
+        "responsive-layouts/captures/TXN-D3/820x1180.jpg",
+        "responsive-layouts/captures/TXN-D3/1024x768.jpg",
+        "responsive-layouts/captures/TXN-D3/1280x720.jpg",
+        "responsive-layouts/captures/TXN-D3/1366x768.jpg",
+        "responsive-layouts/captures/TXN-D3/1440x900.jpg",
+        "responsive-layouts/captures/TXN-D3/1536x864.jpg",
+        "responsive-layouts/captures/TXN-D3/1920x1080.jpg",
+        "responsive-layouts/captures/TXN-D3/2560x1440.jpg",
+        "responsive-layouts/captures/TXN-D3/3440x1440.jpg",
+        "responsive-layouts/captures/TXN-D3/3840x2160.jpg"
+      ],
+      "components": [
+        "FormDialog",
+        "Steps",
+        "AccountPicker",
+        "MoneyInput",
+        "TextArea",
+        "ReviewSummary",
+        "Alert",
+        "Button"
+      ],
+      "interactionSpecifications": [
+        "interaction-specifications/global-interaction.md",
+        "interaction-specifications/dialogs-and-forms.md",
+        "interaction-specifications/financial-flows.md"
+      ],
+      "states": [
+        "default",
+        "filled",
+        "invalid",
+        "review",
+        "submitting",
+        "success",
+        "replayed",
+        "completed-on-retry",
+        "unknown",
+        "unknown-retrying",
+        "unknown-retry-refused",
+        "account-not-active",
+        "customer-not-active",
+        "account-not-found",
+        "amount-limit",
+        "concurrent",
+        "rate-limited",
+        "key-conflict",
+        "with-unresolved",
+        "unresolved-match",
+        "insufficient-funds",
+        "balance-limit",
+        "same-account"
+      ],
+      "qa": {
+        "status": "PASS",
+        "layout": {
+          "renders": 256,
+          "hard": 0
+        },
+        "axe": {
+          "scans": 46,
+          "violations": 0
+        },
+        "touchEmulation": {
+          "renders": 46,
+          "hard": 0
+        },
+        "visuallyInspected": {
+          "widths": [
+            320, 360, 375, 390, 414, 430, 480, 600, 640, 768, 820, 1024, 1280, 1366, 1440, 1536,
+            1920, 2560, 3440, 3840
+          ]
+        }
+      },
+      "ownerApproval": "VISUAL_APPROVED_THEN_CHANGED"
+    },
+    "TXN-03": {
+      "name": "Unresolved transaction recovery",
+      "area": "Transactions",
+      "kind": "page",
+      "route": "recovery view reachable from any page while an entry is unresolved",
+      "parent": null,
+      "prototype": "prototype/app.html#/TXN-03",
+      "businessSpecification": {
+        "rules": ["BR-IDM-07", "BR-IDM-08", "BR-IDM-04"],
+        "api": ["API-25", "API-26", "API-27", "API-23"]
+      },
+      "permissions": [],
+      "specification": "page-specifications/TXN-03-unresolved-transaction-recovery.md",
+      "wireframes": [
+        "wireframes/TXN-03-unresolved-transaction-recovery-desktop.svg",
+        "wireframes/TXN-03-unresolved-transaction-recovery-mobile.svg"
+      ],
+      "highFidelity": [
+        "screenshots/TXN-03/default-1440.jpg",
+        "screenshots/TXN-03/default-390-touch.jpg",
+        "screenshots/TXN-03/default-390.jpg",
+        "screenshots/TXN-03/history-viewed-1440.jpg",
+        "screenshots/TXN-03/history-viewed-390-touch.jpg",
+        "screenshots/TXN-03/no-account-access-1440.jpg",
+        "screenshots/TXN-03/no-account-access-390-touch.jpg",
+        "screenshots/TXN-03/no-history-access-1440.jpg",
+        "screenshots/TXN-03/no-history-access-390-touch.jpg",
+        "screenshots/TXN-03/overdue-1440.jpg",
+        "screenshots/TXN-03/overdue-390-touch.jpg",
+        "screenshots/TXN-03/resolved-1440.jpg",
+        "screenshots/TXN-03/resolved-390-touch.jpg",
+        "screenshots/TXN-03/resolved-now-1440.jpg",
+        "screenshots/TXN-03/resolved-now-390-touch.jpg",
+        "screenshots/TXN-03/retry-refused-1440.jpg",
+        "screenshots/TXN-03/retry-refused-390-touch.jpg",
+        "screenshots/TXN-03/several-1440.jpg",
+        "screenshots/TXN-03/several-390-touch.jpg"
+      ],
+      "responsive": [
+        "responsive-layouts/captures/TXN-03/320x568.jpg",
+        "responsive-layouts/captures/TXN-03/360x800.jpg",
+        "responsive-layouts/captures/TXN-03/375x667.jpg",
+        "responsive-layouts/captures/TXN-03/390x844.jpg",
+        "responsive-layouts/captures/TXN-03/414x896.jpg",
+        "responsive-layouts/captures/TXN-03/430x932.jpg",
+        "responsive-layouts/captures/TXN-03/480x854.jpg",
+        "responsive-layouts/captures/TXN-03/600x960.jpg",
+        "responsive-layouts/captures/TXN-03/640x900.jpg",
+        "responsive-layouts/captures/TXN-03/768x1024.jpg",
+        "responsive-layouts/captures/TXN-03/820x1180.jpg",
+        "responsive-layouts/captures/TXN-03/1024x768.jpg",
+        "responsive-layouts/captures/TXN-03/1280x720.jpg",
+        "responsive-layouts/captures/TXN-03/1366x768.jpg",
+        "responsive-layouts/captures/TXN-03/1440x900.jpg",
+        "responsive-layouts/captures/TXN-03/1536x864.jpg",
+        "responsive-layouts/captures/TXN-03/1920x1080.jpg",
+        "responsive-layouts/captures/TXN-03/2560x1440.jpg",
+        "responsive-layouts/captures/TXN-03/3440x1440.jpg",
+        "responsive-layouts/captures/TXN-03/3840x2160.jpg"
+      ],
+      "components": ["PageHeader", "Alert", "ReviewSummary", "Button", "EmptyState"],
+      "interactionSpecifications": [
+        "interaction-specifications/global-interaction.md",
+        "interaction-specifications/financial-flows.md"
+      ],
+      "states": [
+        "default",
+        "history-viewed",
+        "retry-refused",
+        "overdue",
+        "no-history-access",
+        "no-account-access",
+        "several",
+        "resolved",
+        "resolved-now"
+      ],
+      "qa": {
+        "status": "PASS",
+        "layout": {
+          "renders": 116,
+          "hard": 0
+        },
+        "axe": {
+          "scans": 18,
+          "violations": 0
+        },
+        "touchEmulation": {
+          "renders": 18,
+          "hard": 0
+        },
+        "visuallyInspected": {
+          "widths": [
+            320, 360, 375, 390, 414, 430, 480, 600, 640, 768, 820, 1024, 1280, 1366, 1440, 1536,
+            1920, 2560, 3440, 3840
+          ]
+        }
+      },
+      "ownerApproval": "VISUAL_APPROVED_THEN_CHANGED"
+    },
+    "EMP-01": {
+      "name": "Employee list",
+      "area": "Employees",
+      "kind": "page",
+      "route": "/employees",
+      "parent": null,
+      "prototype": "prototype/app.html#/EMP-01",
+      "businessSpecification": {
+        "rules": ["BR-EMP-01", "BR-EMP-03", "BR-EMP-04", "BR-RBAC-10"],
+        "api": ["API-28", "API-34"]
+      },
+      "permissions": ["employees.view"],
+      "specification": "page-specifications/EMP-01-employee-list.md",
+      "wireframes": [
+        "wireframes/EMP-01-employee-list-desktop.svg",
+        "wireframes/EMP-01-employee-list-mobile.svg"
+      ],
+      "highFidelity": [
+        "screenshots/EMP-01/default-1440.jpg",
+        "screenshots/EMP-01/default-390.jpg",
+        "screenshots/EMP-01/error-1440.jpg",
+        "screenshots/EMP-01/loading-1440.jpg",
+        "screenshots/EMP-01/no-results-1440.jpg",
+        "screenshots/EMP-01/updating-1440.jpg"
+      ],
+      "responsive": [
+        "responsive-layouts/captures/EMP-01/320x568.jpg",
+        "responsive-layouts/captures/EMP-01/360x800.jpg",
+        "responsive-layouts/captures/EMP-01/375x667.jpg",
+        "responsive-layouts/captures/EMP-01/390x844.jpg",
+        "responsive-layouts/captures/EMP-01/414x896.jpg",
+        "responsive-layouts/captures/EMP-01/430x932.jpg",
+        "responsive-layouts/captures/EMP-01/480x854.jpg",
+        "responsive-layouts/captures/EMP-01/600x960.jpg",
+        "responsive-layouts/captures/EMP-01/640x900.jpg",
+        "responsive-layouts/captures/EMP-01/768x1024.jpg",
+        "responsive-layouts/captures/EMP-01/820x1180.jpg",
+        "responsive-layouts/captures/EMP-01/1024x768.jpg",
+        "responsive-layouts/captures/EMP-01/1280x720.jpg",
+        "responsive-layouts/captures/EMP-01/1366x768.jpg",
+        "responsive-layouts/captures/EMP-01/1440x900.jpg",
+        "responsive-layouts/captures/EMP-01/1536x864.jpg",
+        "responsive-layouts/captures/EMP-01/1920x1080.jpg",
+        "responsive-layouts/captures/EMP-01/2560x1440.jpg",
+        "responsive-layouts/captures/EMP-01/3440x1440.jpg",
+        "responsive-layouts/captures/EMP-01/3840x2160.jpg"
+      ],
+      "components": [
+        "PageHeader",
+        "FilterBar",
+        "DataTable",
+        "StatusBadge",
+        "RowActionsMenu",
+        "Pagination"
+      ],
+      "interactionSpecifications": ["interaction-specifications/global-interaction.md"],
+      "states": ["default", "loading", "updating", "no-results", "error"],
+      "qa": {
+        "status": "PASS",
+        "layout": {
+          "renders": 52,
+          "hard": 0
+        },
+        "axe": {
+          "scans": 10,
+          "violations": 0
+        },
+        "touchEmulation": {
+          "renders": 10,
+          "hard": 0
+        },
+        "visuallyInspected": {
+          "widths": [
+            320, 360, 375, 390, 414, 430, 480, 600, 640, 768, 820, 1024, 1280, 1366, 1440, 1536,
+            1920, 2560, 3440, 3840
+          ]
+        }
+      },
+      "ownerApproval": "VISUAL_APPROVED"
+    },
+    "EMP-02": {
+      "name": "Activation status",
+      "area": "Employees",
+      "kind": "state",
+      "route": "/employees (shown after adding an employee)",
+      "parent": null,
+      "prototype": "prototype/app.html#/EMP-02",
+      "businessSpecification": {
+        "rules": ["BR-EMP-02", "BR-EMP-06", "BR-AUTH-07", "BR-AUTH-08"],
+        "api": ["API-29", "API-30"]
+      },
+      "permissions": ["employees.view"],
+      "specification": "page-specifications/EMP-02-activation-status.md",
+      "wireframes": [
+        "wireframes/EMP-02-activation-status-desktop.svg",
+        "wireframes/EMP-02-activation-status-mobile.svg"
+      ],
+      "highFidelity": [
+        "screenshots/EMP-02/activated-1440.jpg",
+        "screenshots/EMP-02/default-1440.jpg",
+        "screenshots/EMP-02/default-390.jpg",
+        "screenshots/EMP-02/inactive-1440.jpg"
+      ],
+      "responsive": [],
+      "components": ["PageHeader", "Card", "Steps", "Alert", "DescriptionList"],
+      "interactionSpecifications": ["interaction-specifications/global-interaction.md"],
+      "states": ["default", "activated", "inactive"],
+      "qa": {
+        "status": "PASS",
+        "layout": {
+          "renders": 44,
+          "hard": 0
+        },
+        "axe": {
+          "scans": 6,
+          "violations": 0
+        },
+        "touchEmulation": {
+          "renders": 6,
+          "hard": 0
+        },
+        "visuallyInspected": {
+          "widths": [390, 1440]
+        }
+      },
+      "ownerApproval": "VISUAL_APPROVED"
+    },
+    "EMP-D0": {
+      "name": "Employee details",
+      "area": "Employees",
+      "kind": "dialog",
+      "route": "dialog on /employees",
+      "parent": "EMP-01",
+      "prototype": "prototype/app.html#/EMP-D0",
+      "businessSpecification": {
+        "rules": ["BR-EMP-03", "BR-EMP-04", "BR-EMP-05"],
+        "api": ["API-29"]
+      },
+      "permissions": ["employees.view"],
+      "specification": "page-specifications/EMP-D0-employee-details.md",
+      "wireframes": [
+        "wireframes/EMP-D0-employee-details-desktop.svg",
+        "wireframes/EMP-D0-employee-details-mobile.svg"
+      ],
+      "highFidelity": [
+        "screenshots/EMP-D0/default-1440.jpg",
+        "screenshots/EMP-D0/default-390.jpg",
+        "screenshots/EMP-D0/error-1440.jpg",
+        "screenshots/EMP-D0/loading-1440.jpg",
+        "screenshots/EMP-D0/no-authority-1440.jpg",
+        "screenshots/EMP-D0/not-found-1440.jpg",
+        "screenshots/EMP-D0/own-record-1440.jpg"
+      ],
+      "responsive": [],
+      "components": ["Dialog", "SubjectSummary", "DescriptionList", "Alert"],
+      "interactionSpecifications": [
+        "interaction-specifications/global-interaction.md",
+        "interaction-specifications/dialogs-and-forms.md"
+      ],
+      "states": ["default", "own-record", "no-authority", "loading", "not-found", "error"],
+      "qa": {
+        "status": "PASS",
+        "layout": {
+          "renders": 86,
+          "hard": 0
+        },
+        "axe": {
+          "scans": 12,
+          "violations": 0
+        },
+        "touchEmulation": {
+          "renders": 12,
+          "hard": 0
+        },
+        "visuallyInspected": {
+          "widths": [390, 1440]
+        }
+      },
+      "ownerApproval": "VISUAL_APPROVED"
+    },
+    "EMP-D1": {
+      "name": "Add employee",
+      "area": "Employees",
+      "kind": "dialog",
+      "route": "dialog on /employees",
+      "parent": "EMP-01",
+      "prototype": "prototype/app.html#/EMP-D1",
+      "businessSpecification": {
+        "rules": ["BR-EMP-01", "BR-EMP-02", "BR-EMP-05", "BR-RBAC-03", "BR-AUTH-07"],
+        "api": ["API-30", "API-34"]
+      },
+      "permissions": ["employees.create", "employees.assignRole"],
+      "specification": "page-specifications/EMP-D1-add-employee.md",
+      "wireframes": [
+        "wireframes/EMP-D1-add-employee-desktop.svg",
+        "wireframes/EMP-D1-add-employee-mobile.svg"
+      ],
+      "highFidelity": [
+        "screenshots/EMP-D1/concurrent-1440.jpg",
+        "screenshots/EMP-D1/default-1440.jpg",
+        "screenshots/EMP-D1/default-390.jpg",
+        "screenshots/EMP-D1/duplicate-email-1440.jpg",
+        "screenshots/EMP-D1/outcome-unknown-1440.jpg",
+        "screenshots/EMP-D1/privilege-escalation-1440.jpg",
+        "screenshots/EMP-D1/role-not-found-1440.jpg",
+        "screenshots/EMP-D1/roles-error-1440.jpg",
+        "screenshots/EMP-D1/roles-loading-1440.jpg",
+        "screenshots/EMP-D1/submitting-1440.jpg",
+        "screenshots/EMP-D1/validation-1440.jpg"
+      ],
+      "responsive": [],
+      "components": ["Dialog", "TextField", "Select", "ErrorSummary", "Alert"],
+      "interactionSpecifications": [
+        "interaction-specifications/global-interaction.md",
+        "interaction-specifications/dialogs-and-forms.md"
+      ],
+      "states": [
+        "default",
+        "validation",
+        "duplicate-email",
+        "privilege-escalation",
+        "role-not-found",
+        "roles-loading",
+        "roles-error",
+        "concurrent",
+        "submitting",
+        "outcome-unknown"
+      ],
+      "qa": {
+        "status": "PASS",
+        "layout": {
+          "renders": 126,
+          "hard": 0
+        },
+        "axe": {
+          "scans": 20,
+          "violations": 0
+        },
+        "touchEmulation": {
+          "renders": 20,
+          "hard": 0
+        },
+        "visuallyInspected": {
+          "widths": [390, 1440]
+        }
+      },
+      "ownerApproval": "VISUAL_APPROVED"
+    },
+    "EMP-D2": {
+      "name": "Edit employee",
+      "area": "Employees",
+      "kind": "dialog",
+      "route": "dialog on /employees",
+      "parent": "EMP-01",
+      "prototype": "prototype/app.html#/EMP-D2",
+      "businessSpecification": {
+        "rules": ["BR-EMP-03", "BR-EMP-05", "BR-CON-06"],
+        "api": ["API-29", "API-31"]
+      },
+      "permissions": ["employees.update"],
+      "specification": "page-specifications/EMP-D2-edit-employee.md",
+      "wireframes": [
+        "wireframes/EMP-D2-edit-employee-desktop.svg",
+        "wireframes/EMP-D2-edit-employee-mobile.svg"
+      ],
+      "highFidelity": [
+        "screenshots/EMP-D2/concurrent-1440.jpg",
+        "screenshots/EMP-D2/default-1440.jpg",
+        "screenshots/EMP-D2/default-390.jpg",
+        "screenshots/EMP-D2/outcome-unknown-1440.jpg",
+        "screenshots/EMP-D2/privilege-escalation-1440.jpg",
+        "screenshots/EMP-D2/submitting-1440.jpg",
+        "screenshots/EMP-D2/validation-1440.jpg"
+      ],
+      "responsive": [],
+      "components": ["Dialog", "SubjectSummary", "TextField", "Alert"],
+      "interactionSpecifications": [
+        "interaction-specifications/global-interaction.md",
+        "interaction-specifications/dialogs-and-forms.md"
+      ],
+      "states": [
+        "default",
+        "validation",
+        "privilege-escalation",
+        "concurrent",
+        "submitting",
+        "outcome-unknown"
+      ],
+      "qa": {
+        "status": "PASS",
+        "layout": {
+          "renders": 86,
+          "hard": 0
+        },
+        "axe": {
+          "scans": 12,
+          "violations": 0
+        },
+        "touchEmulation": {
+          "renders": 12,
+          "hard": 0
+        },
+        "visuallyInspected": {
+          "widths": [390, 1440]
+        }
+      },
+      "ownerApproval": "VISUAL_APPROVED"
+    },
+    "EMP-D3": {
+      "name": "Assign role",
+      "area": "Employees",
+      "kind": "dialog",
+      "route": "dialog on /employees",
+      "parent": "EMP-01",
+      "prototype": "prototype/app.html#/EMP-D3",
+      "businessSpecification": {
+        "rules": [
+          "BR-EMP-03",
+          "BR-EMP-04",
+          "BR-RBAC-02",
+          "BR-RBAC-03",
+          "BR-RBAC-06",
+          "BR-CON-05",
+          "BR-CON-07"
+        ],
+        "api": ["API-33", "API-34"]
+      },
+      "permissions": ["employees.assignRole"],
+      "specification": "page-specifications/EMP-D3-assign-role.md",
+      "wireframes": [
+        "wireframes/EMP-D3-assign-role-desktop.svg",
+        "wireframes/EMP-D3-assign-role-mobile.svg"
+      ],
+      "highFidelity": [
+        "screenshots/EMP-D3/concurrent-1440.jpg",
+        "screenshots/EMP-D3/default-1440.jpg",
+        "screenshots/EMP-D3/default-390.jpg",
+        "screenshots/EMP-D3/last-administrator-1440.jpg",
+        "screenshots/EMP-D3/outcome-unknown-1440.jpg",
+        "screenshots/EMP-D3/privilege-escalation-1440.jpg",
+        "screenshots/EMP-D3/role-not-found-1440.jpg",
+        "screenshots/EMP-D3/roles-error-1440.jpg",
+        "screenshots/EMP-D3/self-1440.jpg",
+        "screenshots/EMP-D3/submitting-1440.jpg"
+      ],
+      "responsive": [],
+      "components": ["Dialog", "SubjectSummary", "Select", "Alert"],
+      "interactionSpecifications": [
+        "interaction-specifications/global-interaction.md",
+        "interaction-specifications/dialogs-and-forms.md"
+      ],
+      "states": [
+        "default",
+        "self",
+        "privilege-escalation",
+        "last-administrator",
+        "role-not-found",
+        "roles-error",
+        "concurrent",
+        "submitting",
+        "outcome-unknown"
+      ],
+      "qa": {
+        "status": "PASS",
+        "layout": {
+          "renders": 116,
+          "hard": 0
+        },
+        "axe": {
+          "scans": 18,
+          "violations": 0
+        },
+        "touchEmulation": {
+          "renders": 18,
+          "hard": 0
+        },
+        "visuallyInspected": {
+          "widths": [390, 1440]
+        }
+      },
+      "ownerApproval": "VISUAL_APPROVED"
+    },
+    "EMP-D4": {
+      "name": "Deactivate employee",
+      "area": "Employees",
+      "kind": "dialog",
+      "route": "dialog on /employees",
+      "parent": "EMP-01",
+      "prototype": "prototype/app.html#/EMP-D4",
+      "businessSpecification": {
+        "rules": [
+          "BR-EMP-03",
+          "BR-EMP-04",
+          "BR-EMP-06",
+          "BR-EMP-09",
+          "BR-RBAC-06",
+          "BR-CON-07",
+          "BR-CON-08"
+        ],
+        "api": ["API-32"]
+      },
+      "permissions": ["employees.manageStatus"],
+      "specification": "page-specifications/EMP-D4-deactivate-employee.md",
+      "wireframes": [
+        "wireframes/EMP-D4-deactivate-employee-desktop.svg",
+        "wireframes/EMP-D4-deactivate-employee-mobile.svg"
+      ],
+      "highFidelity": [
+        "screenshots/EMP-D4/concurrent-1440.jpg",
+        "screenshots/EMP-D4/default-1440.jpg",
+        "screenshots/EMP-D4/default-390.jpg",
+        "screenshots/EMP-D4/invalid-transition-1440.jpg",
+        "screenshots/EMP-D4/last-administrator-1440.jpg",
+        "screenshots/EMP-D4/outcome-unknown-1440.jpg",
+        "screenshots/EMP-D4/privilege-escalation-1440.jpg",
+        "screenshots/EMP-D4/self-1440.jpg",
+        "screenshots/EMP-D4/submitting-1440.jpg"
+      ],
+      "responsive": [],
+      "components": ["ConfirmDialog", "SubjectSummary", "Alert"],
+      "interactionSpecifications": [
+        "interaction-specifications/global-interaction.md",
+        "interaction-specifications/dialogs-and-forms.md"
+      ],
+      "states": [
+        "default",
+        "self",
+        "privilege-escalation",
+        "last-administrator",
+        "invalid-transition",
+        "concurrent",
+        "submitting",
+        "outcome-unknown"
+      ],
+      "qa": {
+        "status": "PASS",
+        "layout": {
+          "renders": 106,
+          "hard": 0
+        },
+        "axe": {
+          "scans": 16,
+          "violations": 0
+        },
+        "touchEmulation": {
+          "renders": 16,
+          "hard": 0
+        },
+        "visuallyInspected": {
+          "widths": [390, 1440]
+        }
+      },
+      "ownerApproval": "VISUAL_APPROVED"
+    },
+    "EMP-D5": {
+      "name": "Activate employee",
+      "area": "Employees",
+      "kind": "dialog",
+      "route": "dialog on /employees",
+      "parent": "EMP-01",
+      "prototype": "prototype/app.html#/EMP-D5",
+      "businessSpecification": {
+        "rules": ["BR-EMP-03", "BR-EMP-06", "BR-EMP-09", "BR-CON-07"],
+        "api": ["API-32"]
+      },
+      "permissions": ["employees.manageStatus"],
+      "specification": "page-specifications/EMP-D5-activate-employee.md",
+      "wireframes": [
+        "wireframes/EMP-D5-activate-employee-desktop.svg",
+        "wireframes/EMP-D5-activate-employee-mobile.svg"
+      ],
+      "highFidelity": [
+        "screenshots/EMP-D5/concurrent-1440.jpg",
+        "screenshots/EMP-D5/default-1440.jpg",
+        "screenshots/EMP-D5/default-390.jpg",
+        "screenshots/EMP-D5/invalid-transition-1440.jpg",
+        "screenshots/EMP-D5/never-activated-1440.jpg",
+        "screenshots/EMP-D5/outcome-unknown-1440.jpg",
+        "screenshots/EMP-D5/privilege-escalation-1440.jpg",
+        "screenshots/EMP-D5/submitting-1440.jpg"
+      ],
+      "responsive": [],
+      "components": ["ConfirmDialog", "SubjectSummary", "Alert"],
+      "interactionSpecifications": [
+        "interaction-specifications/global-interaction.md",
+        "interaction-specifications/dialogs-and-forms.md"
+      ],
+      "states": [
+        "default",
+        "never-activated",
+        "privilege-escalation",
+        "invalid-transition",
+        "concurrent",
+        "submitting",
+        "outcome-unknown"
+      ],
+      "qa": {
+        "status": "PASS",
+        "layout": {
+          "renders": 96,
+          "hard": 0
+        },
+        "axe": {
+          "scans": 14,
+          "violations": 0
+        },
+        "touchEmulation": {
+          "renders": 14,
+          "hard": 0
+        },
+        "visuallyInspected": {
+          "widths": [390, 1440]
+        }
+      },
+      "ownerApproval": "VISUAL_APPROVED"
+    },
+    "ROL-01": {
+      "name": "Role list",
+      "area": "Roles",
+      "kind": "page",
+      "route": "/roles",
+      "parent": null,
+      "prototype": "prototype/app.html#/ROL-01",
+      "businessSpecification": {
+        "rules": ["BR-RBAC-05", "BR-RBAC-09", "BR-RBAC-10"],
+        "api": ["API-34"]
+      },
+      "permissions": ["roles.view"],
+      "specification": "page-specifications/ROL-01-role-list.md",
+      "wireframes": [
+        "wireframes/ROL-01-role-list-desktop.svg",
+        "wireframes/ROL-01-role-list-mobile.svg"
+      ],
+      "highFidelity": [
+        "screenshots/ROL-01/default-1440.jpg",
+        "screenshots/ROL-01/default-390.jpg",
+        "screenshots/ROL-01/error-1440.jpg",
+        "screenshots/ROL-01/loading-1440.jpg",
+        "screenshots/ROL-01/no-results-1440.jpg",
+        "screenshots/ROL-01/updating-1440.jpg"
+      ],
+      "responsive": [],
+      "components": ["PageHeader", "Tabs", "FilterBar", "DataTable", "Badge", "Pagination"],
+      "interactionSpecifications": ["interaction-specifications/global-interaction.md"],
+      "states": ["default", "loading", "updating", "no-results", "error"],
+      "qa": {
+        "status": "PASS",
+        "layout": {
+          "renders": 52,
+          "hard": 0
+        },
+        "axe": {
+          "scans": 10,
+          "violations": 0
+        },
+        "touchEmulation": {
+          "renders": 10,
+          "hard": 0
+        },
+        "visuallyInspected": {
+          "widths": [390, 1440]
+        }
+      },
+      "ownerApproval": "VISUAL_APPROVED"
+    },
+    "ROL-02": {
+      "name": "Role details",
+      "area": "Roles",
+      "kind": "page",
+      "route": "/roles?role=:id",
+      "parent": null,
+      "prototype": "prototype/app.html#/ROL-02",
+      "businessSpecification": {
+        "rules": ["BR-RBAC-04", "BR-RBAC-05", "BR-RBAC-09"],
+        "api": ["API-35", "API-36"]
+      },
+      "permissions": ["roles.view"],
+      "specification": "page-specifications/ROL-02-role-details.md",
+      "wireframes": [
+        "wireframes/ROL-02-role-details-desktop.svg",
+        "wireframes/ROL-02-role-details-mobile.svg"
+      ],
+      "highFidelity": [
+        "screenshots/ROL-02/default-1440.jpg",
+        "screenshots/ROL-02/default-390.jpg",
+        "screenshots/ROL-02/error-1440.jpg",
+        "screenshots/ROL-02/loading-1440.jpg",
+        "screenshots/ROL-02/not-found-1440.jpg",
+        "screenshots/ROL-02/protected-1440.jpg",
+        "screenshots/ROL-02/unassigned-1440.jpg"
+      ],
+      "responsive": [],
+      "components": ["PageHeader", "Badge", "Alert", "DescriptionList", "PermissionGroup"],
+      "interactionSpecifications": ["interaction-specifications/global-interaction.md"],
+      "states": ["default", "protected", "unassigned", "loading", "not-found", "error"],
+      "qa": {
+        "status": "PASS",
+        "layout": {
+          "renders": 56,
+          "hard": 0
+        },
+        "axe": {
+          "scans": 12,
+          "violations": 0
+        },
+        "touchEmulation": {
+          "renders": 12,
+          "hard": 0
+        },
+        "visuallyInspected": {
+          "widths": [390, 1440]
+        }
+      },
+      "ownerApproval": "VISUAL_APPROVED"
+    },
+    "ROL-03": {
+      "name": "Permission matrix",
+      "area": "Roles",
+      "kind": "page",
+      "route": "/roles?view=matrix",
+      "parent": null,
+      "prototype": "prototype/app.html#/ROL-03",
+      "businessSpecification": {
+        "rules": ["BR-RBAC-10"],
+        "api": ["API-34", "API-35"]
+      },
+      "permissions": ["roles.view"],
+      "specification": "page-specifications/ROL-03-permission-matrix.md",
+      "wireframes": [
+        "wireframes/ROL-03-permission-matrix-desktop.svg",
+        "wireframes/ROL-03-permission-matrix-mobile.svg"
+      ],
+      "highFidelity": [
+        "screenshots/ROL-03/default-1440.jpg",
+        "screenshots/ROL-03/default-390.jpg",
+        "screenshots/ROL-03/error-1440.jpg",
+        "screenshots/ROL-03/loading-1440.jpg"
+      ],
+      "responsive": [],
+      "components": ["PageHeader", "Tabs", "Card", "MatrixTable"],
+      "interactionSpecifications": ["interaction-specifications/global-interaction.md"],
+      "states": ["default", "loading", "error"],
+      "qa": {
+        "status": "PASS",
+        "layout": {
+          "renders": 44,
+          "hard": 0
+        },
+        "axe": {
+          "scans": 6,
+          "violations": 0
+        },
+        "touchEmulation": {
+          "renders": 6,
+          "hard": 0
+        },
+        "visuallyInspected": {
+          "widths": [390, 1440]
+        }
+      },
+      "ownerApproval": "VISUAL_APPROVED"
+    },
+    "ROL-D1": {
+      "name": "Create role",
+      "area": "Roles",
+      "kind": "dialog",
+      "route": "dialog on /roles",
+      "parent": "ROL-01",
+      "prototype": "prototype/app.html#/ROL-D1",
+      "businessSpecification": {
+        "rules": ["BR-RBAC-03", "BR-RBAC-09"],
+        "api": ["API-35", "API-37"]
+      },
+      "permissions": ["roles.create"],
+      "specification": "page-specifications/ROL-D1-create-role.md",
+      "wireframes": [
+        "wireframes/ROL-D1-create-role-desktop.svg",
+        "wireframes/ROL-D1-create-role-mobile.svg"
+      ],
+      "highFidelity": [
+        "screenshots/ROL-D1/concurrent-1440.jpg",
+        "screenshots/ROL-D1/default-1440.jpg",
+        "screenshots/ROL-D1/default-390.jpg",
+        "screenshots/ROL-D1/duplicate-name-1440.jpg",
+        "screenshots/ROL-D1/limited-actor-1440.jpg",
+        "screenshots/ROL-D1/outcome-unknown-1440.jpg",
+        "screenshots/ROL-D1/privilege-escalation-1440.jpg",
+        "screenshots/ROL-D1/submitting-1440.jpg",
+        "screenshots/ROL-D1/validation-1440.jpg"
+      ],
+      "responsive": [
+        "responsive-layouts/captures/ROL-D1/320x568.jpg",
+        "responsive-layouts/captures/ROL-D1/360x800.jpg",
+        "responsive-layouts/captures/ROL-D1/375x667.jpg",
+        "responsive-layouts/captures/ROL-D1/390x844.jpg",
+        "responsive-layouts/captures/ROL-D1/414x896.jpg",
+        "responsive-layouts/captures/ROL-D1/430x932.jpg",
+        "responsive-layouts/captures/ROL-D1/480x854.jpg",
+        "responsive-layouts/captures/ROL-D1/600x960.jpg",
+        "responsive-layouts/captures/ROL-D1/640x900.jpg",
+        "responsive-layouts/captures/ROL-D1/768x1024.jpg",
+        "responsive-layouts/captures/ROL-D1/820x1180.jpg",
+        "responsive-layouts/captures/ROL-D1/1024x768.jpg",
+        "responsive-layouts/captures/ROL-D1/1280x720.jpg",
+        "responsive-layouts/captures/ROL-D1/1366x768.jpg",
+        "responsive-layouts/captures/ROL-D1/1440x900.jpg",
+        "responsive-layouts/captures/ROL-D1/1536x864.jpg",
+        "responsive-layouts/captures/ROL-D1/1920x1080.jpg",
+        "responsive-layouts/captures/ROL-D1/2560x1440.jpg",
+        "responsive-layouts/captures/ROL-D1/3440x1440.jpg",
+        "responsive-layouts/captures/ROL-D1/3840x2160.jpg"
+      ],
+      "components": ["Dialog", "TextField", "TextArea", "PermissionGroup", "Checkbox", "Alert"],
+      "interactionSpecifications": [
+        "interaction-specifications/global-interaction.md",
+        "interaction-specifications/dialogs-and-forms.md"
+      ],
+      "states": [
+        "default",
+        "limited-actor",
+        "validation",
+        "duplicate-name",
+        "privilege-escalation",
+        "concurrent",
+        "submitting",
+        "outcome-unknown"
+      ],
+      "qa": {
+        "status": "PASS",
+        "layout": {
+          "renders": 106,
+          "hard": 0
+        },
+        "axe": {
+          "scans": 16,
+          "violations": 0
+        },
+        "touchEmulation": {
+          "renders": 16,
+          "hard": 0
+        },
+        "visuallyInspected": {
+          "widths": [
+            320, 360, 375, 390, 414, 430, 480, 600, 640, 768, 820, 1024, 1280, 1366, 1440, 1536,
+            1920, 2560, 3440, 3840
+          ]
+        }
+      },
+      "ownerApproval": "VISUAL_APPROVED"
+    },
+    "ROL-D2": {
+      "name": "Edit role",
+      "area": "Roles",
+      "kind": "dialog",
+      "route": "dialog on /roles",
+      "parent": "ROL-01",
+      "prototype": "prototype/app.html#/ROL-D2",
+      "businessSpecification": {
+        "rules": [
+          "BR-RBAC-02",
+          "BR-RBAC-03",
+          "BR-RBAC-04",
+          "BR-RBAC-05",
+          "BR-RBAC-09",
+          "BR-CON-07"
+        ],
+        "api": ["API-35", "API-36", "API-38"]
+      },
+      "permissions": ["roles.update"],
+      "specification": "page-specifications/ROL-D2-edit-role.md",
+      "wireframes": [
+        "wireframes/ROL-D2-edit-role-desktop.svg",
+        "wireframes/ROL-D2-edit-role-mobile.svg"
+      ],
+      "highFidelity": [
+        "screenshots/ROL-D2/concurrent-1440.jpg",
+        "screenshots/ROL-D2/default-1440.jpg",
+        "screenshots/ROL-D2/default-390.jpg",
+        "screenshots/ROL-D2/duplicate-name-1440.jpg",
+        "screenshots/ROL-D2/limited-actor-1440.jpg",
+        "screenshots/ROL-D2/outcome-unknown-1440.jpg",
+        "screenshots/ROL-D2/privilege-escalation-1440.jpg",
+        "screenshots/ROL-D2/protected-1440.jpg",
+        "screenshots/ROL-D2/submitting-1440.jpg",
+        "screenshots/ROL-D2/validation-1440.jpg"
+      ],
+      "responsive": [],
+      "components": ["Dialog", "TextField", "TextArea", "PermissionGroup", "Checkbox", "Alert"],
+      "interactionSpecifications": [
+        "interaction-specifications/global-interaction.md",
+        "interaction-specifications/dialogs-and-forms.md"
+      ],
+      "states": [
+        "default",
+        "limited-actor",
+        "validation",
+        "duplicate-name",
+        "privilege-escalation",
+        "protected",
+        "concurrent",
+        "submitting",
+        "outcome-unknown"
+      ],
+      "qa": {
+        "status": "PASS",
+        "layout": {
+          "renders": 116,
+          "hard": 0
+        },
+        "axe": {
+          "scans": 18,
+          "violations": 0
+        },
+        "touchEmulation": {
+          "renders": 18,
+          "hard": 0
+        },
+        "visuallyInspected": {
+          "widths": [390, 1440]
+        }
+      },
+      "ownerApproval": "VISUAL_APPROVED"
+    },
+    "ROL-D3": {
+      "name": "Delete role",
+      "area": "Roles",
+      "kind": "dialog",
+      "route": "dialog on /roles",
+      "parent": "ROL-01",
+      "prototype": "prototype/app.html#/ROL-D3",
+      "businessSpecification": {
+        "rules": ["BR-RBAC-04", "BR-RBAC-05", "BR-RBAC-09", "BR-CON-05"],
+        "api": ["API-39"]
+      },
+      "permissions": ["roles.delete"],
+      "specification": "page-specifications/ROL-D3-delete-role.md",
+      "wireframes": [
+        "wireframes/ROL-D3-delete-role-desktop.svg",
+        "wireframes/ROL-D3-delete-role-mobile.svg"
+      ],
+      "highFidelity": [
+        "screenshots/ROL-D3/concurrent-1440.jpg",
+        "screenshots/ROL-D3/default-1440.jpg",
+        "screenshots/ROL-D3/default-390.jpg",
+        "screenshots/ROL-D3/outcome-unknown-1440.jpg",
+        "screenshots/ROL-D3/privilege-escalation-1440.jpg",
+        "screenshots/ROL-D3/protected-1440.jpg",
+        "screenshots/ROL-D3/role-in-use-1440.jpg",
+        "screenshots/ROL-D3/submitting-1440.jpg"
+      ],
+      "responsive": [],
+      "components": ["ConfirmDialog", "SubjectSummary", "Alert"],
+      "interactionSpecifications": [
+        "interaction-specifications/global-interaction.md",
+        "interaction-specifications/dialogs-and-forms.md"
+      ],
+      "states": [
+        "default",
+        "role-in-use",
+        "protected",
+        "privilege-escalation",
+        "concurrent",
+        "submitting",
+        "outcome-unknown"
+      ],
+      "qa": {
+        "status": "PASS",
+        "layout": {
+          "renders": 96,
+          "hard": 0
+        },
+        "axe": {
+          "scans": 14,
+          "violations": 0
+        },
+        "touchEmulation": {
+          "renders": 14,
+          "hard": 0
+        },
+        "visuallyInspected": {
+          "widths": [390, 1440]
+        }
+      },
+      "ownerApproval": "VISUAL_APPROVED"
+    },
+    "RPT-01": {
+      "name": "Financial report",
+      "area": "Reports",
+      "kind": "page",
+      "route": "/reports",
+      "parent": null,
+      "prototype": "prototype/app.html#/RPT-01",
+      "businessSpecification": {
+        "rules": ["BR-RPT-01", "BR-RPT-02", "BR-RPT-03", "BR-RPT-04", "BR-RPT-06", "BR-LIM-03"],
+        "api": ["API-43"]
+      },
+      "permissions": ["reports.view"],
+      "specification": "page-specifications/RPT-01-financial-report.md",
+      "wireframes": [
+        "wireframes/RPT-01-financial-report-desktop.svg",
+        "wireframes/RPT-01-financial-report-mobile.svg"
+      ],
+      "highFidelity": [
+        "screenshots/RPT-01/default-1440.jpg",
+        "screenshots/RPT-01/default-390.jpg",
+        "screenshots/RPT-01/empty-1440.jpg",
+        "screenshots/RPT-01/error-1440.jpg",
+        "screenshots/RPT-01/loading-1440.jpg",
+        "screenshots/RPT-01/out-of-range-1440.jpg",
+        "screenshots/RPT-01/range-invalid-1440.jpg",
+        "screenshots/RPT-01/range-too-long-1440.jpg",
+        "screenshots/RPT-01/updating-1440.jpg"
+      ],
+      "responsive": [
+        "responsive-layouts/captures/RPT-01/320x568.jpg",
+        "responsive-layouts/captures/RPT-01/360x800.jpg",
+        "responsive-layouts/captures/RPT-01/375x667.jpg",
+        "responsive-layouts/captures/RPT-01/390x844.jpg",
+        "responsive-layouts/captures/RPT-01/414x896.jpg",
+        "responsive-layouts/captures/RPT-01/430x932.jpg",
+        "responsive-layouts/captures/RPT-01/480x854.jpg",
+        "responsive-layouts/captures/RPT-01/600x960.jpg",
+        "responsive-layouts/captures/RPT-01/640x900.jpg",
+        "responsive-layouts/captures/RPT-01/768x1024.jpg",
+        "responsive-layouts/captures/RPT-01/820x1180.jpg",
+        "responsive-layouts/captures/RPT-01/1024x768.jpg",
+        "responsive-layouts/captures/RPT-01/1280x720.jpg",
+        "responsive-layouts/captures/RPT-01/1366x768.jpg",
+        "responsive-layouts/captures/RPT-01/1440x900.jpg",
+        "responsive-layouts/captures/RPT-01/1536x864.jpg",
+        "responsive-layouts/captures/RPT-01/1920x1080.jpg",
+        "responsive-layouts/captures/RPT-01/2560x1440.jpg",
+        "responsive-layouts/captures/RPT-01/3440x1440.jpg",
+        "responsive-layouts/captures/RPT-01/3840x2160.jpg"
+      ],
+      "components": ["PageHeader", "Tabs", "DateRange", "StatCard", "BarChart", "ChartTable"],
+      "interactionSpecifications": ["interaction-specifications/global-interaction.md"],
+      "states": [
+        "default",
+        "loading",
+        "updating",
+        "empty",
+        "range-too-long",
+        "range-invalid",
+        "error",
+        "out-of-range"
+      ],
+      "qa": {
+        "status": "PASS",
+        "layout": {
+          "renders": 64,
+          "hard": 0
+        },
+        "axe": {
+          "scans": 16,
+          "violations": 0
+        },
+        "touchEmulation": {
+          "renders": 16,
+          "hard": 0
+        },
+        "visuallyInspected": {
+          "widths": [
+            320, 360, 375, 390, 414, 430, 480, 600, 640, 768, 820, 1024, 1280, 1366, 1440, 1536,
+            1920, 2560, 3440, 3840
+          ]
+        }
+      },
+      "ownerApproval": "VISUAL_APPROVED"
+    },
+    "RPT-02": {
+      "name": "Customer statistics",
+      "area": "Reports",
+      "kind": "page",
+      "route": "/reports?report=customers",
+      "parent": null,
+      "prototype": "prototype/app.html#/RPT-02",
+      "businessSpecification": {
+        "rules": ["BR-RPT-01", "BR-RPT-03", "BR-RPT-04"],
+        "api": ["API-44"]
+      },
+      "permissions": ["reports.view"],
+      "specification": "page-specifications/RPT-02-customer-statistics.md",
+      "wireframes": [
+        "wireframes/RPT-02-customer-statistics-desktop.svg",
+        "wireframes/RPT-02-customer-statistics-mobile.svg"
+      ],
+      "highFidelity": [
+        "screenshots/RPT-02/default-1440.jpg",
+        "screenshots/RPT-02/default-390.jpg",
+        "screenshots/RPT-02/empty-1440.jpg",
+        "screenshots/RPT-02/error-1440.jpg",
+        "screenshots/RPT-02/loading-1440.jpg",
+        "screenshots/RPT-02/out-of-range-1440.jpg",
+        "screenshots/RPT-02/range-invalid-1440.jpg",
+        "screenshots/RPT-02/range-too-long-1440.jpg",
+        "screenshots/RPT-02/updating-1440.jpg"
+      ],
+      "responsive": [],
+      "components": ["Tabs", "DateRange", "StatCard", "BarChart", "Distribution"],
+      "interactionSpecifications": ["interaction-specifications/global-interaction.md"],
+      "states": [
+        "default",
+        "loading",
+        "updating",
+        "empty",
+        "range-too-long",
+        "range-invalid",
+        "error",
+        "out-of-range"
+      ],
+      "qa": {
+        "status": "PASS",
+        "layout": {
+          "renders": 64,
+          "hard": 0
+        },
+        "axe": {
+          "scans": 16,
+          "violations": 0
+        },
+        "touchEmulation": {
+          "renders": 16,
+          "hard": 0
+        },
+        "visuallyInspected": {
+          "widths": [390, 1440]
+        }
+      },
+      "ownerApproval": "VISUAL_APPROVED"
+    },
+    "RPT-03": {
+      "name": "Account statistics",
+      "area": "Reports",
+      "kind": "page",
+      "route": "/reports?report=accounts",
+      "parent": null,
+      "prototype": "prototype/app.html#/RPT-03",
+      "businessSpecification": {
+        "rules": ["BR-RPT-01", "BR-RPT-03", "BR-RPT-04", "BR-RPT-06"],
+        "api": ["API-45"]
+      },
+      "permissions": ["reports.view"],
+      "specification": "page-specifications/RPT-03-account-statistics.md",
+      "wireframes": [
+        "wireframes/RPT-03-account-statistics-desktop.svg",
+        "wireframes/RPT-03-account-statistics-mobile.svg"
+      ],
+      "highFidelity": [
+        "screenshots/RPT-03/default-1440.jpg",
+        "screenshots/RPT-03/default-390.jpg",
+        "screenshots/RPT-03/empty-1440.jpg",
+        "screenshots/RPT-03/error-1440.jpg",
+        "screenshots/RPT-03/loading-1440.jpg",
+        "screenshots/RPT-03/out-of-range-1440.jpg",
+        "screenshots/RPT-03/range-invalid-1440.jpg",
+        "screenshots/RPT-03/range-too-long-1440.jpg",
+        "screenshots/RPT-03/updating-1440.jpg"
+      ],
+      "responsive": [],
+      "components": ["Tabs", "DateRange", "StatCard", "DataTable", "Distribution"],
+      "interactionSpecifications": ["interaction-specifications/global-interaction.md"],
+      "states": [
+        "default",
+        "loading",
+        "updating",
+        "empty",
+        "range-too-long",
+        "range-invalid",
+        "error",
+        "out-of-range"
+      ],
+      "qa": {
+        "status": "PASS",
+        "layout": {
+          "renders": 64,
+          "hard": 0
+        },
+        "axe": {
+          "scans": 16,
+          "violations": 0
+        },
+        "touchEmulation": {
+          "renders": 16,
+          "hard": 0
+        },
+        "visuallyInspected": {
+          "widths": [390, 1440]
+        }
+      },
+      "ownerApproval": "VISUAL_APPROVED"
+    },
+    "RPT-04": {
+      "name": "Employee activity",
+      "area": "Reports",
+      "kind": "page",
+      "route": "/reports?report=employees",
+      "parent": null,
+      "prototype": "prototype/app.html#/RPT-04",
+      "businessSpecification": {
+        "rules": ["BR-RPT-02", "BR-RPT-03", "BR-RPT-06"],
+        "api": ["API-46"]
+      },
+      "permissions": ["reports.view"],
+      "specification": "page-specifications/RPT-04-employee-activity.md",
+      "wireframes": [
+        "wireframes/RPT-04-employee-activity-desktop.svg",
+        "wireframes/RPT-04-employee-activity-mobile.svg"
+      ],
+      "highFidelity": [
+        "screenshots/RPT-04/default-1440.jpg",
+        "screenshots/RPT-04/default-390.jpg",
+        "screenshots/RPT-04/empty-1440.jpg",
+        "screenshots/RPT-04/error-1440.jpg",
+        "screenshots/RPT-04/loading-1440.jpg",
+        "screenshots/RPT-04/out-of-range-1440.jpg",
+        "screenshots/RPT-04/range-invalid-1440.jpg",
+        "screenshots/RPT-04/range-too-long-1440.jpg",
+        "screenshots/RPT-04/updating-1440.jpg"
+      ],
+      "responsive": [],
+      "components": ["Tabs", "DateRange", "DataTable", "Pagination"],
+      "interactionSpecifications": ["interaction-specifications/global-interaction.md"],
+      "states": [
+        "default",
+        "loading",
+        "updating",
+        "empty",
+        "range-too-long",
+        "range-invalid",
+        "error",
+        "out-of-range"
+      ],
+      "qa": {
+        "status": "PASS",
+        "layout": {
+          "renders": 64,
+          "hard": 0
+        },
+        "axe": {
+          "scans": 16,
+          "violations": 0
+        },
+        "touchEmulation": {
+          "renders": 16,
+          "hard": 0
+        },
+        "visuallyInspected": {
+          "widths": [390, 1440]
+        }
+      },
+      "ownerApproval": "VISUAL_APPROVED"
+    },
+    "AUD-01": {
+      "name": "Audit log",
+      "area": "Audit",
+      "kind": "page",
+      "route": "/audit-logs",
+      "parent": null,
+      "prototype": "prototype/app.html#/AUD-01",
+      "businessSpecification": {
+        "rules": ["BR-AUD-02", "BR-AUD-03", "BR-AUD-04", "BR-AUD-05", "BR-RBAC-10", "BR-RPT-03"],
+        "api": ["API-47", "API-28"]
+      },
+      "permissions": ["auditLogs.view"],
+      "specification": "page-specifications/AUD-01-audit-log.md",
+      "wireframes": [
+        "wireframes/AUD-01-audit-log-desktop.svg",
+        "wireframes/AUD-01-audit-log-mobile.svg"
+      ],
+      "highFidelity": [
+        "screenshots/AUD-01/by-employee-1440.jpg",
+        "screenshots/AUD-01/default-1440.jpg",
+        "screenshots/AUD-01/default-390.jpg",
+        "screenshots/AUD-01/error-1440.jpg",
+        "screenshots/AUD-01/loading-1440.jpg",
+        "screenshots/AUD-01/no-results-1440.jpg",
+        "screenshots/AUD-01/range-invalid-1440.jpg",
+        "screenshots/AUD-01/updating-1440.jpg"
+      ],
+      "responsive": [
+        "responsive-layouts/captures/AUD-01/320x568.jpg",
+        "responsive-layouts/captures/AUD-01/360x800.jpg",
+        "responsive-layouts/captures/AUD-01/375x667.jpg",
+        "responsive-layouts/captures/AUD-01/390x844.jpg",
+        "responsive-layouts/captures/AUD-01/414x896.jpg",
+        "responsive-layouts/captures/AUD-01/430x932.jpg",
+        "responsive-layouts/captures/AUD-01/480x854.jpg",
+        "responsive-layouts/captures/AUD-01/600x960.jpg",
+        "responsive-layouts/captures/AUD-01/640x900.jpg",
+        "responsive-layouts/captures/AUD-01/768x1024.jpg",
+        "responsive-layouts/captures/AUD-01/820x1180.jpg",
+        "responsive-layouts/captures/AUD-01/1024x768.jpg",
+        "responsive-layouts/captures/AUD-01/1280x720.jpg",
+        "responsive-layouts/captures/AUD-01/1366x768.jpg",
+        "responsive-layouts/captures/AUD-01/1440x900.jpg",
+        "responsive-layouts/captures/AUD-01/1536x864.jpg",
+        "responsive-layouts/captures/AUD-01/1920x1080.jpg",
+        "responsive-layouts/captures/AUD-01/2560x1440.jpg",
+        "responsive-layouts/captures/AUD-01/3440x1440.jpg",
+        "responsive-layouts/captures/AUD-01/3840x2160.jpg"
+      ],
+      "components": ["PageHeader", "FilterBar", "DateRange", "DataTable", "Pagination"],
+      "interactionSpecifications": ["interaction-specifications/global-interaction.md"],
+      "states": [
+        "default",
+        "loading",
+        "updating",
+        "by-employee",
+        "no-results",
+        "range-invalid",
+        "error"
+      ],
+      "qa": {
+        "status": "PASS",
+        "layout": {
+          "renders": 60,
+          "hard": 0
+        },
+        "axe": {
+          "scans": 14,
+          "violations": 0
+        },
+        "touchEmulation": {
+          "renders": 14,
+          "hard": 0
+        },
+        "visuallyInspected": {
+          "widths": [
+            320, 360, 375, 390, 414, 430, 480, 600, 640, 768, 820, 1024, 1280, 1366, 1440, 1536,
+            1920, 2560, 3440, 3840
+          ]
+        }
+      },
+      "ownerApproval": "VISUAL_APPROVED"
+    },
+    "AUD-02": {
+      "name": "Audit entry details",
+      "area": "Audit",
+      "kind": "dialog",
+      "route": "dialog on /audit-logs",
+      "parent": "AUD-01",
+      "prototype": "prototype/app.html#/AUD-02",
+      "businessSpecification": {
+        "rules": ["BR-AUD-03", "BR-AUD-04", "BR-AUD-05"],
+        "api": ["API-47"]
+      },
+      "permissions": ["auditLogs.view"],
+      "specification": "page-specifications/AUD-02-audit-entry-details.md",
+      "wireframes": [
+        "wireframes/AUD-02-audit-entry-details-desktop.svg",
+        "wireframes/AUD-02-audit-entry-details-mobile.svg"
+      ],
+      "highFidelity": [
+        "screenshots/AUD-02/default-1440.jpg",
+        "screenshots/AUD-02/default-390.jpg",
+        "screenshots/AUD-02/no-changes-1440.jpg",
+        "screenshots/AUD-02/redacted-1440.jpg",
+        "screenshots/AUD-02/unauthenticated-1440.jpg"
+      ],
+      "responsive": [],
+      "components": ["Dialog", "DescriptionList", "ChangeDiff"],
+      "interactionSpecifications": [
+        "interaction-specifications/global-interaction.md",
+        "interaction-specifications/dialogs-and-forms.md"
+      ],
+      "states": ["default", "redacted", "unauthenticated", "no-changes"],
+      "qa": {
+        "status": "PASS",
+        "layout": {
+          "renders": 66,
+          "hard": 0
+        },
+        "axe": {
+          "scans": 8,
+          "violations": 0
+        },
+        "touchEmulation": {
+          "renders": 8,
+          "hard": 0
+        },
+        "visuallyInspected": {
+          "widths": [390, 1440]
+        }
+      },
+      "ownerApproval": "VISUAL_APPROVED"
+    },
+    "SET-01": {
+      "name": "Bank settings",
+      "area": "Settings",
+      "kind": "page",
+      "route": "/settings",
+      "parent": null,
+      "prototype": "prototype/app.html#/SET-01",
+      "businessSpecification": {
+        "rules": ["BR-SET-01", "BR-SET-02"],
+        "api": ["API-48", "API-49"]
+      },
+      "permissions": ["settings.manage"],
+      "specification": "page-specifications/SET-01-bank-settings.md",
+      "wireframes": [
+        "wireframes/SET-01-bank-settings-desktop.svg",
+        "wireframes/SET-01-bank-settings-mobile.svg"
+      ],
+      "highFidelity": [
+        "screenshots/SET-01/default-1440.jpg",
+        "screenshots/SET-01/default-390.jpg",
+        "screenshots/SET-01/error-1440.jpg",
+        "screenshots/SET-01/loading-1440.jpg",
+        "screenshots/SET-01/outcome-unknown-1440.jpg",
+        "screenshots/SET-01/save-error-1440.jpg",
+        "screenshots/SET-01/saved-1440.jpg",
+        "screenshots/SET-01/submitting-1440.jpg",
+        "screenshots/SET-01/validation-1440.jpg"
+      ],
+      "responsive": [
+        "responsive-layouts/captures/SET-01/320x568.jpg",
+        "responsive-layouts/captures/SET-01/360x800.jpg",
+        "responsive-layouts/captures/SET-01/375x667.jpg",
+        "responsive-layouts/captures/SET-01/390x844.jpg",
+        "responsive-layouts/captures/SET-01/414x896.jpg",
+        "responsive-layouts/captures/SET-01/430x932.jpg",
+        "responsive-layouts/captures/SET-01/480x854.jpg",
+        "responsive-layouts/captures/SET-01/600x960.jpg",
+        "responsive-layouts/captures/SET-01/640x900.jpg",
+        "responsive-layouts/captures/SET-01/768x1024.jpg",
+        "responsive-layouts/captures/SET-01/820x1180.jpg",
+        "responsive-layouts/captures/SET-01/1024x768.jpg",
+        "responsive-layouts/captures/SET-01/1280x720.jpg",
+        "responsive-layouts/captures/SET-01/1366x768.jpg",
+        "responsive-layouts/captures/SET-01/1440x900.jpg",
+        "responsive-layouts/captures/SET-01/1536x864.jpg",
+        "responsive-layouts/captures/SET-01/1920x1080.jpg",
+        "responsive-layouts/captures/SET-01/2560x1440.jpg",
+        "responsive-layouts/captures/SET-01/3440x1440.jpg",
+        "responsive-layouts/captures/SET-01/3840x2160.jpg"
+      ],
+      "components": ["PageHeader", "Card", "TextField", "Alert"],
+      "interactionSpecifications": ["interaction-specifications/global-interaction.md"],
+      "states": [
+        "default",
+        "loading",
+        "error",
+        "validation",
+        "submitting",
+        "save-error",
+        "outcome-unknown",
+        "saved"
+      ],
+      "qa": {
+        "status": "PASS",
+        "layout": {
+          "renders": 64,
+          "hard": 0
+        },
+        "axe": {
+          "scans": 16,
+          "violations": 0
+        },
+        "touchEmulation": {
+          "renders": 16,
+          "hard": 0
+        },
+        "visuallyInspected": {
+          "widths": [
+            320, 360, 375, 390, 414, 430, 480, 600, 640, 768, 820, 1024, 1280, 1366, 1440, 1536,
+            1920, 2560, 3440, 3840
+          ]
+        }
+      },
+      "ownerApproval": "VISUAL_APPROVED"
+    },
+    "PRF-01": {
+      "name": "My profile",
+      "area": "Profile",
+      "kind": "page",
+      "route": "/profile",
+      "parent": null,
+      "prototype": "prototype/app.html#/PRF-01",
+      "businessSpecification": {
+        "rules": ["BR-EMP-05", "BR-EMP-08", "BR-AUD-01"],
+        "api": ["API-04", "API-05"]
+      },
+      "permissions": [],
+      "specification": "page-specifications/PRF-01-my-profile.md",
+      "wireframes": [
+        "wireframes/PRF-01-my-profile-desktop.svg",
+        "wireframes/PRF-01-my-profile-mobile.svg"
+      ],
+      "highFidelity": [
+        "screenshots/PRF-01/default-1440.jpg",
+        "screenshots/PRF-01/default-390.jpg",
+        "screenshots/PRF-01/error-1440.jpg",
+        "screenshots/PRF-01/loading-1440.jpg",
+        "screenshots/PRF-01/outcome-unknown-1440.jpg",
+        "screenshots/PRF-01/save-error-1440.jpg",
+        "screenshots/PRF-01/saved-1440.jpg",
+        "screenshots/PRF-01/submitting-1440.jpg",
+        "screenshots/PRF-01/validation-1440.jpg"
+      ],
+      "responsive": [],
+      "components": ["PageHeader", "Card", "TextField", "DescriptionList", "Alert", "ErrorSummary"],
+      "interactionSpecifications": ["interaction-specifications/global-interaction.md"],
+      "states": [
+        "default",
+        "loading",
+        "error",
+        "validation",
+        "submitting",
+        "save-error",
+        "outcome-unknown",
+        "saved"
+      ],
+      "qa": {
+        "status": "PASS",
+        "layout": {
+          "renders": 64,
+          "hard": 0
+        },
+        "axe": {
+          "scans": 16,
+          "violations": 0
+        },
+        "touchEmulation": {
+          "renders": 16,
+          "hard": 0
+        },
+        "visuallyInspected": {
+          "widths": [390, 1440]
+        }
+      },
+      "ownerApproval": "VISUAL_APPROVED"
+    },
+    "PRF-02": {
+      "name": "Change password",
+      "area": "Profile",
+      "kind": "dialog",
+      "route": "dialog on /profile",
+      "parent": "PRF-01",
+      "prototype": "prototype/app.html#/PRF-02",
+      "businessSpecification": {
+        "rules": ["BR-AUTH-06", "BR-AUTH-09", "BR-EMP-08"],
+        "api": ["API-08"]
+      },
+      "permissions": [],
+      "specification": "page-specifications/PRF-02-change-password.md",
+      "wireframes": [
+        "wireframes/PRF-02-change-password-desktop.svg",
+        "wireframes/PRF-02-change-password-mobile.svg"
+      ],
+      "highFidelity": [
+        "screenshots/PRF-02/current-incorrect-1440.jpg",
+        "screenshots/PRF-02/default-1440.jpg",
+        "screenshots/PRF-02/default-390.jpg",
+        "screenshots/PRF-02/outcome-unknown-1440.jpg",
+        "screenshots/PRF-02/policy-violation-1440.jpg",
+        "screenshots/PRF-02/rate-limited-1440.jpg",
+        "screenshots/PRF-02/server-error-1440.jpg",
+        "screenshots/PRF-02/submitting-1440.jpg",
+        "screenshots/PRF-02/too-long-1440.jpg"
+      ],
+      "responsive": [],
+      "components": ["Dialog", "PasswordField", "Alert", "ErrorSummary"],
+      "interactionSpecifications": [
+        "interaction-specifications/global-interaction.md",
+        "interaction-specifications/dialogs-and-forms.md"
+      ],
+      "states": [
+        "default",
+        "current-incorrect",
+        "policy-violation",
+        "too-long",
+        "rate-limited",
+        "submitting",
+        "server-error",
+        "outcome-unknown"
+      ],
+      "qa": {
+        "status": "PASS",
+        "layout": {
+          "renders": 106,
+          "hard": 0
+        },
+        "axe": {
+          "scans": 16,
+          "violations": 0
+        },
+        "touchEmulation": {
+          "renders": 16,
+          "hard": 0
+        },
+        "visuallyInspected": {
+          "widths": [390, 1440]
+        }
+      },
+      "ownerApproval": "VISUAL_APPROVED"
+    }
+  }
+}

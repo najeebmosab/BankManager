@@ -40,7 +40,7 @@ Levels: U unit, C component, I integration, E end-to-end.
 | T-FIN-24 | Lost response or unknown commit retried with same key executes once | I, E | 08 |
 | T-FIN-25 | No route modifies or deletes transactions; correction is a new record | I | 08 |
 | T-FIN-26 | Closed account and inactive customer rejected | I | 08 |
-| T-FIN-27 | Unresolved operation, including a reload during the first request, keeps its key through later errors; hidden from another employee and restored when the first signs in again; abandonment only after the wait and confirmation | C, E | 08 |
+| T-FIN-27 | Unresolved operation, including a reload during the first request, keeps its key through later errors; hidden from another employee and restored when the first signs in again; no abandonment or history-based resolution, and no replacement after any wait, history view, reload, or session interruption; behaviour after a closed tab as decided under ADR-014 | C, E | 08 |
 
 ### Concurrency and integrity
 
@@ -132,14 +132,14 @@ Levels: U unit, C component, I integration, E end-to-end.
 
 | ID | Scenario | Level | Stage |
 |---|---|---|---|
-| T-UI-01 | Desktop, tablet, mobile layouts without overflow or clipped dialogs | E | 03–11 |
-| T-UI-02 | Keyboard navigation | E | 03–11 |
-| T-UI-03 | Dialog focus trap and return | C, E | 03–11 |
-| T-UI-04 | Accessible labels and error association | C | 03–11 |
-| T-UI-05 | Contrast compliance | E, review | 03, 11 |
-| T-UI-06 | Reduced motion | C, E | 03, 11 |
-| T-UI-07 | Loading and empty states | C | 03–10 |
-| T-UI-08 | Error and permission-denied states | C, E | 03–10 |
+| T-UI-01 | Desktop, tablet, mobile layouts without overflow or clipped dialogs | E | 03B–11 |
+| T-UI-02 | Keyboard navigation | E | 03B–11 |
+| T-UI-03 | Dialog focus trap and return | C, E | 03B–11 |
+| T-UI-04 | Accessible labels and error association | C | 03B–11 |
+| T-UI-05 | Contrast compliance | E, review | 03B, 11 |
+| T-UI-06 | Reduced motion | C, E | 03B, 11 |
+| T-UI-07 | Loading and empty states | C | 03B–10 |
+| T-UI-08 | Error and permission-denied states | C, E | 03B–10 |
 | T-UI-09 | Financial review and uncertain-outcome flow | C, E | 08 |
 | T-UI-10 | Duplicate submission prevention | C, E | 08 |
 | T-UI-11 | Permission-aware navigation and actions | C, E | 04–10 |
@@ -155,7 +155,7 @@ Levels: U unit, C component, I integration, E end-to-end.
 | AC-FUN-04 | FR-CUS-01..04 | BR-ID-01, BR-CUS-01..05 | API-09..13 | T-DOM-01, 02, 11 | 06 |
 | AC-FUN-05 | FR-PRF-01, 02 | BR-RBAC-08, BR-AUD-05 | API-10, 14, 15, 47 | T-SEC-22; T-DOM-09 | 06–08, 10 |
 | AC-FUN-06 | FR-ACC-01..04 | BR-ACC-01..07, BR-CON-02, 03 | API-16..22 | T-DOM-03, 04; T-CON-01; T-FIN-20 | 07 |
-| AC-FUN-07 | FR-TXN-01..07 | BR-FIN-01..10, BR-IDM-01..07, BR-LIM-01..03 | API-23..27 | T-FIN-01..27; T-UI-09, 10 | 08 |
+| AC-FUN-07 | FR-TXN-01..07 | BR-FIN-01..10, BR-IDM-01..08, BR-LIM-01..03 | API-23..27 | T-FIN-01..27; T-UI-09, 10 | 08 |
 | AC-FUN-08 | FR-DSH-01, 02 | BR-RPT-01..06 | API-40..42 | T-DOM-10; T-SEC-23 | 09 |
 | AC-FUN-09 | FR-RPT-01..03 | BR-RPT-01..04, 06 | API-43..46 | T-DOM-10 | 09 |
 | AC-FUN-10 | FR-AUD-01, 02 | BR-AUD-01..06 | API-47 | T-DOM-09; T-SEC-26 | 04, 10 |
@@ -188,7 +188,7 @@ Levels: U unit, C component, I integration, E end-to-end.
 |---|---|---|---|---|---|---|
 | AC-FIN-01 | No negative balance under any concurrency | FR-TXN-02, 03 | BR-FIN-02, BR-CON-04 | API-26, 27 | T-FIN-04, 12, 13 | 08 |
 | AC-FIN-02 | Atomic: no partial effect | NFR-DATA-02 | BR-FIN-04, BR-CON-06 | API-25..27 | T-FIN-16 | 08 |
-| AC-FIN-03 | Exactly-once effect per key | FR-TXN-05 | BR-IDM-01..07 | API-25..27 | T-FIN-09..11, 24, 27 | 08 |
+| AC-FIN-03 | Exactly-once effect per key | FR-TXN-05 | BR-IDM-01..08 | API-25..27 | T-FIN-09..11, 24, 27 | 08 |
 | AC-FIN-04 | Reconciliation holds | FR-TXN-04 | BR-FIN-10 | API-23, 24 | T-FIN-18, 19 | 08 |
 | AC-FIN-05 | State changes cannot race money movement | FR-CUS-04, FR-ACC-03, 04 | BR-CON-01, 03 | API-13, 19, 21 | T-FIN-14, 15 | 08 |
 | AC-FIN-06 | Limits enforced | NFR-DATA-01 | BR-LIM-01..03 | API-25..27 | T-FIN-17, 21..23 | 08 |
@@ -214,14 +214,14 @@ No unresolved critical or high finding at any stage gate.
 
 | AC | Criterion | Requirement | Rules | API | Tests | Stage |
 |---|---|---|---|---|---|---|
-| AC-UI-01 | Matches Midnight Indigo and component system | NFR-UX-01 | — | — | T-UI-05; review against [04](04_DESIGN_SYSTEM.md) | 03 |
-| AC-UI-02 | Responsive | NFR-UX-01 | — | — | T-UI-01 | 03–11 |
-| AC-UI-03 | States and Modal First behavior | NFR-UX-01 | — | — | T-UI-07, 08, 12 | 03–10 |
-| AC-UI-04 | Financial safety interactions | FR-TXN-06 | BR-IDM-07 | API-25..27 | T-UI-09, 10; T-FIN-27 | 08 |
+| AC-UI-01 | Matches Midnight Indigo and component system | NFR-UX-01 | — | — | T-UI-05; review against [04](04_DESIGN_SYSTEM.md) and the approved [design](../design/DESIGN_MASTER_REFERENCE.md) | 03B |
+| AC-UI-02 | Responsive | NFR-UX-01 | — | — | T-UI-01 | 03B–11 |
+| AC-UI-03 | States and Modal First behavior | NFR-UX-01 | — | — | T-UI-07, 08, 12 | 03B–10 |
+| AC-UI-04 | Financial safety interactions | FR-TXN-06 | BR-IDM-07, 08 | API-25..27 | T-UI-09, 10; T-FIN-27 | 08 |
 | AC-UI-05 | Permission-aware interface | FR-DSH-02, FR-RBAC-03 | BR-RBAC-01, BR-RPT-05 | API-04 | T-UI-11 | 04–10 |
 | AC-UI-06 | Design record complete and visual direction approved by the owner before final UI implementation | NFR-UX-01, NFR-DOC-01 | — | — | review of [`docs/design/`](../design/README.md) and recorded approval | 03 |
-| AC-A11Y-01 | Keyboard and focus | NFR-A11Y-01 | — | — | T-UI-02, 03 | 03–11 |
-| AC-A11Y-02 | Labels, contrast, reduced motion, WCAG 2.2 AA | NFR-A11Y-01 | — | — | T-UI-04..06; manual audit | 03–11 |
+| AC-A11Y-01 | Keyboard and focus | NFR-A11Y-01 | — | — | T-UI-02, 03 | 03B–11 |
+| AC-A11Y-02 | Labels, contrast, reduced motion, WCAG 2.2 AA | NFR-A11Y-01 | — | — | T-UI-04..06; manual audit | 03B–11 |
 
 ## 7. Performance considerations
 
@@ -292,3 +292,11 @@ Stage 02, as of the [final closure](../reports/STAGE_02_FINAL_CLOSURE.md) of 202
 | AC-SEC-12, T-SEC-18 | 02 | PASS for the committed file set |
 | AC-FIN-07 | 02 | PARTIAL: storage only; services are Stage 08 |
 | T-SEC-27 | 02 | NOT_TESTED: due in Stages 04 and 05 |
+
+Stage 03, design, as of the [final closure](../reports/STAGE_03_FINAL_CLOSURE.md) of 2026-11-28:
+
+| Item | Stage | Status |
+|---|---|---|
+| AC-UI-06 | 03 | PASS: design record complete; visual direction approved by the owner on 2026-11-28; a later safety change awaits inspection |
+| AC-UI-01 to 03, AC-A11Y-01, 02, T-UI-01 to 08 | 03B | NOT_TESTED: no production component exists; prototype checks do not satisfy them |
+| AC-UI-04, T-FIN-27 | 08 | NOT_TESTED |

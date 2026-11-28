@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800" font-family="system-ui, sans-serif" role="img">
+<title>SYS-503 Server unavailable — desktop wireframe</title>
+<rect width="1280" height="800" fill="#f4f5f7"/>
+<rect x="28" y="40" width="1224" height="200" rx="6" fill="#fff" stroke="#c9cdd5"/><circle cx="640" cy="95" r="26" fill="#dde0e6"/><text x="640" y="150" font-size="15" fill="#222" text-anchor="middle" font-weight="700">The service is temporarily unavailable</text><rect x="334" y="164" width="612" height="8" rx="4" fill="#c9cdd5"/><rect x="592" y="188" width="96" height="34" rx="6" fill="#555b66" stroke="#555b66"/><text x="640" y="210" font-size="13" text-anchor="middle" fill="#fff">Try again</text>
+</svg>

@@ -126,15 +126,18 @@ These are technical limits of a portfolio application, not banking regulations.
 | BR-IDM-04 | Same employee, key, and fingerprint → the original result, with no further execution, even if account or customer state has since changed. Authentication and the operation permission are still required. Test: T-FIN-09. |
 | BR-IDM-05 | Same employee and key with a different fingerprint, including another operation → `IDEMPOTENCY_KEY_CONFLICT`. Test: T-FIN-10. |
 | BR-IDM-06 | Concurrent duplicates execute once, guaranteed by the unique index. Each attempt looks up the key **before** evaluating business conditions, and again after a duplicate-key error or a business rejection, so a duplicate of a committed request receives the original result rather than, for example, insufficient funds. The same lookup runs, as a new read outside any aborted transaction, after retries are exhausted and before `CONCURRENT_MODIFICATION` is returned. Test: T-FIN-11. |
-| BR-IDM-07 | After a network error, timeout, 5xx, or `TRANSACTION_OUTCOME_UNKNOWN`, the outcome is unresolved: the client retries only with the same key and payload, and no later error response (including `CONCURRENT_MODIFICATION`, 429, 401, or 403) releases the key. Only a returned transaction or the user's history check resolves it. The key is stored before the first request, bound to one employee, and kept until that employee resolves it. The client never retries a financial mutation with a new key automatically. Tests: T-FIN-24, T-FIN-27. |
+| BR-IDM-07 | After a network error, timeout, 5xx, or `TRANSACTION_OUTCOME_UNKNOWN`, the outcome is unresolved: the client retries only with the same key and payload, and no later error response (including `CONCURRENT_MODIFICATION`, 429, 401, or 403) releases the key. Only an authoritative server answer for that key resolves it; in the approved API that is the returned transaction. A history check informs the employee and resolves nothing. An unresolved operation is never presented as failed or unsent. The key is stored before the first request, bound to one employee, and kept until resolved; if that durable write cannot be confirmed, the request is not sent. The client never retries a financial mutation with a new key automatically. Tests: T-FIN-24, T-FIN-27. |
+| BR-IDM-08 | While an outcome is unresolved, none of these authorizes a new key or a replacement operation: elapsed time; absence from transaction history; a similar historical record, including one the employee selects; a reload; a closed tab; sign-out or session interruption. Preserving the key across a closed tab needs a mechanism that is not yet approved ([ADR-014](../decisions/ADR-014-server-side-financial-recovery.md), PROPOSED). Test: T-FIN-27. |
 
-### Idempotent execution (critical; BR-IDM-01 to 07)
+### Idempotent execution (critical; BR-IDM-01 to 08)
 
 - **Preconditions:** authenticated active employee with the operation permission; well-formed key; valid body.
 - **Behavior:** look up employee and key; replay on a matching fingerprint; otherwise execute once in a transaction that stores key and fingerprint with the record.
 - **Rejections:** missing or malformed key; `IDEMPOTENCY_KEY_CONFLICT`; the operation's business errors.
 - **Postconditions:** at most one transaction per employee and key; rejected requests store nothing.
 - **Tests:** T-FIN-09, T-FIN-10, T-FIN-11, T-FIN-24, T-FIN-27.
+
+BR-IDM-07 was amended and BR-IDM-08 added on 2026-11-28 by the owner's financial safety instruction.
 
 ## 7. Concurrency
 
