@@ -8,9 +8,9 @@ Date: 2026-11-28. Branch `rebuild/v2`. Local commits only; nothing was fetched, 
 |---|---|---|---|
 | Base | `1f1dc85d36f7f9a1591b0d671d5170f53fdd0d5e` | `chore: complete and stabilize BankManager v2 foundation` | Stage 01 |
 | 1 | `7302fc8e639aa32377450953204e54fe3bd18543` | `feat: complete and stabilize database foundation` | Stage 02: 129 files (31 modified, 98 added) |
-| 2 | recorded in §6 | `docs: finalize approved product design and implementation references` | Stage 03 design and closure |
+| 2 | `47f15d1fc5537a51558da2adf0ef232e90447931` | `docs: finalize approved product design and implementation references` | Stage 03 design and closure: 1,183 files (1,167 added, 16 modified) |
 
-A small third commit records the hash of commit 2 in this file; a commit cannot contain its own hash.
+A small third commit, `docs: record git checkpoint`, adds the hash of commit 2 to this file; a commit cannot contain its own hash.
 
 ## 2. Separation of shared documents
 
@@ -56,7 +56,7 @@ The reviewer executed nothing; smoke, dialog-state, undetermined-item, pixel-com
 
 ## 6. Result
 
-Both commits were created after their checks. The hash of commit 2 and the final repository state are added by the follow-up commit.
+Both commits were created after their checks. After commit 2 the working tree was clean apart from this update. The follow-up commit changes only this file. The branch has no upstream, and nothing was sent to `origin`.
 
 ## 7. GitHub publication readiness
 
