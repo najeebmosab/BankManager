@@ -1,0 +1,84 @@
+/**
+ * Guard against sensitive data in audit change information (BR-AUD-03). The Stage 04
+ * audit writer will additionally allowlist the fields recorded for each action.
+ */
+export const REDACTED = '[REDACTED]';
+
+/** Personal data: only the fact of a change is recorded. */
+export const PERSONAL_FIELDS = ['nationalId', 'email', 'phone', 'dateOfBirth', 'address'] as const;
+
+/** Never recorded, whatever the value. Compared without case, `_`, or `-`. */
+const FORBIDDEN_KEY =
+  /password|passwd|secret|token|cookie|authorization|credential|idempotencykey|fingerprint|connectionstring|mongodburi|privatekey|resetlink|activationlink/;
+export const FORBIDDEN_TOP_LEVEL_FIELDS = [
+  'password',
+  'passwordHash',
+  'newPassword',
+  'currentPassword',
+  'token',
+  'tokenHash',
+  'refreshToken',
+  'refreshTokenHash',
+  'previousTokenHash',
+  'accessToken',
+  'credentialToken',
+  'idempotencyKey',
+  'requestFingerprint',
+  'cookie',
+  'secret',
+  'connectionString',
+] as const;
+
+const SECRET_VALUES = [
+  /mongodb(\+srv)?:\/\//i,
+  /\$2[aby]\$\d{2}\$/,
+  /\beyJ[\w-]{5,}\.[\w-]{5,}\./,
+  /-----BEGIN [A-Z ]*PRIVATE KEY-----/,
+  /[?#&]token=/i,
+];
+
+const MAX_DEPTH = 4;
+
+/** Returns the paths that must not be stored; an empty list means acceptable. */
+export function findAuditChangeViolations(changes: unknown): string[] {
+  const violations: string[] = [];
+
+  const visit = (value: unknown, path: string, depth: number): void => {
+    if (typeof value === 'string') {
+      if (SECRET_VALUES.some((pattern) => pattern.test(value))) violations.push(path);
+      return;
+    }
+    if (value === null || ['number', 'bigint', 'boolean'].includes(typeof value)) return;
+    if (value instanceof Date) return;
+    if (depth >= MAX_DEPTH || typeof value !== 'object') {
+      violations.push(path);
+      return;
+    }
+    if (Array.isArray(value)) {
+      value.forEach((item, index) => {
+        visit(item, `${path}.${String(index)}`, depth + 1);
+      });
+      return;
+    }
+    // Only plain objects: a class instance could hide what would be serialized.
+    if (Object.getPrototypeOf(value) !== Object.prototype) {
+      violations.push(path);
+      return;
+    }
+    for (const [key, item] of Object.entries(value)) {
+      const itemPath = path === '' ? key : `${path}.${key}`;
+      const normalized = key.toLowerCase().replace(/[._-]/g, '');
+      if (FORBIDDEN_KEY.test(normalized)) {
+        violations.push(itemPath);
+      } else if (PERSONAL_FIELDS.some((field) => normalized.endsWith(field.toLowerCase()))) {
+        if (item !== REDACTED) violations.push(itemPath);
+      } else {
+        visit(item, itemPath, depth + 1);
+      }
+    }
+  };
+
+  if (changes !== null && (typeof changes !== 'object' || Array.isArray(changes))) return [''];
+  visit(changes, '', 0);
+  return violations;
+}

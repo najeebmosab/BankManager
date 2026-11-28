@@ -2,6 +2,7 @@ import { z } from 'zod';
 
 const DEFAULT_CLIENT_ORIGIN = 'http://localhost:5173';
 const UNREPLACED_PLACEHOLDER = /<[^<>]*>/;
+const LOOPBACK_HOSTS: readonly string[] = ['127.0.0.1', '::1', 'localhost'];
 
 function isOrigin(value: string): boolean {
   if (!URL.canParse(value)) return false;
@@ -37,6 +38,14 @@ const envSchema = z
       .optional(),
   })
   .superRefine((env, context) => {
+    // Development and test servers have no deployment hardening, so they stay local.
+    if (env.NODE_ENV !== 'production' && !LOOPBACK_HOSTS.includes(env.HOST)) {
+      context.addIssue({
+        code: 'custom',
+        path: ['HOST'],
+        message: 'must be a loopback address outside production',
+      });
+    }
     if (env.NODE_ENV === 'production' && env.CLIENT_ORIGIN === undefined) {
       context.addIssue({
         code: 'custom',

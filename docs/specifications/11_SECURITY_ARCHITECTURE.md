@@ -1,6 +1,6 @@
 # 11 — Security Architecture
 
-Status: **APPROVED** controls with **PROPOSED** parameters where an OI is cited. Stage 01 implements only HTTP headers, CORS, the body limit, startup validation of its own variables, safe error handling, and development file-serving restrictions ([report](../reports/STAGE_01_REPORT.md#15-security-and-dependency-audit-results)). Everything else is not implemented and **NOT_TESTED**.
+Status: **APPROVED** controls with **PROPOSED** parameters where an OI is cited. Stage 01 implements only HTTP headers, CORS, the body limit, startup validation of its own variables, safe error handling, and development file-serving restrictions ([report](../reports/STAGE_01_REPORT.md#15-security-and-dependency-audit-results)). Stage 02 adds the database controls described in [database 07](../database/07_DATABASE_SECURITY.md). Everything else is not implemented and **NOT_TESTED**.
 
 ## 1. Threat model
 
@@ -67,7 +67,7 @@ JWT, 15 minutes, algorithm pinned (HS256, OI-23), secret of at least 32 random b
 
 **Network interruption:** if the rotation response is lost, the client still holds the previous token; it receives no credentials and, after at most two short retries or once the window passes, must sign in again. This fail-closed behavior is accepted. Re-issuing the lost token is deliberately not offered, because it would give a replayed token valid credentials.
 
-Revocation triggers: logout, replacement at sign-in, password change or reset, deactivation, administrative email change, reuse detection. Logout accepts any authentic token, current or superseded, so a victim whose token was rotated by someone else still ends that session. Sign-in is ordered against revocation through the employee document (BR-CON-08).
+Revocation triggers: logout, replacement at sign-in, password change or reset, deactivation, reuse detection. Logout accepts any authentic token, current or superseded, so a victim whose token was rotated by someone else still ends that session. Sign-in is ordered against revocation through the employee document (BR-CON-08).
 
 ## 5. Cookie security
 
@@ -98,15 +98,15 @@ Let `A` be the actor's permission set.
 | Operation | Must hold |
 |---|---|
 | Create employee | `role ⊆ A`; protected role only by a holder |
-| Edit, activate, deactivate employee | `target ⊆ A`; protected target only by a holder; not self for status or email |
+| Edit, activate, deactivate employee | `target ⊆ A`; protected target only by a holder; not self for status; email never |
 | Assign role | `target current ⊆ A`, `new ⊆ A`, not self |
 | Create role | `new ⊆ A` |
 | Edit role | `current ⊆ A`, `new ⊆ A`, not protected |
 | Delete role | `current ⊆ A`, unassigned, not protected |
 
-All are evaluated inside the transaction after taking the administration guard ([08 §7](08_DATABASE_DESIGN.md#7-concurrency-coordination)). Peers with equal permissions may administer each other (OI-26). Identity and recovery protection: only these rules can change an email. Self-service accepts name and phone only.
+All are evaluated inside the transaction after taking the administration guard ([08 §7](08_DATABASE_DESIGN.md#7-concurrency-coordination)). Peers with equal permissions may administer each other (OI-26). Identity and recovery protection (OI-27): no application API changes a sign-in email. Self-service accepts name and phone only.
 
-**Unresolved (OI-27):** authority is checked when the email changes, not later. An actor who redirects a subordinate's email can take over that account and retain control after the account gains authority. The owner must decide before Stage 05.
+This closes, by design, the takeover path in which an actor redirects another employee's email and then uses password recovery. It is **not verified at runtime** until the employee and authentication endpoints exist (T-SEC-27). The database does not enforce it: a direct database writer with update privileges could change an email, so no endpoint may accept the field. A verified email-change process needs separate approval.
 
 ## 9. Last administrator protection
 
@@ -144,7 +144,9 @@ Per-email limits answer without revealing existence. Proxy trust is configured e
 
 ## 12. Injection and input handling
 
-JSON request bodies are limited to 100 KB (102,400 bytes) on every route (OI-24, this part **APPROVED**). Compressed request bodies are refused, so request data never reaches a decompressor. Other content types are not parsed. No file upload exists.
+In development and test the API server accepts only a loopback `HOST` (`127.0.0.1`, `::1`, `localhost`).
+
+JSON request bodies are limited to 100 KB (102,400 bytes) on every route (OI-24). Compressed request bodies are refused, so request data never reaches a decompressor. Other content types are not parsed. No file upload exists.
 
 Zod validation of body, query, params, and headers; strict objects; ObjectId and enum checks; reject non-string values where strings are expected (blocks operator objects); Mongoose `sanitizeFilter` and `strictQuery`, with server-built query operators (for example conditional balance and expiry filters) explicitly marked through `mongoose.trusted()` and covered by tests, never by disabling the protection; no `$where`; escaped search input; allowlisted sort fields; services build update documents from named fields only.
 

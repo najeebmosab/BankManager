@@ -6,20 +6,22 @@ An internal bank management system for **bank employees**, being rebuilt from a 
 
 ## Current status
 
-**Project foundation (Stage 01).** The repository contains a runnable, empty skeleton: a React client with a temporary development page, and an Express API with a health check and API documentation. There is **no database, sign-in, or business functionality**.
+**Database foundation (Stage 02), closed on 2026-11-28 (local verification).** A React client with a temporary development page, an Express API with a health check and API documentation, and a MongoDB data layer: nine collections with validators and indexes, transaction and concurrency building blocks, and reference-data seeds. There is **no sign-in or business functionality**.
 
 | Stage | Name | Status |
 |---|---|---|
 | 00A | Read-only legacy discovery | Complete (static analysis only) |
 | 00B | Repository preparation and engineering documentation | Complete |
 | 01 | Project foundation | Complete and closed, verified locally; see [project status](docs/progress/PROJECT_STATUS.md), the [report](docs/reports/STAGE_01_REPORT.md), and the [closure report](docs/reports/STAGE_01_CLOSURE_REPORT.md) |
-| 02–11 | Implementation | Not started; each requires explicit owner approval |
+| 02 | Database foundation | Closed, verified locally: [report](docs/reports/STAGE_02_REPORT.md), [final closure](docs/reports/STAGE_02_FINAL_CLOSURE.md) |
+| 03 | Design | Closure in progress |
+| 04–11 | Implementation | Not started; each requires explicit owner approval |
 
 ## Requirements
 
 - Node.js 24 LTS, version 24.8.0 or later. **Use the latest 24.x release** (24.22.3 on 2026-11-27): 24.8.0 has known security advisories ([closure report](docs/reports/STAGE_01_CLOSURE_REPORT.md#5-nodejs-security-assessment))
 - npm 11 or later
-- No database is needed at this stage
+- MongoDB Community 8.0.38 extracted locally, without a service or system change ([local database setup](docs/database/09_LOCAL_DATABASE_SETUP.md))
 
 ## Local setup
 
@@ -28,7 +30,9 @@ From the repository root (PowerShell):
 ```powershell
 npm install
 Copy-Item .env.example .env   # server settings; contains safe local defaults, no secrets
+npm run db:setup              # starts, initializes, and seeds the development database
 npm run dev                   # starts the API and the client together
+npm run db:stop               # when finished
 ```
 
 On macOS or Linux use `cp .env.example .env`.
@@ -42,13 +46,16 @@ On macOS or Linux use `cp .env.example .env`.
 
 The API listens on `127.0.0.1` by default. Use that address rather than `localhost`, which some tools resolve to IPv6 first.
 
+The API needs the database: without it, it exits with a sanitized error. `npm run dev` does not start the database.
+
 Start the applications separately with `npm run dev:server` and `npm run dev:client`.
 
 ## Configuration
 
 | File | Read by | Content |
 |---|---|---|
-| `.env` (from `.env.example`) | Server only | `NODE_ENV` (required), `HOST`, `PORT`, `LOG_LEVEL`, `CLIENT_ORIGIN` |
+| `.env` (from `.env.example`) | Server and database tooling | `NODE_ENV` (required), `HOST`, `PORT`, `LOG_LEVEL`, `CLIENT_ORIGIN`; optional database overrides |
+| Generated credential files outside the repository | Server and tooling | Database credentials; never commit or share |
 | `client/.env` (optional, from `client/.env.example`) | Client build | `VITE_API_BASE_URL`; every `VITE_` value is public |
 
 Variables already set in the environment take precedence over `.env`. The server refuses to start with invalid configuration and names the variable without printing its value. The client does not call the API yet, so no development proxy is configured.
@@ -62,8 +69,10 @@ Variables already set in the environment take precedence over `.env`. The server
 | `npm run typecheck` | Strict TypeScript checks |
 | `npm run lint` | ESLint |
 | `npm run format` / `format:check` | Prettier (Markdown excluded) |
-| `npm run test` | Unit, component, and API tests |
-| `npm run test:e2e` | Playwright smoke tests (starts its own servers on ports 5174 and 3100) |
+| `npm run test` | Unit, component, and API tests (no database) |
+| `npm run test:db` | Database integration tests on the isolated test instance |
+| `npm run db:setup` / `db:start` / `db:stop` / `db:status` / `db:verify` | Local database ([all commands](docs/database/09_LOCAL_DATABASE_SETUP.md#everyday-commands)) |
+| `npm run test:e2e` | Playwright smoke tests (starts the test database and its own servers on ports 5174 and 3100) |
 
 After `npm run build`, `npm run start --workspace server` runs the compiled API.
 
@@ -84,9 +93,10 @@ npm run test:e2e
 |---|---|
 | Quality gate (Node 24.8.0 and latest 24.x) | `npm ci`, type check, lint, format check, tests, build |
 | Dependency audit | `npm audit --audit-level=info` |
-| Browser smoke tests | `npm ci`, Playwright Chromium installation, `npm run test:e2e`; uploads the report for 7 days after a failure |
+| Database integration tests | Starts an isolated, pinned MongoDB container with throwaway credentials, runs `npm run test:db` and the seed |
+| Browser smoke tests | `npm ci`, Playwright Chromium installation, the isolated database, `npm run test:e2e`; uploads the report for 7 days after a failure |
 
-The workflow has read-only repository permission, keeps no checkout credentials, uses no secrets and no database, pins actions by commit, and limits every job's duration.
+The workflow has read-only repository permission, keeps no checkout credentials, uses no repository secrets (database credentials are generated per run), pins actions by commit, and limits every job's duration.
 
 **Dependency audit policy.** Any advisory, in any production or development dependency, at any severity, fails the audit job. Findings are not suppressed, and `--force` upgrades are not used. A fix is a reviewed dependency change with its reason recorded. If no fix exists, the job stays failed until the owner records an explicit, time-limited acceptance of that advisory in the repository and approves the way it is excluded. The audit covers known advisories only; it does not cover the Node.js runtime.
 
@@ -98,9 +108,10 @@ Installed in Stage 01 (exact versions are pinned in the manifests):
 |---|---|
 | Client | React 19.3, TypeScript 6.0, Vite 8.3, Tailwind CSS 4.3, React Router 8.5, TanStack Query 5.107, Zod 4.6 |
 | Server | Express 5.3, Zod 4.6, Helmet 8.3, CORS 2.8, Swagger UI Express 5.0 |
+| Database (Stage 02) | MongoDB Community 8.0.38, Mongoose 9.13.1 |
 | Quality | Vitest 5.1, React Testing Library 16.3, Supertest 7.3, Playwright 1.65, ESLint 10.15, Prettier 3.10, GitHub Actions |
 
-Planned for later stages: shadcn/ui and Radix, TanStack Table, React Hook Form, Motion, Lucide, Recharts, MongoDB, Mongoose, JWT, bcrypt, rate limiting.
+Planned for later stages: shadcn/ui and Radix, TanStack Table, React Hook Form, Motion, Lucide, Recharts, JWT, bcrypt, rate limiting.
 
 ## Approved product scope
 
@@ -125,6 +136,7 @@ Explicitly out of scope: customer portal, multiple branches, cards, loans, overd
 | [11 Security architecture](docs/specifications/11_SECURITY_ARCHITECTURE.md) | Threats and controls |
 | [12 Development plan](docs/specifications/12_DEVELOPMENT_PLAN.md) | Stages 00–11 |
 | [13 Acceptance criteria](docs/specifications/13_ACCEPTANCE_CRITERIA.md) | Traceability |
+| [Database documentation](docs/database/README.md) | As-built data layer, setup, and testing |
 | [Design record](docs/design/README.md) | Visual references and approval process (Stage 03) |
 | [Decisions](docs/decisions/README.md) | Architecture decision records |
 

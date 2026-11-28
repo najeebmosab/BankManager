@@ -76,6 +76,12 @@ export default defineConfig(
     ),
   },
   {
+    // Mongoose declares schema field options as a class, although plain objects are
+    // its documented form, so this one rule reports every field definition.
+    files: ['server/src/modules/**/*.model.ts'],
+    rules: { '@typescript-eslint/no-unsafe-class-instance-assignment': 'off' },
+  },
+  {
     files: ['server/src/shared/**/*.ts'],
     rules: forbidImports(
       '(^|/)(modules|client)(/|$)|^@bankmanager/client',

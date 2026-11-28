@@ -1,0 +1,64 @@
+# 08 — Seed Data and Bootstrap
+
+Run `npm run db:seed` (development) or `npm run db:seed -- test`, with `NODE_ENV` equal to the target (from the root `.env` file or the environment). Prerequisites: the instance is running, provisioned, and initialized. The server never seeds by itself.
+
+## Guard
+
+Refused unless: `NODE_ENV` is explicitly `development` or `test`; the host is `127.0.0.1`; database and replica set are the expected ones; the server reports that member; and the connected user holds the maintenance role of that database. `NODE_ENV=production` is always refused.
+
+## What one run does (single transaction)
+
+| Data | Behaviour |
+|---|---|
+| 26 permissions | Inserted or synchronized; the catalog is application-owned |
+| Four ordinary default roles | Created only when **no role exists** at the start. Later edits and deletions are preserved |
+| Protected role (`systemKey: SYSTEM_ADMINISTRATOR`) | Always present, complete, with its approved name and description; restored if damaged |
+| Settings `system` (`BankManager`, ILS, Asia/Jerusalem) | Created if missing; never reset |
+
+It creates no employee, credential, administrator account, customer, account, transaction, or audit entry.
+
+## Failures (nothing is changed)
+
+| Error | Cause | Action |
+|---|---|---|
+| `PROTECTED_ROLE_CONFLICT` | An ordinary role uses the protected role's name | Rename it, then rerun |
+| `INCONSISTENT_REFERENCE_DATA` | Employees without any role, an employee with a missing role, or a role with a missing permission | Repair the references deliberately |
+| `CONCURRENT_SEED` | Runs kept colliding | Rerun |
+
+A concurrent run that loses the race retries the whole transaction and then finds the data present. An interrupted run leaves nothing.
+
+"Restored if damaged" does not cover a **deleted** protected role that employees still reference. The seed refuses (`INCONSISTENT_REFERENCE_DATA`), and a newly created role would have another identifier. Recovery is a deliberate manual step by the database owner: reinsert the protected role with the original `_id` that the employees reference, then rerun the seed, which completes it. Preventing the deletion is a Stage 05 service duty; the database permits it to the runtime user.
+
+## Default permission matrix
+
+Authoritative source: [03 §5.2](../specifications/03_REQUIREMENTS_AND_SCOPE.md). A = System Administrator, M = Bank Manager, T = Bank Teller, C = Customer Service Officer, U = Auditor.
+
+| Permission | A | M | T | C | U |
+|---|:-:|:-:|:-:|:-:|:-:|
+| `customers.view` | ✔ | ✔ | ✔ | ✔ | ✔ |
+| `customers.create` | ✔ | ✔ |  | ✔ |  |
+| `customers.update` | ✔ | ✔ |  | ✔ |  |
+| `customers.manageStatus` | ✔ | ✔ |  | ✔ |  |
+| `accounts.view` | ✔ | ✔ | ✔ | ✔ | ✔ |
+| `accounts.create` | ✔ | ✔ |  | ✔ |  |
+| `accounts.freeze` | ✔ | ✔ |  | ✔ |  |
+| `accounts.unfreeze` | ✔ | ✔ |  | ✔ |  |
+| `accounts.close` | ✔ | ✔ |  | ✔ |  |
+| `transactions.view` | ✔ | ✔ | ✔ | ✔ | ✔ |
+| `transactions.deposit` | ✔ | ✔ | ✔ |  |  |
+| `transactions.withdraw` | ✔ | ✔ | ✔ |  |  |
+| `transactions.transfer` | ✔ | ✔ | ✔ |  |  |
+| `employees.view` | ✔ | ✔ |  |  |  |
+| `employees.create` | ✔ | ✔ |  |  |  |
+| `employees.update` | ✔ | ✔ |  |  |  |
+| `employees.manageStatus` | ✔ | ✔ |  |  |  |
+| `employees.assignRole` | ✔ |  |  |  |  |
+| `roles.view` | ✔ |  |  |  |  |
+| `roles.create` | ✔ |  |  |  |  |
+| `roles.update` | ✔ |  |  |  |  |
+| `roles.delete` | ✔ |  |  |  |  |
+| `dashboard.view` | ✔ | ✔ | ✔ | ✔ | ✔ |
+| `reports.view` | ✔ | ✔ |  |  | ✔ |
+| `auditLogs.view` | ✔ | ✔ |  |  | ✔ |
+| `settings.manage` | ✔ |  |  |  |  |
+| **Total** | **26** | **20** | **7** | **11** | **6** |

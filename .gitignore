@@ -56,3 +56,9 @@ dump/
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+# Database credential files (generated outside the repository; ignored as a safety net)
+*.keyfile
+*.admin.json
+*.app.env
+*.owner.env

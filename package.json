@@ -22,7 +22,18 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "npm run test --workspaces",
-    "test:e2e": "playwright test"
+    "test:db": "tsx server/scripts/db/with-database.ts db-tests",
+    "test:e2e": "tsx server/scripts/db/with-database.ts e2e",
+    "db:prepare": "tsx server/scripts/db/cli.ts prepare",
+    "db:start": "tsx server/scripts/db/cli.ts start",
+    "db:stop": "tsx server/scripts/db/cli.ts stop",
+    "db:status": "tsx server/scripts/db/cli.ts status",
+    "db:provision": "tsx server/scripts/db/cli.ts provision",
+    "db:init": "tsx server/scripts/db/cli.ts init",
+    "db:seed": "tsx server/scripts/db/cli.ts seed",
+    "db:setup": "tsx server/scripts/db/cli.ts setup",
+    "db:verify": "tsx server/scripts/db/cli.ts verify",
+    "db:rotate": "tsx server/scripts/db/cli.ts rotate"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

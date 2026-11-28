@@ -1,6 +1,6 @@
 # 07 — Project Structure
 
-Status: **APPROVED** target layout. The Stage 01 foundation exists; feature folders do not yet. Folders are created when they receive real files, never merely to match this diagram.
+Status: **APPROVED** target layout. The Stage 01 foundation exists; feature folders hold only the Stage 02 data models and coordination writes. Folders are created when they receive real files, never merely to match this diagram.
 
 ## 1. npm Workspaces (Stage 01)
 
@@ -59,7 +59,8 @@ A feature may contain pages, components, hooks, API functions, Zod schemas, type
 
 ```text
 server/src/
-├── config/       environment validation, database connection
+├── config/       environment validation, database targets and connection
+├── database/     collection list, initialization and verification, startup checks
 ├── modules/      health/ · auth/ · customers/ · accounts/ · transactions/ · employees/
 │                 roles/ · dashboard/ · reports/ · audit-logs/ · settings/
 ├── middlewares/
@@ -72,6 +73,8 @@ server/src/
 ├── app.ts        builds the Express application
 └── server.ts     validates configuration, connects (from Stage 02), and listens
 ```
+
+`server/scripts/db/` holds the local database tooling; it is checked with the server but not built. `.github/scripts/` holds CI helpers.
 
 `health` serves the unversioned liveness route and owns no collection.
 
@@ -120,4 +123,4 @@ A component moves to `components/` when at least two features need it, or when i
 
 ## 8. Test organization
 
-Unit and component tests sit beside the code. Server integration tests sit in the owning module; cross-module and concurrency suites in `server/src/tests`. End-to-end tests in `tests/e2e`. Test data is synthetic.
+Unit and component tests sit beside the code. Server integration tests sit in the owning module; cross-module and concurrency suites in `server/src/tests`. Tests that need the database are named `*.db.test.ts` and run separately (`npm run test:db`). End-to-end tests in `tests/e2e`. Test data is synthetic.

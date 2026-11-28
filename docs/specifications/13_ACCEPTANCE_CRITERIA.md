@@ -51,8 +51,8 @@ Levels: U unit, C component, I integration, E end-to-end.
 | T-CON-03 | Simultaneous removal of administrators leaves at least one | I | 05 |
 | T-CON-04 | Concurrent token consumption succeeds once | I | 04 |
 | T-CON-05 | Identifier collision retries and bounded failure | U, I | 02 |
-| T-CON-06 | Sign-in racing password change, reset, deactivation, or email change leaves no surviving session | I | 04 |
-| T-CON-07 | Token issuance racing email change or deactivation leaves no usable token | I | 04, 05 |
+| T-CON-06 | Sign-in racing password change, reset, or deactivation leaves no surviving session | I | 04 |
+| T-CON-07 | Token issuance racing deactivation leaves no usable token | I | 04, 05 |
 
 ### Security
 
@@ -74,7 +74,7 @@ Levels: U unit, C component, I integration, E end-to-end.
 | T-SEC-14 | Mass assignment of privileged or balance fields rejected | I | 04–10 |
 | T-SEC-15 | No sensitive fields or internals in responses and logs | I | 04–10 |
 | T-SEC-16 | Reset token reuse, expiry, replacement, reissue cooldown; generic forgot response | I | 04 |
-| T-SEC-17 | Password change, reset, and email change revoke all sessions and pending tokens | I | 04, 05 |
+| T-SEC-17 | Password change, reset, and deactivation revoke all sessions and pending tokens | I | 04, 05 |
 | T-SEC-18 | No secrets in tracked files | Scan | 01–11 |
 | T-SEC-19 | Activation lifecycle: no sign-in before, single use, expiry, reissue | I, E | 04, 05 |
 | T-SEC-20 | Password policy including 15-character, 72-byte, Unicode, and blocklist boundaries | U, I | 04 |
@@ -84,6 +84,24 @@ Levels: U unit, C component, I integration, E end-to-end.
 | T-SEC-24 | Self-service cannot change privileged fields; self-targeted admin changes denied | I | 04, 05 |
 | T-SEC-25 | Development mail adapter and seed refuse unset or non-development modes, non-loopback URL, or a path outside `.local/`; no token logged | U, I | 04 |
 | T-SEC-26 | Audit entries redacted and complete | I | 04, 10 |
+| T-SEC-27 | No application API changes an employee sign-in email, including by a protected-role holder or through self-service; credential fields never appear in responses | I | 04, 05 |
+
+### Database foundation
+
+| ID | Test | Type | Stage |
+|---|---|:-:|:-:|
+| T-DB-01 | Connection, startup failure, and shutdown cleanup with sanitized errors | U, I | 02 |
+| T-DB-02 | Replica set and transaction capability are required | U, I | 02 |
+| T-DB-03 | Models and database validators accept valid and reject invalid documents in all nine collections | I | 02 |
+| T-DB-04 | Index inventory, uniqueness, partial, collation, and TTL definitions; drift detection | I | 02 |
+| T-DB-05 | Seed first run, repetition, concurrency, preservation, recovery, and target guard | I | 02 |
+| T-DB-06 | Money limits, int64 storage, and exact conversion | U, I | 02 |
+| T-DB-07 | Transaction commit, rollback, body and commit retry limits, session cleanup | U, I | 02 |
+| T-DB-08 | Coordination writes under concurrency | I | 02 |
+| T-DB-09 | Idempotency fingerprint and unique key under concurrency | U, I | 02 |
+| T-DB-10 | Test isolation: unsafe destructive targets are refused | U, I | 02 |
+| T-DB-11 | Database authentication and privilege boundaries | I | 02 |
+| T-DB-12 | Sensitive fields hidden, masked, and kept out of errors and audit changes | U, I | 02 |
 
 ### Domain
 
@@ -153,6 +171,17 @@ Levels: U unit, C component, I integration, E end-to-end.
 | AC-API-01 | JSON request body limit of 100 KB enforced consistently | NFR-SEC-01, NFR-API-01 | OI-24 (body limit) | T-API-01 | 01–11 |
 | AC-API-02 | Unknown routes answer safely and consistently | NFR-API-01 | OI-28 | T-API-02 | 01–11 |
 
+### Database foundation acceptance
+
+| ID | Criterion | Tests | Stage |
+|---|---|---|:-:|
+| AC-DB-01 | Authenticated local replica set; the server refuses to run without transactions or the expected schema | T-DB-01, 02 | 02 |
+| AC-DB-02 | Nine collections with verified validators and indexes | T-DB-03, 04 | 02 |
+| AC-DB-03 | Reference data seeds safely and repeatably | T-DB-05 | 02 |
+| AC-DB-04 | Money limits, atomic rollback, bounded retries, and coordination primitives | T-DB-06..09, T-CON-05 | 02 |
+| AC-DB-05 | Tests cannot reach or destroy non-test data | T-DB-10 | 02 |
+| AC-DB-06 | Least-privilege users and protected sensitive data | T-DB-11, 12 | 02 |
+
 ## 4. Financial acceptance
 
 | AC | Criterion | Requirement | Rules | API | Tests | Stage |
@@ -174,7 +203,7 @@ Levels: U unit, C component, I integration, E end-to-end.
 | AC-SEC-02 | Passwords and tokens | FR-AUTH-04..06 | BR-AUTH-06..08 | API-06..08 | T-SEC-16, 19, 20; T-CON-04 | 04 |
 | AC-SEC-03 | Deny-by-default authorization | FR-RBAC-03 | BR-RBAC-01, 02 | all protected | T-SEC-08, 09, 22 | 04–10 |
 | AC-SEC-04 | Web attack defenses | NFR-SEC-01 | — | all | T-SEC-12..15, 21 | 04–10 |
-| AC-SEC-05 | No privilege escalation | FR-RBAC-04 | BR-RBAC-03, 04, BR-EMP-03..05 | API-30..33, 37..39 | T-SEC-10, 24 | 05 |
+| AC-SEC-05 | No privilege escalation | FR-RBAC-04 | BR-RBAC-03, 04, BR-EMP-03..05 | API-30..33, 37..39 | T-SEC-10, 24, 27 | 05 |
 | AC-SEC-06 | Administrator always remains | FR-RBAC-04 | BR-RBAC-05, 06 | API-32, 33, 38, 39 | T-SEC-11; T-CON-03 | 05 |
 | AC-SEC-07 | Safe audit and mail | FR-AUD-01 | BR-AUD-01..04, BR-AUTH-10 | — | T-SEC-25, 26 | 04 |
 | AC-SEC-12 | Safe seeds and no tracked secrets | NFR-DATA-03, NFR-REPO-01 | — | — | T-SEC-18 | 02–11 |
@@ -251,3 +280,15 @@ Stage 01 Closure ([closure report](../reports/STAGE_01_CLOSURE_REPORT.md#14-regr
 | AC-REPO-01, AC-REPO-04 | 01 closure | PASS |
 | AC-DOC-03 | 01 closure | PASS |
 | AC-DOC-04 | 01 closure | PARTIAL: verified locally; GitHub Actions NOT_TESTED |
+
+Stage 02, as of the [final closure](../reports/STAGE_02_FINAL_CLOSURE.md) of 2026-11-28 (local results; GitHub Actions NOT_TESTED; details and limits in the [test matrix](../reports/STAGE_02_TEST_MATRIX.md)):
+
+| Item | Stage | Status |
+|---|---|---|
+| T-DB-02 to T-DB-10, T-DB-12, T-CON-05 | 02 | PASS |
+| T-DB-01 | 02 | PARTIAL: signal-driven shutdown not tested |
+| T-DB-11 | 02 | PARTIAL: development maintenance role checked by definition only |
+| AC-DB-01 to AC-DB-06 | 02 | PASS, with the T-DB-01 and T-DB-11 limits |
+| AC-SEC-12, T-SEC-18 | 02 | PASS for the committed file set |
+| AC-FIN-07 | 02 | PARTIAL: storage only; services are Stage 08 |
+| T-SEC-27 | 02 | NOT_TESTED: due in Stages 04 and 05 |

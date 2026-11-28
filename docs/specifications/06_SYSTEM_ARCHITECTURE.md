@@ -1,6 +1,6 @@
 # 06 — System Architecture
 
-Status: **APPROVED** architecture. The Stage 01 foundation implements the request ID, security headers, CORS, body limit, health route, documentation routes, versioned mount point, and error handling. Database, authentication, rate limiting, and business modules are not implemented.
+Status: **APPROVED** architecture. The Stage 01 foundation implements the request ID, security headers, CORS, body limit, health route, documentation routes, versioned mount point, and error handling. Stage 02 implements the database layer (models, connection lifecycle, transaction runner). Authentication, rate limiting, and business services and endpoints are not implemented.
 
 ## 1. Overview
 
@@ -69,11 +69,13 @@ No repository layer, dependency-injection container, factories, or interfaces wi
 
 ## 5. Cross-cutting services
 
-- **Transaction runner:** runs a unit of work in a MongoDB transaction with bounded retries (BR-CON-06). Used by every operation listed in [08 §7](08_DATABASE_DESIGN.md#7-concurrency-coordination).
+- **Transaction runner (implemented, Stage 02):** runs a unit of work in a MongoDB transaction with separate, bounded body and commit retries (BR-CON-06, [database 06](../database/06_TRANSACTION_AND_CONCURRENCY.md)). To be used by every operation listed in [08 §7](08_DATABASE_DESIGN.md#7-concurrency-coordination).
 - **Authority policy:** one module implements the permission-subset and protected-role rules, used by employee, role, and auth services.
 - **Money module:** one definition of limits and integer arithmetic.
 - **Audit writer:** built in Stage 04, accepts a transaction session, applies redaction.
 - **Mail adapter:** one narrow function; the development file adapter is the only implementation.
+
+**Database lifecycle (Stage 02).** The server validates its database configuration, connects with authentication, proves transaction support, and verifies collections, validators, and indexes before it listens; otherwise it exits with a sanitized error. Importing the application never connects. `/health` remains liveness only; a readiness endpoint is deferred and not approved.
 
 ## 6. Client architecture and state
 

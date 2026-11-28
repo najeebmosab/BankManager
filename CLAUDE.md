@@ -41,7 +41,18 @@ Plan → assign agents → implement the approved scope only → run applicable 
 
 ## Commands
 
-Run from the repository root: `npm run typecheck`, `lint`, `format:check`, `test`, `build`, `test:e2e`, `dev`. Setup is in the [README](README.md). Dependency versions are exact; adding or upgrading one needs approval and a recorded reason. Ask before downloading browser binaries.
+Run from the repository root: `npm run typecheck`, `lint`, `format:check`, `test`, `test:db`, `build`, `test:e2e`, `dev`, `db:*`. Setup is in the [README](README.md). Dependency versions are exact; adding or upgrading one needs approval and a recorded reason. Ask before downloading browser binaries.
+
+## Database and test safety (Stage 02)
+
+- Setup and commands: [docs/database/09_LOCAL_DATABASE_SETUP.md](docs/database/09_LOCAL_DATABASE_SETUP.md). Stop database processes when finished; never stop a MongoDB process that is not this project's.
+- Never open, print, copy, or commit anything under the database `secrets` folder, or database data and logs. Never print a credential-bearing connection string.
+- Connect only to `127.0.0.1` project instances. Destructive operations are allowed only on `bankmanager_test` through the test safety guard; never drop or clean the development database.
+- Never rely on a database name or `NODE_ENV` alone to authorize a seed or a destructive step.
+- Every financial or administrative multi-document change uses `runInTransaction`, passes the session everywhere, writes the coordination documents of 08 §7, and puts business conditions in the update filter. Never rerun a body after an unknown commit result.
+- Change a validator or index only in the model's collection definition, with tests and the documents in `docs/database/`. Initialization never drops anything.
+- Money is stored as int64 through `shared/money.ts` only.
+- Database guarantees are proven against the real replica set (`npm run test:db`), not mocks.
 
 ## Statuses
 
@@ -56,6 +67,7 @@ Decision states: `APPROVED` `PROPOSED` `DEFERRED`. Treat every `PROPOSED` item (
 | UI and design | `docs/specifications/04_DESIGN_SYSTEM.md`, `05_UI_UX_SPECIFICATION.md`; design record and approval process in `docs/design/README.md` (Stage 03) |
 | Architecture and structure | `docs/specifications/06_SYSTEM_ARCHITECTURE.md`, `07_PROJECT_STRUCTURE.md` |
 | Data, business rules, API | `docs/specifications/08_DATABASE_DESIGN.md`, `09_BUSINESS_RULES.md`, `10_API_CONTRACTS.md` |
+| As-built database | `docs/database/` |
 | Security | `docs/specifications/11_SECURITY_ARCHITECTURE.md` |
 | Plan and acceptance | `docs/specifications/12_DEVELOPMENT_PLAN.md`, `13_ACCEPTANCE_CRITERIA.md` |
 | Decisions | `docs/decisions/` |

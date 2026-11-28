@@ -1,6 +1,6 @@
 # 08 — Database Design
 
-Status: nine collections **APPROVED**; field-level proposals cite open items. No model exists. Implemented in Stage 02. Rules are in [09](09_BUSINESS_RULES.md).
+Status: **APPROVED** and implemented in Stage 02 as models, validators, indexes, and coordination primitives. No business service uses them yet. As-built detail is in [docs/database](../database/README.md). Rules are in [09](09_BUSINESS_RULES.md).
 
 ## 1. Conventions
 
@@ -30,9 +30,9 @@ erDiagram
 
 ## 3. Identifiers (BR-ID-01)
 
-`customerNumber`, `accountNumber`, `employeeNumber`, `transactionNumber` have the form `CUS-`, `ACC-`, `EMP-`, `TRX-` followed by 8 characters from Crockford Base32 (`0123456789ABCDEFGHJKMNPQRSTVWXYZ`), generated with a cryptographically secure random source (alphabet: OI-12). Pattern: `^(CUS|ACC|EMP|TRX)-[0-9A-HJKMNP-TV-Z]{8}$`.
+`customerNumber`, `accountNumber`, `employeeNumber`, `transactionNumber` have the form `CUS-`, `ACC-`, `EMP-`, `TRX-` followed by 8 characters from Crockford Base32 (`0123456789ABCDEFGHJKMNPQRSTVWXYZ`), generated with a cryptographically secure random source (OI-12). Pattern: `^(CUS|ACC|EMP|TRX)-[0-9A-HJKMNP-TV-Z]{8}$`.
 
-On a duplicate-key error **for that identifier index**, generate a new value; at most 5 attempts, then fail with `IDENTIFIER_GENERATION_FAILED`. Inside a transaction a duplicate key aborts the transaction, so the whole unit of work is retried. Identifiers are immutable, not sequential, and never an authorization mechanism.
+On a duplicate-key error **for that identifier index**, generate a new value; at most 5 identifier attempts in total, then fail with `IDENTIFIER_GENERATION_FAILED`. Inside a transaction a duplicate key aborts the transaction, so the whole unit of work is retried. Identifiers are immutable, not sequential, and never an authorization mechanism.
 
 ## 4. Collections
 
@@ -70,7 +70,7 @@ Purpose: bank customers (never sign in).
 | createdBy | ObjectId → employees | ✓ | | immutable |
 | createdAt, updatedAt | Date | ✓ | auto | |
 
-Field validation beyond the master list is PROPOSED (OI-10).
+Field validation is approved (OI-10). The database checks the date-of-birth format; the application checks that it is a real past date within 120 years.
 Indexes: unique `customerNumber`; unique `nationalId`; `{status, createdAt, _id}`; `{lastName, firstName, _id}`; `{firstName, _id}`; `email`; `phone`; `{createdAt, _id}`. The `lastName` sort order is last name, first name, `_id`.
 Lifecycle: never deleted.
 
@@ -81,7 +81,7 @@ Lifecycle: never deleted.
 | accountNumber | string | ✓ | generated | unique, immutable |
 | customerId | ObjectId → customers | ✓ | | immutable |
 | accountType | `current` `savings` | ✓ | | immutable |
-| balanceMinor | int | ✓ | 0 | 0 ≤ value ≤ 1,000,000,000; changed only by financial operations |
+| balanceMinor | long | ✓ | 0 | 0 ≤ value ≤ 1,000,000,000; changed only by financial operations |
 | currency | `ILS` | ✓ | `ILS` | immutable |
 | status | `active` `frozen` `closed` | ✓ | `active` | BR-ACC |
 | version | int | ✓ | 0 | incremented on every change |
@@ -90,7 +90,7 @@ Lifecycle: never deleted.
 | closedAt | Date \| null | | null | set exactly when closed |
 
 Indexes: unique `accountNumber`; `{customerId, status}`; `{status, accountType, createdAt, _id}`; `{createdAt, _id}`; `{balanceMinor, _id}`; `{closedAt}`.
-Concurrency: balance changes use conditional atomic updates inside transactions; schema validators do not run for `$inc`, so bounds are enforced in update filters and additionally by a collection-level validator (verify in Stage 02).
+Concurrency: balance changes use conditional atomic updates inside transactions; schema validators do not run for `$inc`, so bounds are enforced in update filters and additionally by a collection-level validator.
 
 ### 4.3 transactions
 
@@ -102,7 +102,7 @@ Immutable ledger of **successful** operations. No update or delete path exists i
 | type | `deposit` `withdrawal` `transfer` | ✓ | |
 | sourceAccountId | ObjectId → accounts | withdrawal, transfer | null for deposit |
 | destinationAccountId | ObjectId → accounts | deposit, transfer | null for withdrawal; differs from source |
-| amountMinor | int | ✓ | 1 ≤ value ≤ 100,000,000 |
+| amountMinor | long | ✓ | 1 ≤ value ≤ 100,000,000 |
 | currency | `ILS` | ✓ | |
 | balanceSnapshots | array of `{accountId, beforeMinor, afterMinor}` | ✓ | one entry per affected account |
 | performedBy | ObjectId → employees | ✓ | |
@@ -139,7 +139,7 @@ Customer history is resolved through the customer's account IDs; account ownersh
 | createdAt, updatedAt | Date | ✓ | auto | |
 
 \* required when `credentialToken` is present.
-Indexes: unique `employeeNumber`; unique `email`; **partial unique `credentialToken.tokenHash`**; `{roleId, status}`; `{status, createdAt, _id}`; `{lastName, firstName, _id}`.
+Indexes: unique `employeeNumber`; unique `email`; **partial unique `credentialToken.tokenHash`**; `{roleId, status}`; `{status, createdAt, _id}`; `{lastName, firstName, _id}`; `{createdAt, _id}`.
 Lifecycle (derived state, no new status value):
 
 | Condition | Meaning | Can sign in |
@@ -191,7 +191,7 @@ One document per sign-in (the token family). The document `_id` is the session I
 | rememberMe | boolean | ✓ | |
 | expiresAt | Date | ✓ | absolute: creation + 24h, or + 7d; never extended |
 | revokedAt | Date \| null | | |
-| revokedReason | `logout` `password_change` `password_reset` `employee_deactivated` `email_change` `reuse_detected` `replaced_at_sign_in` \| null | | |
+| revokedReason | `logout` `password_change` `password_reset` `employee_deactivated` `email_change` (reserved, OI-27) `reuse_detected` `replaced_at_sign_in` \| null | | |
 | createdAt, updatedAt | Date | ✓ | |
 
 Indexes: `{employeeId, revokedAt}`; **TTL on `expiresAt`**. Revoked sessions remain until `expiresAt` so replay stays detectable; every use checks `expiresAt` and `revokedAt` independently of TTL deletion.
@@ -202,8 +202,8 @@ Indexes: `{employeeId, revokedAt}`; **TTL on `expiresAt`**. Revoked sessions rem
 |---|---|:-:|---|
 | employeeId | ObjectId \| null | | null when no authenticated employee (for example failed sign-in) |
 | action | string | ✓ | from the catalog in BR-AUD-02 |
-| entityType | `Customer` `Account` `Transaction` `Employee` `Role` `Session` `Settings` | ✓ | |
-| entityId | ObjectId \| null | | null when unknown |
+| entityType | `Customer` `Account` `Transaction` `Employee` `Role` `Session` `settings` | ✓ | `settings` is lowercase |
+| entityId | ObjectId \| null | | null when unknown, and always null for `settings`, whose identifier is the string `system` |
 | changes | object \| null | | allowlisted, redacted (BR-AUD-03) |
 | requestId | string | ✓ | correlation (OI-21) |
 | createdAt | Date | ✓ | immutable |
@@ -227,13 +227,13 @@ No cascading deletes. Customers, accounts, transactions, employees, and audit en
 
 ## 6. Additions to the master field lists
 
-Required by approved resolutions; **PROPOSED** as exact names (OI-21):
+Required by approved resolutions; approved (OI-21):
 
 | Collection | Added fields | Driver |
 |---|---|---|
 | customers | activityVersion | G5 |
 | accounts | version | G5 |
-| employees | activatedAt, passwordChangedAt, credentialToken, version; passwordHash nullable | G3, G4, G5 |
+| employees | activatedAt, passwordChangedAt, credentialToken, version; passwordHash nullable; index `{createdAt, _id}` | G3, G4, G5 |
 | roles | systemKey, version, guardVersion | G5, G16 |
 | sessions | previousTokenHash, rotatedAt, rotationCount, rememberMe, revokedReason, timestamps | G7 |
 | auditLogs | requestId; employeeId nullable | G12, audit rules |
@@ -263,16 +263,16 @@ Under snapshot isolation, **reading** a document does not conflict with another 
 | Withdrawal vs freeze or closure | account | Frozen or closed accounts never receive balance changes; closure only at zero |
 | Concurrent withdrawals or transfers | account | Funds are checked in the update filter; no negative balance |
 | Concurrent duplicates | unique `{performedBy, idempotencyKey}` and account writes | Exactly one execution |
-| Sign-in vs password change, reset, deactivation, or email change | employee | No session survives a revocation that it raced |
-| Token issuance vs email change or deactivation | employee | No token is written or mailed for a superseded identity |
+| Sign-in vs password change, reset, or deactivation | employee | No session survives a revocation that it raced |
+| Token issuance vs deactivation | employee | No token is written or mailed for a superseded identity |
 | Role deletion vs assignment | guard and role | No employee references a deleted role |
 | Last-administrator changes | guard | At least one active, activated administrator remains |
 
-Operations that revoke **all** of an employee's sessions, or change credentials, email, status, or role, increment the employee `version`. Single-session revocation (logout, reuse detection, replacement at sign-in) writes only that session and its audit entry, even if the presented cookie belongs to another employee.
+Operations that revoke **all** of an employee's sessions, or change credentials, status, or role, increment the employee `version`. Single-session revocation (logout, reuse detection, replacement at sign-in) writes only that session and its audit entry, even if the presented cookie belongs to another employee.
 
 The administration guard serializes administrative mutations; their low volume makes this acceptable and also covers changes to the acting employee's own authority during the operation.
 
-Transient conflicts (`TransientTransactionError`) rerun the whole unit of work, at most 5 attempts with short jittered backoff, then `CONCURRENT_MODIFICATION`. Every attempt re-reads and revalidates. `UnknownTransactionCommitResult` retries the commit; if still unknown the API reports `TRANSACTION_OUTCOME_UNKNOWN`. Use majority write concern and snapshot read concern for these transactions.
+Transient conflicts (`TransientTransactionError`) rerun the whole unit of work, at most 5 body attempts in total with 5–100 ms jittered backoff, then `CONCURRENT_MODIFICATION`. Every attempt re-reads and revalidates. `UnknownTransactionCommitResult` retries only the commit, at most 3 commit calls; the body is never run again; if still unknown the API reports `TRANSACTION_OUTCOME_UNKNOWN`. Use majority write concern and snapshot read concern for these transactions.
 
 Account updates within a transfer are applied in ascending account ID order (consistency of behavior; MongoDB aborts conflicting writers rather than deadlocking).
 
@@ -288,11 +288,15 @@ Seeds are repeatable and arrive with the stage that can build them correctly.
 
 Seeding runs only when `NODE_ENV` is explicitly `development` or `test`; an unset or other value is refused. No real personal or financial data.
 
-## 9. To verify during implementation (NOT_TESTED)
+## 9. Implementation verification
 
-1. Stored BSON numeric types for money and aggregate result types.
-2. Collection-level validators for balance and amount bounds.
-3. Index usage for search and history queries (`explain`).
-4. Search strategy (anchored, escaped prefix search proposed; no unescaped user regex).
-5. Conflict behavior and retry bounds on the selected MongoDB version.
-6. Case-insensitive unique index behavior for role names.
+| # | Item | Stage 02 result |
+|---|---|---|
+| 1 | Stored BSON numeric types | Money is stored as int64 and read as `bigint`; counters as int32. Aggregate result types are verified with the reports (Stage 09) |
+| 2 | Validators for balance and amount bounds | Implemented |
+| 3 | Index usage for search and history queries (`explain`) | DEFERRED to the stages that write the queries |
+| 4 | Search strategy (anchored, escaped prefix search proposed; no unescaped user regex) | DEFERRED |
+| 5 | Conflict behaviour and retry bounds | Tested on MongoDB 8.0.38 |
+| 6 | Case-insensitive unique role names | Implemented and tested |
+
+Test results are recorded in the [Stage 02 test matrix](../reports/STAGE_02_TEST_MATRIX.md).

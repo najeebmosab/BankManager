@@ -1,10 +1,10 @@
 # 10 — API Contracts
 
-Status: inventory **APPROVED** (49 versioned endpoints + 1 health = 50). Field-level contracts are the design baseline; items citing an OI are **PROPOSED**. **Implemented: API-50 only** (Stage 01); the OpenAPI document describes implemented endpoints only. All other endpoints are not implemented. Any additional endpoint needs a documented justification and approval.
+Status: inventory **APPROVED** (49 versioned endpoints + 1 health = 50). Field-level contracts are the design baseline; items citing an OI marked PROPOSED in the register are **PROPOSED**. **Implemented: API-50 only** (Stage 01); the OpenAPI document describes implemented endpoints only. All other endpoints are not implemented. Any additional endpoint needs a documented justification and approval.
 
 ## 1. Conventions
 
-- Base path `/api/v1`. JSON UTF-8. JSON request body limit 100 KB, that is 102,400 bytes (OI-24, this part **APPROVED**); it applies to every route. Compressed request bodies (`Content-Encoding` other than `identity`) are refused with 400 `MALFORMED_REQUEST`. Timestamps ISO 8601 UTC. Money as integer agorot (`amountMinor`). IDs are 24-character hex strings.
+- Base path `/api/v1`. JSON UTF-8. JSON request body limit 100 KB, that is 102,400 bytes (OI-24, **APPROVED**); it applies to every route. Compressed request bodies (`Content-Encoding` other than `identity`) are refused with 400 `MALFORMED_REQUEST`. Timestamps ISO 8601 UTC. Money as integer agorot (`amountMinor`). IDs are 24-character hex strings.
 - All request schemas are Zod objects that **reject unknown fields**. Query parameters are allowlisted; operator-like objects are rejected.
 - Authentication: **Bearer** (access token), **Cookie** (refresh cookie plus CSRF controls), or **Public**. **Unless an endpoint states otherwise, authentication is Bearer.**
 - OpenAPI schemas are generated from the validation definitions where practical.
@@ -24,7 +24,7 @@ Status: inventory **APPROVED** (49 versioned endpoints + 1 health = 50). Field-l
 { "success": false, "error": { "code": "INSUFFICIENT_BALANCE", "message": "Insufficient account balance.", "requestId": "req_123" } }
 ```
 
-Validation errors may add `error.details: [{ "field", "message" }]` (PROPOSED). Messages never include secrets or internals.
+Validation errors may add `error.details: [{ "field", "message" }]`, with field and message only and never a submitted sensitive value (OI-24). Messages never include secrets or internals.
 
 ### 1.2 Lists
 
@@ -204,7 +204,7 @@ List customers. **Permission:** `customers.view`.
 ### Financial mutation contract (API-25 to API-27)
 
 - **Header:** `Idempotency-Key: <UUID>` (required).
-- **Response 201:** Transaction. A replay returns 201 with the original Transaction and header `Idempotent-Replayed: true` (PROPOSED).
+- **Response 201:** Transaction. A replay returns 201 with the original Transaction and header `Idempotent-Replayed: true` (OI-24; exposed through CORS where needed).
 - **Errors:** 400 `IDEMPOTENCY_KEY_REQUIRED`, 409 `IDEMPOTENCY_KEY_CONFLICT`, 404 `ACCOUNT_NOT_FOUND`, 409 `ACCOUNT_NOT_ACTIVE`, 409 `CUSTOMER_NOT_ACTIVE`, 422 `AMOUNT_EXCEEDS_LIMIT`, 503 `TRANSACTION_OUTCOME_UNKNOWN`, 500 `IDENTIFIER_GENERATION_FAILED`.
 - **Validation:** `amountMinor` positive integer (schema), maximum 100,000,000 checked by the service so that excess returns `AMOUNT_EXCEEDS_LIMIT`; `description` 1–200; no `currency` or balance fields accepted.
 - **Rules:** BR-LIM-01, BR-FIN-01..04, 08, BR-IDM-01..07, BR-CON-01, 03, 04, 06.
@@ -246,9 +246,9 @@ List customers. **Permission:** `customers.view`.
 
 ### API-31 `PATCH /employees/:id`
 **Purpose:** Edit employee information.
-**Permission:** `employees.update`. **Body:** any of `firstName, lastName, email, phone`.
-**Response 200:** Employee. **Errors:** 403 `PRIVILEGE_ESCALATION_DENIED`, 403 `SELF_OPERATION_FORBIDDEN` (own email), 409 `DUPLICATE_EMAIL`.
-**Rules:** BR-EMP-03, 04, 05.
+**Permission:** `employees.update`. **Body:** any of `firstName, lastName, phone`. `email` cannot be changed (OI-27); a body containing it is rejected with `VALIDATION_ERROR`.
+**Response 200:** Employee. **Errors:** 403 `PRIVILEGE_ESCALATION_DENIED`, 400 `VALIDATION_ERROR`.
+**Rules:** BR-EMP-03, 05.
 
 ### API-32 `PATCH /employees/:id/status`
 **Purpose:** Activate or deactivate an employee.
@@ -356,7 +356,7 @@ All: **Permission:** `reports.view` (OI-06). **Query:** `from`, `to` (required, 
 
 ### API-50 `GET /health`
 Unversioned, outside `/api/v1`. **Auth:** Public. **Response 200:** `{ "success": true, "data": { "status": "ok" } }`.
-Liveness only; no versions, hosts, or dependency details (OI-19, **APPROVED**). Database readiness checks are deferred to Stage 02. Sent with `Cache-Control: no-store`. **Errors:** 429, 500, 503 (only 500 can occur until rate limiting and a database exist).
+Liveness only; no versions, hosts, or dependency details (OI-19, **APPROVED**). A database readiness check is deferred and not approved. Sent with `Cache-Control: no-store`. **Errors:** 429, 500, 503 (only 500 can occur until rate limiting and a readiness check exist).
 
 ## 14. Endpoint-to-permission matrix
 

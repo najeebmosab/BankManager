@@ -12,7 +12,11 @@ concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
-# No job uses secrets or a database.
+env:
+  # MongoDB Community Server 8.0.38, pinned by digest (ADR-011).
+  MONGODB_IMAGE: mongo:8.0.38-noble@sha256:52afee5c058069f3b4c1517eaf65a8326d9f58ce4ef4fd076043b8eab6905112
+
+# No job uses repository secrets. The database jobs generate throwaway credentials.
 jobs:
   quality:
     name: Quality gate (Node ${{ matrix.node }})
@@ -58,6 +62,43 @@ jobs:
       - name: Build
         run: npm run build
 
+  database:
+    name: Database integration tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      BANKMANAGER_DB_HOME: ${{ github.workspace }}/../bankmanager-db
+      BANKMANAGER_DB_EXTERNAL: 'true'
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+          check-latest: true
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Start the isolated test database
+        run: bash .github/scripts/start-test-mongodb.sh
+
+      - name: Run database integration tests
+        run: npm run test:db
+
+      - name: Seed the reference data and confirm that a repeat changes nothing
+        env:
+          NODE_ENV: test
+        run: |
+          npm run db:seed -- test
+          npm run db:seed -- test | tee seed.log
+          grep -F '"bootstrapped":false,"permissionsCreated":0,"permissionsUpdated":0,"rolesCreated":0,"protectedRoleRestored":false,"settingsCreated":false' seed.log
+
   audit:
     name: Dependency audit
     runs-on: ubuntu-24.04
@@ -83,6 +124,9 @@ jobs:
     name: Browser smoke tests
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    env:
+      BANKMANAGER_DB_HOME: ${{ github.workspace }}/../bankmanager-db
+      BANKMANAGER_DB_EXTERNAL: 'true'
     steps:
       - name: Check out the repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -103,6 +147,9 @@ jobs:
       # packages come from the runner's package manager and are not pinned.
       - name: Install Chromium
         run: npx --no-install playwright install --with-deps chromium
+
+      - name: Start the isolated test database
+        run: bash .github/scripts/start-test-mongodb.sh
 
       - name: Run smoke tests
         run: npm run test:e2e

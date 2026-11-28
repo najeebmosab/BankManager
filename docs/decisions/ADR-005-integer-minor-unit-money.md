@@ -16,4 +16,4 @@ Floating point; `Decimal128`; a decimal library; `BigInt` in the API.
 The limits keep every stored value far inside the safe-integer range (and inside 32 bits), so plain integers are exact and simple.
 
 ## Consequences
-Every boundary must reject non-integers. Raising limits or adding currencies requires a new decision. BSON numeric types are verified in Stage 02.
+Every boundary must reject non-integers. Raising limits or adding currencies requires a new decision. Stage 02 stores money as BSON int64, read and written as `bigint` and converted to a safe-integer `number` at one boundary (`shared/money.ts`). Database validators enforce the type and the limits.

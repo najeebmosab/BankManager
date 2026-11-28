@@ -1,6 +1,6 @@
 # ADR-006 — Atomic Financial Operations
 
-- **Status:** APPROVED (field names PROPOSED, OI-21)
+- **Status:** APPROVED (field names approved in Stage 02, OI-21)
 - **Related requirements:** NFR-DATA-02; BR-FIN-04, BR-CON-01, BR-CON-03, BR-CON-04, BR-CON-06
 
 ## Context

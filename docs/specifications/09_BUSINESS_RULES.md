@@ -1,6 +1,6 @@
 # 09 — Business Rules
 
-Status: **APPROVED** unless a rule cites an open item (**PROPOSED**, [03 §9](03_REQUIREMENTS_AND_SCOPE.md#9-open-items-register)). Nothing is implemented or tested. Rule IDs are stable: retire, never renumber. Tests are defined in [13 §2](13_ACCEPTANCE_CRITERIA.md#2-test-catalog).
+Status: **APPROVED** unless a rule cites an open item (**PROPOSED**, [03 §9](03_REQUIREMENTS_AND_SCOPE.md#9-open-items-register)). No business rule is implemented as a service; Stage 02 implements only the database constraints and primitives listed in [database 05](../database/05_DATABASE_CONSTRAINTS.md). Rule IDs are stable: retire, never renumber. Tests are defined in [13 §2](13_ACCEPTANCE_CRITERIA.md#2-test-catalog).
 
 ## 1. Identifiers
 
@@ -147,9 +147,9 @@ Mechanics: [08 §7](08_DATABASE_DESIGN.md#7-concurrency-coordination).
 | BR-CON-03 | Withdrawals cannot commit against concurrently frozen or closed accounts. | T-FIN-14 |
 | BR-CON-04 | Concurrent withdrawals and transfers never overdraw or lose updates. | T-FIN-12, T-FIN-13 |
 | BR-CON-05 | Role deletion and role assignment cannot both succeed so as to leave a dangling reference. | T-CON-02 |
-| BR-CON-06 | Transient conflicts are retried at most 5 times (OI-12) with full revalidation, then `CONCURRENT_MODIFICATION`. | T-FIN-13, T-FIN-24 |
+| BR-CON-06 | Transient conflicts allow at most 5 body attempts in total with full revalidation, then `CONCURRENT_MODIFICATION`; an unknown commit result allows at most 3 commit calls and never reruns the body (OI-12). | T-FIN-13, T-FIN-24 |
 | BR-CON-07 | Concurrent administrative changes never leave zero active administrators. | T-CON-03 |
-| BR-CON-08 | No session or token survives a password change, reset, deactivation, or email change that it raced: sign-in and token issuance write the employee conditionally on the version they read. | T-CON-06, T-CON-07 |
+| BR-CON-08 | No session or token survives a password change, reset, or deactivation that it raced: sign-in and token issuance write the employee conditionally on the version they read. | T-CON-06, T-CON-07 |
 
 ### Conflicting operations (critical; BR-CON-01 to 08)
 
@@ -178,17 +178,17 @@ Mechanics: [08 §7](08_DATABASE_DESIGN.md#7-concurrency-coordination).
 
 ### BR-EMP-03 — Administering another employee (critical)
 
-- Applies to edit, email change, activation, deactivation, and role assignment.
+- Applies to edit, activation, deactivation, and role assignment.
 - **Preconditions:** operation permission; target's current effective permissions ⊆ actor's; resulting permissions ⊆ actor's; a protected-role target only by a protected-role holder. Equal authority qualifies (OI-26). Evaluated inside the transaction.
 - **Behavior:** take the administration guard, re-read actor, target, and roles, check authority, apply the change, increment the employee version.
 - **Rejections:** `PRIVILEGE_ESCALATION_DENIED`; `LAST_ADMINISTRATOR`.
-- **Postconditions:** change and audit committed; email change revokes target sessions and tokens (OI-03).
+- **Postconditions:** change and audit committed. The sign-in email never changes (BR-EMP-05).
 - **Tests:** T-SEC-10, T-SEC-11.
 
 | ID | Rule |
 |---|---|
-| BR-EMP-04 | Administrative endpoints reject the actor targeting themselves for role, status, or email change (`SELF_OPERATION_FORBIDDEN`) (OI-03). Own name and phone change through self-service. Test: T-SEC-24. |
-| BR-EMP-05 | Password recovery delivers only to the stored email; BR-EMP-03/04 restrict who may change it. No administrator sets, sees, or receives another employee's password or token. A residual takeover path through email change is **unresolved** (OI-27). Test: T-SEC-10. |
+| BR-EMP-04 | Administrative endpoints reject the actor targeting themselves for role or status change (`SELF_OPERATION_FORBIDDEN`) (OI-03). Own name and phone change through self-service. Test: T-SEC-24. |
+| BR-EMP-05 | The sign-in and recovery email is set at creation and cannot be changed through any application API, by anyone (OI-27). Password recovery delivers only to it. No administrator sets, sees, or receives another employee's password or token. Tests: T-SEC-10, T-SEC-27. |
 | BR-EMP-09 | Employee status transitions are `active → inactive` and `inactive → active` only; a no-op is rejected (`INVALID_STATUS_TRANSITION`). Activation through the link is not a status change. Tests: T-SEC-02, T-SEC-19. |
 
 ## 9. Roles and permissions
@@ -226,7 +226,7 @@ Mechanics: [08 §7](08_DATABASE_DESIGN.md#7-concurrency-coordination).
 | BR-AUTH-06 | Passwords: at least 15 characters (Unicode code points) and at most 72 UTF-8 bytes after NFC normalization; no truncation; no NUL; common passwords blocked; bcrypt with benchmarked cost; no composition rules or periodic change. Test: T-SEC-20. |
 | BR-AUTH-07 | New employees set their password through a random, hashed, purpose-bound, expiring, single-use activation token. Test: T-SEC-19. |
 | BR-AUTH-08 | Reset tokens expire after 15 minutes, are single-use, consumed atomically, and replaced by any newer token. A new token is not issued within 5 minutes of the previous one (OI-09). Forgot-password responses are identical whether or not the account exists. Tests: T-SEC-16, T-CON-04. |
-| BR-AUTH-09 | Password change or reset, deactivation, and administrative email change revoke all of the employee's sessions and remove any pending token. Logout revokes the session named by any authentic refresh token, current or superseded; sign-in revokes the session named by a presented authentic cookie. Tests: T-SEC-02, T-SEC-06, T-SEC-17. |
+| BR-AUTH-09 | Password change or reset, and deactivation revoke all of the employee's sessions and remove any pending token. Logout revokes the session named by any authentic refresh token, current or superseded; sign-in revokes the session named by a presented authentic cookie. Tests: T-SEC-02, T-SEC-06, T-SEC-17. |
 | BR-AUTH-10 | Development email is written to an ignored local directory, never sent, never printed to logs. The adapter starts only when `NODE_ENV` is explicitly `development` or `test`, the application URL is loopback, and the directory is inside `.local/`. Test: T-SEC-25. |
 
 ### Refresh rotation (critical; BR-AUTH-03 to 05)
@@ -250,7 +250,7 @@ Mechanics: [08 §7](08_DATABASE_DESIGN.md#7-concurrency-coordination).
 | ID | Rule |
 |---|---|
 | BR-SET-01 | Exactly one settings record. Currency `ILS` and timezone `Asia/Jerusalem` are read-only; only `bankName` is editable with `settings.manage`. Test: T-DOM-08. |
-| BR-SET-02 | Every active employee may read `bankName`, `currency`, `timezone`; update metadata is returned only with `settings.manage` (PROPOSED). Test: T-DOM-08. |
+| BR-SET-02 | Every active employee may read `bankName`, `currency`, `timezone`; update metadata is returned only with `settings.manage` (OI-24). Test: T-DOM-08. |
 
 ## 12. Reporting and dashboard
 

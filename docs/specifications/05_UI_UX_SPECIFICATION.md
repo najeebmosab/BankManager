@@ -1,6 +1,6 @@
 # 05 — UI/UX Specification
 
-Status: **APPROVED** direction; items citing an OI are **PROPOSED**. Nothing is implemented. Visual tokens are in [04](04_DESIGN_SYSTEM.md); endpoints in [10](10_API_CONTRACTS.md).
+Status: **APPROVED** direction; items citing an OI marked PROPOSED in the register are **PROPOSED**. Nothing is implemented. Visual tokens are in [04](04_DESIGN_SYSTEM.md); endpoints in [10](10_API_CONTRACTS.md).
 
 Permission gates are a usability feature. The server enforces every rule independently.
 

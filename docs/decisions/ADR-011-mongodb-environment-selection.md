@@ -1,21 +1,32 @@
 # ADR-011 — MongoDB Environment Selection
 
-- **Status:** DEFERRED until Stage 02
+- **Status:** APPROVED (Stage 02)
 - **Related requirements:** NFR-DATA-02, NFR-QA-01
 
 ## Context
-Stage 00A found no `mongod`, `mongosh`, or Docker on the PATH and no MongoDB Windows service. Financial operations and tests require transaction (replica-set) support.
+Stage 00A found no `mongod`, `mongosh`, or Docker and no MongoDB service. Financial operations and tests require transactions, which need a replica set. The development computer has 8 GB of memory.
 
 ## Decision
-None yet. No option is selected and nothing is installed.
+- MongoDB Community Server **8.0.38** from the official Windows ZIP, and the official `mongosh` ZIP, extracted into project-specific folders outside the repository. No Windows service, `PATH`, registry, Docker, WSL, or administrator change.
+- Single-node replica set `rs0` with authentication and an internal key file, bound to `127.0.0.1`, on non-default ports.
+- **Separate instances** for development (27117, `bankmanager_dev`) and test (27118, `bankmanager_test`) with separate data, secrets, and users; cache limited to 0.25 GB; started only when needed.
+- Least-privilege runtime and maintenance users, distinct from the administrator; credentials generated locally and stored outside the repository.
+- Mongoose **9.13.1** as the only new runtime dependency.
+- CI uses the official container image pinned by version and digest, with throwaway credentials.
 
 ## Alternatives considered
-To be evaluated in Stage 02: an in-memory replica set for tests; a local MongoDB installation; containerized MongoDB; a hosted development cluster.
-
-A comparison of a local Community Server, Atlas, and Docker, with a recommendation, is prepared in [Stage 02 readiness §6](../reports/STAGE_02_READINESS.md#6-mongodb-environment-decision-adr-011). It is not a decision.
+- **MongoDB Atlas:** needs an external account, network access, and new remote credentials.
+- **Docker:** not installed; excluded on this computer because of resources and system changes.
+- **In-memory test server:** adds a dependency that downloads binaries and differs from the development setup.
+- **Windows service installation:** needs administrator changes and runs permanently.
 
 ## Rationale
-The choice involves installation approval and, for hosted options, new credentials.
+Real transactions and authentication with an isolated, removable footprint and no system-wide change.
 
 ## Consequences
-Database implementation cannot begin until this is approved. Legacy databases and credentials are excluded from every option.
+- No redundancy, backup, TLS, or production readiness. A hosted or multi-node deployment needs a new decision.
+- Updating MongoDB is manual: verify the new archive, change the version in the tooling and CI together.
+- About 3.3 GB of disk for binaries and archives, plus data.
+- Legacy databases and credentials remain excluded.
+
+Operating instructions: [local database setup](../database/09_LOCAL_DATABASE_SETUP.md). The earlier comparison is kept in [Stage 02 readiness §6](../reports/STAGE_02_READINESS.md#6-mongodb-environment-decision-adr-011).

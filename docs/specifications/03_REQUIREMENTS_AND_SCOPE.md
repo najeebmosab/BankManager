@@ -1,6 +1,6 @@
 # 03 — Requirements and Scope
 
-Status: requirements are **APPROVED** unless marked **PROPOSED**. Only the Stage 01 foundation (including `GET /health`) is implemented; no business requirement is. Behavior details are in [09](09_BUSINESS_RULES.md); endpoints in [10](10_API_CONTRACTS.md); traceability in [13](13_ACCEPTANCE_CRITERIA.md).
+Status: requirements are **APPROVED** unless marked **PROPOSED**. Only the Stage 01 foundation (including `GET /health`) and the Stage 02 [database foundation](../database/README.md) are implemented; no business requirement is. Behavior details are in [09](09_BUSINESS_RULES.md); endpoints in [10](10_API_CONTRACTS.md); traceability in [13](13_ACCEPTANCE_CRITERIA.md).
 
 ## 1. Sources and precedence
 
@@ -159,7 +159,7 @@ A = System Administrator, M = Bank Manager, T = Bank Teller, C = Customer Servic
 | settings.manage | ✓ | | | | |
 | **Total** | **26** | **20** | **7** | **11** | **6** |
 
-Excluding `roles.view` from Bank Manager is **PROPOSED** (OI-01).
+Bank Manager holds no `roles.*` key (OI-01, **APPROVED**). Without `roles.view`, the interface hides the role filter.
 
 **Consequence of G1 (APPROVED, intentional):** the default Bank Manager holds `employees.create` but not `employees.assignRole`, so cannot complete employee creation. The UI does not offer the create action to such a user. Authorization must not be weakened to change this.
 
@@ -197,41 +197,40 @@ Additional approved rules: customer lifecycle (BR-CUS-04), account lifecycle (BR
 
 | Item | Until |
 |---|---|
-| MongoDB environment selection ([ADR-011](../decisions/ADR-011-mongodb-environment-selection.md)) | Stage 02 |
 | bcrypt work factor benchmark | Stage 04 |
 | Deployment target and independent final testing | After Stage 11 |
 
 ## 9. Open items register
 
-Entries are **PROPOSED** unless marked **APPROVED**: the specification does not settle them. Except for OI-27, where no rule is adopted, the proposal is written into the specifications for coherence. The owner must confirm each no later than the listed stage.
+Entries are **PROPOSED** unless marked **APPROVED**: the specification does not settle them. A proposal is written into the specifications for coherence. The owner must confirm each no later than the listed stage. Approval records a decision; it does not mean that the behaviour is implemented or tested.
 
 | ID | Proposal | Confirm by |
 |---|---|---|
-| OI-01 | Bank Manager excludes all `roles.*` keys, including `roles.view`. | 02 |
+| OI-01 | **APPROVED** (Stage 02). Bank Manager excludes all `roles.*` keys, including `roles.view`: 20 keys, no `employees.assignRole`. Creating an employee needs `employees.create` and `employees.assignRole`; the role filter is hidden without permission. | 02 |
 | OI-02 | Activation link lifetime 24 hours; an expired one is reissued by the employee through forgot-password. No new endpoint. | 04 |
-| OI-03 | Administrative employee endpoints reject self-targeted role, status, and email changes. Email change by another administrator revokes the target's sessions and tokens; deactivation clears tokens. Consequence: a sole administrator cannot change their own email. | 04 |
-| OI-04 | The protected role is entirely read-only through the API and assignable only by its holders. | 02 |
+| OI-03 | Administrative employee endpoints reject self-targeted role and status changes. Deactivation clears tokens. (The email-change part is superseded by OI-27: no application API changes a sign-in email.) | 04 |
+| OI-04 | **APPROVED** (Stage 02). The protected role is identified by its immutable `systemKey`; through the API it cannot be renamed, deleted, or have permissions removed, and only its holders may assign it. A custom role with the same permissions does not count as it. The last administrator is protected. Internal seed maintenance and coordination writes are allowed. A unique partial index covers `systemKey`. | 02 |
 | OI-05 | Dashboard permission map in BR-RPT-05. | 09 |
 | OI-06 | `reports.view` alone grants all four aggregate reports, including minimal employee identity in employee activity. | 09 |
 | OI-07 | Embedded summaries: account responses include the customer summary only with `customers.view`; transaction and audit responses include minimal performer identity; transaction responses include account numbers; balance snapshots need `accounts.view`. | 06 |
 | OI-08 | Refresh grace window 10 seconds issuing no credentials; MAC-protected token format. | 04 |
 | OI-09 | Rate limit values and keys in [11 §11](11_SECURITY_ARCHITECTURE.md#11-rate-limiting), including a 5-minute reissue cooldown for recovery and activation links. | 04 |
-| OI-10 | Customer field validation in [08 §4.1](08_DATABASE_DESIGN.md#41-customers): all fields required, email not unique, single-line address, no minimum age. National ID editability and list masking (masked in lists) need a decision. | 02 |
+| OI-10 | **APPROVED** (Stage 02). [08 §4.1](08_DATABASE_DESIGN.md#41-customers): names 1–50; email at most 254, not unique; phone optional `+` and 7–15 digits; national ID exactly 9 digits, unique, editable with `customers.update` and audited without raw values, masked in lists (last four visible), full only in authorized detail, searched only by the exact 9 digits; single-line address at most 200; date of birth a real past date within 120 years; no minimum age; address and date of birth required; synthetic data only; no KYC. | 02 |
 | OI-11 | Freeze, unfreeze, and close are allowed regardless of customer status (they move no money). | 07 |
-| OI-12 | Identifier alphabet (Crockford Base32), 5 collision retries, 5 transaction attempts. | 02 |
+| OI-12 | **APPROVED** (Stage 02). Crockford Base32, 8 characters, existing prefixes, cryptographically secure source, unique indexes. Totals including the first: 5 identifier attempts, 5 transaction-body attempts with 5–100 ms jittered backoff, 3 commit calls when the commit result is unknown. A collision counts against the identifier budget. An unknown commit result never causes the body to run again. | 02 |
 | OI-13 | Compromised-password blocking uses a local list only; no external breach service. This narrows the master text "common and compromised". | 04 |
 | OI-14 | **APPROVED** (Stage 01). `/api/docs` and `/api/openapi.json` are documentation routes outside the 50-endpoint count; enabled locally, disabled when `NODE_ENV=production` unless later approved. | 01 |
 | OI-15 | Report range at most 366 days; dashboard activity ranges of 7, 30, or 90 days. | 09 |
 | OI-16 | Customer activity history shows events whose entity is the customer; account and transaction events are found through their own entity filters. | 06 |
 | OI-17 | Accessible color variants in [04 §2](04_DESIGN_SYSTEM.md#2-color-tokens). | 03 |
 | OI-18 | The first administrator is created by a development seed using an environment-provided password; the seed runs only in explicit development or test mode. A public-deployment bootstrap is deferred. | 04 |
-| OI-19 | **APPROVED** (Stage 01). `/health` is a liveness check only and reports no dependency detail; database readiness is deferred to Stage 02. | 01 |
+| OI-19 | **APPROVED** (Stage 01). `/health` is a liveness check only and reports no dependency detail; database readiness is deferred (not added in Stage 02, which checks the database at startup only). | 01 |
 | OI-20 | Role permission changes apply on the next request without revoking sessions. | 04 |
-| OI-21 | Schema additions within the nine collections listed in [08 §6](08_DATABASE_DESIGN.md#6-additions-to-the-master-field-lists). | 02 |
-| OI-22 | Default roles are seeded only on first bootstrap, so renamed or deleted roles are never recreated; later seed runs ensure only the permission catalog, the protected role, and settings. | 02 |
+| OI-21 | **APPROVED** (Stage 02). Additions in [08 §6](08_DATABASE_DESIGN.md#6-additions-to-the-master-field-lists); explicit version fields with the Mongoose version key disabled; `guardVersion` only on the protected role; coordination-only writes do not change `updatedAt`; employees index `{createdAt, _id}`. Refresh protocol decisions remain with Stage 04. | 02 |
+| OI-22 | **APPROVED** (Stage 02). The five default roles are seeded only on first bootstrap; deleted ordinary roles are never recreated and edits are never overwritten. Every run ensures the permission catalog, the protected role, and settings (never reset), fails safely on a conflicting protected identity or inconsistent state, and is atomic and repeatable. Bank name `BankManager`. No employee, credential, or audit record is seeded. | 02 |
 | OI-23 | Authentication parameters: HS256; browser-session cookie without Remember Me; `__Secure-` cookie prefix; CSRF header `X-BankManager-CSRF`; bcrypt cost floor 12 with a target of about 250 ms; identical sign-in failure for every cause. | 04 |
-| OI-24 | **Body limit APPROVED** (Stage 01 Closure): JSON request bodies are limited to 100 KB (102,400 bytes); a larger body answers 413 `PAYLOAD_TOO_LARGE`. **All other parts remain PROPOSED:** `error.details`; `Idempotent-Replayed` header; transaction description required (1–200); search up to 100 characters; recent-transactions limit 1–20 (default 10); role name 2–60 and description up to 250; bank name 2–100; settings update metadata visible only with `settings.manage`; employee report population and sorting; 2-minute wait before an unresolved financial operation can be abandoned. | 02 |
+| OI-24 | **APPROVED** (body limit in Stage 01 Closure; the rest in Stage 02). 100 KB (102,400 bytes) body limit; compressed request bodies refused; `error.details` with field and message only, never submitted sensitive values; `Idempotent-Replayed: true` header, exposed through CORS where needed; transaction description required (1–200); search at most 100 characters; recent transactions 1–20 (default 10); role name 2–60, description at most 250; bank name 2–100; settings update metadata only with `settings.manage`; employee report covers employees with at least one transaction, sorted by last name or employee number. The two-minute wait is only a user-interface escalation threshold: it never authorizes a new idempotency key or a replacement operation while the outcome is unknown, and no timeout, reload, failure, or expired wait may permit duplicate execution. Recovery is implemented and tested in Stage 08. | 02 |
 | OI-25 | Presentation and operations: breakpoints; line heights; development proxy; English left-to-right interface; indefinite audit retention; performance targets. | 03 |
 | OI-26 | Employees with equal permissions, including two System Administrators, may administer each other. | 05 |
-| OI-27 | **Open security issue, no rule adopted yet.** An actor with `employees.update` may change the email of an employee within their authority, take over the account through recovery, and keep that control if the employee is later given more authority. Recommended: only holders of the protected role may change another employee's email; this would still allow one System Administrator to take over another (OI-26). The owner must decide before Stage 05. | 05 |
+| OI-27 | **APPROVED** (Stage 02, design). The employee sign-in and recovery email cannot be changed through any ordinary application API, including `PATCH /employees/:id` and the own profile, and administrators cannot bypass this. Existing escalation rules remain; password hashes, credential tokens, and session hashes are never exposed. A verified email-change process needs separate approval; no endpoint or permission is added now. Runtime verification (T-SEC-27) is **NOT_TESTED** until Stages 04 and 05. | 02 |
 | OI-28 | **APPROVED** (Stage 01 Closure). An unmatched method or path answers 404 with the code `ROUTE_NOT_FOUND` in the standard error envelope. It is distinct from the entity codes of `:id` routes. | 02 |

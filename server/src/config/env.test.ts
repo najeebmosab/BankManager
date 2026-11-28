@@ -34,6 +34,10 @@ describe('environment validation', () => {
     expect(config).toMatchObject({ port: 8080, clientOrigin: 'https://bank.example' });
   });
 
+  it.each(['127.0.0.1', '::1', 'localhost'])('accepts the loopback host %s locally', (host) => {
+    expect(parseEnv({ NODE_ENV: 'development', HOST: host })).toMatchObject({ host });
+  });
+
   it('ignores variables that belong to later stages', () => {
     const config = parseEnv({ NODE_ENV: 'test', MONGODB_URI: '<set-locally>' });
 
@@ -51,6 +55,9 @@ describe('environment validation', () => {
     ['PORT', { NODE_ENV: 'test', PORT: '' }],
     ['PORT', { NODE_ENV: 'test', PORT: '<port>' }],
     ['HOST', { NODE_ENV: 'test', HOST: '  ' }],
+    ['HOST', { NODE_ENV: 'development', HOST: '0.0.0.0' }],
+    ['HOST', { NODE_ENV: 'test', HOST: '::' }],
+    ['HOST', { NODE_ENV: 'development', HOST: '192.168.1.10' }],
     ['LOG_LEVEL', { NODE_ENV: 'test', LOG_LEVEL: 'verbose' }],
     ['CLIENT_ORIGIN', { NODE_ENV: 'test', CLIENT_ORIGIN: '*' }],
     ['CLIENT_ORIGIN', { NODE_ENV: 'test', CLIENT_ORIGIN: 'http://localhost:5173/' }],

@@ -40,11 +40,12 @@ Status: roadmap **APPROVED**. **No stage starts automatically.** Each ends with 
 ### Stage 02 — Database foundation
 - **Objective:** data model with transaction support.
 - **Scope:** environment decision ([ADR-011](../decisions/ADR-011-mongodb-environment-selection.md)), nine models, validation, indexes, replica set, transaction runner, money and identifier utilities, reference-data seeds ([08 §8](08_DATABASE_DESIGN.md#8-seeds)).
-- **Dependencies:** 01; installation approval; OI-01, 04, 10, 12, 21, 22, and the remaining parts of 24 (see [Stage 02 readiness](../reports/STAGE_02_READINESS.md)).
+- **Dependencies:** 01; installation approval; OI-01, 04, 10, 12, 21, 22, 24, 27 (approved).
 - **Agents:** Main, Database, Backend, QA.
 - **Deliverables:** models, seeds, test database harness.
 - **Tests:** constraints, indexes, rollback, identifier collision (T-CON-05), money limits (unit), seed repeatability; secret scan (T-SEC-18).
-- **Acceptance:** AC-SEC-12; AC-FIN-07 (partial). **Gate:** approval.
+- **Acceptance:** AC-DB-01..06, AC-SEC-12; AC-FIN-07 (partial). **Gate:** approval.
+- **Result:** see the [Stage 02 report](../reports/STAGE_02_REPORT.md) and the [final closure](../reports/STAGE_02_FINAL_CLOSURE.md).
 
 ### Stage 03 — Design system and application shell
 - **Objective:** accessible shell and component base.
@@ -76,7 +77,7 @@ Status: roadmap **APPROVED**. **No stage starts automatically.** Each ends with 
 ### Stage 05 — Employees and roles
 - **Objective:** administration without escalation.
 - **Scope:** API-28..39, employee creation with activation, role management, pages.
-- **Dependencies:** 04; OI-26, OI-27 (security decision).
+- **Dependencies:** 04; OI-26. The OI-27 decision (immutable sign-in email) must be implemented and tested (T-SEC-27).
 - **Agents:** Main, Backend, Frontend, Security, QA.
 - **Deliverables:** employees and roles modules, pages, tests, OpenAPI entries, report.
 - **Tests:** T-DOM-05, 06, 07, 11; T-SEC-02, 09, 10, 11, 19, 24; T-CON-02, 03, 07; T-UI-11, 12.
