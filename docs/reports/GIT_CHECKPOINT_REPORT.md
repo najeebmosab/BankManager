@@ -1,6 +1,31 @@
 # Git checkpoint report
 
-Date: 2026-11-28. Branch `rebuild/v2`. Local commits only; nothing was fetched, pulled, merged, rebased, or pushed.
+Branch `rebuild/v2`. Local commits only; nothing was fetched, pulled, merged, rebased, or pushed.
+
+## Stage 03B checkpoint, 2026-11-29
+
+| Order | Hash | Message | Content |
+|---|---|---|---|
+| Base | `61ccc347653612b9307859c240c85870c3ff75c2` | `docs: record git checkpoint` | Previous checkpoint |
+| 3 | `c51c124887e85780dc7d22bb16dc5ee08f4550f0` | `feat: complete production design system and application shell` | Stage 03B: 272 files (235 added, 33 modified, 4 deleted), 21,890 insertions, 194 deletions |
+
+A follow-up commit, `docs: record git checkpoint and Stage 04 plan`, adds this section, the [Stage 04 plan](../progress/STAGE_04_PLAN.md), and the links to it. It changes documentation only.
+
+| Check before commit 3 | Result |
+|---|---|
+| Parent and branch | `61ccc34`, `rebuild/v2` |
+| Path inventory: dependencies, builds, test output, `.local/`, secrets, environment, key, log, database, archive files | PASS: none staged. The 4 deletions are the temporary development pages of the earlier client |
+| Pattern scan of all 268 added and modified files (private keys, credential URLs, tokens, JWTs, assigned secrets, user profile paths, local account name, email addresses; images checked for keys, tokens, paths, and the account name, and JPEG files for EXIF) | PASS: 4 matches, all synthetic values in the redaction tests of client error reporting |
+| Server application code | Unchanged since `61ccc34` |
+| Links in changed Markdown | 181 checked, 0 broken |
+| Type check, lint, format check, 391 client and 337 server tests, build, `npm ls --all`, audits, signatures | PASS, run again |
+| Browser tests (472 unique) | Reused: no file outside the documentation changed after the final run started |
+| Database and database end-to-end tests | NOT_TESTED for this commit |
+| Working tree after commit 3 | Clean |
+
+The 15 added images are evidence sheets of synthetic data; the approved design captures are unchanged. The scan is pattern based, covers this staged content only, and cannot prove that no secret exists. The protected secrets folder and the database were not accessed. Local test output under `test-results/` and the archive under `.local/` stay on this computer and are not tracked. Publication stays **BLOCKED** (§7).
+
+The sections below record the checkpoint of 2026-11-28.
 
 ## 1. Commits
 

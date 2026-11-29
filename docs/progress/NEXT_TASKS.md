@@ -1,10 +1,10 @@
 # Next Tasks
 
-Stage 03B is **closed** (2026-11-29, owner's visual approval; [final closure](../reports/STAGE_03B_FINAL_CLOSURE.md)). **No implementation is authorized.** Stage 04 needs its own approval and start instruction.
+Stage 03B is **closed** (2026-11-29, owner's visual approval; [final closure](../reports/STAGE_03B_FINAL_CLOSURE.md)). **No implementation is authorized.** Stage 04 is planned and waits for approval and its own start instruction ([plan](STAGE_04_PLAN.md)).
 
 ## Owner
 
-1. Approve the Node.js runtime for Stage 04 ([recommendation](../reports/STAGE_03B_DEPENDENCY_REPORT.md#5-nodejs-risk-and-stage-04-readiness)).
+1. Review the [Stage 04 plan](STAGE_04_PLAN.md), make its [decisions](STAGE_04_PLAN.md#3-decisions-needed-before-implementation), and approve the [isolated Node.js download](STAGE_04_PLAN.md#21-isolated-security-patched-nodejs-owner-approval-to-download).
 2. Rotate the local database credentials yourself ([security checkpoint §2](../reports/FINAL_SECURITY_CHECKPOINT.md#2-secrets-folder-violation-and-rotation)).
 3. Complete the legacy credential remediation and confirm it ([closure report §21](../reports/STAGE_01_CLOSURE_REPORT.md#21-owner-actions-required); required before any publication).
 4. Open the Design Studio and inspect the changed `TXN-03` and unknown-outcome dialogs ([change history](../design/DESIGN_APPROVAL_STATUS.md#change-history)).

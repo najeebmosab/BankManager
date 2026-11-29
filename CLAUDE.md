@@ -79,7 +79,7 @@ No independent redesign. Material changes need owner approval. Visual approval d
 - Permission-aware display is presentation only; the server decides. Replace `app/session-fixture.ts` in Stage 04.
 - Browser checks: `npm run test:ui -- <spec names>`, one batch at a time on this computer. Never disable an axe rule to pass.
 - Popups: menus and tooltips use `components/ui/popup-container.ts` (landmark or dialog placement); selects are native. Unexpected errors go only through `lib/error-reporting.ts`; never log raw errors.
-- Stage 03B is **closed**: visually approved by the owner on 2026-11-29 ([final closure](docs/reports/STAGE_03B_FINAL_CLOSURE.md)). Keep Motion and the approved dependencies. Stage 04 is **not approved**: do not implement it without the owner's instruction.
+- Stage 03B is **closed**: visually approved by the owner on 2026-11-29 ([final closure](docs/reports/STAGE_03B_FINAL_CLOSURE.md)). Keep Motion and the approved dependencies. Stage 04 is **planned, not approved** ([plan](docs/progress/STAGE_04_PLAN.md)): do not implement it without the owner's instruction.
 
 ## Statuses
 
