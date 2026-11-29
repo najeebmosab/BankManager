@@ -1,0 +1,33 @@
+import type { PermissionKey } from '@/lib/permissions';
+
+export interface Crumb {
+  label: string;
+  /** Omitted for the current page, which is never a link. */
+  to?: string;
+}
+
+export type PageWidth = 'default' | 'wide' | 'form';
+
+/** What the shell needs to know about a route; set as the route `handle`. */
+export interface RouteHandle {
+  /** Used for `document.title`. */
+  title: string;
+  crumbs: readonly Crumb[];
+  /** `wide` for table-heavy pages, `form` for single-column form pages. */
+  width?: PageWidth;
+  /** Without it the page is replaced by the 403 presentation. */
+  permission?: PermissionKey;
+  /** The start page sends a person without its permission to their landing page. */
+  redirectWhenDenied?: boolean;
+}
+
+export function isRouteHandle(value: unknown): value is RouteHandle {
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    'title' in value &&
+    typeof value.title === 'string' &&
+    'crumbs' in value &&
+    Array.isArray(value.crumbs)
+  );
+}

@@ -1,0 +1,25 @@
+{
+  "source": "final run of tests/ui/a11y.spec.ts and sorting.spec.ts (axe.jsonl)",
+  "scans": 106,
+  "distinctStates": 54,
+  "widths": [390, 1440, 320],
+  "blockingViolations": {},
+  "advisoryViolations": {
+    "color-contrast-enhanced": {
+      "scans": 106,
+      "nodes": 1264
+    },
+    "focus-order-semantics": {
+      "scans": 14,
+      "nodes": 22
+    }
+  },
+  "incompleteScansByRule": {
+    "hidden-content": 66,
+    "color-contrast-enhanced": 16,
+    "color-contrast": 21,
+    "aria-hidden-focus": 21,
+    "aria-valid-attr-value": 6
+  },
+  "lowestMeasuredContrast": 6.59
+}

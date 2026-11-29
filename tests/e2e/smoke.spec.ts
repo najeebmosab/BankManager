@@ -18,21 +18,49 @@ function collectBrowserErrors(page: Page): string[] {
   return errors;
 }
 
-test('the temporary development page renders without browser errors', async ({ page }) => {
+test('the application shell renders the start page without browser errors', async ({ page }) => {
   const errors = collectBrowserErrors(page);
 
   await page.goto('/');
 
-  await expect(page.getByRole('heading', { level: 1, name: 'BankManager' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Overview' })).toBeVisible();
+  await expect(page.getByRole('complementary', { name: 'Primary' })).toBeVisible();
+  await expect(page).toHaveTitle('Overview · BankManager');
   expect(errors).toEqual([]);
+});
+
+test('sidebar navigation moves focus to the new page heading', async ({ page }) => {
+  await page.goto('/');
+
+  const sidebar = page.getByRole('complementary', { name: 'Primary' });
+  await sidebar.getByRole('link', { name: 'Customers' }).click();
+
+  await expect(page.getByRole('heading', { level: 1, name: 'Customers' })).toBeFocused();
+});
+
+test('the navigation drawer works at a phone width', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  const menu = page.getByRole('button', { name: 'Open navigation' });
+
+  await menu.click();
+  const drawer = page.getByRole('dialog', { name: 'Navigation' });
+  await expect(drawer.getByRole('button', { name: 'Close navigation' })).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(menu).toBeFocused();
+
+  await menu.click();
+  await drawer.getByRole('link', { name: 'Reports' }).click();
+  await expect(drawer).toBeHidden();
+  await expect(page.getByRole('heading', { level: 1, name: 'Reports' })).toBeFocused();
 });
 
 test('an unknown client route shows the not-found page and links back', async ({ page }) => {
   await page.goto('/does-not-exist');
   await expect(page.getByRole('heading', { name: 'Page not found' })).toBeVisible();
 
-  await page.getByRole('link', { name: 'Back to the start page' }).click();
-  await expect(page.getByRole('heading', { level: 1, name: 'BankManager' })).toBeVisible();
+  await page.getByRole('link', { name: 'Go to your home page' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Overview' })).toBeVisible();
 });
 
 test('the client development server withholds outside and sensitive files', async ({ request }) => {

@@ -1,2 +1,10 @@
-/* Design tokens (Midnight Indigo) are introduced in Stage 03. */
+/*
+ * Application styles. Token values come only from docs/design/tokens (generated from
+ * design-tokens.json); theme.css maps them to Tailwind and base.css sets the base layer.
+ * Do not add raw colors, sizes, or durations here or in components.
+ */
 @import 'tailwindcss';
+@import '../../../docs/design/tokens/design-tokens.css';
+@import './fonts.css';
+@import './theme.css';
+@import './base.css';

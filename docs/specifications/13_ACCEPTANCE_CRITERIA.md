@@ -298,5 +298,16 @@ Stage 03, design, as of the [final closure](../reports/STAGE_03_FINAL_CLOSURE.md
 | Item | Stage | Status |
 |---|---|---|
 | AC-UI-06 | 03 | PASS: design record complete; visual direction approved by the owner on 2026-11-28; a later safety change awaits inspection |
-| AC-UI-01 to 03, AC-A11Y-01, 02, T-UI-01 to 08 | 03B | NOT_TESTED: no production component exists; prototype checks do not satisfy them |
+| AC-UI-01 to 03, AC-A11Y-01, 02, T-UI-01 to 08 | 03 | NOT_TESTED at that closure: no production component existed; superseded by the Stage 03B results below |
 | AC-UI-04, T-FIN-27 | 08 | NOT_TESTED |
+
+Stage 03B, as of the [final closure](../reports/STAGE_03B_FINAL_CLOSURE.md) of 2026-11-29 (shell and shared components; installed Microsoft Edge; GitHub Actions NOT_TESTED):
+
+| Item | Stage | Status |
+|---|---|---|
+| T-UI-01 to T-UI-08 | 03B | PASS for the shell and components, in installed Edge |
+| AC-UI-01 | 03B | PASS: owner visual approval, with recorded deviations |
+| AC-UI-02 | 03B | PASS in installed Edge; physical devices and other browsers NOT_TESTED |
+| AC-UI-03 | 03B | PARTIAL: component states pass; feature pages and T-UI-12 continue through Stage 10 |
+| AC-A11Y-01, AC-A11Y-02 | 03B | PARTIAL: automated checks pass; manual audit and screen readers NOT_TESTED |
+| AC-PERF-04 | 03B (due 11) | PARTIAL: size limit met; no route-level splitting |

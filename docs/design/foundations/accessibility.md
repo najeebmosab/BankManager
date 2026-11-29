@@ -19,4 +19,4 @@ Target: **WCAG 2.2 Level AA**. This is a requirement, not a compliance claim; wh
 | Motion | Honour reduced motion |
 | Language | `lang="en"`; left to right |
 
-Production components must use Radix primitives for dialog, menu, tabs, select, and tooltip behaviour; the prototype's hand-written behaviour is a reference, not the implementation.
+Production components must use Radix primitives for dialog, menu, tabs, and tooltip behaviour; the prototype's hand-written behaviour is a reference, not the implementation. Selects are native controls (owner decision of 2026-11-29: the modal Radix Select hid the page while open).

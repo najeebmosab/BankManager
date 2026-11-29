@@ -12,6 +12,12 @@ describe('client environment validation', () => {
     });
   });
 
+  it.each([null, 0, true, {}])('rejects the non-string %o', (value) => {
+    expect(() => parseClientEnv({ VITE_API_BASE_URL: value })).toThrow(
+      'VITE_API_BASE_URL: must be a string',
+    );
+  });
+
   it.each([
     '',
     'api/v1',

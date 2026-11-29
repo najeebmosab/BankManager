@@ -9,7 +9,8 @@ BankManager/
 ├── client/                workspace: React application
 ├── server/                workspace: Express API
 ├── tests/
-│   └── e2e/               Playwright
+│   ├── e2e/               Playwright
+│   └── ui/                client browser verification (playwright.ui.config.ts)
 ├── docs/
 │   ├── specifications/
 │   ├── decisions/
@@ -40,7 +41,8 @@ client/src/
 ├── app/          providers, router
 ├── assets/
 ├── layouts/
-├── components/   ui/ · data-table/ · forms/ · feedback/
+├── components/   ui/ · data-table/ · data-display/ · forms/ · dialogs/ · feedback/
+├── showcase/     development-only component showcase, excluded from builds
 ├── features/     auth/ · dashboard/ · customers/ · accounts/ · transactions/
 │                 employees/ · roles/ · reports/ · audit-logs/ · settings/
 ├── hooks/        cross-feature hooks
@@ -51,7 +53,9 @@ client/src/
 └── main.tsx
 ```
 
-The shadcn/ui configuration is `client/components.json`; the `@/` alias points to `client/src`.
+shadcn-style components are owned source in `components/ui`, built on Radix; the shadcn command-line tool and `components.json` are not used (Stage 03B). The `@/` alias points to `client/src`.
+
+Stage 03B also added `features/system/` (403, 404, route error, placeholder pages) and `app/dev/` (development-only permission preview). `app/session-fixture.ts` is a synthetic stand-in until Stage 04. Files in `components/ui` are `kebab-case`. `lib/error-reporting.ts` is the only module in `client/src` that writes to the console (ESLint forbids other console use); it reports allowlisted values only. `lib/api-error.ts` holds `ApiError`.
 
 A feature may contain pages, components, hooks, API functions, Zod schemas, types, and tests. The employee profile page lives in `features/auth` (self-service).
 

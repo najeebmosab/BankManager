@@ -1,7 +1,8 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { ApiError } from '@/lib/api-client';
+import { REPORT_LABEL } from '@/lib/error-reporting';
 import { AppProviders } from './AppProviders';
 import { createQueryClient, shouldRetryQuery } from './query-client';
 
@@ -30,6 +31,41 @@ describe('application providers', () => {
 
   it('never retry mutations automatically', () => {
     expect(createQueryClient().getDefaultOptions().mutations?.retry).toBe(false);
+  });
+
+  describe.each(['query', 'mutation'] as const)('a failed %s', (source) => {
+    async function fail(error: ApiError) {
+      const written = vi.spyOn(console, 'error').mockImplementation(() => {});
+      const queryClient = createQueryClient();
+      const reject = () => Promise.reject(error);
+      const request =
+        source === 'query'
+          ? queryClient.query({ queryKey: ['probe'], queryFn: reject, retry: false })
+          : queryClient.getMutationCache().build(queryClient, { mutationFn: reject }).execute({});
+      await request.catch(() => undefined);
+      const calls = [...written.mock.calls];
+      written.mockRestore();
+      queryClient.clear();
+      return calls;
+    }
+
+    it.each([400, 409, 499])('is not reported for a refusal with status %i', async (status) => {
+      expect(await fail(new ApiError(status, 'NOPE', 'synthetic'))).toStrictEqual([]);
+    });
+
+    it.each([0, 500])('is reported with status %i', async (status) => {
+      const calls = await fail(new ApiError(status, 'NOPE', 'synthetic'));
+
+      expect(calls).toHaveLength(1);
+      expect(calls[0]).toMatchObject([REPORT_LABEL, { source, name: 'ApiError' }]);
+    });
+
+    it('is reported for an unreadable 4xx response', async () => {
+      const calls = await fail(new ApiError(404, 'INVALID_RESPONSE', 'synthetic'));
+
+      expect(calls).toHaveLength(1);
+      expect(calls[0]).toMatchObject([REPORT_LABEL, { source, status: 404 }]);
+    });
   });
 
   it('retry a query once, except after a client error', () => {

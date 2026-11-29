@@ -1,0 +1,246 @@
+[
+  {
+    "step": "shell tab 1",
+    "value": "a \"Skip to main content\" ring=solid/2px visible=true"
+  },
+  {
+    "step": "shell tab 2",
+    "value": "a \"Overview\" ring=solid/2px visible=true"
+  },
+  {
+    "step": "shell tab 3",
+    "value": "a \"Customers\" ring=solid/2px visible=true"
+  },
+  {
+    "step": "shell tab 4",
+    "value": "a \"Accounts\" ring=solid/2px visible=true"
+  },
+  {
+    "step": "user menu open, focus",
+    "value": "a \"My profile\" ring=solid/2px visible=true"
+  },
+  {
+    "step": "user menu ArrowDown",
+    "value": "a \"Change password\" ring=solid/2px visible=true"
+  },
+  {
+    "step": "user menu End",
+    "value": "div \"Sign out\" ring=solid/2px visible=true"
+  },
+  {
+    "step": "user menu Home",
+    "value": "a \"My profile\" ring=solid/2px visible=true"
+  },
+  {
+    "step": "user menu Escape",
+    "value": "button \"RK, Rami Khoury System Administrator, ac\" ring=solid/2px visible=true"
+  },
+  {
+    "step": "row menu open",
+    "value": "div \"Deposit\" ring=solid/2px visible=true"
+  },
+  {
+    "step": "row menu ArrowDown",
+    "value": "div \"Freeze account\" ring=solid/2px visible=true"
+  },
+  {
+    "step": "row menu Escape",
+    "value": "button \"Actions for ACC-SAMPLE00\" ring=solid/2px visible=true"
+  },
+  {
+    "step": "tooltip previous",
+    "value": "button \"Edit\" ring=solid/2px visible=true"
+  },
+  {
+    "step": "tooltip shown",
+    "value": {
+      "focus": "button \"Button with tooltip\" ring=solid/2px visible=true",
+      "bubbles": 1
+    }
+  },
+  {
+    "step": "tooltip Escape",
+    "value": {
+      "focus": "button \"Button with tooltip\" ring=solid/2px visible=true",
+      "bubbles": 0
+    }
+  },
+  {
+    "step": "dialog open",
+    "value": "input \"First name\" ring=solid/2px visible=true"
+  },
+  {
+    "step": "dialog tab 1",
+    "value": "input \"Last name\" ring=solid/2px visible=true"
+  },
+  {
+    "step": "dialog tab 2",
+    "value": "button \"Cancel\" ring=solid/2px visible=true"
+  },
+  {
+    "step": "dialog tab 3",
+    "value": "button \"Add person\" ring=solid/2px visible=true"
+  },
+  {
+    "step": "dialog tab 4",
+    "value": "button \"Close dialog\" ring=solid/2px visible=true"
+  },
+  {
+    "step": "dialog tab 5",
+    "value": "input \"First name\" ring=solid/2px visible=true"
+  },
+  {
+    "step": "dialog tab 6",
+    "value": "input \"Last name\" ring=solid/2px visible=true"
+  },
+  {
+    "step": "dialog Escape",
+    "value": {
+      "focus": "button \"Add person\" ring=solid/2px visible=true",
+      "open": 0
+    }
+  },
+  {
+    "step": "select focus",
+    "value": {
+      "focus": "select \"Role\" ring=solid/2px visible=true",
+      "value": ""
+    }
+  },
+  {
+    "step": "select closed ArrowDown",
+    "value": "teller"
+  },
+  {
+    "step": "open list capture",
+    "value": "CAPTURED"
+  },
+  {
+    "step": "OS Escape on open list",
+    "value": "SENT"
+  },
+  {
+    "step": "after Escape",
+    "value": {
+      "focus": "select \"Role\" ring=solid/2px visible=true",
+      "value": "teller"
+    }
+  },
+  {
+    "step": "filter selects",
+    "value": []
+  },
+  {
+    "step": "placeholder colors",
+    "value": {
+      "shown": "Choose a role",
+      "control": "rgb(100, 116, 139)",
+      "options": ["rgb(17, 24, 39)", "rgb(17, 24, 39)"]
+    }
+  },
+  {
+    "step": "placeholder list capture",
+    "value": "CAPTURED"
+  },
+  {
+    "step": "OS Escape",
+    "value": "SENT"
+  },
+  {
+    "step": "dialog select capture",
+    "value": "CAPTURED"
+  },
+  {
+    "step": "OS Escape 1",
+    "value": "SENT"
+  },
+  {
+    "step": "dialog after Escape 1",
+    "value": {
+      "open": 1,
+      "focus": "select \"Harness choice\" ring=solid/2px visible=true"
+    }
+  },
+  {
+    "step": "dialog after Escape 2",
+    "value": {
+      "open": 0,
+      "focus": "button \"Actions for harness row\" ring=solid/2px visible=true"
+    }
+  },
+  {
+    "step": "sort by focus",
+    "value": "select \"Sort by\" ring=solid/2px visible=true"
+  },
+  {
+    "step": "sort by ArrowDown",
+    "value": {
+      "url": "?sort=balanceMinor&order=asc",
+      "focus": "select \"Sort by\" ring=solid/2px visible=true"
+    }
+  },
+  {
+    "step": "sort direction focus",
+    "value": "select \"Direction\" ring=solid/2px visible=true"
+  },
+  {
+    "step": "sort direction ArrowDown",
+    "value": {
+      "url": "?sort=balanceMinor&order=desc",
+      "focus": "select \"Direction\" ring=solid/2px visible=true"
+    }
+  },
+  {
+    "step": "short dialog after refusal",
+    "value": {
+      "focus": "input \"Last name\" ring=solid/2px visible=true",
+      "scroll": []
+    }
+  },
+  {
+    "step": "short dialog tab 1",
+    "value": {
+      "focus": "button \"Cancel\" ring=solid/2px visible=true",
+      "scroll": []
+    }
+  },
+  {
+    "step": "short dialog tab 2",
+    "value": {
+      "focus": "button \"Add person\" ring=solid/2px visible=true",
+      "scroll": []
+    }
+  },
+  {
+    "step": "short dialog tab 3",
+    "value": {
+      "focus": "button \"Close dialog\" ring=solid/2px visible=true",
+      "scroll": []
+    }
+  },
+  {
+    "step": "short dialog tab 4",
+    "value": {
+      "focus": "input \"First name\" ring=solid/2px visible=true",
+      "scroll": []
+    }
+  },
+  {
+    "step": "short dialog tab 5",
+    "value": {
+      "focus": "input \"Last name\" ring=solid/2px visible=true",
+      "scroll": []
+    }
+  },
+  {
+    "step": "short dialog tab 6",
+    "value": {
+      "focus": "button \"Cancel\" ring=solid/2px visible=true",
+      "scroll": []
+    }
+  },
+  {
+    "step": "console errors",
+    "value": []
+  }
+]

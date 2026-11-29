@@ -8,6 +8,10 @@ Tones info, success, warning, danger; icon, title, text, optional actions. `aler
 
 Bottom right (full width on phones), icon, text, dismiss; success and information 6s, errors persistent; polite live region; never carries the only action. Implementation: shadcn `Sonner` or Radix Toast.
 
+## Popup placement (menus and tooltips)
+
+`components/ui/popup-container.ts` places a popup in the outermost landmark around its trigger. Inside a dialog a menu goes into the dialog and a tooltip stays in `body` (a tooltip inside the dialog made the focus trap take focus on Tab). No artificial landmark is added. Selects are native and open no page popup.
+
 ## EmptyState and ErrorState
 
 Icon, title, explanation, permitted primary action. Filtered-empty differs from no data. Error state adds the request ID and Try again; non-retryable errors offer navigation instead.

@@ -1,4 +1,7 @@
 import { z } from 'zod';
+import { ApiError } from './api-error';
+
+export { ApiError };
 
 const successEnvelopeSchema = z.object({ success: z.literal(true), data: z.unknown() });
 
@@ -10,20 +13,6 @@ const errorEnvelopeSchema = z.object({
     requestId: z.string(),
   }),
 });
-
-/** A failed API call. `status` is 0 when no response was received. */
-export class ApiError extends Error {
-  override readonly name = 'ApiError';
-
-  constructor(
-    readonly status: number,
-    readonly code: string,
-    message: string,
-    readonly requestId?: string,
-  ) {
-    super(message);
-  }
-}
 
 export interface RequestOptions<T> {
   /** Validates the `data` field of a successful response. */

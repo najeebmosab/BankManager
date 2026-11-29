@@ -28,7 +28,7 @@ Show and hide button with `aria-pressed`; `autocomplete` `current-password` or `
 
 ## TextArea, Select, SearchInput
 
-Select is a native control in the prototype and Radix Select in production when custom rendering is needed. Search is labelled, limited to 100 characters, debounced about 300ms; customer search text stays out of the URL.
+Select is a native control in the prototype and in production (`SelectInput`, owner decision of 2026-11-29): the platform draws the open list and nothing on the page is hidden or trapped. An empty value means nothing is selected; a value that no option has also shows nothing, and the form keeps the value, so a schema that depends on membership must check it. A custom list needs a case that a native control cannot serve, and owner approval. Search is labelled, limited to 100 characters, debounced about 300ms; customer search text stays out of the URL.
 
 ## AccountPicker (combobox role)
 

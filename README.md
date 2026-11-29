@@ -6,7 +6,7 @@ An internal bank management system for **bank employees**, being rebuilt from a 
 
 ## Current status
 
-**Database foundation (Stage 02), closed on 2026-11-28 (local verification).** A React client with a temporary development page, an Express API with a health check and API documentation, and a MongoDB data layer: nine collections with validators and indexes, transaction and concurrency building blocks, and reference-data seeds. There is **no sign-in or business functionality**.
+**Design system and application shell (Stage 03B), closed on 2026-11-29 with the owner's visual approval.** A React client with the application shell, shared components, and a development-only component showcase (synthetic data, no business pages), an Express API with a health check and API documentation, and a MongoDB data layer: nine collections with validators and indexes, transaction and concurrency building blocks, and reference-data seeds. There is **no sign-in or business functionality**.
 
 | Stage | Name | Status |
 |---|---|---|
@@ -15,7 +15,7 @@ An internal bank management system for **bank employees**, being rebuilt from a 
 | 01 | Project foundation | Complete and closed, verified locally; see [project status](docs/progress/PROJECT_STATUS.md), the [report](docs/reports/STAGE_01_REPORT.md), and the [closure report](docs/reports/STAGE_01_CLOSURE_REPORT.md) |
 | 02 | Database foundation | Closed, verified locally: [report](docs/reports/STAGE_02_REPORT.md), [final closure](docs/reports/STAGE_02_FINAL_CLOSURE.md) |
 | 03 | Design | Visual design approved; production part PARTIAL: [closure](docs/reports/STAGE_03_FINAL_CLOSURE.md) |
-| 03B | Production design system and application shell | Planned, not started |
+| 03B | Production design system and application shell | Closed, verified locally; accessibility partly verified: [final closure](docs/reports/STAGE_03B_FINAL_CLOSURE.md) |
 | 04–11 | Implementation | Not started; each requires explicit owner approval |
 
 ## Requirements
@@ -40,7 +40,8 @@ On macOS or Linux use `cp .env.example .env`.
 
 | Address | Content |
 |---|---|
-| http://localhost:5173 | Client (temporary development page) |
+| http://localhost:5173 | Client application shell |
+| http://localhost:5173/showcase | Component showcase (development only) |
 | http://127.0.0.1:3000/health | Liveness check |
 | http://127.0.0.1:3000/api/docs | Swagger UI (not available in production) |
 | http://127.0.0.1:3000/api/openapi.json | OpenAPI document (not available in production) |
@@ -73,6 +74,7 @@ Variables already set in the environment take precedence over `.env`. The server
 | `npm run test` | Unit, component, and API tests (no database) |
 | `npm run test:db` | Database integration tests on the isolated test instance |
 | `npm run db:setup` / `db:start` / `db:stop` / `db:status` / `db:verify` | Local database ([all commands](docs/database/09_LOCAL_DATABASE_SETUP.md#everyday-commands)) |
+| `npm run test:ui` | Client browser verification in installed Microsoft Edge (no API or database); on low memory, pass spec names to run batches |
 | `npm run test:e2e` | Playwright smoke tests (starts the test database and its own servers on ports 5174 and 3100) |
 
 After `npm run build`, `npm run start --workspace server` runs the compiled API.
@@ -110,9 +112,10 @@ Installed in Stage 01 (exact versions are pinned in the manifests):
 | Client | React 19.3, TypeScript 6.0, Vite 8.3, Tailwind CSS 4.3, React Router 8.5, TanStack Query 5.107, Zod 4.6 |
 | Server | Express 5.3, Zod 4.6, Helmet 8.3, CORS 2.8, Swagger UI Express 5.0 |
 | Database (Stage 02) | MongoDB Community 8.0.38, Mongoose 9.13.1 |
+| Client components (Stage 03B) | Radix 1.8, Lucide 1.73, Motion 14.14, React Hook Form 7.92, TanStack Table 9.3, Inter (self-hosted) |
 | Quality | Vitest 5.1, React Testing Library 16.3, Supertest 7.3, Playwright 1.65, ESLint 10.15, Prettier 3.10, GitHub Actions |
 
-Planned for later stages: shadcn/ui and Radix, TanStack Table, React Hook Form, Motion, Lucide, Recharts, JWT, bcrypt, rate limiting.
+Planned for later stages: Recharts, JWT, bcrypt, rate limiting. shadcn-style components are owned source in `client/src/components/ui`.
 
 ## Approved product scope
 

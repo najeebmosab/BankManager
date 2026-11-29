@@ -76,9 +76,9 @@ Inter (or an approved compatible alternative), self-hosted so the Content Securi
 | Section title | 20px / 600 | 28px |
 | Card title | 16px / 600 | 24px |
 | Body | 14px / 400 | 20px |
-| Secondary | 12px / 400 | 16px |
+| Secondary | 12px / 400 | 20px (16px in compact components) |
 
-Sizes are implemented in `rem` so browser zoom and font settings are respected. Line heights are APPROVED (2026-11-28).
+Sizes are implemented in `rem` so browser zoom and font settings are respected. Line heights are APPROVED (2026-11-28); the secondary line height was amended by the owner on 2026-11-29 ([typography](../design/foundations/typography.md)).
 
 ## 4. Spacing, layout, borders, shadows
 

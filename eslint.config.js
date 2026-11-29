@@ -63,10 +63,27 @@ export default defineConfig(
     files: ['client/src/**/*.{ts,tsx}'],
     extends: [reactHooks.configs.flat.recommended, reactRefresh.configs.vite],
     languageOptions: { globals: globals.browser },
-    rules: forbidImports(
-      '(^|/)server(/|$)|^@bankmanager/server',
-      'The client must not import server code.',
-    ),
+    rules: {
+      ...forbidImports(
+        '(^|/)server(/|$)|^@bankmanager/server',
+        'The client must not import server code.',
+      ),
+      // A raw value in the console can expose secrets or personal data.
+      'no-console': 'error',
+      'no-restricted-properties': [
+        'error',
+        ...['window', 'globalThis', 'self'].map((object) => ({
+          object,
+          property: 'console',
+          message: 'Report errors through @/lib/error-reporting.',
+        })),
+      ],
+    },
+  },
+  {
+    // The safe error reporter: the one file that writes to the console.
+    files: ['client/src/lib/error-reporting.ts'],
+    rules: { 'no-console': ['error', { allow: ['error'] }] },
   },
   {
     files: ['server/src/**/*.ts'],

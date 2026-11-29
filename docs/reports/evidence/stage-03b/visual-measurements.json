@@ -1,0 +1,463 @@
+[
+  {
+    "viewport": "1440x900",
+    "name": "header",
+    "compared": 2,
+    "values": {
+      "height": [64, 64],
+      "backgroundColor": ["rgb(255, 255, 255)", "rgb(255, 255, 255)"]
+    },
+    "diff": []
+  },
+  {
+    "viewport": "1440x900",
+    "name": "sidebar",
+    "compared": 2,
+    "values": {
+      "width": [248, 248],
+      "backgroundColor": ["rgb(17, 24, 39)", "rgba(0, 0, 0, 0)"]
+    },
+    "diff": [
+      {
+        "k": "backgroundColor",
+        "prototype": "rgb(17, 24, 39)",
+        "react": "rgba(0, 0, 0, 0)"
+      }
+    ]
+  },
+  {
+    "viewport": "1440x900",
+    "name": "nav item",
+    "compared": 9,
+    "values": {
+      "height": [40, 40],
+      "fontSize": ["14px", "14px"],
+      "lineHeight": ["20px", "20px"],
+      "fontWeight": ["400", "400"],
+      "color": ["rgb(209, 213, 219)", "rgb(209, 213, 219)"],
+      "backgroundColor": ["rgba(0, 0, 0, 0)", "rgba(0, 0, 0, 0)"],
+      "borderRadius": ["8px", "8px"],
+      "paddingLeft": ["12px", "12px"],
+      "borderTopColor": ["rgb(209, 213, 219)", "rgb(209, 213, 219)"]
+    },
+    "diff": []
+  },
+  {
+    "viewport": "1440x900",
+    "name": "nav group label",
+    "compared": 6,
+    "values": {
+      "height": [20, 20],
+      "fontSize": ["11px", "11px"],
+      "lineHeight": ["20px", "20px"],
+      "fontWeight": ["600", "600"],
+      "color": ["rgb(156, 163, 175)", "rgb(156, 163, 175)"],
+      "paddingLeft": ["12px", "12px"]
+    },
+    "diff": []
+  },
+  {
+    "viewport": "1440x900",
+    "name": "page h1",
+    "compared": 4,
+    "values": {
+      "fontSize": ["28px", "28px"],
+      "lineHeight": ["36px", "36px"],
+      "fontWeight": ["600", "600"],
+      "color": ["rgb(17, 24, 39)", "rgb(17, 24, 39)"]
+    },
+    "diff": []
+  },
+  {
+    "viewport": "1440x900",
+    "name": "primary button",
+    "compared": 9,
+    "values": {
+      "height": [40, 40],
+      "fontSize": ["14px", "14px"],
+      "lineHeight": ["20px", "20px"],
+      "fontWeight": ["500", "500"],
+      "color": ["rgb(255, 255, 255)", "rgb(255, 255, 255)"],
+      "backgroundColor": ["rgb(99, 91, 255)", "rgb(99, 91, 255)"],
+      "borderRadius": ["8px", "8px"],
+      "paddingLeft": ["16px", "16px"],
+      "borderTopColor": ["rgba(0, 0, 0, 0)", "rgba(0, 0, 0, 0)"]
+    },
+    "diff": []
+  },
+  {
+    "viewport": "1440x900",
+    "name": "search input",
+    "compared": 5,
+    "values": {
+      "height": [40, 40],
+      "fontSize": ["14px", "14px"],
+      "borderRadius": ["8px", "8px"],
+      "borderTopColor": ["rgb(128, 138, 157)", "rgb(128, 138, 157)"],
+      "backgroundColor": ["rgb(255, 255, 255)", "rgb(255, 255, 255)"]
+    },
+    "diff": []
+  },
+  {
+    "viewport": "1440x900",
+    "name": "table header cell",
+    "compared": 7,
+    "values": {
+      "height": [40.5, 40.5],
+      "fontSize": ["12px", "12px"],
+      "lineHeight": ["20px", "16px"],
+      "fontWeight": ["600", "600"],
+      "color": ["rgb(71, 85, 105)", "rgb(71, 85, 105)"],
+      "backgroundColor": ["rgb(248, 249, 252)", "rgb(248, 249, 252)"],
+      "paddingLeft": ["20px", "20px"]
+    },
+    "diff": [
+      {
+        "k": "lineHeight",
+        "prototype": "20px",
+        "react": "16px"
+      }
+    ]
+  },
+  {
+    "viewport": "1440x900",
+    "name": "table body row",
+    "compared": 1,
+    "values": {
+      "height": [56.5, 56.5]
+    },
+    "diff": []
+  },
+  {
+    "viewport": "1440x900",
+    "name": "table body cell",
+    "compared": 5,
+    "values": null,
+    "diff": "MISSING prototype "
+  },
+  {
+    "viewport": "1440x900",
+    "name": "status badge",
+    "compared": 8,
+    "values": {
+      "height": [24, 24],
+      "fontSize": ["12px", "12px"],
+      "lineHeight": ["20px", "20px"],
+      "fontWeight": ["500", "500"],
+      "borderRadius": ["999px", "3.35544e+07px"],
+      "paddingLeft": ["8px", "8px"],
+      "color": ["rgb(4, 120, 87)", "rgb(4, 120, 87)"],
+      "backgroundColor": ["rgb(236, 253, 245)", "rgb(236, 253, 245)"]
+    },
+    "diff": [
+      {
+        "k": "borderRadius",
+        "prototype": "999px",
+        "react": "3.35544e+07px"
+      }
+    ]
+  },
+  {
+    "viewport": "1440x900",
+    "name": "row menu button",
+    "compared": 3,
+    "values": {
+      "height": [40, 40],
+      "width": [40, 40],
+      "borderRadius": ["8px", "8px"]
+    },
+    "diff": []
+  },
+  {
+    "viewport": "1440x900",
+    "name": "dialog",
+    "compared": 4,
+    "values": {
+      "width": [560, 560],
+      "borderRadius": ["14px", "14px"],
+      "backgroundColor": ["rgb(255, 255, 255)", "rgb(255, 255, 255)"],
+      "boxShadow": [
+        "rgba(17, 24, 39, 0.18) 0px 12px 24px -8px, rgba(17, 24, 39, 0.24) 0px 28px 56px -16px",
+        "rgba(17, 24, 39, 0.18) 0px 12px 24px -8px, rgba(17, 24, 39, 0.24) 0px 28px 56px -16px"
+      ]
+    },
+    "diff": []
+  },
+  {
+    "viewport": "1440x900",
+    "name": "dialog title",
+    "compared": 3,
+    "values": {
+      "fontSize": ["16px", "16px"],
+      "lineHeight": ["24px", "24px"],
+      "fontWeight": ["600", "600"]
+    },
+    "diff": []
+  },
+  {
+    "viewport": "1440x900",
+    "name": "field label",
+    "compared": 4,
+    "values": {
+      "fontSize": ["14px", "14px"],
+      "lineHeight": ["20px", "20px"],
+      "fontWeight": ["500", "500"],
+      "color": ["rgb(17, 24, 39)", "rgb(17, 24, 39)"]
+    },
+    "diff": []
+  },
+  {
+    "viewport": "1440x900",
+    "name": "dialog input",
+    "compared": 5,
+    "values": {
+      "height": [40, 40],
+      "fontSize": ["14px", "14px"],
+      "borderRadius": ["8px", "8px"],
+      "paddingLeft": ["12px", "12px"],
+      "borderTopColor": ["rgb(128, 138, 157)", "rgb(128, 138, 157)"]
+    },
+    "diff": []
+  },
+  {
+    "viewport": "1440x900",
+    "name": "dialog primary",
+    "compared": 9,
+    "values": {
+      "height": [40, 40],
+      "fontSize": ["14px", "14px"],
+      "lineHeight": ["20px", "20px"],
+      "fontWeight": ["500", "500"],
+      "color": ["rgb(255, 255, 255)", "rgb(255, 255, 255)"],
+      "backgroundColor": ["rgb(99, 91, 255)", "rgb(99, 91, 255)"],
+      "borderRadius": ["8px", "8px"],
+      "paddingLeft": ["16px", "16px"],
+      "borderTopColor": ["rgba(0, 0, 0, 0)", "rgba(0, 0, 0, 0)"]
+    },
+    "diff": []
+  },
+  {
+    "viewport": "1440x900",
+    "name": "card",
+    "compared": 4,
+    "values": {
+      "borderRadius": ["12px", "12px"],
+      "backgroundColor": ["rgb(255, 255, 255)", "rgb(255, 255, 255)"],
+      "borderTopColor": ["rgb(229, 231, 235)", "rgb(229, 231, 235)"],
+      "boxShadow": [
+        "rgba(17, 24, 39, 0.06) 0px 1px 2px 0px",
+        "rgba(17, 24, 39, 0.06) 0px 1px 2px 0px"
+      ]
+    },
+    "diff": []
+  },
+  {
+    "viewport": "1440x900",
+    "name": "card body padding",
+    "compared": 1,
+    "values": {
+      "paddingLeft": ["20px", "20px"]
+    },
+    "diff": []
+  },
+  {
+    "viewport": "390x844",
+    "name": "header",
+    "compared": 2,
+    "values": {
+      "height": [64, 64],
+      "backgroundColor": ["rgb(255, 255, 255)", "rgb(255, 255, 255)"]
+    },
+    "diff": []
+  },
+  {
+    "viewport": "390x844",
+    "name": "sidebar",
+    "compared": 2,
+    "values": null,
+    "diff": "MISSING prototype react"
+  },
+  {
+    "viewport": "390x844",
+    "name": "nav item",
+    "compared": 9,
+    "values": null,
+    "diff": "MISSING prototype react"
+  },
+  {
+    "viewport": "390x844",
+    "name": "nav group label",
+    "compared": 6,
+    "values": null,
+    "diff": "MISSING prototype react"
+  },
+  {
+    "viewport": "390x844",
+    "name": "page h1",
+    "compared": 4,
+    "values": {
+      "fontSize": ["22px", "22px"],
+      "lineHeight": ["28px", "28px"],
+      "fontWeight": ["600", "600"],
+      "color": ["rgb(17, 24, 39)", "rgb(17, 24, 39)"]
+    },
+    "diff": []
+  },
+  {
+    "viewport": "390x844",
+    "name": "primary button",
+    "compared": 9,
+    "values": {
+      "height": [40, 40],
+      "fontSize": ["14px", "14px"],
+      "lineHeight": ["20px", "20px"],
+      "fontWeight": ["500", "500"],
+      "color": ["rgb(255, 255, 255)", "rgb(255, 255, 255)"],
+      "backgroundColor": ["rgb(99, 91, 255)", "rgb(99, 91, 255)"],
+      "borderRadius": ["8px", "8px"],
+      "paddingLeft": ["16px", "16px"],
+      "borderTopColor": ["rgba(0, 0, 0, 0)", "rgba(0, 0, 0, 0)"]
+    },
+    "diff": []
+  },
+  {
+    "viewport": "390x844",
+    "name": "search input",
+    "compared": 5,
+    "values": {
+      "height": [40, 40],
+      "fontSize": ["14px", "14px"],
+      "borderRadius": ["8px", "8px"],
+      "borderTopColor": ["rgb(128, 138, 157)", "rgb(128, 138, 157)"],
+      "backgroundColor": ["rgb(255, 255, 255)", "rgb(255, 255, 255)"]
+    },
+    "diff": []
+  },
+  {
+    "viewport": "390x844",
+    "name": "table header cell",
+    "compared": 7,
+    "values": null,
+    "diff": "MISSING prototype react"
+  },
+  {
+    "viewport": "390x844",
+    "name": "table body row",
+    "compared": 1,
+    "values": null,
+    "diff": "MISSING prototype react"
+  },
+  {
+    "viewport": "390x844",
+    "name": "table body cell",
+    "compared": 5,
+    "values": null,
+    "diff": "MISSING prototype react"
+  },
+  {
+    "viewport": "390x844",
+    "name": "status badge",
+    "compared": 8,
+    "values": null,
+    "diff": "MISSING prototype react"
+  },
+  {
+    "viewport": "390x844",
+    "name": "row menu button",
+    "compared": 3,
+    "values": null,
+    "diff": "MISSING prototype react"
+  },
+  {
+    "viewport": "390x844",
+    "name": "dialog",
+    "compared": 4,
+    "values": {
+      "width": [390, 390],
+      "borderRadius": ["14px 14px 0px 0px", "14px 14px 0px 0px"],
+      "backgroundColor": ["rgb(255, 255, 255)", "rgb(255, 255, 255)"],
+      "boxShadow": [
+        "rgba(17, 24, 39, 0.18) 0px 12px 24px -8px, rgba(17, 24, 39, 0.24) 0px 28px 56px -16px",
+        "rgba(17, 24, 39, 0.18) 0px 12px 24px -8px, rgba(17, 24, 39, 0.24) 0px 28px 56px -16px"
+      ]
+    },
+    "diff": []
+  },
+  {
+    "viewport": "390x844",
+    "name": "dialog title",
+    "compared": 3,
+    "values": {
+      "fontSize": ["16px", "16px"],
+      "lineHeight": ["24px", "24px"],
+      "fontWeight": ["600", "600"]
+    },
+    "diff": []
+  },
+  {
+    "viewport": "390x844",
+    "name": "field label",
+    "compared": 4,
+    "values": {
+      "fontSize": ["14px", "14px"],
+      "lineHeight": ["20px", "20px"],
+      "fontWeight": ["500", "500"],
+      "color": ["rgb(17, 24, 39)", "rgb(17, 24, 39)"]
+    },
+    "diff": []
+  },
+  {
+    "viewport": "390x844",
+    "name": "dialog input",
+    "compared": 5,
+    "values": {
+      "height": [40, 40],
+      "fontSize": ["14px", "14px"],
+      "borderRadius": ["8px", "8px"],
+      "paddingLeft": ["12px", "12px"],
+      "borderTopColor": ["rgb(128, 138, 157)", "rgb(128, 138, 157)"]
+    },
+    "diff": []
+  },
+  {
+    "viewport": "390x844",
+    "name": "dialog primary",
+    "compared": 9,
+    "values": {
+      "height": [40, 40],
+      "fontSize": ["14px", "14px"],
+      "lineHeight": ["20px", "20px"],
+      "fontWeight": ["500", "500"],
+      "color": ["rgb(255, 255, 255)", "rgb(255, 255, 255)"],
+      "backgroundColor": ["rgb(99, 91, 255)", "rgb(99, 91, 255)"],
+      "borderRadius": ["8px", "8px"],
+      "paddingLeft": ["16px", "16px"],
+      "borderTopColor": ["rgba(0, 0, 0, 0)", "rgba(0, 0, 0, 0)"]
+    },
+    "diff": []
+  },
+  {
+    "viewport": "390x844",
+    "name": "card",
+    "compared": 4,
+    "values": {
+      "borderRadius": ["12px", "12px"],
+      "backgroundColor": ["rgb(255, 255, 255)", "rgb(255, 255, 255)"],
+      "borderTopColor": ["rgb(229, 231, 235)", "rgb(229, 231, 235)"],
+      "boxShadow": [
+        "rgba(17, 24, 39, 0.06) 0px 1px 2px 0px",
+        "rgba(17, 24, 39, 0.06) 0px 1px 2px 0px"
+      ]
+    },
+    "diff": []
+  },
+  {
+    "viewport": "390x844",
+    "name": "card body padding",
+    "compared": 1,
+    "values": {
+      "paddingLeft": ["16px", "16px"]
+    },
+    "diff": []
+  }
+]

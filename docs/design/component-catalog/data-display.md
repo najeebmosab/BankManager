@@ -7,7 +7,7 @@
 | Anatomy | Caption (hidden), header row, rows, row link in the first column, optional row menu, pagination below |
 | Variants | Table; record list under 40rem of container width |
 | Tokens | `c-table-*`, `size-row-height`, `border-subtle`, `primary-soft` hover |
-| Sorting | Header buttons only for allowlisted fields; `aria-sort`; server side |
+| Sorting | Header buttons only for allowlisted fields; `aria-sort`; server side. Under 40rem the record list has "Sort by" and "Direction" selects using the same sort state and address (owner decision of 2026-11-29); they stay mounted in loading, empty, error, and updating states |
 | Search and filtering | FilterBar above; server side; filter change returns to page 1 |
 | Selection | None approved |
 | Sticky header | No (see responsive rules) |

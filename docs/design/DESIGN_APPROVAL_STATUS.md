@@ -6,7 +6,7 @@
 | Inspected by the owner | Package 0.1.0, opened as [`prototype/index.html`](prototype/index.html) |
 | Changed after that inspection | Financial safety behaviour and wording on `TXN-03` and `TXN-D1` to `TXN-D3` ([change history](#change-history)): **not yet seen by the owner** |
 | Verification | [QA matrix](quality/DESIGN_QA_MATRIX.md), [accessibility](quality/ACCESSIBILITY_REVIEW.md), [final closure](../reports/STAGE_03_FINAL_CLOSURE.md) |
-| Production implementation | Not started; not authorized. Stage 03 against its plan is **PARTIAL** |
+| Production implementation | Design system, application shell, shared components, and reusable DataTable of Stage 03B: **visually APPROVED** by the owner on 2026-11-29 ([below](#owner-approval-of-the-stage-03b-implementation-2026-11-29)); no business page. Stage 03 against its original plan stays **PARTIAL** as recorded at its closure; its production part was delivered as Stage 03B |
 | Previously approved inputs | Identity and palette, Inter, Lucide, modal first, light theme only (ADR-012, spec 04) |
 
 ## What the approval covers
@@ -56,6 +56,31 @@ Binding for implementation: no independent redesign; a material change needs own
 
 [ADR-014](../decisions/ADR-014-server-side-financial-recovery.md) is **PROPOSED**. With the approved API, an unresolved key is lost when the tab closes, and an operation that retries keep refusing never ends. The design claims no production guarantee ([prototype and production](interaction-specifications/financial-flows.md#prototype-behaviour-and-production-guarantees)).
 
+## Owner decisions of 2026-11-29 (Stage 03B closure)
+
+**APPROVED** as instructions for the production client, before the result was inspected (the approval of the result is recorded below). They change nothing in the prototype.
+
+| Subject | Decision |
+|---|---|
+| Secondary 12px and 11px text | 20px line; documented compact exceptions at 16px ([typography](foundations/typography.md)) |
+| Select | Native control where appropriate; no global replacement of Radix |
+| Record list sorting | Reusable "Sort by" and "Direction" controls on the shared table state, server controlled |
+| Wording | Professional banking terms; prefer "Transaction status unconfirmed"; never imply failure, cancellation, or safe replacement. This is badge wording only: D-08 (financial and unknown-outcome wording of the financial screens) stays open |
+| Client error reporting | Safe, allowlisted reports only |
+| Bundle size | Optimize without raising the warning limit |
+
+## Owner approval of the Stage 03B implementation, 2026-11-29
+
+The owner's record: inspected the running React application and the component showcase, and approved the **visual design, application shell, shared components, and reusable DataTable**. The owner also instructed to keep Motion and the existing approved dependencies.
+
+| Covered | Not covered |
+|---|---|
+| The appearance and behaviour seen in the running application and showcase | The 0.2.0 financial safety change on `TXN-03` and `TXN-D1` to `TXN-D3`; ADR-014; the access rule of D-07; D-08; D-12; Q-11; Q-12 |
+| The Stage 03B shell, shared components, and DataTable as the base for later stages | Any security or financial guarantee; anything recorded as NOT_TESTED (screen readers, human accessibility audit, other browsers, physical devices, zoom, performance) |
+| | Business pages, which do not exist yet |
+
+The approval did not decide the [recorded deviations](../reports/STAGE_03B_VISUAL_COMPARISON.md#5-deviations-recorded-at-approval) one by one. They remain recorded as part of the approved result; reopening one is a change request. V16 was computed from the styles and is visible only with a coarse pointer.
+
 ## Proposed features, not part of the approved scope
 
 The visual approval does not add these to the scope.
@@ -68,7 +93,7 @@ The visual approval does not add these to the scope.
 
 ## Plan deviation
 
-Stage 03 of the [development plan](../specifications/12_DEVELOPMENT_PLAN.md) included the production shell and base components. The Stage 03 request was design only. The owner's instruction of 2026-11-28 places that work in **Stage 03B**, planned and not started ([plan](../progress/STAGE_03B_PLAN.md)).
+Stage 03 of the [development plan](../specifications/12_DEVELOPMENT_PLAN.md) included the production shell and base components. The Stage 03 request was design only. The owner's instruction of 2026-11-28 places that work in **Stage 03B**, delivered and closed on 2026-11-29 ([plan](../progress/STAGE_03B_PLAN.md), [final closure](../reports/STAGE_03B_FINAL_CLOSURE.md)).
 
 ## Change history
 

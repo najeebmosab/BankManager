@@ -1,0 +1,137 @@
+/* Very large viewports: the whole rem scale grows, keeping user font settings. */
+@media (min-width: 2560px) and (min-height: 1200px) {
+  html {
+    font-size: 112.5%;
+  }
+}
+@media (min-width: 3400px) and (min-height: 1700px) {
+  html {
+    font-size: 125%;
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: calc(var(--layout-header-height) + var(--space-4));
+    scroll-padding-bottom: var(--space-16);
+  }
+  body {
+    background: var(--canvas);
+    color: var(--text);
+    font-family: var(--font-family-sans);
+    font-size: var(--font-size-md);
+    line-height: var(--font-leading-md);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    font-weight: var(--font-weight-semibold);
+    overflow-wrap: anywhere;
+  }
+  h1 {
+    font-size: var(--font-size-2xl);
+    line-height: var(--font-leading-xl);
+    letter-spacing: var(--font-tracking-tight);
+  }
+  h2 {
+    font-size: var(--font-size-lg);
+    line-height: var(--font-leading-lg);
+  }
+  h3 {
+    font-size: var(--font-size-md);
+    line-height: var(--font-leading-md);
+  }
+  @media (width >= 40rem) {
+    h1 {
+      font-size: var(--font-size-3xl);
+      line-height: var(--font-leading-3xl);
+    }
+  }
+  p {
+    max-width: var(--layout-reading-max);
+    overflow-wrap: break-word;
+  }
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  fieldset {
+    min-width: 0;
+  }
+  :focus-visible {
+    outline: var(--focus-ring-width) solid var(--focus-ring);
+    outline-offset: var(--focus-ring-offset);
+  }
+  /* Dark surfaces (sidebar and drawer) use the lilac ring. */
+  [data-surface='dark'] :focus-visible {
+    outline-color: var(--sidebar-accent);
+  }
+  /* Headings and main receive programmatic focus only; they are not controls. */
+  h1[tabindex='-1']:focus,
+  h2[tabindex='-1']:focus,
+  main:focus:not(:focus-visible) {
+    outline: none;
+  }
+  /* Lucide icons: 20px and stroke 1.75 unless a size utility says otherwise. */
+  .lucide {
+    width: var(--size-icon-md);
+    height: var(--size-icon-md);
+    flex: none;
+    stroke-width: 1.75;
+  }
+}
+
+@keyframes bm-enter {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-2));
+  }
+}
+@keyframes bm-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes bm-slide {
+  from {
+    transform: translateX(-100%);
+  }
+}
+@keyframes bm-rise {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes bm-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@keyframes bm-pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+@keyframes bm-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}

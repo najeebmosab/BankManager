@@ -1,0 +1,40 @@
+import { useMatches } from 'react-router';
+import { useCan } from '@/lib/permissions';
+import { type Crumb, isRouteHandle, type PageWidth } from './route-handle';
+import { PRODUCT_NAME } from './shell-session';
+
+export interface ShellRoute {
+  title: string;
+  crumbs: readonly Crumb[];
+  width: PageWidth;
+  access: 'granted' | 'denied' | 'redirect';
+}
+
+const DENIED_TITLE = 'Access denied';
+
+/** Reads the deepest route handle and applies the permission presentation rule. */
+export function useShellRoute(): ShellRoute {
+  const can = useCan();
+  const handle = useMatches()
+    .map((match) => match.handle)
+    .findLast(isRouteHandle);
+
+  if (!handle) return { title: PRODUCT_NAME, crumbs: [], width: 'default', access: 'granted' };
+
+  // Presentation only: hiding a page here protects nothing. The server decides.
+  if (handle.permission && !can(handle.permission)) {
+    return {
+      title: DENIED_TITLE,
+      crumbs: [{ label: DENIED_TITLE }],
+      width: 'default',
+      access: handle.redirectWhenDenied ? 'redirect' : 'denied',
+    };
+  }
+
+  return {
+    title: handle.title,
+    crumbs: handle.crumbs,
+    width: handle.width ?? 'default',
+    access: 'granted',
+  };
+}

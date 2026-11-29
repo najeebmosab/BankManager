@@ -14,8 +14,10 @@ Family: **Inter** variable, self-hosted from `prototype/vendor/inter` (OFL 1.1, 
 | Card and dialog title | `font-size-lg` | 16 / 24 | 600 |
 | Body | `font-size-md` | 14 / 20 | 400 |
 | Compact (added) | `font-size-sm` | 13 / 20 | 400–500 |
-| Secondary | `font-size-xs` | 12 / 16 | 400 |
-| Navigation group, axis (added) | `font-size-2xs` | 11 / 16 | 600 |
+| Secondary | `font-size-xs` | 12 / 20 | 400 |
+| Navigation group, axis (added) | `font-size-2xs` | 11 / 20 | 600 |
+
+Secondary 12px and 11px text uses a 20px line (`font-leading-md`), as the approved prototype renders it (**APPROVED** by the owner on 2026-11-29; it replaces the earlier 16px entry). Compact exceptions keep 16px (`font-leading-xs`): the tooltip, and the two-line name and role in the header user button. A later component that needs the 16px line is added to this list. A line inside a fixed-height element, such as a chart label, takes that height.
 
 Spec 04 names a 20px section title. Headings inside cards use the 16px card title; this reading was approved with the visual design.
 

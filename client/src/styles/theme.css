@@ -1,0 +1,164 @@
+/* Coarse pointers get 44px targets and 16px input text. */
+@custom-variant touch (@media (pointer: coarse));
+/* 420px viewport height or less: dialogs scroll as a whole. */
+@custom-variant short (@media (height <= 26.25rem));
+
+/*
+ * The default Tailwind palette, type scale, radii, shadows, and easings are removed so
+ * that only approved tokens can be used. Spacing keeps the 4px base, which equals the
+ * token scale (1 = space-1 = 0.25rem).
+ */
+@theme inline {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentcolor;
+  --color-white: var(--p-white);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-hover: var(--sidebar-hover);
+  --color-sidebar-text: var(--sidebar-text);
+  --color-sidebar-muted: var(--sidebar-muted);
+  --color-sidebar-text-active: var(--sidebar-text-active);
+  --color-sidebar-accent: var(--sidebar-accent);
+
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-surface-hover: var(--surface-hover);
+  --color-scrim: var(--surface-overlay);
+
+  /* Text colors: `text-fg`, `text-fg-muted`, and so on. */
+  --color-fg: var(--text);
+  --color-fg-secondary: var(--text-secondary);
+  --color-fg-muted: var(--text-muted);
+  --color-fg-on-soft: var(--text-on-soft);
+  --color-fg-inverse: var(--text-inverse);
+
+  --color-border: var(--border);
+  --color-border-subtle: var(--border-subtle);
+  --color-control-border: var(--control-border);
+
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-active: var(--primary-active);
+  --color-primary-text: var(--primary-text);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-soft-border: var(--primary-soft-border);
+  --color-primary-soft-text: var(--primary-soft-text);
+  --color-focus-ring: var(--focus-ring);
+
+  --color-success: var(--success);
+  --color-success-text: var(--success-text);
+  --color-success-strong: var(--success-strong);
+  --color-success-soft: var(--success-soft);
+  --color-success-border: var(--success-border);
+  --color-warning: var(--warning);
+  --color-warning-text: var(--warning-text);
+  --color-warning-strong: var(--warning-strong);
+  --color-warning-soft: var(--warning-soft);
+  --color-warning-border: var(--warning-border);
+  --color-danger: var(--danger);
+  --color-danger-text: var(--danger-text);
+  --color-danger-strong: var(--danger-strong);
+  --color-danger-soft: var(--danger-soft);
+  --color-danger-border: var(--danger-border);
+  --color-info: var(--info);
+  --color-info-text: var(--info-text);
+  --color-info-soft: var(--info-soft);
+  --color-info-border: var(--info-border);
+  --color-neutral-soft: var(--neutral-soft);
+  --color-neutral-text: var(--neutral-text);
+
+  /* shadcn/ui names, pointing at the same tokens. */
+  --color-background: var(--canvas);
+  --color-foreground: var(--text);
+  --color-card: var(--surface);
+  --color-card-foreground: var(--text);
+  --color-popover: var(--surface);
+  --color-popover-foreground: var(--text);
+  --color-primary-foreground: var(--text-inverse);
+  --color-destructive: var(--danger);
+  --color-input: var(--control-border);
+  --color-ring: var(--focus-ring);
+
+  --font-sans: var(--font-family-sans);
+  --font-mono: var(--font-family-mono);
+
+  --text-*: initial;
+  --text-2xs: var(--font-size-2xs);
+  /* Secondary text keeps the 20px line. Compact components set 16px themselves. */
+  --text-2xs--line-height: var(--font-leading-md);
+  --text-xs: var(--font-size-xs);
+  --text-xs--line-height: var(--font-leading-md);
+  --text-sm: var(--font-size-sm);
+  --text-sm--line-height: var(--font-leading-md);
+  --text-md: var(--font-size-md);
+  --text-md--line-height: var(--font-leading-md);
+  --text-lg: var(--font-size-lg);
+  --text-lg--line-height: var(--font-leading-lg);
+  --text-xl: var(--font-size-xl);
+  --text-xl--line-height: var(--font-leading-xl);
+  --text-2xl: var(--font-size-2xl);
+  --text-2xl--line-height: var(--font-leading-xl);
+  --text-3xl: var(--font-size-3xl);
+  --text-3xl--line-height: var(--font-leading-3xl);
+  --text-4xl: var(--font-size-4xl);
+  --text-4xl--line-height: var(--font-leading-4xl);
+
+  --tracking-*: initial;
+  --tracking-tight: var(--font-tracking-tight);
+  --tracking-normal: var(--font-tracking-normal);
+  --tracking-wide: var(--font-tracking-wide);
+
+  --radius-*: initial;
+  --radius-xs: var(--border-radius-xs);
+  --radius-sm: var(--border-radius-sm);
+  --radius-control: var(--border-radius-control);
+  --radius-card: var(--border-radius-card);
+  --radius-dialog: var(--border-radius-dialog);
+
+  --ease-*: initial;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-enter: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --ease-exit: cubic-bezier(0.3, 0, 0.8, 0.15);
+
+  --animate-*: initial;
+  --animate-enter: bm-enter var(--duration-page) var(--ease-enter) backwards;
+  --animate-menu: bm-enter var(--duration-dropdown) var(--ease-enter) backwards;
+  --animate-dialog: bm-enter var(--duration-modal) var(--ease-enter) backwards;
+  --animate-sheet: bm-rise var(--duration-modal) var(--ease-enter) backwards;
+  --animate-drawer: bm-slide var(--duration-sidebar) var(--ease-enter) backwards;
+  --animate-fade: bm-fade var(--duration-modal) var(--ease-standard) backwards;
+  --animate-pop: bm-pop var(--duration-success) var(--ease-enter) backwards;
+  --animate-spin: bm-spin 900ms linear infinite;
+  --animate-pulse: bm-pulse 1.4s var(--ease-standard) infinite;
+}
+
+/*
+ * Elevation uses the token variables directly. The default shadow scale is removed;
+ * the token file already defines `--shadow-sm`, `--shadow-md`, and `--shadow-lg`, so
+ * the utilities are declared by hand to avoid self-referencing theme variables.
+ */
+@theme inline {
+  --shadow-*: initial;
+}
+@utility elevation-sm {
+  box-shadow: var(--shadow-sm);
+}
+@utility elevation-md {
+  box-shadow: var(--shadow-md);
+}
+@utility elevation-lg {
+  box-shadow: var(--shadow-lg);
+}
+
+/* `static`: these breakpoints must exist even before a class uses them. */
+@theme static {
+  --breakpoint-*: initial;
+  --breakpoint-xs: 30rem;
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+  --breakpoint-2xl: 96rem;
+}

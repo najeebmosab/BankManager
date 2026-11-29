@@ -1,6 +1,6 @@
 # Stage 03B — Production design system and application shell: plan
 
-Status: **PLAN ONLY. Not started and not authorized.** It starts on the owner's instruction. Stage 04 (authentication) is not part of it.
+Status: **CLOSED on 2026-11-29 with the owner's visual approval** ([final closure](../reports/STAGE_03B_FINAL_CLOSURE.md)). Authorized by the owner on 2026-11-29, who also moved TanStack Table into this stage. The text below is the plan as written beforehand. Stage 04 (authentication) is not part of it.
 
 ## 1. Objective and boundaries
 

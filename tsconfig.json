@@ -7,5 +7,10 @@
     "types": ["node"],
     "noEmit": true
   },
-  "include": ["playwright.config.ts", "tests/e2e/**/*.ts"]
+  "include": [
+    "playwright.config.ts",
+    "playwright.ui.config.ts",
+    "tests/e2e/**/*.ts",
+    "tests/ui/**/*.ts"
+  ]
 }

@@ -41,7 +41,7 @@ Plan → assign agents → implement the approved scope only → run applicable 
 
 ## Commands
 
-Run from the repository root: `npm run typecheck`, `lint`, `format:check`, `test`, `test:db`, `build`, `test:e2e`, `dev`, `db:*`. Setup is in the [README](README.md). Dependency versions are exact; adding or upgrading one needs approval and a recorded reason. Ask before downloading browser binaries.
+Run from the repository root: `npm run typecheck`, `lint`, `format:check`, `test`, `test:db`, `build`, `test:ui`, `test:e2e`, `dev`, `db:*`. Setup is in the [README](README.md). Dependency versions are exact; adding or upgrading one needs approval and a recorded reason. Ask before downloading browser binaries.
 
 ## Database and test safety (Stage 02)
 
@@ -70,6 +70,16 @@ Before implementing any page or component:
 8. Report every deviation.
 
 No independent redesign. Material changes need owner approval. Visual approval does not approve the undecided financial, security, or architectural items listed in the approval status. Prototype code is not production code and proves no financial guarantee. Details: [implementation guide](docs/design/handoff/IMPLEMENTATION_GUIDE.md).
+
+## Frontend building blocks (Stage 03B)
+
+- Reuse `client/src/components/` (`ui`, `forms`, `dialogs`, `data-table`, `data-display`, `feedback`) and `layouts/`; see them at `/showcase` (`npm run dev:client`). The showcase stays out of production builds.
+- Use token utilities only (no raw colors or default Tailwind palette). Do not add a second component, icon, form, or table library.
+- Forms use `useZodForm` and `useFormSubmission`; dialogs that submit need a React Router data router.
+- Permission-aware display is presentation only; the server decides. Replace `app/session-fixture.ts` in Stage 04.
+- Browser checks: `npm run test:ui -- <spec names>`, one batch at a time on this computer. Never disable an axe rule to pass.
+- Popups: menus and tooltips use `components/ui/popup-container.ts` (landmark or dialog placement); selects are native. Unexpected errors go only through `lib/error-reporting.ts`; never log raw errors.
+- Stage 03B is **closed**: visually approved by the owner on 2026-11-29 ([final closure](docs/reports/STAGE_03B_FINAL_CLOSURE.md)). Keep Motion and the approved dependencies. Stage 04 is **not approved**: do not implement it without the owner's instruction.
 
 ## Statuses
 

@@ -17,6 +17,28 @@ export default defineConfig({
   resolve: {
     alias: { '@': path.resolve(import.meta.dirname, 'src') },
   },
+  build: {
+    rolldownOptions: {
+      output: {
+        // The framework and the router are needed by every page and change far less
+        // often than application code, so each is a file of its own that most new
+        // builds leave unchanged. Both are still downloaded before the first page:
+        // this does not make the first download smaller. Name packages exactly: a
+        // catch-all vendor group would pull libraries that only some pages need into
+        // the first download.
+        codeSplitting: {
+          groups: [
+            {
+              name: 'react',
+              test: /[\\/]node_modules[\\/](react|react-dom|scheduler)[\\/]/,
+              priority: 2,
+            },
+            { name: 'router', test: /[\\/]node_modules[\\/]react-router[\\/]/, priority: 1 },
+          ],
+        },
+      },
+    },
+  },
   server: {
     port: 5173,
     strictPort: true,
@@ -43,6 +65,8 @@ export default defineConfig({
     environment: 'jsdom',
     include: ['src/**/*.test.{ts,tsx}'],
     setupFiles: ['src/test/setup.ts'],
+    // The token test reads the stylesheets as text; without this they are empty.
+    css: { include: [/src\/styles\//, /design-tokens\.css/] },
     restoreMocks: true,
   },
 });

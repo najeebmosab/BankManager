@@ -1,8 +1,11 @@
-import { z } from 'zod';
+// Plain TypeScript on purpose: this runs before the first render, and a schema library
+// here would be part of the initial download of every page.
 
 // The URL parser silently drops tabs and newlines, so "/\t/host" would mean "//host".
 // A query or fragment would swallow the appended request path.
 const UNSAFE_CHARACTERS = /[\s\p{Cc}\\?#]/u;
+
+const DEFAULT_API_BASE_URL = '/api/v1';
 
 function isApiBaseUrl(value: string): boolean {
   if (UNSAFE_CHARACTERS.test(value)) return false;
@@ -13,26 +16,20 @@ function isApiBaseUrl(value: string): boolean {
   return (protocol === 'http:' || protocol === 'https:') && username === '' && password === '';
 }
 
-const clientEnvSchema = z.object({
-  VITE_API_BASE_URL: z
-    .string()
-    .trim()
-    .refine(isApiBaseUrl, 'must be a same-origin path or an http(s) URL')
-    .transform((value) => value.replace(/\/+$/, ''))
-    .default('/api/v1'),
-});
-
 export interface ClientEnv {
   apiBaseUrl: string;
 }
 
+// The message names the variable and the rule, never the rejected value.
+function invalid(reason: string): Error {
+  return new Error(`Invalid client configuration. VITE_API_BASE_URL: ${reason}`);
+}
+
 export function parseClientEnv(source: object): ClientEnv {
-  const result = clientEnvSchema.safeParse(source);
-  if (!result.success) {
-    const details = result.error.issues
-      .map((issue) => `${issue.path.join('.')}: ${issue.message}`)
-      .join('; ');
-    throw new Error(`Invalid client configuration. ${details}`);
-  }
-  return { apiBaseUrl: result.data.VITE_API_BASE_URL };
+  const raw: unknown = 'VITE_API_BASE_URL' in source ? source.VITE_API_BASE_URL : undefined;
+  if (raw === undefined) return { apiBaseUrl: DEFAULT_API_BASE_URL };
+  if (typeof raw !== 'string') throw invalid('must be a string');
+  const value = raw.trim();
+  if (!isApiBaseUrl(value)) throw invalid('must be a same-origin path or an http(s) URL');
+  return { apiBaseUrl: value.replace(/\/+$/, '') };
 }
