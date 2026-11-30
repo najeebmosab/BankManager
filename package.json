@@ -9,8 +9,20 @@
     "server"
   ],
   "engines": {
-    "node": "^24.8.0",
-    "npm": ">=11.0.0"
+    "node": "^24.22.3",
+    "npm": ">=11.19.1"
+  },
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "^24.22.3",
+      "onFail": "error"
+    },
+    "packageManager": {
+      "name": "npm",
+      "version": ">=11.19.1",
+      "onFail": "error"
+    }
   },
   "scripts": {
     "dev": "concurrently --kill-others-on-fail --names server,client \"npm:dev:server\" \"npm:dev:client\"",
@@ -56,6 +68,9 @@
     "enabled": false
   },
   "overrides": {
+    "@hookform/resolvers": {
+      "ajv": "^6.14.0 || ^8.12.0"
+    },
     "vitest": "5.1.0"
   }
 }

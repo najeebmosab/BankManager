@@ -39,6 +39,14 @@ Plan → assign agents → implement the approved scope only → run applicable 
 - Never disable tests, use TypeScript `any` as a shortcut, or hide errors with unsafe assertions.
 - Never start another stage automatically.
 
+## Project runtime (Stage 04A)
+
+- Use the isolated Node.js 24.22.3 (npm 11.19.1), never the global installation. Activate it in **every** shell call that runs `node` or `npm`: PowerShell `. C:\Dev\tools\use-bankmanager-node.ps1`; Git Bash and details: [runtime report §2](docs/reports/STAGE_04A_RUNTIME_VERIFICATION.md#2-activation-and-verification).
+- Older releases are refused (`devEngines`, `runtime-guard.mjs`). Never weaken or bypass this; a new tool entry point imports the guard. `engines.node`, `.nvmrc`, and the CI matrix change together.
+- Keep the `@hookform/resolvers` override and its ESLint restriction together ([reason](docs/reports/STAGE_04A_DEPENDENCY_PROPOSAL.md#5-npm-ls-root-cause-and-resolution)).
+- Never change the global Node.js, npm, `PATH`, or registry.
+- Memory is limited (8 GB): one test, browser, build, or database process at a time.
+
 ## Commands
 
 Run from the repository root: `npm run typecheck`, `lint`, `format:check`, `test`, `test:db`, `build`, `test:ui`, `test:e2e`, `dev`, `db:*`. Setup is in the [README](README.md). Dependency versions are exact; adding or upgrading one needs approval and a recorded reason. Ask before downloading browser binaries.
@@ -79,7 +87,26 @@ No independent redesign. Material changes need owner approval. Visual approval d
 - Permission-aware display is presentation only; the server decides. Replace `app/session-fixture.ts` in Stage 04.
 - Browser checks: `npm run test:ui -- <spec names>`, one batch at a time on this computer. Never disable an axe rule to pass.
 - Popups: menus and tooltips use `components/ui/popup-container.ts` (landmark or dialog placement); selects are native. Unexpected errors go only through `lib/error-reporting.ts`; never log raw errors.
-- Stage 03B is **closed**: visually approved by the owner on 2026-11-29 ([final closure](docs/reports/STAGE_03B_FINAL_CLOSURE.md)). Keep Motion and the approved dependencies. Stage 04 is **planned, not approved** ([plan](docs/progress/STAGE_04_PLAN.md)): do not implement it without the owner's instruction.
+- Stage 03B is **closed**: visually approved by the owner on 2026-11-29 ([final closure](docs/reports/STAGE_03B_FINAL_CLOSURE.md)). Keep Motion and the approved dependencies.
+
+## Stage 04 gate
+
+- Stage 04A is **closed** (2026-11-30, [final closure](docs/reports/STAGE_04A_FINAL_CLOSURE_REPORT.md)). Stage 04 has a [final plan](docs/progress/STAGE_04_PLAN.md) and is **not started**: do not implement it without the owner's start instruction.
+- Decision states are in the [decision register](docs/progress/STAGE_04_DECISION_REGISTER.md). **S4-9 is DEFERRED:** never claim compromised-password protection; rules-only mode only when set explicitly in development or test; production fails closed; no production deployment may be approved while it is open. Download no password list without approval.
+- The agent-run credential rotation of 2026-11-30 was a one-time owner exception. Rotating or opening secrets again needs new, explicit approval.
+
+## Instruction precedence
+
+Owner decision of 2026-11-30. A higher entry wins:
+
+1. Explicit final owner decisions.
+2. Approved specifications and ADRs.
+3. Explicitly approved implementation decisions that are consistent with the specifications.
+4. Proposed decisions and implementation plans.
+
+- A proposed or provisionally approved ("approved in principle") decision never silently overrides an approved specification or business rule.
+- If an actual conflict exists, stop and ask the owner for clarification.
+- When a final owner decision changes a specification, record it in the decision register with the affected text, and update that text when a stage authorizes it.
 
 ## Statuses
 

@@ -24,6 +24,7 @@ BankManager/
 ├── .editorconfig, .nvmrc, .prettierrc.json, .prettierignore
 ├── eslint.config.js       one flat configuration for all workspaces
 ├── playwright.config.ts
+├── runtime-guard.mjs      refuses an unsupported Node.js release (Stage 04A)
 ├── tsconfig.base.json     shared strict compiler options
 ├── tsconfig.json          root-level TypeScript (end-to-end tests)
 ├── package.json           root workspace manifest

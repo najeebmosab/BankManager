@@ -4,7 +4,7 @@ Status: inventory **APPROVED** (49 versioned endpoints + 1 health = 50). Field-l
 
 ## 1. Conventions
 
-- Base path `/api/v1`. JSON UTF-8. JSON request body limit 100 KB, that is 102,400 bytes (OI-24, **APPROVED**); it applies to every route. Compressed request bodies (`Content-Encoding` other than `identity`) are refused with 400 `MALFORMED_REQUEST`. Timestamps ISO 8601 UTC. Money as integer agorot (`amountMinor`). IDs are 24-character hex strings.
+- Base path `/api/v1`. JSON UTF-8. JSON request body limit 100 KB, that is 102,400 bytes (OI-24, **APPROVED**); it applies to every route. Compressed request bodies (`Content-Encoding` other than `identity`) are refused with 400 `MALFORMED_REQUEST`. A non-empty body whose content type is not `application/json` is refused with the same status and code (S4-6, **APPROVED**; not yet implemented). Timestamps ISO 8601 UTC. Money as integer agorot (`amountMinor`). IDs are 24-character hex strings.
 - All request schemas are Zod objects that **reject unknown fields**. Query parameters are allowlisted; operator-like objects are rejected.
 - Authentication: **Bearer** (access token), **Cookie** (refresh cookie plus CSRF controls), or **Public**. **Unless an endpoint states otherwise, authentication is Bearer.**
 - OpenAPI schemas are generated from the validation definitions where practical.

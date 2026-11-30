@@ -1,6 +1,6 @@
 # 11 — Security Architecture
 
-Status: **APPROVED** controls with **PROPOSED** parameters where an OI is cited. Stage 01 implements only HTTP headers, CORS, the body limit, startup validation of its own variables, safe error handling, and development file-serving restrictions ([report](../reports/STAGE_01_REPORT.md#15-security-and-dependency-audit-results)). Stage 02 adds the database controls described in [database 07](../database/07_DATABASE_SECURITY.md). Everything else is not implemented and **NOT_TESTED**.
+Status: **APPROVED** controls; a parameter is **PROPOSED** only where it cites an item still PROPOSED in the [register](03_REQUIREMENTS_AND_SCOPE.md#9-open-items-register). Stage 01 implements only HTTP headers, CORS, the body limit, startup validation of its own variables, safe error handling, and development file-serving restrictions ([report](../reports/STAGE_01_REPORT.md#15-security-and-dependency-audit-results)). Stage 02 adds the database controls described in [database 07](../database/07_DATABASE_SECURITY.md). Everything else is not implemented and **NOT_TESTED**.
 
 ## 1. Threat model
 
@@ -46,7 +46,7 @@ flowchart LR
 Login → access token + session → renewal through refresh → logout or revocation. Restoration after reload calls refresh once. Forgot, reset, activation, and change-password follow §6–7. `GET /auth/me` supplies current permissions. No infinite refresh loop: auth endpoints are never auto-retried through the refresh interceptor, and a definitive 401 ends the session once.
 
 ### Access tokens
-JWT, 15 minutes, algorithm pinned (HS256, OI-23), secret of at least 32 random bytes. Claims `sub`, `sid`, `iss`, `aud`, `iat`, `exp`, `jti`; no permissions inside. Held only in memory. Each request validates the token, then loads the session (not revoked, not expired), the employee (active and activated), and the role's permissions.
+JWT, 15 minutes, algorithm pinned (HS256, OI-23), secret of at least 32 random bytes. Claims `sub`, `sid`, `iss`, `aud`, `iat`, `exp`, `jti`; no permissions inside. Held only in memory. Verification pins the algorithm list to HS256, checks `iss` and `aud` (development defaults `bankmanager-api` and `bankmanager-client`; required in production), requires every listed claim, and allows no clock tolerance (S4-12). Each request validates the token, then loads the session (not revoked, not expired), the employee (active and activated), and the role's permissions.
 
 ## 4. Session lifecycle and refresh rotation
 
@@ -71,14 +71,20 @@ Revocation triggers: logout, replacement at sign-in, password change or reset, d
 
 ## 5. Cookie security
 
-`HttpOnly`; `Secure` in HTTPS environments (required in any deployment); `SameSite=Strict`; `Path=/api/v1/auth`; no `Domain`. Production name uses the `__Secure-` prefix (OI-23). Cleared with identical attributes. Local development over `http://localhost` is verified in Stage 04.
+`HttpOnly`; `Secure` in HTTPS environments (required in any deployment; omitted only for explicit loopback HTTP in development or test); `SameSite=Strict`; `Path=/api/v1/auth`; no `Domain`. The name is `bm_refresh`, in production `__Secure-bm_refresh` (OI-23, S4-12). With Remember Me, `Max-Age` equals the remaining absolute lifetime. Cleared with identical attributes. Local development over `http://localhost` is verified in Stage 04.
 
 ## 6. Password security and employee activation
 
 - Policy: BR-AUTH-06. bcrypt reads at most 72 bytes, so the limit is enforced explicitly after NFC normalization: about 72 Latin characters, about 36 Arabic or Hebrew characters, 24 three-byte or 18 four-byte characters. Support for all 64-character Unicode passwords is **not** claimed. Broadening it requires an ADR and approval.
 - Login with an over-long password fails generically; it is never truncated.
-- Blocking (OI-13): a local versioned list of common passwords plus context words (product and bank name, email local part) and trivial repetitions. No external breach service; coverage of compromised passwords is therefore limited.
-- Work factor: benchmark in Stage 04 on the target machine; target about 250 ms and no lower than cost 12 (OI-23).
+- Blocking (OI-13): a local versioned list of common passwords plus context words and trivial repetitions. No password, hash, or prefix leaves the server; no external breach service; coverage of compromised passwords is therefore limited.
+- Context and repetition rules (S4-10), applied to the NFC, lower-cased password **as a whole**, with no substring, composition, or sequence rules. Context tokens are `BankManager`, the configured bank name and each of its words, and the email local part and each of its parts split at non-letters; each is reduced to letters and kept when it has four or more. A password is refused when its letters are non-empty and consist entirely of a sequence of tokens, or when one unit of one to four code points repeats through all of it (a partial last unit included).
+- Compromised-password source (S4-9): **DEFERRED** by the owner on 2026-11-30. No list is approved or acquired, so protection against breached passwords is **not** provided and must not be claimed. Until a source is approved:
+  - Production fails closed: startup is refused without a verified, approved blocklist source. None exists: the list of approved sources, fixed in code by digest, is empty, so no variable or file can satisfy the check (`PASSWORD_BLOCKLIST_PATH` alone never does). A production start is impossible by design, and **no production deployment may be approved** while this is open.
+  - Development and test may select `PASSWORD_BLOCKLIST_MODE=rules-only` explicitly (the context and repetition rules only). There is no silent fallback: without that explicit mode or a configured index, startup fails. The mode is logged and refused when `NODE_ENV=production`.
+  - Automated tests of list screening use a small synthetic index of invented values. It proves behaviour, not coverage, and is refused in production.
+  - A read failure of a configured source refuses the password operation with 503 `SERVICE_UNAVAILABLE`.
+- Work factor: benchmark in Stage 04 on the target machine; target about 250 ms and no lower than cost 12 (OI-23). The one exception: `BCRYPT_COST` accepts 4 to 15 only when `NODE_ENV=test`, and 12 to 15 in development and production, enforced by configuration validation and again by the password service (S4-13). A cost change after accounts exist needs an owner decision, because stored hashes keep their old cost.
 - A dummy hash comparison equalizes timing for unknown emails.
 
 **Activation:** employee creation stores a hashed 256-bit token with purpose `activation` and expiry (24 h, OI-02). The link opens the reset page. No default or emailed password; no sign-in before completion.
@@ -125,7 +131,7 @@ The Vite development server serves files only from the client workspace and the 
 
 ## 11. Rate limiting
 
-PROPOSED (OI-09), in memory, single instance:
+**APPROVED** (OI-09), in memory, single instance, so counters reset on restart:
 
 | Target | Limit per 15 minutes |
 |---|---|
@@ -140,13 +146,15 @@ PROPOSED (OI-09), in memory, single instance:
 
 The branch may share one network address, so authenticated traffic is limited per employee, not per IP. Limits run in two stages: per-IP limits before authentication for the public and cookie routes, then per-employee or per-session limits only after the access token or refresh-token MAC is verified; unverified claims are never used as keys. Requests with a missing or invalid token count against the "other unauthenticated" IP limit.
 
+Counting (S4-11): a failed sign-in is a 400 or 401 response; successes and 5xx responses do not count, and a request in flight counts until it succeeds. Change-password counts every attempt. The email key is the SHA-256 of the normalized email combined with the address; IPv6 addresses are grouped. A refusal is 429 `RATE_LIMITED` in the standard envelope.
+
 Per-email limits answer without revealing existence. Proxy trust is configured explicitly. No permanent account lockout.
 
 ## 12. Injection and input handling
 
 In development and test the API server accepts only a loopback `HOST` (`127.0.0.1`, `::1`, `localhost`).
 
-JSON request bodies are limited to 100 KB (102,400 bytes) on every route (OI-24). Compressed request bodies are refused, so request data never reaches a decompressor. Other content types are not parsed. No file upload exists.
+JSON request bodies are limited to 100 KB (102,400 bytes) on every route (OI-24). Compressed request bodies are refused, so request data never reaches a decompressor. On the JSON API, a request with a non-empty body whose content type is not `application/json` is refused with 400 `MALFORMED_REQUEST` (S4-6): it is neither parsed nor silently ignored. A request without a body needs no content type. No file upload exists.
 
 Zod validation of body, query, params, and headers; strict objects; ObjectId and enum checks; reject non-string values where strings are expected (blocks operator objects); Mongoose `sanitizeFilter` and `strictQuery`, with server-built query operators (for example conditional balance and expiry filters) explicitly marked through `mongoose.trusted()` and covered by tests, never by disabling the protection; no `$where`; escaped search input; allowlisted sort fields; services build update documents from named fields only.
 

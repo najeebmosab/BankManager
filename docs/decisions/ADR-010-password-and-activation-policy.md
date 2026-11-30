@@ -1,6 +1,6 @@
 # ADR-010 — Password and Employee Activation Policy
 
-- **Status:** APPROVED (lifetime and blocklist scope PROPOSED, OI-02, OI-13)
+- **Status:** APPROVED (lifetime and local-only screening, OI-02 and OI-13, approved in Stage 04A on 2026-11-30; the compromised-password source, S4-9, is DEFERRED and blocks production deployment)
 - **Related requirements:** FR-AUTH-04, FR-AUTH-05, FR-AUTH-06; BR-AUTH-06, BR-AUTH-07, BR-AUTH-08
 
 ## Context

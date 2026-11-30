@@ -1,3 +1,4 @@
+import './runtime-guard.mjs';
 import { defineConfig, devices } from '@playwright/test';
 
 // Dedicated ports so the smoke test never attaches to a running development server.

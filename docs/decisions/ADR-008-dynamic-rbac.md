@@ -1,6 +1,6 @@
 # ADR-008 — Dynamic RBAC
 
-- **Status:** APPROVED (OI-01, OI-04, and OI-27 approved in Stage 02; OI-03, OI-20, and OI-26 remain PROPOSED)
+- **Status:** APPROVED (OI-01, OI-04, and OI-27 approved in Stage 02; OI-03 and OI-20 approved in Stage 04A on 2026-11-30; OI-26 remains PROPOSED)
 - **Related requirements:** FR-RBAC-01, FR-RBAC-03, FR-RBAC-04; BR-RBAC-01, BR-RBAC-03, BR-RBAC-05, BR-RBAC-06, BR-EMP-02, BR-EMP-03
 
 ## Context

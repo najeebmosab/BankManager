@@ -26,7 +26,7 @@ jobs:
       fail-fast: false
       matrix:
         # Minimum supported version and the latest release of the same LTS line.
-        node: ['24.8.0', '24']
+        node: ['24.22.3', '24']
     steps:
       - name: Check out the repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

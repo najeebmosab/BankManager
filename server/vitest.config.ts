@@ -1,3 +1,4 @@
+import '../runtime-guard.mjs';
 import { defineConfig } from 'vitest/config';
 
 export default defineConfig({

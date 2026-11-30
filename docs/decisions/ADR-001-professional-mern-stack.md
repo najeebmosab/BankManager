@@ -21,7 +21,7 @@ MongoDB must run with transaction support. Additional libraries require justific
 ## Stage 01 version selection
 Exact versions are pinned in the workspace manifests and `package-lock.json`; evidence is in the [Stage 01 report](../reports/STAGE_01_REPORT.md#5-dependency-versions-and-compatibility-evidence). Constraints that shaped the selection:
 
-- Node.js `^24.8.0` (24 LTS line), matching the installed runtime.
+- Node.js `^24.8.0` (24 LTS line), matching the installed runtime. Superseded in Stage 04A: `^24.22.3` is required.
 - TypeScript 6.0, because the selected `typescript-eslint` supports versions below 6.1.
 - jsdom 29, because the current jsdom major requires a newer Node.js than 24.8.0.
 - Libraries of later stages (React Hook Form, TanStack Table, Radix, Lucide, Motion, Recharts, Mongoose, JWT, bcrypt, rate limiting) are not installed yet.

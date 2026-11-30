@@ -47,8 +47,8 @@ Binding for implementation: no independent redesign; a material change needs own
 | Q-06 | Shapes of the daily arrays of the reports (API-43, API-44) are assumed | Deferred | 09 |
 | Q-07 | The audit employee filter needs `employees.view`; otherwise filter from an event; first 100 employees listed | Deferred | 10 |
 | Q-08 | No audit-entry-by-ID endpoint; the dialog uses list data | Deferred | 10 |
-| Q-09 | The shape of audit `changes` is assumed | Deferred | 04, 10 |
-| Q-10 | Copy relies on OI-02, OI-09, OI-13, OI-23 | Deferred; confirm those items when due | 04 |
+| Q-09 | The shape of audit `changes` is assumed | **Resolved** (Stage 04A, 2026-11-30): per field `{from?, to}`; personal fields `"[REDACTED]"`; `null` when nothing changed ([register](../progress/STAGE_04_DECISION_REGISTER.md#q-09--shape-of-audit-changes)) | 04, 10 |
+| Q-10 | Copy relies on OI-02, OI-09, OI-13, OI-23 | **Resolved** (Stage 04A, 2026-11-30): those items are approved. Open: while S4-9 is deferred the pages must not claim that common or breached passwords are refused; interim wording needs approval ([D4](../progress/STAGE_04_PLAN.md#open-owner-decisions)) | 04 |
 | Q-11 | A holder of a financial permission without views, or who lost the permission, may be unable to resolve an entry | **Requires explicit owner approval**, with [ADR-014](../decisions/ADR-014-server-side-financial-recovery.md) | 08 |
 | Q-12 | A same-key retry performs the operation if the first attempt was not recorded. Should a cash retry need a confirmation? | **Requires explicit owner approval** | 08 |
 

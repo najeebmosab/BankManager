@@ -2,6 +2,7 @@
  * Browser verification of the client only (Stage 03B): no API server and no database.
  * It uses the installed Microsoft Edge, so no browser is ever downloaded.
  */
+import './runtime-guard.mjs';
 import { defineConfig, devices } from '@playwright/test';
 
 // Dedicated ports so a run never attaches to a server somebody else started.

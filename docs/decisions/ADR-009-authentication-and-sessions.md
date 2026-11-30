@@ -1,6 +1,6 @@
 # ADR-009 — Authentication and Session Management
 
-- **Status:** APPROVED (grace window and token format PROPOSED, OI-08)
+- **Status:** APPROVED (grace window and token format, OI-08, approved in Stage 04A on 2026-11-30)
 - **Related requirements:** FR-AUTH-01, FR-AUTH-02, FR-AUTH-03; BR-AUTH-01, BR-AUTH-02, BR-AUTH-03, BR-AUTH-04, BR-AUTH-05, BR-AUTH-09
 
 ## Context

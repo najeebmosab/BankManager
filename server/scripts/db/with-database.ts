@@ -3,6 +3,7 @@
  * test instance: start it if needed, provision and initialize it, run, and stop it
  * again if this command started it. The development database is never touched.
  */
+import '../../../runtime-guard.mjs';
 import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 import { loadToolingSettings } from './lib/environment.js';

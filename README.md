@@ -16,13 +16,33 @@ An internal bank management system for **bank employees**, being rebuilt from a 
 | 02 | Database foundation | Closed, verified locally: [report](docs/reports/STAGE_02_REPORT.md), [final closure](docs/reports/STAGE_02_FINAL_CLOSURE.md) |
 | 03 | Design | Visual design approved; production part PARTIAL: [closure](docs/reports/STAGE_03_FINAL_CLOSURE.md) |
 | 03B | Production design system and application shell | Closed, verified locally; accessibility partly verified: [final closure](docs/reports/STAGE_03B_FINAL_CLOSURE.md) |
+| 04A | Security and implementation readiness | Closed 2026-11-30 with recorded exceptions: [final closure](docs/reports/STAGE_04A_FINAL_CLOSURE_REPORT.md) |
 | 04–11 | Implementation | Not started; each requires explicit owner approval |
 
 ## Requirements
 
-- Node.js 24 LTS, version 24.8.0 or later. **Use the latest 24.x release** (24.22.3 on 2026-11-27): 24.8.0 has known security advisories ([closure report](docs/reports/STAGE_01_CLOSURE_REPORT.md#5-nodejs-security-assessment))
-- npm 11 or later
+- Node.js **24.22.3 or a later 24.x release** with npm 11.19.1 or later; older releases are refused ([project runtime](#project-runtime))
 - MongoDB Community 8.0.38 extracted locally, without a service or system change ([local database setup](docs/database/09_LOCAL_DATABASE_SETUP.md))
+
+## Project runtime
+
+| Check | Where | Covers |
+|---|---|---|
+| `devEngines` in `package.json` | npm itself | `npm install`, `npm ci`, every `npm run` script, `npx` |
+| [`runtime-guard.mjs`](runtime-guard.mjs) | Imported by the Vite, Vitest, and Playwright configurations and the database tooling | The same tools started without npm, for example from an editor |
+
+Not covered: ESLint, Prettier, TypeScript, or `node` started directly. The required version is `engines.node`; `.nvmrc` and the CI matrix must match it (tested).
+
+Any Node.js installation that satisfies the version works; no global change is needed. To keep another Node.js for other projects, extract the [official Windows archive](https://nodejs.org/en/download) to a folder of its own, verify its checksum, and add it to `Path` **for the current terminal only**:
+
+```powershell
+$env:Path = "C:\path\to\node-v24.22.3-win-x64;$env:Path"
+# An empty folder of your choice. Without it, the bundled npm can hand over to an older global npm.
+$env:npm_config_prefix = "C:\path\to\npm-prefix-bankmanager"
+node -v; npm -v     # v24.22.3 or later 24.x; 11.19.1 or later
+```
+
+A version manager reading `.nvmrc` works as well. On the owner's computer the activation script is `. C:\Dev\tools\use-bankmanager-node.ps1` ([details](docs/reports/STAGE_04A_RUNTIME_VERIFICATION.md#2-activation-and-verification)). The errors `EBADDEVENGINES` and `Unsupported Node.js` mean the terminal is not activated.
 
 ## Local setup
 
@@ -94,7 +114,7 @@ npm run test:e2e
 
 | Job | Runs |
 |---|---|
-| Quality gate (Node 24.8.0 and latest 24.x) | `npm ci`, type check, lint, format check, tests, build |
+| Quality gate (Node 24.22.3 and latest 24.x) | `npm ci`, type check, lint, format check, tests, build |
 | Dependency audit | `npm audit --audit-level=info` |
 | Database integration tests | Starts an isolated, pinned MongoDB container with throwaway credentials, runs `npm run test:db` and the seed |
 | Browser smoke tests | `npm ci`, Playwright Chromium installation, the isolated database, `npm run test:e2e`; uploads the report for 7 days after a failure |
@@ -115,7 +135,7 @@ Installed in Stage 01 (exact versions are pinned in the manifests):
 | Client components (Stage 03B) | Radix 1.8, Lucide 1.73, Motion 14.14, React Hook Form 7.92, TanStack Table 9.3, Inter (self-hosted) |
 | Quality | Vitest 5.1, React Testing Library 16.3, Supertest 7.3, Playwright 1.65, ESLint 10.15, Prettier 3.10, GitHub Actions |
 
-Planned for later stages: Recharts, JWT, bcrypt, rate limiting. shadcn-style components are owned source in `client/src/components/ui`.
+Installed in Stage 04A for Stage 04, not yet used by application code: bcrypt 6.0, jose 6.2, express-rate-limit 8.7, cookie 2.0. Planned for later stages: Recharts. shadcn-style components are owned source in `client/src/components/ui`.
 
 ## Approved product scope
 

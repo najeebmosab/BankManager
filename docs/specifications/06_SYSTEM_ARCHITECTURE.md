@@ -18,7 +18,7 @@ flowchart LR
   S --> E[Mail adapter: local file in development]
 ```
 
-Same-origin deployment of client and API is preferred. In development the Vite dev server proxies `/api` (PROPOSED, OI-25; not configured yet, because the client makes no API call before Stage 04), so the browser sees one origin.
+Same-origin deployment of client and API is preferred. In development the Vite dev server proxies `/api` (**APPROVED**, OI-25 and S4-1; not configured yet, because the client makes no API call before Stage 04), so the browser sees one origin.
 
 ## 2. Boundaries
 

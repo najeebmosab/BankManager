@@ -1,3 +1,4 @@
+import '../runtime-guard.mjs';
 import { defineConfig } from 'vitest/config';
 
 /** Integration tests against the isolated test replica set (npm run test:db). */

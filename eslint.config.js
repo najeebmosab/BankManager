@@ -64,9 +64,11 @@ export default defineConfig(
     extends: [reactHooks.configs.flat.recommended, reactRefresh.configs.vite],
     languageOptions: { globals: globals.browser },
     rules: {
+      // The ajv adapter of @hookform/resolvers is refused too: the override in
+      // package.json lets its optional peer resolve to the ajv 6 of the linter.
       ...forbidImports(
-        '(^|/)server(/|$)|^@bankmanager/server',
-        'The client must not import server code.',
+        '(^|/)server(/|$)|^@bankmanager/server|^@hookform/resolvers/ajv(/|$)',
+        'The client must not import server code or the unsupported ajv resolver.',
       ),
       // A raw value in the console can expose secrets or personal data.
       'no-console': 'error',

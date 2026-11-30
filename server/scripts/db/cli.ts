@@ -2,6 +2,7 @@
  * Local database commands: tsx server/scripts/db/cli.ts <command> [development|test]
  * See docs/database/09_LOCAL_DATABASE_SETUP.md.
  */
+import '../../../runtime-guard.mjs';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import type { DatabaseEnvironment } from '../../src/config/database-targets.js';
