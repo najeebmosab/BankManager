@@ -7,7 +7,7 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import type { DatabaseEnvironment } from '../../src/config/database-targets.js';
 import { REPOSITORY_ROOT } from '../../src/config/local-files.js';
-import { initialize, seed, verify } from './lib/commands.js';
+import { initialize, seed, seedAdministrator, verify } from './lib/commands.js';
 import { inspectInstance, startInstance, stopInstance } from './lib/instance.js';
 import { instanceLayout, isExternalInstance, type InstanceLayout } from './lib/layout.js';
 import { provisionInstance } from './lib/provision.js';
@@ -23,6 +23,7 @@ const COMMANDS = [
   'provision',
   'init',
   'seed',
+  'seed-admin',
   'setup',
   'verify',
   'rotate',
@@ -31,7 +32,13 @@ type Command = (typeof COMMANDS)[number];
 
 const print = (message: string) => process.stdout.write(`${message}\n`);
 
-async function run(command: Command, layout: InstanceLayout): Promise<void> {
+type SeedVariables = Readonly<Record<string, string | undefined>>;
+
+async function run(
+  command: Command,
+  layout: InstanceLayout,
+  administrator: SeedVariables = {},
+): Promise<void> {
   const label = `${layout.target} (127.0.0.1:${String(layout.port)})`;
   const external = isExternalInstance(process.env);
 
@@ -66,6 +73,16 @@ async function run(command: Command, layout: InstanceLayout): Promise<void> {
     case 'seed':
       print(`${label}: ${JSON.stringify(await seed(layout, process.env['NODE_ENV']))}`);
       return;
+    case 'seed-admin': {
+      const { outcome } = await seedAdministrator(layout, process.env, administrator);
+      print(
+        outcome === 'created'
+          ? `${label}: administrator created`
+          : `${label}: the administrator already exists; nothing was changed ` +
+              '(its status and activation were not checked)',
+      );
+      return;
+    }
     case 'setup':
       for (const step of ['start', 'provision', 'init', 'seed'] as const) await run(step, layout);
       return;
@@ -79,6 +96,12 @@ async function run(command: Command, layout: InstanceLayout): Promise<void> {
 }
 
 async function main(): Promise<void> {
+  // Read before the root `.env`: these two come only from the environment of the
+  // caller, such as the owner's own terminal (OI-18), never from that file.
+  const administrator: SeedVariables = {
+    SEED_ADMIN_EMAIL: process.env['SEED_ADMIN_EMAIL'],
+    SEED_ADMIN_PASSWORD: process.env['SEED_ADMIN_PASSWORD'],
+  };
   const envFile = path.join(REPOSITORY_ROOT, '.env');
   if (existsSync(envFile)) process.loadEnvFile(envFile);
 
@@ -95,7 +118,7 @@ async function main(): Promise<void> {
     throw new Error('The local database tooling refuses to run with NODE_ENV=production.');
   }
   const environment: DatabaseEnvironment = target;
-  await run(known, instanceLayout(process.env, environment));
+  await run(known, instanceLayout(process.env, environment), administrator);
 }
 
 main().catch((error: unknown) => {

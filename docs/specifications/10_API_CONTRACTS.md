@@ -1,10 +1,10 @@
 # 10 — API Contracts
 
-Status: inventory **APPROVED** (49 versioned endpoints + 1 health = 50). Field-level contracts are the design baseline; items citing an OI marked PROPOSED in the register are **PROPOSED**. **Implemented: API-50 only** (Stage 01); the OpenAPI document describes implemented endpoints only. All other endpoints are not implemented. Any additional endpoint needs a documented justification and approval.
+Status: inventory **APPROVED** (49 versioned endpoints + 1 health = 50). Field-level contracts are the design baseline; items citing an OI marked PROPOSED in the register are **PROPOSED**. **Implemented: API-01 to API-08** (Stage 04) **and API-50** (Stage 01); the OpenAPI document describes implemented endpoints only. All other endpoints are not implemented. Any additional endpoint needs a documented justification and approval.
 
 ## 1. Conventions
 
-- Base path `/api/v1`. JSON UTF-8. JSON request body limit 100 KB, that is 102,400 bytes (OI-24, **APPROVED**); it applies to every route. Compressed request bodies (`Content-Encoding` other than `identity`) are refused with 400 `MALFORMED_REQUEST`. A non-empty body whose content type is not `application/json` is refused with the same status and code (S4-6, **APPROVED**; not yet implemented). Timestamps ISO 8601 UTC. Money as integer agorot (`amountMinor`). IDs are 24-character hex strings.
+- Base path `/api/v1`. JSON UTF-8. JSON request body limit 100 KB, that is 102,400 bytes (OI-24, **APPROVED**); it applies to every route. Compressed request bodies (`Content-Encoding` other than `identity`) are refused with 400 `MALFORMED_REQUEST`. A non-empty body whose content type is not `application/json` is refused with the same status and code (S4-6, **APPROVED**; implemented in Stage 04). Timestamps ISO 8601 UTC. Money as integer agorot (`amountMinor`). IDs are 24-character hex strings.
 - All request schemas are Zod objects that **reject unknown fields**. Query parameters are allowlisted; operator-like objects are rejected.
 - Authentication: **Bearer** (access token), **Cookie** (refresh cookie plus CSRF controls), or **Public**. **Unless an endpoint states otherwise, authentication is Bearer.**
 - OpenAPI schemas are generated from the validation definitions where practical.
@@ -37,12 +37,15 @@ Validation errors may add `error.details: [{ "field", "message" }]`, with field 
 | All | 400 `VALIDATION_ERROR`, 400 `MALFORMED_REQUEST`, 413 `PAYLOAD_TOO_LARGE`, 429 `RATE_LIMITED`, 500 `INTERNAL_ERROR`, 503 `SERVICE_UNAVAILABLE` |
 | Bearer | 401 `UNAUTHENTICATED`, 401 `TOKEN_EXPIRED`, 401 `SESSION_REVOKED` |
 | Permission-checked | 403 `FORBIDDEN` |
-| Cookie and login | 403 `CSRF_REJECTED` |
+| Cookie, login, forgot password, reset password | 403 `CSRF_REJECTED` |
+| A request of another website | 403 `CSRF_REJECTED` ([11 §10](11_SECURITY_ARCHITECTURE.md#10-csrf-cors-and-headers)) |
 | Transactional mutations | 409 `CONCURRENT_MODIFICATION`, 503 `TRANSACTION_OUTCOME_UNKNOWN` |
 | `:id` routes | 404 with the entity code, for example `CUSTOMER_NOT_FOUND` |
 | Unmatched method or path | 404 `ROUTE_NOT_FOUND` (OI-28, **APPROVED**) |
 
 Per-endpoint "Errors" lists only the additional codes.
+
+**Exception (owner decision D2, Stage 04):** API-06 `POST /auth/forgot-password` answers 202 for every request that passes the request checks (origin, rate limit, body, validation). The work runs after the response, so a write conflict, a mail failure, or an unavailable database does not change the answer; it is logged without request data. This keeps the identical response of [11 §7](11_SECURITY_ARCHITECTURE.md#7-password-recovery).
 
 `ROUTE_NOT_FOUND` means that no route matched. A matched `:id` route with a missing record answers with its entity code instead. No 405 is used. The request body is parsed before routing, so an oversized or malformed JSON body answers 413 or 400 even on an unmatched path.
 
@@ -97,12 +100,12 @@ Update own profile. **Auth:** Bearer. **Permission:** none.
 **Rules:** BR-EMP-08, BR-AUD-01.
 
 ### API-06 `POST /auth/forgot-password`
-Request a password-reset or, for a pending employee, activation message. **Auth:** Public. **Body:** `email`.
+Request a password-reset or, for a pending employee, activation message. **Auth:** Public (Origin checked). **Body:** `email`.
 **Response 202:** always `{ "message": "If the account exists, instructions have been sent." }`.
 **Rules:** BR-AUTH-07, 08, 10.
 
 ### API-07 `POST /auth/reset-password`
-Consume a reset or activation token and set the password. **Auth:** Public. **Body:** `token`, `newPassword`.
+Consume a reset or activation token and set the password. **Auth:** Public (Origin checked). **Body:** `token`, `newPassword`.
 **Response 200:** `{}`; all sessions revoked; no automatic sign-in.
 **Errors:** 400 `INVALID_OR_EXPIRED_TOKEN`, 400 `PASSWORD_POLICY_VIOLATION`.
 **Rules:** BR-AUTH-06, 07, 08, 09.

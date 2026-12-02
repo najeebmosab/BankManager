@@ -1,6 +1,8 @@
 /** T-UI-06: normal durations from the tokens; reduced motion removes movement. */
-import { expect, type Locator, type Page, test } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
+import { AUTH_STATES } from './auth-states.js';
 import { open } from './support.js';
+import { test } from './session.js';
 
 test.use({ viewport: { width: 1440, height: 900 } });
 
@@ -145,6 +147,21 @@ test.describe('reduced motion', () => {
     await page.getByRole('button', { name: 'Open navigation' }).click();
     expect(await moving(page), 'drawer').toEqual([]);
   });
+
+  for (const name of [
+    'auth-session-expired',
+    'auth-sign-in-submitting',
+    'auth-forgot-sent',
+    'auth-reset-success',
+    'session-restoring',
+  ]) {
+    test(`nothing moves longer than 1ms on ${name}`, async ({ page }) => {
+      const state = AUTH_STATES.find((candidate) => candidate.name === name);
+      if (!state) throw new Error(`Unknown state ${name}`);
+      await state.show(page);
+      expect(await moving(page)).toEqual([]);
+    });
+  }
 
   test('the spinner does not repeat and progress stays readable', async ({ page }) => {
     await open(page, '/showcase/buttons');

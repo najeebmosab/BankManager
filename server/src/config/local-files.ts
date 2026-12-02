@@ -29,3 +29,11 @@ export function credentialFile(
 ): string {
   return path.join(databaseHome(env), 'secrets', `${target}.${kind}.env`);
 }
+
+/** The authentication secrets of development or test (S4-2), beside the credentials. */
+export function authSecretFile(
+  env: Readonly<Record<string, string | undefined>>,
+  target: DatabaseEnvironment,
+): string {
+  return path.join(databaseHome(env), 'secrets', `${target}.auth.env`);
+}

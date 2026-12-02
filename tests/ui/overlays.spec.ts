@@ -1,7 +1,8 @@
 /** Layering and focus of menus, selects, tooltips, and toasts around a dialog. */
-import { expect, type Locator, type Page, test } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
 import { mountOverlayHarness } from './harness.js';
 import { animationsDone, box, collectBrowserErrors, focused, open } from './support.js';
+import { test } from './session.js';
 
 let errors: string[] = [];
 test.beforeEach(({ page }) => {

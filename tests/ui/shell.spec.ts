@@ -1,6 +1,7 @@
 /** Application shell: sidebar, rail, drawer, header, focus, history, large screens. */
-import { expect, type Page, test } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
 import { box, collectBrowserErrors, focused, frames, open } from './support.js';
+import { test } from './session.js';
 
 const sidebar = (page: Page) => page.getByRole('complementary', { name: 'Primary' });
 const menuButton = (page: Page) => page.getByRole('button', { name: 'Open navigation' });
@@ -345,8 +346,27 @@ test.describe('navigation and focus', () => {
     await expect(heading(page, 'My profile')).toBeFocused();
   });
 
-  test('sign out only announces that it arrives later, in a toast', async ({ page }) => {
-    await open(page, '/');
+  test('sign out revokes the session and opens sign-in', async ({ page }) => {
+    await open(page, '/reports');
+    await page.locator('button[aria-label$="account menu"]').click();
+    const logout = page.waitForRequest('**/api/v1/auth/logout');
+    await page.getByRole('menuitem', { name: 'Sign out' }).click();
+
+    const request = await logout;
+    expect(request.method()).toBe('POST');
+    expect(await request.allHeaders()).toMatchObject({
+      origin: new URL(page.url()).origin,
+      'x-bankmanager-csrf': '1',
+    });
+    await expect(heading(page, 'Sign in')).toBeVisible();
+    await expect(page.getByRole('status')).toHaveText('You are signed out');
+    await expect(page).toHaveURL(/\/login$/);
+  });
+
+  test('sign out in the preview only announces that it is unavailable, in a toast', async ({
+    page,
+  }) => {
+    await open(page, '/?permissions=all');
     const trigger = page.locator('button[aria-label$="account menu"]');
     await trigger.click();
     await page.getByRole('menuitem', { name: 'Sign out' }).click();

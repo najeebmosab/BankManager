@@ -1,7 +1,7 @@
 /**
- * SYNTHETIC LOCAL FIXTURE. There is no authentication in this stage: this stands in for
- * the signed-in employee so that the shell can be shown. It is not a security control,
- * describes no real person, and is replaced when sign-in is built.
+ * SYNTHETIC LOCAL FIXTURE for the development preview only (S4-8). It stands in for the
+ * signed-in employee when `?permissions=` asks for a preview. It is not a security
+ * control, describes no real person, and is never part of a production build.
  */
 import type { ShellSession } from '@/layouts/shell-session';
 import { PERMISSION_KEYS, type PermissionKey } from '@/lib/permissions';

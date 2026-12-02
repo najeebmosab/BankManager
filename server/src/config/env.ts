@@ -4,7 +4,7 @@ const DEFAULT_CLIENT_ORIGIN = 'http://localhost:5173';
 const UNREPLACED_PLACEHOLDER = /<[^<>]*>/;
 const LOOPBACK_HOSTS: readonly string[] = ['127.0.0.1', '::1', 'localhost'];
 
-function isOrigin(value: string): boolean {
+export function isOrigin(value: string): boolean {
   if (!URL.canParse(value)) return false;
   const url = new URL(value);
   return (url.protocol === 'http:' || url.protocol === 'https:') && url.origin === value;

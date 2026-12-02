@@ -8,8 +8,8 @@ import { useLandingPath } from './navigation';
 import { NavigationDrawer } from './NavigationDrawer';
 import { pageVariants } from './page-variants';
 import { PageTransition } from './PageTransition';
-import { PRODUCT_NAME, type ShellSession } from './shell-session';
-import { useRouteFocus } from './use-route-focus';
+import { PRODUCT_NAME, type ShellSession, SIMULATION_NOTE } from './shell-session';
+import { isArrivalFromSignIn, useRouteFocus } from './use-route-focus';
 import { useShellRoute } from './use-shell-route';
 import { useSidebarCollapsed } from './use-sidebar-collapsed';
 import { UserMenu } from './UserMenu';
@@ -18,14 +18,20 @@ export interface AppLayoutProps {
   session: ShellSession;
   /** Shown instead of a page whose permission is not granted. */
   forbidden: ReactNode;
+  /** Without it, as in the development preview, the menu item only says so. */
+  onSignOut?: (() => void) | undefined;
+  /** A condition concerning the whole page; it sits above the page header. */
+  banner?: ReactNode;
 }
 
 /**
  * The shell of every signed-in page: skip link, sidebar or rail or drawer, header, and
  * the page container. Routes describe themselves with a `RouteHandle`.
  */
-export function AppLayout({ session, forbidden }: AppLayoutProps) {
-  const { pathname, key } = useLocation();
+export function AppLayout({ session, forbidden, onSignOut, banner }: AppLayoutProps) {
+  const location = useLocation();
+  const { pathname, key } = location;
+  const arrivalState: unknown = location.state;
   const route = useShellRoute();
   const landing = useLandingPath();
   const toast = useOptionalToast();
@@ -49,7 +55,11 @@ export function AppLayout({ session, forbidden }: AppLayoutProps) {
     document.title = `${route.title} · ${PRODUCT_NAME}`;
   }, [route.title, key]);
 
-  useRouteFocus(route.access === 'redirect' ? null : pathname, mainRef);
+  useRouteFocus(
+    route.access === 'redirect' ? null : pathname,
+    mainRef,
+    isArrivalFromSignIn(arrivalState),
+  );
 
   const skipToMain = (event: MouseEvent<HTMLAnchorElement>) => {
     // A real hash navigation would add a history entry that the router treats as a page.
@@ -87,9 +97,12 @@ export function AppLayout({ session, forbidden }: AppLayoutProps) {
         >
           <UserMenu
             user={session}
-            onSignOut={() => {
-              toast?.toast({ tone: 'info', message: 'Sign-out is not available yet.' });
-            }}
+            onSignOut={
+              onSignOut ??
+              (() => {
+                toast?.toast({ tone: 'info', message: 'Sign-out is not available yet.' });
+              })
+            }
           />
         </AppHeader>
         <main
@@ -99,14 +112,13 @@ export function AppLayout({ session, forbidden }: AppLayoutProps) {
           className="flex-1 px-4 pt-4 pb-8 md:px-6 md:pt-6 md:pb-10 lg:px-8 lg:pt-8 lg:pb-12"
         >
           <div className={pageVariants({ width: route.width })}>
+            {banner ? <div className="mb-4 md:mb-6">{banner}</div> : null}
             <PageTransition key={pathname} className="space-y-4 md:space-y-6">
               {route.access === 'redirect' ? <Navigate to={landing} replace /> : null}
               {route.access === 'denied' ? forbidden : null}
               {route.access === 'granted' ? <Outlet /> : null}
             </PageTransition>
-            <p className="mt-8 text-xs text-fg-muted">
-              Educational project · simulated money · synthetic data · not a banking system
-            </p>
+            <p className="mt-8 text-xs text-fg-muted">{SIMULATION_NOTE}</p>
           </div>
         </main>
       </div>

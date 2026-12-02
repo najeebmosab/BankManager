@@ -1,19 +1,26 @@
 # Project Status
 
-Last updated: 2026-11-30
+Last updated: 2026-12-02
 
 ## Current state
 
-- **2026-11-30, Stage 04A closed** ([final closure](../reports/STAGE_04A_FINAL_CLOSURE_REPORT.md)): local database credentials rotated and verified; 391 client, 383 server, 704 database, 7 end-to-end, and 472 unique browser tests, type check, lint, format check, build, dependency integrity, and audits PASS. S4-9 DEFERRED (blocks production deployment). Not committed.
-- **Stage 04:** [final plan](STAGE_04_PLAN.md) ready; **not started**. It needs the owner's approval and start instruction.
+- **Latest (2026-12-02), supersedes every Stage 04 line below: Stage 04 is CLOSED.** The owner reported 15 of 15 manual acceptance checks PASS (Chrome, real client, API, development database, seeded administrator) and approved the stage. Closure regression on the unchanged source: typecheck, lint, format, build, 589 client, 1049 server (1 skip), 941 database, 37 end-to-end, browser `production-smoke` PASS; audit 0, signatures 502, secret scan PASS. All exceptions remain (S4-9 deferred, no production mail, legacy credential remediation open, `NOT_TESTED` platforms); production readiness not claimed. Local commit authorized by the owner; not pushed ([owner acceptance](../reports/STAGE_04_OWNER_ACCEPTANCE_REPORT.md)). Stage 05 not started; its plan waits for approval.
+- **Latest (2026-12-01, evening), supersedes every Stage 04 line below:** work packages 0 to 8 complete; **Stage 04 is waiting for the owner's approval** (PASS with recorded exceptions: S4-9 deferred, no production mail, screen readers and other platforms `NOT_TESTED`). Final results: 589 client, 1049 server (1 skip), 941 database, 37 end-to-end tests and 30 browser batches PASS. The development environment is prepared; the owner creates the administrator. All work uncommitted. [Closure report](../reports/STAGE_04_FINAL_CLOSURE_REPORT.md).
+- **Latest (2026-12-01, about 16:00), supersedes every Stage 04 line below:** stopped by the owner. WP0–7 PASS, WP8 PARTIAL. Five independent reviews PASS with no Critical or High; fixes applied. Final regression on the current source: type check, lint, format, build, 580 client, 1048 server (1 skip), 941 database, 36 end-to-end, 28 of 30 browser batches PASS; `touch-390`, `touch-820` NOT_TESTED; dependency checks and secret scan to be repeated. Run preparation and closure documents not done. All work uncommitted ([checkpoint §000-A](STAGE_04_SESSION_CHECKPOINT.md), [review reports](STAGE_04_WP8_REVIEW_REPORTS.md)).
+- **Earlier (2026-12-01, morning):** WP0–7 PASS (G1, G2), WP8 NOT_STARTED: it waits for the owner's approval to resume. All work uncommitted ([checkpoint §000](STAGE_04_SESSION_CHECKPOINT.md), [visual comparison](../reports/STAGE_04_VISUAL_COMPARISON.md)). M-1 awaits the owner; N-1 awaits re-review.
+- **Latest (2026-11-30 about 22:15), supersedes the Stage 04 "current work" and "last verification" lines below:** paused again by the owner. WP0–6 PASS, WP7 PARTIAL, WP8 NOT_STARTED. Final gates on the current source are NOT_TESTED. All work uncommitted ([checkpoint §00](STAGE_04_SESSION_CHECKPOINT.md), [resume plan](STAGE_04_RESUME_PLAN.md)). M-1 awaits the owner; N-1 awaits re-review.
 
-- **Last closed stage:** 04A — security and implementation readiness, closed on 2026-11-30 ([final closure](../reports/STAGE_04A_FINAL_CLOSURE_REPORT.md)). Not committed.
+- **2026-11-30, Stage 04 started** (owner's start instruction; D1 to D4 approved; local commit `db33776` closes Stage 04A, not pushed). [Implementation design](STAGE_04_IMPLEMENTATION_DESIGN.md) written. Work package 0 is PASS: type check, lint, format check, build, 391 client and 383 server tests, 704 database tests, 7 end-to-end tests, and 483 browser runs in 12 batches, no failed, flaky, or skipped run (capture batches make no visual assertion). The first background run was stopped by the harness for low system memory during batch 8d; batches 8d and 8e were completed afterwards in the foreground (lowest free memory 487 MB). Newest Node.js 24.x is still 24.22.3; audit and signatures clean; bcrypt cost 12 measured at about 268 ms. No authentication code yet. Evidence: `C:\Dev\tools\verify-stage04\baseline`.
+- **2026-11-30, Stage 04A closed** ([final closure](../reports/STAGE_04A_FINAL_CLOSURE_REPORT.md)): local database credentials rotated and verified; 391 client, 383 server, 704 database, 7 end-to-end, and 472 unique browser tests, type check, lint, format check, build, dependency integrity, and audits PASS. S4-9 DEFERRED (blocks production deployment). Committed locally as `db33776`; not pushed.
+
+- **Last closed stage:** 04 — authentication and authorization, closed on 2026-12-02 (see the first line).
+- **Earlier:** 04A — security and implementation readiness, closed on 2026-11-30 ([final closure](../reports/STAGE_04A_FINAL_CLOSURE_REPORT.md)). Local commit `db33776`; not pushed.
 - **Earlier:** Stage 03B — production design system and application shell, closed on 2026-11-29 with the owner's visual approval ([final closure](../reports/STAGE_03B_FINAL_CLOSURE.md)). Accessibility criteria stay PARTIAL. Local commit; not pushed.
 - **Earlier:** Stage 02 — Database foundation, closed on 2026-11-28 ([final closure](../reports/STAGE_02_FINAL_CLOSURE.md), [stage report](../reports/STAGE_02_REPORT.md)).
 - **Design:** the owner approved the visual design on 2026-11-28 as inspected in package 0.1.0; the 0.2.0 financial safety change is not yet approved ([final closure](../reports/STAGE_03_FINAL_CLOSURE.md), [approval status](../design/DESIGN_APPROVAL_STATUS.md)). Stage 03 against its original plan is PARTIAL. A later financial safety change awaits the owner's inspection. Local commit; not pushed.
-- **Current work:** none.
-- **Application code:** the client design system, application shell, shared components, and a development-only component showcase (Stage 03B); the server skeleton, `GET /health`, API documentation, and the database foundation (nine collections, money, transaction runner, seeds, local tooling with credential rotation). No authentication, client API call, or business service.
-- **Last verification (2026-11-30):** the Stage 04A closure results above, on Node.js 24.22.3 ([quality gates](../reports/STAGE_04A_FINAL_CLOSURE_REPORT.md#4-quality-gates)). Screen readers, other browsers, physical devices, the compiled server, Linux, and GitHub Actions are NOT_TESTED.
+- **Current work:** Stage 04 **paused** by the owner on 2026-11-30 in work package 6 ([checkpoint](STAGE_04_SESSION_CHECKPOINT.md), [resume plan](STAGE_04_RESUME_PLAN.md)). Packages 0 to 4 PASS; package 5 (gate G1) PASS after fixing one High finding ([interim security review](../reports/STAGE_04_SECURITY_REVIEW.md)); package 6 PARTIAL (session and routing implemented, not yet verified by the main agent; sign-in and password pages are placeholders); packages 7 and 8 not started. All work uncommitted. The stop was repeated and the checkpoint re-verified at about 18:08 (source unchanged, no project process running; no test run).
+- **Application code:** the Stage 03B client and database foundation, plus (uncommitted) the authentication and authorization server (API-01 to 08), audit writer, development mail adapter and administrator seed, and the client session layer. No production sign-in pages yet; no business service.
+- **Last verification (2026-11-30):** server, by the main agent: type check, lint, format check, 1018 server tests (1 non-Windows skip), 940 database tests PASS. Client, reported by its agent only: 530 tests, build, 8 end-to-end tests, browser specs PASS (shell and keyboard stale). Screen readers, other browsers, physical devices, the compiled server, Linux, and GitHub Actions are NOT_TESTED.
 
 ## Stage 02 decisions
 
@@ -43,7 +50,7 @@ The refusal of compressed request bodies mitigates one advisory path (Brotli dec
 | 03 | Design (production shell of the plan deferred) | PARTIAL: design visually approved and closed 2026-11-28; production part moved to 03B |
 | 03B | Production design system and application shell | PASS (local verification) with PARTIAL accessibility and performance criteria; closed 2026-11-29; GitHub Actions NOT_TESTED |
 | 04A | Security and implementation readiness | PASS with recorded exceptions, closed 2026-11-30; S4-9 DEFERRED; GitHub Actions NOT_TESTED ([closure](../reports/STAGE_04A_FINAL_CLOSURE_REPORT.md)) |
-| 04 | Authentication and authorization | OWNER_ACTION_REQUIRED: [final plan](STAGE_04_PLAN.md), not started |
+| 04 | Authentication and authorization | PASS with recorded exceptions, closed 2026-12-02 with the owner's approval; S4-9 DEFERRED; GitHub Actions NOT_TESTED ([closure](../reports/STAGE_04_FINAL_CLOSURE_REPORT.md), [owner acceptance](../reports/STAGE_04_OWNER_ACCEPTANCE_REPORT.md)) |
 | 05–11 | See [development plan](../specifications/12_DEVELOPMENT_PLAN.md) | Not started |
 
 ## Repository
@@ -67,6 +74,7 @@ The refusal of compressed request bodies mitigates one advisory path (Brotli dec
 | Compromised-password source (S4-9) | DEFERRED; screening NOT_TESTED; blocks production deployment |
 | Open items | Approved items and the remaining PROPOSED ones are in the [register](../specifications/03_REQUIREMENTS_AND_SCOPE.md#9-open-items-register) |
 | Inspect the safety change on `TXN-03` and the financial dialogs | OWNER_ACTION_REQUIRED |
-| Stage 04: approve the [plan](STAGE_04_PLAN.md), give the start instruction; before its client pages, interim password wording (plan C1) | OWNER_ACTION_REQUIRED |
+| Stage 05: approve the plan; decide OI-26, Q-03, Q-04, Q-05 first | OWNER_ACTION_REQUIRED |
+| OI-09 reading of the 5-minute recovery cooldown; R4-2 audit action | OWNER_ACTION_REQUIRED (R4-2 before Stage 10) |
 | Decide [ADR-014](../decisions/ADR-014-server-side-financial-recovery.md), D-07 access rule, D-08, D-12, Q-11, Q-12 | OWNER_ACTION_REQUIRED before Stage 08 |
 | OI-27 employee email immutability | Decided; enforcement in APIs and T-SEC-27 due in Stages 04 and 05 |

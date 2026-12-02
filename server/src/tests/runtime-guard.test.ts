@@ -53,6 +53,7 @@ describe('project runtime guard', () => {
     'server/vitest.db.config.ts',
     'server/scripts/db/cli.ts',
     'server/scripts/db/with-database.ts',
+    'server/scripts/auth/cli.ts',
     'playwright.config.ts',
     'playwright.ui.config.ts',
   ])('is imported by %s', (file) => {

@@ -49,6 +49,7 @@ export default defineConfig({
       // The existing smoke tests that need no API server.
       name: 'smoke',
       testDir: './tests/e2e',
+      testMatch: 'smoke.spec.ts',
       grepInvert: /T-DOM-13|Swagger UI/,
       dependencies: ['warmup'],
     },

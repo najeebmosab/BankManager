@@ -48,7 +48,7 @@ Binding for implementation: no independent redesign; a material change needs own
 | Q-07 | The audit employee filter needs `employees.view`; otherwise filter from an event; first 100 employees listed | Deferred | 10 |
 | Q-08 | No audit-entry-by-ID endpoint; the dialog uses list data | Deferred | 10 |
 | Q-09 | The shape of audit `changes` is assumed | **Resolved** (Stage 04A, 2026-11-30): per field `{from?, to}`; personal fields `"[REDACTED]"`; `null` when nothing changed ([register](../progress/STAGE_04_DECISION_REGISTER.md#q-09--shape-of-audit-changes)) | 04, 10 |
-| Q-10 | Copy relies on OI-02, OI-09, OI-13, OI-23 | **Resolved** (Stage 04A, 2026-11-30): those items are approved. Open: while S4-9 is deferred the pages must not claim that common or breached passwords are refused; interim wording needs approval ([D4](../progress/STAGE_04_PLAN.md#open-owner-decisions)) | 04 |
+| Q-10 | Copy relies on OI-02, OI-09, OI-13, OI-23 | **Resolved** (Stage 04A, 2026-11-30): those items are approved. Open: while S4-9 is deferred the pages must not claim that common or breached passwords are refused; interim wording **APPROVED** on 2026-11-30 ([D4](../progress/STAGE_04_DECISION_REGISTER.md#owner-decisions-d1-to-d4)): the production pages describe only the length and context rules. The prototype and generated page specifications are unchanged | 04 |
 | Q-11 | A holder of a financial permission without views, or who lost the permission, may be unable to resolve an entry | **Requires explicit owner approval**, with [ADR-014](../decisions/ADR-014-server-side-financial-recovery.md) | 08 |
 | Q-12 | A same-key retry performs the operation if the first attempt was not recorded. Should a cash retry need a confirmation? | **Requires explicit owner approval** | 08 |
 
@@ -90,6 +90,17 @@ The visual approval does not add these to the scope.
 | Account distribution on the dashboard | `DSH-01`, state `proposed-distribution` only | The dashboard API does not return it; it exists in the account report |
 | Activation-specific wording | `AUTH-04` | Needs a purpose hint in the link; otherwise use the reset wording of `AUTH-03` |
 | Custom example roles | Mock data "Branch Support", "Unassigned Trial" | Demonstrate dynamic roles; not seed data |
+
+## Stage 04 production additions (not in the approved design)
+
+Built from approved components and tokens. Decided by the agent under the owner's delegation of 2026-12-01. On 2026-12-02 the owner approved the tested authentication flows and their visual presentation ([owner acceptance](../reports/STAGE_04_OWNER_ACCEPTANCE_REPORT.md)), which covers the additions shown in those flows. The "Someone is signed in on this browser" screen was not among the owner's checks and **remains uninspected by the owner**. Comparison and reasons: [Stage 04 visual comparison](../reports/STAGE_04_VISUAL_COMPARISON.md).
+
+| Addition | Where |
+|---|---|
+| New screen "Someone is signed in on this browser", with "Sign out and continue", "Go to the application", and a failure alert | After leaving the reset or activation page where an employee is signed in (finding R3-13) |
+| "Signing out…" banner | Application shell while sign-out runs |
+| Footer on bare pages; busy retry label "Trying again…"; new field and failure messages | Authentication and restore screens |
+| Screen-reader only: the notice is read with the sign-in heading; a failed restore retry is announced | AUTH-01, AUTH-05, SYS-503 |
 
 ## Plan deviation
 

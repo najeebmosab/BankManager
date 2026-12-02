@@ -1,5 +1,5 @@
 /** Shared fixtures and in-page checks of the client browser verification suite. */
-import { expect, type Locator, type Page } from '@playwright/test';
+import { expect, type Locator, type Page, type Request } from '@playwright/test';
 import { appendFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 
@@ -114,9 +114,28 @@ export async function settle(page: Page): Promise<void> {
   await frames(page);
 }
 
+/**
+ * Opens a page. When the host's network changes, the browser cancels the module
+ * requests of a page that is loading, and nothing renders. Only for that error is the
+ * page loaded once more, with a note in the output; every other failure stands.
+ */
 export async function open(page: Page, url: string): Promise<void> {
-  await page.goto(url);
-  await settle(page);
+  const seen = { networkChanged: false };
+  const watch = (request: Request) => {
+    seen.networkChanged ||= request.failure()?.errorText === 'net::ERR_NETWORK_CHANGED';
+  };
+  page.on('requestfailed', watch);
+  try {
+    await page.goto(url);
+    await settle(page);
+  } catch (error) {
+    if (!seen.networkChanged) throw error;
+    console.warn(`Reloading ${url} once after net::ERR_NETWORK_CHANGED.`);
+    await page.reload();
+    await settle(page);
+  } finally {
+    page.off('requestfailed', watch);
+  }
 }
 
 /** Entrance animations move elements; wait for the finite ones before measuring. */

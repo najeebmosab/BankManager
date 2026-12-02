@@ -47,3 +47,28 @@ export function describeDatabaseError(error: unknown): SafeDatabaseError {
     fields,
   };
 }
+
+/** Driver and Mongoose errors that mean the database could not be used just now. */
+const UNAVAILABLE_NAMES: ReadonlySet<string> = new Set([
+  'MongoNetworkError',
+  'MongoNetworkTimeoutError',
+  'MongoServerSelectionError',
+  'MongooseServerSelectionError',
+  'MongoNotConnectedError',
+  'MongoTopologyClosedError',
+  'MongoClientClosedError',
+  'MongoPoolClosedError',
+  'MongoPoolClearedError',
+  'MongoWaitQueueTimeoutError',
+]);
+
+/** Server codes for a member that is shutting down or is no longer the primary. */
+const UNAVAILABLE_CODES: ReadonlySet<number> = new Set([
+  91, 189, 10107, 11600, 11602, 13435, 13436,
+]);
+
+export function isDatabaseUnavailable(error: unknown): boolean {
+  if (!(error instanceof Error)) return false;
+  const code = errorCode(error);
+  return UNAVAILABLE_NAMES.has(error.name) || (code !== undefined && UNAVAILABLE_CODES.has(code));
+}

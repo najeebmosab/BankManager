@@ -59,7 +59,11 @@ export function ToastProvider({ children }: { children: ReactNode }) {
     return id;
   }, []);
 
-  const api = useMemo<ToastApi>(() => ({ toast, dismiss }), [toast, dismiss]);
+  const clear = useCallback(() => {
+    setEntries([]);
+  }, []);
+
+  const api = useMemo<ToastApi>(() => ({ toast, dismiss, clear }), [toast, dismiss, clear]);
 
   return (
     <ToastContext value={api}>

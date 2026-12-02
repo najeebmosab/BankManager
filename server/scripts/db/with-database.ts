@@ -26,7 +26,8 @@ const TASKS = {
   e2e: {
     cwd: REPOSITORY_ROOT,
     args: [tool('@playwright', 'test', 'cli.js'), 'test'],
-    env: {},
+    // The browser tests prepare their synthetic data behind the same guard.
+    env: { BANKMANAGER_ALLOW_TEST_DATABASE_RESET: 'true' },
   },
 } as const;
 

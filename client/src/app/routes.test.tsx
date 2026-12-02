@@ -3,12 +3,19 @@ import userEvent from '@testing-library/user-event';
 import { createMemoryRouter, type RouteObject } from 'react-router';
 import { RouterProvider } from 'react-router/dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { SessionProvider } from '@/features/auth/SessionProvider';
 import { SIDEBAR_STORAGE_KEY } from '@/layouts/use-sidebar-collapsed';
+import { createTestSession, signedInApi } from '@/test/session';
 import { routes } from './routes';
 
+/** Signed in as the synthetic employee holding every permission. */
 function renderAt(path: string, definitions: RouteObject[] = routes) {
   const router = createMemoryRouter(definitions, { initialEntries: [path] });
-  render(<RouterProvider router={router} />);
+  render(
+    <SessionProvider controller={createTestSession(signedInApi())}>
+      <RouterProvider router={router} />
+    </SessionProvider>,
+  );
   return router;
 }
 
@@ -417,17 +424,28 @@ describe('system pages', () => {
 describe('development-only routes', () => {
   const paths = (definitions: RouteObject[]) => definitions.map((route) => route.path);
 
+  const PRODUCTION_PATHS = ['/', '/login', '/forgot-password', '/reset-password'];
+
   it('include the showcase in development', () => {
-    expect(paths(routes)).toEqual(['/', '/showcase', '/showcase/:section']);
+    expect(paths(routes)).toEqual([...PRODUCTION_PATHS, '/showcase', '/showcase/:section']);
   });
 
   it('leave out the showcase and the permission preview otherwise', async () => {
     vi.stubEnv('DEV', false);
     vi.resetModules();
     const production = await import('./routes');
+    // The reloaded modules have their own contexts, so the provider is reloaded too.
+    const { SessionProvider: Provider } = await import('@/features/auth/SessionProvider');
 
-    expect(paths(production.routes)).toEqual(['/']);
-    renderAt('/settings?permissions=', production.routes);
+    expect(paths(production.routes)).toEqual(PRODUCTION_PATHS);
+    const router = createMemoryRouter(production.routes, {
+      initialEntries: ['/settings?permissions='],
+    });
+    render(
+      <Provider controller={createTestSession(signedInApi())}>
+        <RouterProvider router={router} />
+      </Provider>,
+    );
     expect(await heading('Settings')).toBeInTheDocument();
   });
 });

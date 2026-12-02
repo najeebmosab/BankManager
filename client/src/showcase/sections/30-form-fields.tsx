@@ -3,6 +3,7 @@ import { CheckboxChoice } from '@/components/forms/CheckboxChoice';
 import { Field } from '@/components/forms/Field';
 import { FormGrid } from '@/components/forms/FormGrid';
 import { MoneyInput } from '@/components/forms/MoneyInput';
+import { PasswordInput } from '@/components/forms/PasswordInput';
 import { RadioOptions } from '@/components/forms/RadioOptions';
 import { SelectInput } from '@/components/forms/SelectInput';
 import { Input } from '@/components/ui/input';
@@ -50,6 +51,23 @@ export default function FormFieldsSection() {
           <Field label="Date">{(attributes) => <Input {...attributes} type="date" />}</Field>
           <Field label="Note" optional wide>
             {(attributes) => <Textarea {...attributes} />}
+          </Field>
+        </FormGrid>
+      </Demo>
+      <Demo title="Password">
+        <FormGrid>
+          <Field label="Password">
+            {(attributes) => <PasswordInput {...attributes} autoComplete="off" />}
+          </Field>
+          <Field label="Rejected password" error="Use at least 15 characters.">
+            {(attributes) => (
+              <PasswordInput
+                {...attributes}
+                revealLabel="Show rejected password"
+                autoComplete="off"
+                defaultValue="synthetic"
+              />
+            )}
           </Field>
         </FormGrid>
       </Demo>

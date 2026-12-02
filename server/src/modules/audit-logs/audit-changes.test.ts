@@ -98,3 +98,59 @@ describe('T-DB-12 prefixed and dotted keys', () => {
     expect(findAuditChangeViolations({ 'credential.value': 'x' })).toHaveLength(1);
   });
 });
+
+describe('T-DB-12 secrets in long values', () => {
+  const jwt = 'eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIn0.signature';
+  const filler = 'x'.repeat(100_000);
+
+  it.each([
+    ['a JWT', jwt],
+    ['a JWT after a hyphen', `eyJ-${jwt}`],
+    ['a connection string', 'mongodb://user:pw@127.0.0.1/db'],
+    ['a password hash', '$2b$12$'],
+    ['a private key', '-----BEGIN RSA PRIVATE KEY-----'],
+    ['a token link', '?token=abc'],
+  ])('finds %s inside a long value', (_label, secret) => {
+    for (const value of [`${filler} ${secret}`, `${secret} ${filler}`]) {
+      expect(findAuditChangeViolations({ note: value })).toStrictEqual(['note']);
+    }
+  });
+
+  it('finds a JWT whose parts are long', () => {
+    const value = `eyJ${filler}.${filler}.x`;
+    expect(findAuditChangeViolations({ note: value })).toStrictEqual(['note']);
+  });
+
+  it('accepts exactly what the one-expression form of the JWT pattern accepts', () => {
+    const expression = /\beyJ[\w-]{5,}\.[\w-]{5,}\./;
+    // The parts of a token are listed more often, so that many values hold one.
+    const often = ['eyJ', 'aaaaa', '.'].flatMap((piece) => [piece, piece, piece, piece]);
+    const pieces = [...often, 'ey', 'aa', '_', '-', ' ', 'é', '='];
+    // A fixed sequence, so that a failure can be repeated.
+    let seed = 1;
+    const next = (limit: number) => {
+      seed = (seed * 48_271) % 2_147_483_647;
+      return seed % limit;
+    };
+    let matches = 0;
+    for (let round = 0; round < 50_000; round += 1) {
+      const value = Array.from({ length: next(10) }, () => pieces[next(pieces.length)]).join('');
+      const expected = expression.test(value);
+      if (expected) matches += 1;
+      expect(findAuditChangeViolations({ note: value }).length === 1, value).toBe(expected);
+    }
+    expect(matches).toBeGreaterThan(100);
+  });
+
+  it.each(['eyJ-', 'eyJ-.', 'eyJaaaaa.', '-----BEGIN ', '.'])(
+    'takes time in proportion to the length of a run of "%s"',
+    (unit) => {
+      const value = unit.repeat(Math.floor(100_000 / unit.length));
+      const startedAt = performance.now();
+
+      findAuditChangeViolations({ note: value });
+
+      expect(performance.now() - startedAt).toBeLessThan(500);
+    },
+  );
+});

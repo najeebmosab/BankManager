@@ -60,6 +60,22 @@ describe('application providers', () => {
       expect(calls[0]).toMatchObject([REPORT_LABEL, { source, name: 'ApiError' }]);
     });
 
+    it.each(['CSRF_REJECTED', 'MALFORMED_REQUEST', 'ROUTE_NOT_FOUND'])(
+      'is reported for the client defect %s (S4-7)',
+      async (code) => {
+        expect(await fail(new ApiError(404, code, 'synthetic'))).toHaveLength(1);
+      },
+    );
+
+    it.each([
+      [401, 'UNAUTHENTICATED'],
+      [401, 'TOKEN_EXPIRED'],
+      [429, 'RATE_LIMITED'],
+      [0, 'SESSION_CHANGED'],
+    ])('is not reported for the expected outcome %i %s', async (status, code) => {
+      expect(await fail(new ApiError(status, code, 'synthetic'))).toStrictEqual([]);
+    });
+
     it('is reported for an unreadable 4xx response', async () => {
       const calls = await fail(new ApiError(404, 'INVALID_RESPONSE', 'synthetic'));
 
@@ -73,5 +89,7 @@ describe('application providers', () => {
     expect(shouldRetryQuery(0, new ApiError(500, 'INTERNAL_ERROR', 'failed'))).toBe(true);
     expect(shouldRetryQuery(1, new ApiError(500, 'INTERNAL_ERROR', 'failed'))).toBe(false);
     expect(shouldRetryQuery(0, new ApiError(403, 'FORBIDDEN', 'denied'))).toBe(false);
+    expect(shouldRetryQuery(0, new ApiError(401, 'SESSION_REVOKED', 'ended'))).toBe(false);
+    expect(shouldRetryQuery(0, new ApiError(0, 'SESSION_CHANGED', 'ended'))).toBe(false);
   });
 });

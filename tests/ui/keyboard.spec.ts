@@ -3,8 +3,10 @@
  * document, and the focused control is in view, not covered, and shows the focus ring
  * with at least 3:1 contrast against what surrounds it.
  */
-import { expect, type Page, test } from '@playwright/test';
-import { ALL_ROUTES, appendReport, open } from './support.js';
+import { expect, type Page } from '@playwright/test';
+import { AUTH_STATES } from './auth-states.js';
+import { ALL_ROUTES, appendReport, focused, open } from './support.js';
+import { test } from './session.js';
 
 /** Numbers the elements that should be reachable with Tab, in document order. */
 function markTabbable(page: Page) {
@@ -107,6 +109,74 @@ function inspectFocus(page: Page) {
   });
 }
 
+/** One full pass from wherever Tab starts, reported and asserted. */
+async function tabPass(page: Page, route: string, width: number) {
+  const { names, positive } = await markTabbable(page);
+  expect(positive, 'no positive tabindex').toBe(0);
+  const reached: number[] = [];
+  const problems: string[] = [];
+  // Date fields have several stops inside one element.
+  for (let step = 0; step < names.length * 4 + 10; step += 1) {
+    await page.keyboard.press('Tab');
+    const state = await inspectFocus(page);
+    if (!state) {
+      if (reached.length > 0) break;
+      continue;
+    }
+    if (state.stop === null) continue;
+    if (reached.at(-1) === state.stop) continue;
+    if (reached.includes(state.stop)) break;
+    reached.push(state.stop);
+    problems.push(
+      ...state.problems.map((problem) => `${names[state.stop ?? 0] ?? '?'}: ${problem}`),
+    );
+  }
+  const missed = names.filter((_, index) => !reached.includes(index));
+  const ordered = reached.every((stop, index) => stop > (reached[index - 1] ?? -1));
+  appendReport('keyboard.jsonl', {
+    width,
+    route,
+    stops: names.length,
+    reached: reached.length,
+    ordered,
+    missed,
+    problems,
+  });
+  expect.soft(missed, 'controls never reached with Tab').toEqual([]);
+  expect.soft(ordered, `Tab follows document order: ${reached.join(',')}`).toBe(true);
+  expect(problems).toEqual([]);
+}
+
+/** Makes the next Tab start at the top of the document, wherever the focus was. */
+function startAtTop(page: Page) {
+  return page.evaluate(() => {
+    const marker = document.createElement('span');
+    marker.tabIndex = -1;
+    document.body.prepend(marker);
+    marker.focus();
+    marker.remove();
+  });
+}
+
+/**
+ * Where the focus is when an authentication or restore state appears. States that are
+ * not listed move it nowhere in particular and only get the Tab pass.
+ */
+const ARRIVAL_FOCUS: Readonly<Record<string, string>> = {
+  'auth-sign-in': 'body',
+  'auth-forgot': 'body',
+  'auth-sign-in-error': 'input:',
+  'auth-signed-out': 'h1:Sign in',
+  'auth-session-expired': 'h1:Sign in',
+  'auth-forgot-sent': 'h1:Check your email',
+  'auth-reset-invalid': 'h1:This link cannot be used',
+  'auth-reset-success': 'h1:Password saved',
+  'session-restoring': 'body',
+  'session-restoring-slow': 'body',
+  'session-unavailable': 'h1:The service is temporarily unavailable',
+  'session-restore-failed': 'h1:Your session could not be restored',
+};
+
 test.use({ contextOptions: { reducedMotion: 'reduce' } });
 
 for (const viewport of [
@@ -119,40 +189,17 @@ for (const viewport of [
     for (const route of ALL_ROUTES) {
       test(`Tab pass ${route}`, async ({ page }) => {
         await open(page, route);
-        const { names, positive } = await markTabbable(page);
-        expect(positive, 'no positive tabindex').toBe(0);
-        const reached: number[] = [];
-        const problems: string[] = [];
-        // Date fields have several stops inside one element.
-        for (let step = 0; step < names.length * 4 + 10; step += 1) {
-          await page.keyboard.press('Tab');
-          const state = await inspectFocus(page);
-          if (!state) {
-            if (reached.length > 0) break;
-            continue;
-          }
-          if (state.stop === null) continue;
-          if (reached.at(-1) === state.stop) continue;
-          if (reached.includes(state.stop)) break;
-          reached.push(state.stop);
-          problems.push(
-            ...state.problems.map((problem) => `${names[state.stop ?? 0] ?? '?'}: ${problem}`),
-          );
-        }
-        const missed = names.filter((_, index) => !reached.includes(index));
-        const ordered = reached.every((stop, index) => stop > (reached[index - 1] ?? -1));
-        appendReport('keyboard.jsonl', {
-          width: viewport.width,
-          route,
-          stops: names.length,
-          reached: reached.length,
-          ordered,
-          missed,
-          problems,
-        });
-        expect.soft(missed, 'controls never reached with Tab').toEqual([]);
-        expect.soft(ordered, `Tab follows document order: ${reached.join(',')}`).toBe(true);
-        expect(problems).toEqual([]);
+        await tabPass(page, route, viewport.width);
+      });
+    }
+
+    for (const state of AUTH_STATES) {
+      test(`Tab pass state ${state.name}`, async ({ page }) => {
+        await state.show(page);
+        const arrival = ARRIVAL_FOCUS[state.name];
+        if (arrival !== undefined) await expect.poll(() => focused(page)).toBe(arrival);
+        await startAtTop(page);
+        await tabPass(page, `state:${state.name}`, viewport.width);
       });
     }
   });

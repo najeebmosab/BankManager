@@ -1,6 +1,7 @@
-import { expect, type Page, test } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
+import { test } from '../ui/session.js';
 
 function serverUrl(): string {
   const value: unknown = test.info().config.metadata['serverUrl'];

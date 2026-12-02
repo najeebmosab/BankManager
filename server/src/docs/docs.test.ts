@@ -1,6 +1,7 @@
 import request from 'supertest';
 import { describe, expect, it } from 'vitest';
 import packageJson from '../../package.json' with { type: 'json' };
+import { inspectRoutes } from '../tests/support/route-walker.js';
 import { buildTestApp } from '../tests/test-app.js';
 import { buildOpenApiDocument } from './openapi.js';
 
@@ -8,7 +9,16 @@ describe('API documentation (OI-14)', () => {
   it('describes implemented endpoints only and matches the package version', () => {
     const document = buildOpenApiDocument();
 
-    expect(Object.keys(document.paths)).toStrictEqual(['/health']);
+    expect(Object.keys(document.paths)).toStrictEqual([
+      '/health',
+      '/api/v1/auth/login',
+      '/api/v1/auth/logout',
+      '/api/v1/auth/refresh',
+      '/api/v1/auth/me',
+      '/api/v1/auth/forgot-password',
+      '/api/v1/auth/reset-password',
+      '/api/v1/auth/change-password',
+    ]);
     expect(document.info.version).toBe(packageJson.version);
   });
 
@@ -23,6 +33,12 @@ describe('API documentation (OI-14)', () => {
         data: { additionalProperties: false, properties: { status: { const: 'ok' } } },
       },
     });
+  });
+
+  it('lists the refusals that reach the health route (10, section 1.3)', () => {
+    const { responses } = buildOpenApiDocument().paths['/health'].get;
+
+    expect(Object.keys(responses).sort()).toStrictEqual(['200', '403', '429', '500']);
   });
 
   it('serves the OpenAPI document in development', async () => {
@@ -77,4 +93,68 @@ describe('API documentation (OI-14)', () => {
       expect(response.body).toMatchObject({ error: { code: 'ROUTE_NOT_FOUND' } });
     },
   );
+});
+
+describe('API-01 to 08 in the document', () => {
+  const { paths } = buildOpenApiDocument();
+  const operations = Object.entries(paths).flatMap(([path, item]) =>
+    Object.entries(item).map(([method, operation]) => ({
+      name: `${method} ${path}`,
+      operation: operation as Record<string, unknown>,
+    })),
+  );
+  const bodyOf = (operation: Record<string, unknown>) =>
+    (
+      operation['requestBody'] as
+        { content: { 'application/json': { schema: Record<string, unknown> } } } | undefined
+    )?.content['application/json'].schema;
+
+  it('describes every registered route, and no other', () => {
+    const { app } = buildTestApp({ NODE_ENV: 'production' });
+    // Health is mounted outside the API base path.
+    const registered = inspectRoutes(app).routes.map(({ method, path }) =>
+      path === '/health' ? `${method} ${path}` : `${method} /api/v1${path}`,
+    );
+
+    expect(operations.map(({ name }) => name).sort()).toStrictEqual(registered.sort());
+    expect(operations).toHaveLength(9);
+  });
+
+  it('closes every request body, with the fields of the validation schema', () => {
+    const bodies = Object.fromEntries(
+      operations.flatMap(({ name, operation }) => {
+        const schema = bodyOf(operation);
+        if (schema === undefined) return [];
+        expect(schema['additionalProperties'], name).toBe(false);
+        return [[name, Object.keys(schema['properties'] as object)]];
+      }),
+    );
+
+    // T-SEC-27: only sign-in and recovery take an email, and neither stores it.
+    expect(bodies).toStrictEqual({
+      'post /api/v1/auth/login': ['email', 'password', 'rememberMe'],
+      'patch /api/v1/auth/me': ['firstName', 'lastName', 'phone'],
+      'post /api/v1/auth/forgot-password': ['email'],
+      'post /api/v1/auth/reset-password': ['token', 'newPassword'],
+      'post /api/v1/auth/change-password': ['currentPassword', 'newPassword'],
+    });
+  });
+
+  it('requires a token for the self-service routes only', () => {
+    const bearer = operations
+      .filter(({ operation }) => JSON.stringify(operation['security']).includes('bearerAuth'))
+      .map(({ name }) => name);
+
+    expect(bearer).toStrictEqual([
+      'get /api/v1/auth/me',
+      'patch /api/v1/auth/me',
+      'post /api/v1/auth/change-password',
+    ]);
+  });
+
+  it('names no stored secret in any response', () => {
+    expect(JSON.stringify(paths)).not.toMatch(
+      /passwordHash|credentialToken|tokenHash|refreshTokenHash|previousTokenHash|"version"/,
+    );
+  });
 });

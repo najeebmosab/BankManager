@@ -37,6 +37,7 @@
     "test:ui": "playwright test -c playwright.ui.config.ts",
     "test:db": "tsx server/scripts/db/with-database.ts db-tests",
     "test:e2e": "tsx server/scripts/db/with-database.ts e2e",
+    "auth:secrets": "tsx server/scripts/auth/cli.ts",
     "db:prepare": "tsx server/scripts/db/cli.ts prepare",
     "db:start": "tsx server/scripts/db/cli.ts start",
     "db:stop": "tsx server/scripts/db/cli.ts stop",
@@ -44,6 +45,7 @@
     "db:provision": "tsx server/scripts/db/cli.ts provision",
     "db:init": "tsx server/scripts/db/cli.ts init",
     "db:seed": "tsx server/scripts/db/cli.ts seed",
+    "db:seed-admin": "tsx server/scripts/db/cli.ts seed-admin",
     "db:setup": "tsx server/scripts/db/cli.ts setup",
     "db:verify": "tsx server/scripts/db/cli.ts verify",
     "db:rotate": "tsx server/scripts/db/cli.ts rotate"

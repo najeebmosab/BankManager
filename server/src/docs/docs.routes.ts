@@ -1,6 +1,7 @@
 import { type RequestHandler, Router } from 'express';
 import helmet from 'helmet';
 import swaggerUi from 'swagger-ui-express';
+import { allowMiddleware, declareAccess, PUBLIC_ACCESS } from '../shared/route-access.js';
 import { buildOpenApiDocument } from './openapi.js';
 
 export const OPENAPI_PATH = '/api/openapi.json';
@@ -43,7 +44,7 @@ export function docsRouter(): Router {
   const router = Router();
   const document = buildOpenApiDocument();
 
-  router.get(OPENAPI_PATH, (_req, res) => {
+  router.get(OPENAPI_PATH, declareAccess(PUBLIC_ACCESS), (_req, res) => {
     res.json(document);
   });
 
@@ -54,8 +55,12 @@ export function docsRouter(): Router {
     swaggerOptions: { url: OPENAPI_PATH, validatorUrl: null },
   });
 
-  router.use(DOCS_PATH, onlyDocumentationFiles, docsContentSecurityPolicy, swaggerUi.serve);
-  router.get(DOCS_PATH, page);
+  // Mounted middleware, limited to the listed documentation files.
+  router.use(
+    DOCS_PATH,
+    ...[onlyDocumentationFiles, docsContentSecurityPolicy, ...swaggerUi.serve].map(allowMiddleware),
+  );
+  router.get(DOCS_PATH, declareAccess(PUBLIC_ACCESS), page);
 
   return router;
 }

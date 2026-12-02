@@ -1,6 +1,11 @@
 import { DATABASE_TARGETS } from '../../../src/config/database-targets.js';
 import { findSchemaProblems, initializeSchema, listIndexes } from '../../../src/database/schema.js';
 import { COLLECTIONS } from '../../../src/database/collections.js';
+import { parsePasswordEnv } from '../../../src/config/auth-env.js';
+import {
+  readAdministratorCredentials,
+  seedDevelopmentAdministrator,
+} from '../../../src/seeds/administrator.js';
 import { assertSeedConfiguration, assertSeedTarget } from '../../../src/seeds/seed-guard.js';
 import { seedReferenceData } from '../../../src/seeds/reference-data.js';
 import { describeDatabaseError } from '../../../src/shared/database-errors.js';
@@ -19,18 +24,44 @@ export function initialize(layout: InstanceLayout) {
   });
 }
 
-export function seed(layout: InstanceLayout, nodeEnv: string | undefined) {
+function assertSeedMode(layout: InstanceLayout, nodeEnv: string | undefined): void {
   if (nodeEnv !== layout.target) {
     throw new Error(
       `Seeding the ${layout.target} database requires NODE_ENV=${layout.target} (set it in .env or the environment).`,
     );
   }
+}
+
+export function seed(layout: InstanceLayout, nodeEnv: string | undefined) {
+  assertSeedMode(layout, nodeEnv);
   const config = readCredentials(layout, 'owner');
   assertSeedConfiguration(nodeEnv, config);
   return withModelConnection(config, async (connection) => {
     await assertSeedTarget(nodeEnv, config, connection);
     return seedReferenceData();
   });
+}
+
+/**
+ * The development administrator (OI-18, S4-14), as the application database user.
+ * `credentials` holds the two seed variables as the caller's own process received them.
+ */
+export function seedAdministrator(
+  layout: InstanceLayout,
+  env: Readonly<Record<string, string | undefined>>,
+  credentials: Readonly<Record<string, string | undefined>>,
+) {
+  const nodeEnv = env['NODE_ENV'];
+  assertSeedMode(layout, nodeEnv);
+  const config = readCredentials(layout, 'app');
+  assertSeedConfiguration(nodeEnv, config);
+  const options = {
+    nodeEnv,
+    config,
+    credentials: readAdministratorCredentials(credentials),
+    ...parsePasswordEnv(env, layout.target),
+  };
+  return withModelConnection(config, () => seedDevelopmentAdministrator(options));
 }
 
 interface CommandLineOptions {

@@ -4,10 +4,11 @@
  * but do not fail a test; everything else does.
  */
 import AxeBuilder from '@axe-core/playwright';
-import { expect, type Page, test } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
 import axe from 'axe-core';
 import { STATES } from './states.js';
 import { ALL_ROUTES, animationsDone, appendReport, open } from './support.js';
+import { test } from './session.js';
 
 const rules = Object.fromEntries(
   axe.getRules().map((rule) => [rule.ruleId, { enabled: true }] as const),

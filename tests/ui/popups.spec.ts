@@ -3,9 +3,10 @@
  * open, and where focus goes afterwards. The accessibility tree of each open state is
  * recorded for review. Neither replaces a screen reader test.
  */
-import { expect, type Locator, type Page, test } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
 import { mountOverlayHarness } from './harness.js';
 import { animationsDone, appendReport, collectBrowserErrors, focused, open } from './support.js';
+import { test } from './session.js';
 
 let errors: string[] = [];
 test.beforeEach(({ page }) => {

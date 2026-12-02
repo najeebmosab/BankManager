@@ -75,11 +75,6 @@ export function mongodExecutable(env: Env): string {
   return path.resolve(REPOSITORY_ROOT, `../tools/mongodb-${MONGODB_VERSION}/bin`, name);
 }
 
-/** A Windows system program by full path, so that no other folder can supply it. */
-export function systemProgram(...segments: string[]): string {
-  return path.join(process.env['SystemRoot'] ?? 'C:\\Windows', 'System32', ...segments);
-}
-
 /** In CI the instance is a service the tooling does not start or stop. */
 export function isExternalInstance(env: Env): boolean {
   if (env['BANKMANAGER_DB_EXTERNAL'] !== 'true') return false;

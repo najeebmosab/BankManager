@@ -1,5 +1,5 @@
 /** Forms (T-UI-04, 07) and the shared DataTable (T-UI-08) in a real browser. */
-import { expect, type Page, test } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
 import {
   box,
   collectBrowserErrors,
@@ -9,6 +9,7 @@ import {
   open,
   settle,
 } from './support.js';
+import { test } from './session.js';
 
 let errors: string[] = [];
 test.beforeEach(({ page }) => {

@@ -1,6 +1,6 @@
 # 06 — System Architecture
 
-Status: **APPROVED** architecture. The Stage 01 foundation implements the request ID, security headers, CORS, body limit, health route, documentation routes, versioned mount point, and error handling. Stage 02 implements the database layer (models, connection lifecycle, transaction runner). Authentication, rate limiting, and business services and endpoints are not implemented.
+Status: **APPROVED** architecture. The Stage 01 foundation implements the request ID, security headers, CORS, body limit, health route, documentation routes, versioned mount point, and error handling. Stage 02 implements the database layer (models, connection lifecycle, transaction runner). Stage 04 implements authentication, authorization middleware, rate limiting, the audit writer, and the development mail adapter ([report](../reports/STAGE_04_REPORT.md)). Business services and endpoints are not implemented.
 
 ## 1. Overview
 
@@ -18,7 +18,7 @@ flowchart LR
   S --> E[Mail adapter: local file in development]
 ```
 
-Same-origin deployment of client and API is preferred. In development the Vite dev server proxies `/api` (**APPROVED**, OI-25 and S4-1; not configured yet, because the client makes no API call before Stage 04), so the browser sees one origin.
+Same-origin deployment of client and API is preferred. In development the Vite dev server proxies `/api` (**APPROVED**, OI-25 and S4-1; configured in Stage 04, loopback targets only), so the browser sees one origin.
 
 ## 2. Boundaries
 
@@ -42,7 +42,7 @@ sequenceDiagram
   participant S as Service
   participant D as MongoDB
   C->>M: request (Bearer access token)
-  M->>M: request ID, security headers, CORS, body limit, rate limit
+  M->>M: request ID, security headers, CORS, IP rate limit, content type, body limit
   M->>D: load session, employee, role (authentication)
   M->>M: permission check (deny by default), Zod validation
   M->>K: typed input and actor context
@@ -53,7 +53,7 @@ sequenceDiagram
   M-->>C: central error handler maps failures to stable codes
 ```
 
-Order: request ID → Helmet → CORS → body parsing with size limit → IP rate limit → authentication → employee or session rate limit → authorization → validation → controller → error handler. Cookie-authenticated routes add the CSRF and Origin check before processing.
+Order: request ID → Helmet → CORS → IP rate limit → content-type check → body parsing with size limit → authentication → employee or session rate limit → authorization → validation → controller → error handler. The IP limit comes first so that refused bodies are limited too (owner decision D1, Stage 04). In the same step, before any counter, requests of other websites are refused (owner decision on finding M-1, [11 §10](11_SECURITY_ARCHITECTURE.md#10-csrf-cors-and-headers)). Cookie-authenticated routes add the CSRF and Origin check before processing; the sign-in and recovery limits keyed by email run after body parsing and that check, because they read the body.
 
 ## 4. Layer responsibilities
 

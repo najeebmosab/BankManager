@@ -7,7 +7,7 @@
  * stack traces are never read: a stack starts with the message and its frames can
  * contain page URLs. To debug, pause on exceptions in the browser developer tools.
  */
-import { ApiError } from '@/lib/api-error';
+import { ApiError, SESSION_CHANGED } from '@/lib/api-error';
 
 /** Where the error was caught. Always a literal from our own code. */
 export type ErrorSource =
@@ -15,6 +15,7 @@ export type ErrorSource =
   | 'confirm-dialog'
   | 'query'
   | 'mutation'
+  | 'session'
   | 'route'
   | 'react-uncaught'
   | 'react-caught'
@@ -162,6 +163,28 @@ function buildReport(source: ErrorSource, thrown: unknown): ErrorReport {
   if (typeof requestId === 'string' && REQUEST_ID.test(requestId)) report.requestId = requestId;
 
   return report;
+}
+
+/**
+ * Refusals that mean the client itself is wrong (S4-7), and a response without the API
+ * envelope, which is a contract or configuration fault.
+ */
+const CLIENT_DEFECT_CODES: ReadonlySet<string> = new Set([
+  'CSRF_REJECTED',
+  'INVALID_RESPONSE',
+  'MALFORMED_REQUEST',
+  'ROUTE_NOT_FOUND',
+]);
+
+/**
+ * Whether a failed request is worth a report. Any other refusal (4xx) is an expected
+ * answer that the caller handles, and so is a result discarded with its session.
+ */
+export function isUnexpectedFailure(error: unknown): boolean {
+  if (!(error instanceof ApiError)) return true;
+  if (error.code === SESSION_CHANGED) return false;
+  if (CLIENT_DEFECT_CODES.has(error.code)) return true;
+  return !(error.status >= 400 && error.status < 500);
 }
 
 /** Writes a safe report of an unexpected error. Never throws. */

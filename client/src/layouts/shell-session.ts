@@ -9,3 +9,7 @@ export interface ShellSession {
 }
 
 export const PRODUCT_NAME = 'BankManager';
+
+/** The footer note of every page: what this application is and is not. */
+export const SIMULATION_NOTE =
+  'Educational project · simulated money · synthetic data · not a banking system';

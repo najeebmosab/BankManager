@@ -48,6 +48,8 @@ Cleanup deletes documents from the nine collections and keeps collections, valid
 | T-DB-12 | Sensitive data | `models.db.test.ts`, `modules/audit-logs/audit-changes.test.ts`, `modules/customers/customer-data.test.ts`, `security.db.test.ts`, `config/database.test.ts` |
 | T-CON-05 | Identifier collisions | `transactions.db.test.ts`, `shared/identifiers.test.ts`, `shared/transaction-runner.test.ts` |
 
+Stage 04 added `auth-*.db.test.ts`, `audit-writer.db.test.ts`, and `administrator-seed.db.test.ts`; their test IDs are in the [Stage 04 test matrix](../reports/STAGE_04_TEST_MATRIX.md).
+
 Results: [Stage 02 test matrix](../reports/STAGE_02_TEST_MATRIX.md).
 
 ## Real and simulated behaviour

@@ -1,5 +1,5 @@
-// Plain TypeScript on purpose: this runs before the first render, and a schema library
-// here would be part of the initial download of every page.
+// Plain TypeScript on purpose: this runs before the first render and needs no schema
+// library for one value.
 
 // The URL parser silently drops tabs and newlines, so "/\t/host" would mean "//host".
 // A query or fragment would swallow the appended request path.

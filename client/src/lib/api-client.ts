@@ -11,6 +11,7 @@ const errorEnvelopeSchema = z.object({
     code: z.string(),
     message: z.string(),
     requestId: z.string(),
+    details: z.array(z.object({ field: z.string(), message: z.string() })).optional(),
   }),
 });
 
@@ -20,6 +21,9 @@ export interface RequestOptions<T> {
   method?: 'GET' | 'POST' | 'PATCH' | 'DELETE';
   body?: object;
   signal?: AbortSignal;
+  headers?: Readonly<Record<string, string>>;
+  /** Left to the browser default (same origin) unless a route needs otherwise. */
+  credentials?: RequestCredentials;
 }
 
 export interface ApiClient {
@@ -27,18 +31,21 @@ export interface ApiClient {
 }
 
 /**
- * Transport foundation. It never retries. Authentication and token refresh are
- * added in Stage 04.
+ * The transport. It never retries and knows nothing about the session: the Bearer token,
+ * renewal, and the one retry after it belong to `features/auth`.
  */
 export function createApiClient(baseUrl: string, fetchImpl?: typeof fetch): ApiClient {
   return {
-    async request(path, { schema, method = 'GET', body, signal }) {
-      const init: RequestInit = { method, headers: { Accept: 'application/json' } };
+    async request(path, { schema, method = 'GET', body, signal, headers, credentials }) {
+      const sent: Record<string, string> = { Accept: 'application/json' };
+      const init: RequestInit = { method, headers: sent };
       if (body !== undefined) {
-        init.headers = { Accept: 'application/json', 'Content-Type': 'application/json' };
+        sent['Content-Type'] = 'application/json';
         init.body = JSON.stringify(body);
       }
+      Object.assign(sent, headers);
       if (signal) init.signal = signal;
+      if (credentials) init.credentials = credentials;
 
       let response: Response;
       try {
@@ -63,8 +70,8 @@ export function createApiClient(baseUrl: string, fetchImpl?: typeof fetch): ApiC
       } else {
         const failure = errorEnvelopeSchema.safeParse(payload);
         if (failure.success) {
-          const { code, message, requestId } = failure.data.error;
-          throw new ApiError(response.status, code, message, requestId);
+          const { code, message, requestId, details } = failure.data.error;
+          throw new ApiError(response.status, code, message, requestId, details);
         }
       }
 

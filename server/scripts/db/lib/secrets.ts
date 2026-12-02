@@ -2,7 +2,6 @@
  * Generates and reads local credentials. Values are written only under the database
  * home, outside the repository, and are never printed.
  */
-import { spawnSync } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
 import {
   chmodSync,
@@ -14,7 +13,6 @@ import {
   rmSync,
   writeFileSync,
 } from 'node:fs';
-import { userInfo } from 'node:os';
 import path from 'node:path';
 import { parseEnv as parseEnvFile } from 'node:util';
 import { type DatabaseConfig, parseDatabaseEnv } from '../../../src/config/database-env.js';
@@ -25,7 +23,8 @@ import {
   REPLICA_SET_NAME,
 } from '../../../src/config/database-targets.js';
 import type { CredentialKind } from '../../../src/config/local-files.js';
-import { type InstanceLayout, systemProgram } from './layout.js';
+import { restrictToCurrentUser } from '../../../src/shared/restrict-access.js';
+import type { InstanceLayout } from './layout.js';
 
 export const ADMIN_USER = 'bankmanager_admin';
 
@@ -40,27 +39,6 @@ const newAdminContent = () => {
   const admin: AdminCredentials = { username: ADMIN_USER, password: newPassword() };
   return `${JSON.stringify(admin)}\n`;
 };
-
-/**
- * Limits a directory this tooling owns to the current account. Applied on every run, so
- * an earlier failure cannot leave it open; any failure stops the command.
- */
-export function restrictToCurrentUser(directory: string): void {
-  if (process.platform !== 'win32') {
-    chmodSync(directory, 0o700);
-    return;
-  }
-  const grant = `${userInfo().username}:(OI)(CI)F`;
-  const result = spawnSync(
-    systemProgram('icacls.exe'),
-    [directory, '/inheritance:r', '/grant:r', grant],
-    {
-      stdio: 'ignore',
-      windowsHide: true,
-    },
-  );
-  if (result.status !== 0) throw new Error(`Could not restrict access to ${directory}.`);
-}
 
 function credentialLines(layout: InstanceLayout, kind: CredentialKind): string {
   const target = DATABASE_TARGETS[layout.target];

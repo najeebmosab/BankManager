@@ -23,7 +23,9 @@ describe('T-API-02 unknown routes', () => {
     ['get', '/missing'],
     ['get', '/api/v1'],
     ['get', '/api/v1/customers'],
-    ['post', '/api/v1/auth/login'],
+    // A path that exists, with a method that does not.
+    ['get', '/api/v1/auth/login'],
+    ['post', '/api/v1/auth/unknown'],
     ['delete', '/health'],
   ] as const)('answers %s %s with the standard 404 envelope', async (method, path) => {
     const response = await request(buildTestApp().app)[method](path);

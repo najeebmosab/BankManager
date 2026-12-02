@@ -61,4 +61,5 @@ Desktop.ini
 *.keyfile
 *.admin.json
 *.app.env
+*.auth.env
 *.owner.env

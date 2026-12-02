@@ -1,6 +1,6 @@
 # 11 — Security Architecture
 
-Status: **APPROVED** controls; a parameter is **PROPOSED** only where it cites an item still PROPOSED in the [register](03_REQUIREMENTS_AND_SCOPE.md#9-open-items-register). Stage 01 implements only HTTP headers, CORS, the body limit, startup validation of its own variables, safe error handling, and development file-serving restrictions ([report](../reports/STAGE_01_REPORT.md#15-security-and-dependency-audit-results)). Stage 02 adds the database controls described in [database 07](../database/07_DATABASE_SECURITY.md). Everything else is not implemented and **NOT_TESTED**.
+Status: **APPROVED** controls; a parameter is **PROPOSED** only where it cites an item still PROPOSED in the [register](03_REQUIREMENTS_AND_SCOPE.md#9-open-items-register). Stage 01 implements only HTTP headers, CORS, the body limit, startup validation of its own variables, safe error handling, and development file-serving restrictions ([report](../reports/STAGE_01_REPORT.md#15-security-and-dependency-audit-results)). Stage 02 adds the database controls described in [database 07](../database/07_DATABASE_SECURITY.md). Stage 04 implements the authentication, session, password, recovery, CSRF, rate-limit, and audit controls of the authentication endpoints; what was and was not verified is in the [Stage 04 security review](../reports/STAGE_04_SECURITY_REVIEW.md) and [test matrix](../reports/STAGE_04_TEST_MATRIX.md). Compromised-password screening is not provided (S4-9 **DEFERRED**). Controls of later stages are not implemented and **NOT_TESTED**.
 
 ## 1. Threat model
 
@@ -116,11 +116,13 @@ This closes, by design, the takeover path in which an actor redirects another em
 
 ## 9. Last administrator protection
 
-BR-RBAC-06. Enforced server-side under the guard, counting only active, activated holders of the protected role, so two simultaneous deactivations cannot both succeed. Bootstrap: OI-18.
+BR-RBAC-06. Enforced server-side under the guard, counting only active, activated holders of the protected role, so two simultaneous deactivations cannot both succeed. Bootstrap: OI-18. The development seed refuses to create a protected-role holder when one with another email already exists (owner decision D3, Stage 04).
 
 ## 10. CSRF, CORS, and headers
 
 - Cookie-authenticated and session-creating routes (login, refresh, logout) require an allowlisted `Origin` (reject missing or foreign) and a custom header `X-BankManager-CSRF: 1` (OI-23), in addition to `SameSite=Strict`.
+- The other unauthenticated routes that change state (forgot password, reset password) require the same `Origin`, without the custom header (finding M-1, owner decision of 2026-12-01).
+- A request that the browser marks as coming from another site (`Sec-Fetch-Site` `cross-site` or `same-site`), or that has a foreign `Origin` and no such header, is refused on every path unless its `Origin` is the client origin (M-1). Both refusals answer 403 `CSRF_REJECTED`, before any body is read.
 - Business APIs authenticate only by Bearer header.
 - CORS: explicit origin allowlist, credentials only for it, never wildcard or reflected origins. Same-origin deployment preferred.
 - Helmet; Content Security Policy without inline script or third-party origins (Swagger UI exceptions scoped to its route); HSTS in HTTPS deployments; `Cache-Control: no-store` on authenticated and auth responses; `Referrer-Policy: no-referrer`.
@@ -141,12 +143,16 @@ The Vite development server serves files only from the client workspace and the 
 | Reset password per IP | 50 |
 | Change password per employee | 5 |
 | Refresh per session / per IP | 60 / 1000 |
+| Logout per IP | 300 |
+| Expired access token (genuine signature) per IP | 1000 |
 | Authenticated API per employee | 1000 |
 | Other unauthenticated requests per IP (routes without their own row) | 300 |
 
-The branch may share one network address, so authenticated traffic is limited per employee, not per IP. Limits run in two stages: per-IP limits before authentication for the public and cookie routes, then per-employee or per-session limits only after the access token or refresh-token MAC is verified; unverified claims are never used as keys. Requests with a missing or invalid token count against the "other unauthenticated" IP limit.
+The branch may share one network address, so authenticated traffic is limited per employee, not per IP. Limits run in two stages: per-IP limits before authentication for the public and cookie routes, then per-employee or per-session limits only after the access token or refresh-token MAC is verified; unverified claims are never used as keys. Requests with a missing or invalid token count against the "other unauthenticated" IP limit. A genuine access token that has only expired counts against its own limit, so that other refusals cannot block the renewal it leads to; sign-out also has its own limit (review findings R1-1, 2026-12-01).
 
 Counting (S4-11): a failed sign-in is a 400 or 401 response; successes and 5xx responses do not count, and a request in flight counts until it succeeds. Change-password counts every attempt. The email key is the SHA-256 of the normalized email combined with the address; IPv6 addresses are grouped. A refusal is 429 `RATE_LIMITED` in the standard envelope.
+
+Requests of other websites (M-1): the two refusals of §10 happen before every limit and are not counted, so a page opened in a branch cannot use up the limits of its shared address. Where a browser sends no fetch metadata (an old browser, or plain HTTP to a host other than the local machine), a request with a foreign `Origin` is refused the same way; such a browser can still be made to send requests without an `Origin` (for example an image `GET`) that count against the "other" limit, which sign-in, renewal, sign-out, and recovery do not use. Accepted effect: following a link on another site to the API documentation or the health route is refused; opening the address directly works. A client that is not a browser can set both headers and is counted like any other.
 
 Per-email limits answer without revealing existence. Proxy trust is configured explicitly. No permanent account lockout.
 

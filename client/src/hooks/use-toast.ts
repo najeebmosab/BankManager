@@ -13,6 +13,8 @@ export interface ToastApi {
   /** Shows a toast and returns its id. */
   toast: (input: ToastInput) => string;
   dismiss: (id: string) => void;
+  /** Removes every toast, for example when the signed-in employee leaves. */
+  clear: () => void;
 }
 
 export const ToastContext = createContext<ToastApi | null>(null);

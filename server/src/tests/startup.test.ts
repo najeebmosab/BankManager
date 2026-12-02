@@ -14,7 +14,8 @@ describe('application and startup separation', () => {
 
     expect(listen).not.toHaveBeenCalled();
     expect(connect).not.toHaveBeenCalled();
-  });
+    // The cold import of the whole application can pass 5 s when all files run at once.
+  }, 30_000);
 
   it('exits with a clear message when the configuration is invalid', () => {
     const result = spawnSync(process.execPath, ['--import', 'tsx', 'src/server.ts'], {

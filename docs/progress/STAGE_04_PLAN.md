@@ -1,6 +1,6 @@
 # Stage 04 — Authentication and authorization: implementation plan
 
-Status: **final plan, ready for the owner's start instruction. Not started; no authentication feature exists.** Updated at the Stage 04A closure on 2026-11-30. The [decisions](STAGE_04_DECISION_REGISTER.md) are approved except S4-9 (compromised-password source), which is deferred with an approved interim policy and blocks production deployment only. Where this plan and an approved specification differ, the specification wins and the difference goes to the owner.
+Status: **CLOSED on 2026-12-02** with the owner's approval after manual acceptance ([owner acceptance](../reports/STAGE_04_OWNER_ACCEPTANCE_REPORT.md)). Packages 0 to 8 are complete with the exceptions in the [closure report](../reports/STAGE_04_FINAL_CLOSURE_REPORT.md). D1 to D4 are [approved](STAGE_04_DECISION_REGISTER.md#owner-decisions-d1-to-d4). The [decisions](STAGE_04_DECISION_REGISTER.md) are approved except S4-9 (compromised-password source), which is deferred with an approved interim policy and blocks production deployment only. Where this plan and an approved specification differ, the specification wins and the difference goes to the owner.
 
 ## 1. Objective, scope, and sources
 
@@ -176,7 +176,7 @@ Further limits to record in the Stage 04 report for the owner to accept: a user 
 
 ### Open owner decisions
 
-None blocks the closure of Stage 04A. Each is due before the package named.
+All four were **approved** by the owner on 2026-11-30, as recommended.
 
 | ID | Decision | Recommendation | Due |
 |---|---|---|---|

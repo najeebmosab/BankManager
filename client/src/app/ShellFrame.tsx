@@ -1,18 +1,16 @@
 import { ForbiddenPage } from '@/features/system/ForbiddenPage';
-import { AppLayout } from '@/layouts/AppLayout';
-import type { ShellSession } from '@/layouts/shell-session';
+import { AppLayout, type AppLayoutProps } from '@/layouts/AppLayout';
 import { PermissionContext, type PermissionKey } from '@/lib/permissions';
 
-export interface ShellFrameProps {
-  session: ShellSession;
+export interface ShellFrameProps extends Omit<AppLayoutProps, 'forbidden'> {
   permissions: ReadonlySet<PermissionKey>;
 }
 
 /** The application shell with the permissions that drive what it presents. */
-export function ShellFrame({ session, permissions }: ShellFrameProps) {
+export function ShellFrame({ permissions, ...layout }: ShellFrameProps) {
   return (
     <PermissionContext value={permissions}>
-      <AppLayout session={session} forbidden={<ForbiddenPage />} />
+      <AppLayout {...layout} forbidden={<ForbiddenPage />} />
     </PermissionContext>
   );
 }

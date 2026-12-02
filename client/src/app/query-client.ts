@@ -1,24 +1,19 @@
 import { MutationCache, QueryCache, QueryClient } from '@tanstack/react-query';
-import { ApiError } from '@/lib/api-error';
-import { reportUnexpectedError } from '@/lib/error-reporting';
-
-/** The server understood the request and refused it. */
-const isRefusal = (error: unknown) =>
-  error instanceof ApiError && error.status >= 400 && error.status < 500;
+import { ApiError, SESSION_CHANGED } from '@/lib/api-error';
+import { isUnexpectedFailure, reportUnexpectedError } from '@/lib/error-reporting';
 
 /** Retries once, and only when a repeat could succeed. */
 export function shouldRetryQuery(failureCount: number, error: Error): boolean {
-  if (isRefusal(error)) return false;
+  if (error instanceof ApiError) {
+    // The server understood the request and refused it, or its session is gone.
+    if (error.status >= 400 && error.status < 500) return false;
+    if (error.code === SESSION_CHANGED) return false;
+  }
   return failureCount < 1;
 }
 
-/** A response without the API envelope is a contract or configuration fault. */
-const isUnreadable = (error: unknown) =>
-  error instanceof ApiError && error.code === 'INVALID_RESPONSE';
-
-/** A refusal is an expected answer that the caller handles, not an unexpected error. */
 function report(source: 'query' | 'mutation', error: unknown) {
-  if (!isRefusal(error) || isUnreadable(error)) reportUnexpectedError(source, error);
+  if (isUnexpectedFailure(error)) reportUnexpectedError(source, error);
 }
 
 export function createQueryClient(): QueryClient {

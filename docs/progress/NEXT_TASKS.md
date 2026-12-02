@@ -1,22 +1,22 @@
 # Next Tasks
 
-Stage 04A is **closed** (2026-11-30, [final closure](../reports/STAGE_04A_FINAL_CLOSURE_REPORT.md)). **No implementation is authorized.** Stage 04 waits for the owner's approval of its [final plan](STAGE_04_PLAN.md) and a start instruction.
+Stage 04 is **CLOSED** (2026-12-02, [owner acceptance](../reports/STAGE_04_OWNER_ACCEPTANCE_REPORT.md)). Stage 05 is **not started**; its implementation plan (`STAGE_05_PLAN.md` in this folder, prepared after the Stage 04 commit) waits for the owner's approval.
 
 ## Owner
 
-1. Review the Stage 04A changes and say whether to make the local commit (never pushed without separate approval).
-2. Approve the Stage 04 [plan](STAGE_04_PLAN.md) and give the start instruction.
-3. Before the Stage 04 client pages: approve interim password wording, because the approved pages claim that common passwords are refused ([constraint C1](STAGE_04_PLAN.md#11-constraints-from-the-stage-04a-closure-review)).
-4. Complete the legacy credential remediation and confirm it ([closure report §21](../reports/STAGE_01_CLOSURE_REPORT.md#21-owner-actions-required); required before any publication).
-5. Before any deployment: decide the compromised-password source ([S4-9](STAGE_04_DECISION_REGISTER.md#s4-9--blocklist-source-and-format)).
-6. Open the Design Studio and inspect the changed `TXN-03` and unknown-outcome dialogs ([change history](../design/DESIGN_APPROVAL_STATUS.md#change-history)).
-7. Before Stage 08: decide [ADR-014](../decisions/ADR-014-server-side-financial-recovery.md), the recovery access rule of D-07, D-08, D-12, Q-11, and Q-12. Before Stage 05: say which rule holds for Q-03.
-8. Before the Stage 04 package named: decide [D1 to D3](STAGE_04_PLAN.md#open-owner-decisions) (D4 is item 3).
+1. Review and approve the Stage 05 plan, then give a separate start instruction.
+2. Before Stage 05 implementation: decide OI-26 (equal-permission peers), Q-03 (own name and phone through the administrative API), Q-04 (reachability of `LAST_ADMINISTRATOR`), Q-05 (a role with no permissions).
+3. Confirm the OI-09 reading: a new recovery link is allowed within 5 minutes once the earlier one was used or removed ([closure report §5](../reports/STAGE_04_FINAL_CLOSURE_REPORT.md#5-for-the-owner)).
+4. Optional: inspect the "Someone is signed in on this browser" screen (R3-13), which was not among the acceptance checks.
+5. Complete the legacy credential remediation and confirm it ([closure report §21](../reports/STAGE_01_CLOSURE_REPORT.md#21-owner-actions-required); required before any publication).
+6. Before any deployment: decide the compromised-password source ([S4-9](STAGE_04_DECISION_REGISTER.md#s4-9--blocklist-source-and-format)).
+7. Open the Design Studio and inspect the changed `TXN-03` and unknown-outcome dialogs ([change history](../design/DESIGN_APPROVAL_STATUS.md#change-history)).
+8. Before Stage 08: [ADR-014](../decisions/ADR-014-server-side-financial-recovery.md), the recovery access rule of D-07, D-08, D-12, Q-11, Q-12. Before Stage 10: R4-2 (audit action for a session replaced at sign-in), or accept.
 9. Optional: restrict the permissions of `C:\Dev` ([closure §7](../reports/STAGE_04A_FINAL_CLOSURE_REPORT.md#7-remaining-risks-and-open-items)).
 
-## Stage 04, when authorized
+## Agent
 
-- Work package 0: check newer Node.js 24.x releases and advisories, full regression, `bcrypt` cost benchmark; then packages 1 to 8 of the [plan](STAGE_04_PLAN.md#7-work-packages) with constraints C1 to C9.
+1. Wait for the owner's approval of the Stage 05 plan and the decisions above. Do not start Stage 05.
 
 ## Maintenance
 
@@ -26,10 +26,11 @@ Stage 04A is **closed** (2026-11-30, [final closure](../reports/STAGE_04A_FINAL_
 ## Carried to later stages
 
 - All Stage 03B limitations with their assigned stages: [final closure §5](../reports/STAGE_03B_FINAL_CLOSURE.md#5-remaining-limitations-and-where-they-belong).
-- Stage 04: audit writer allowlists fields and stringifies identifiers; OI-27 enforcement (T-SEC-27, also Stage 05); refuse non-empty non-JSON bodies (S4-6, approved); add PasswordInput and AuthLayout.
-- Stage 05: protected-role and last-administrator service rules; refuse removal of protected or assigned roles.
+- Stage 04 notes for later stages: [stage report §5](../reports/STAGE_04_REPORT.md#5-notes-for-later-stages).
+- Stage 05: protected-role and last-administrator service rules; refuse removal of protected or assigned roles; OI-27 enforcement (T-SEC-27); one owning service for deactivation (R2-6); requests in flight discarded by a re-sign-in (R3-9).
 - Stage 07: convert `bigint` money in responses; account status writes.
 - Stage 08: store normalized descriptions; HTTP idempotency replay; recovery for an unknown transaction outcome.
+- Stage 10: profile and password pages; the bank name; AUTH-01 `password-changed`.
 - After the first push, if ever approved: verify the GitHub Actions jobs; they have never run.
 
 ## Deferred

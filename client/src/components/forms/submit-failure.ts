@@ -13,6 +13,10 @@ export interface SubmitFailure {
   message?: string;
   requestId?: string;
   fieldErrors?: readonly FieldProblem[];
+  /** `warning` for a condition that passes with time, such as a rate limit. */
+  tone?: 'danger' | 'warning';
+  /** Focus this field when no field has a problem of its own. */
+  focusField?: string;
 }
 
 /** Shown when the request threw: the outcome is not known, so nothing claims it failed. */

@@ -70,7 +70,9 @@ export function useFormSubmission<TInput extends FieldValues, TOutput>({
     setFields(targets);
     if (hasAlert || unplaced.length > 0) setFailure({ ...refusal, fieldErrors: unplaced });
     else if (placed.size === 0) setFailure(UNEXPECTED_FAILURE);
-    const first = targets.find((target) => placed.has(target.name));
+    const first =
+      targets.find((target) => placed.has(target.name)) ??
+      targets.find((target) => target.name === refusal.focusField);
     if (first) setFocusRequest({ controlId: first.controlId });
   };
 

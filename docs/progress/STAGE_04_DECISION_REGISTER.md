@@ -315,6 +315,64 @@ Applied to the NFC, lower-cased password **as a whole**; no substring, compositi
 - **Security:** keeps BR-AUD-01 for a state change made outside the API; the restricted maintenance role stays restricted.
 - **Alternatives:** widen the development maintenance role to write `employees` and `auditLogs` (weakens a deliberately restricted account); no audit entry. **Tests:** T-SEC-25, 26, in the development role configuration as well as the test one, because the test maintenance user has broader rights.
 
+## Owner decisions D1 to D4
+
+**APPROVED** by the owner on 2026-11-30 with the Stage 04 start instruction, as recommended in the [plan](STAGE_04_PLAN.md#open-owner-decisions). Approval records a decision; the test matrix records whether it is implemented and tested.
+
+| ID | Decision | Affected text |
+|---|---|---|
+| D1 | The IP rate limit runs before the content-type check and body parsing | 06 §3 |
+| D2 | Forgot-password answers 202 even on a write conflict or mail failure. Implementation: the work runs after the response (allowed by plan C3), so an unavailable database also answers 202 | 10 §1.3 |
+| D3 | The development seed refuses a second protected-role holder under another email | 11 §9 |
+| D4 | While S4-9 is deferred the password pages describe only the length and context rules | Design approval status (Q-10); AUTH-03, AUTH-04 production copy |
+
+## Visual differences and interface copy (2026-12-01)
+
+**APPROVED by delegation:** on 2026-12-01 the owner authorized the agent to decide differences G-1 to G-4 and V-1 to V-3 and the new interface copy, keeping the approved design and the quality of the user experience. Corrected: G-3 (footer on bare pages) and V-3 (busy label "Trying again…"). Accepted: G-1, G-2, G-4, V-1, V-2, V-4, and the copy. Reasons and the affected screens: [visual comparison §2 and §4](../reports/STAGE_04_VISUAL_COMPARISON.md#2-decisions-on-the-differences). No specification text changes.
+
+## Finding M-1 — requests of other websites (2026-12-01)
+
+**APPROVED** by the owner on 2026-12-01: resolve M-1 with the proposed security solution, respecting legitimate requests and the Origin, CSRF, and rate-limit policies. It changes D1 and S4-11.
+
+| Rule | Effect |
+|---|---|
+| The proposal: forgot and reset password join sign-in, renewal, and sign-out in requiring the client `Origin`, checked before every limit | A request with a missing or foreign `Origin` answers 403 `CSRF_REJECTED` and is not counted |
+| Added by the agent under the same decision: a request marked `Sec-Fetch-Site` `cross-site` or `same-site` without the client `Origin` is refused on every path | Needed because sign-out and expired-token requests use the "other" limit, which images or links on a foreign page could use up |
+| Unchanged | Limits, windows, counting of the client's own requests, CSRF header, CORS |
+| Effects on other callers | A non-browser client of the two recovery routes must send the client `Origin`; "Try it out" in the API documentation is refused for the five routes |
+| Limitation | Recorded in [11 §11](../specifications/11_SECURITY_ARCHITECTURE.md#11-rate-limiting) |
+
+## Decisions on the WP8 review findings (2026-12-01)
+
+**APPROVED by delegation:** the owner's instruction of 2026-12-01 authorizes the technical decisions needed to finish Stage 04 inside its scope.
+
+| Finding | Decision | Affected text |
+|---|---|---|
+| R1-1 | Sign-out gets its own address limit (300); genuine expired access tokens get their own (1000) instead of using "other" | 11 §11 (changes OI-09 and S4-11) |
+| R1-2 | A foreign `Origin` without fetch metadata is refused before counting | 11 §10, §11 |
+| R3-2 | The reset and activation page opens also where an employee is signed in, as "Public with token" says | None (05 §3 now met) |
+| R2-1 | Startup is refused when `APP_BASE_URL` has another origin than `CLIENT_ORIGIN` | `.env.example` comment |
+| R3-3 | A "Signing out…" banner while sign-out runs (new interface text) | Shell |
+| npm audit | `cross-spawn` 7.0.6 to 7.1.2 (lockfile only, development dependency of ESLint) for the critical advisory GHSA-ghv9-86vm-4v8m; the release was a few days old, with a verified registry signature | `package-lock.json` |
+
+## Decisions on the remaining findings (2026-12-01, evening)
+
+**APPROVED by delegation:** the owner's resume instruction of 2026-12-01 asks to treat the remaining findings inside the stage scope, R3-13 included, by security and user-experience practice. The owner has not tried the result yet.
+
+| Finding | Decision | Affected text |
+|---|---|---|
+| R3-13 | Leaving the reset or activation page for sign-in or forgot-password, where an employee is signed in, shows who is signed in and offers sign-out or the application. Nothing of that session opens unasked. A direct visit by a signed-in employee still redirects, as before. Rejected: silent redirect (the finding); automatic sign-out (ends a colleague's session without consent) | Design approval status (new screen) |
+| R3-10 | A revealed password is hidden again around every submission | None |
+| R3-8 | The sign-in notice is also read with the heading; a failed restore retry is announced. Screen readers remain NOT_TESTED | None |
+| R2-4 | An unreadable password index is reported as `BLOCKLIST_UNAVAILABLE` with a fixed message | Database 08 |
+| R1-5 | `/health` documents 403 and 429 | OpenAPI |
+| R4-2 | No change: BR-AUD-02 has no action for a session replaced at sign-in; adding one changes approved behaviour. Listed for the owner | None |
+| R4-3, R4-4, R5-5, R5-8 to R5-11 | No change: no harmful path found, or cause unproven; recorded in the [closure report](../reports/STAGE_04_FINAL_CLOSURE_REPORT.md) | None |
+
 ## Remaining open decisions
 
-S4-9 (source, before any deployment), the interim password wording under Q-10, and the implementation choices [D1 to D4](STAGE_04_PLAN.md#open-owner-decisions) raised by the closure review. Approving decisions did not start implementation: Stage 04 needs its own start instruction.
+S4-9 (source, before any deployment). The owner gave the Stage 04 start instruction on 2026-11-30.
+
+## Raised during implementation (not approved)
+
+The points of the [session checkpoint §8](STAGE_04_SESSION_CHECKPOINT.md#8-open-points-for-the-owner-none-approved) are listed there. M-1 was decided on 2026-12-01 (above); the others are resolved or listed for the owner in the [closure report](../reports/STAGE_04_FINAL_CLOSURE_REPORT.md).

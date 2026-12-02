@@ -1,5 +1,6 @@
 /** Open overlay and result states, shared by the accessibility and capture runs. */
 import { expect, type Page } from '@playwright/test';
+import { AUTH_STATES } from './auth-states.js';
 import { open } from './support.js';
 
 export interface UiState {
@@ -18,6 +19,7 @@ async function dialogState(page: Page, trigger: string, role: 'dialog' | 'alertd
 }
 
 export const STATES: readonly UiState[] = [
+  ...AUTH_STATES,
   {
     name: 'drawer',
     maxWidth: 1023,

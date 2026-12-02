@@ -1,5 +1,5 @@
 /** T-UI-02, T-UI-03: dialog sizes, scrolling, focus, discard, and busy behaviour. */
-import { expect, type Locator, type Page, test } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
 import path from 'node:path';
 import {
   animationsDone,
@@ -11,6 +11,7 @@ import {
   frames,
   open,
 } from './support.js';
+import { test } from './session.js';
 
 const SECTION = '/showcase/dialogs';
 const WIDTHS = { sm: 400, md: 560, lg: 800 } as const;
@@ -236,6 +237,9 @@ test('form dialog: first field focus, discard flow, and focus return', async ({ 
   await first.focus();
   await page.keyboard.press('Escape');
   await expect(discard).toBeVisible();
+  // The question must be ready for keys, as above: visible is not yet enough.
+  await expect(discard.getByRole('button', { name: 'Keep editing' })).toBeFocused();
+  await animationsDone(page);
   await page.keyboard.press('Escape');
   await expect(discard).toBeHidden();
   await expect(dialog).toBeVisible();

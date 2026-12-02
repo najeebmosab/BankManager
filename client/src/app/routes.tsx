@@ -1,92 +1,103 @@
 import type { ReactElement } from 'react';
 import type { RouteObject } from 'react-router';
+import { ForgotPasswordPage } from '@/features/auth/pages/ForgotPasswordPage';
+import { ResetPasswordPage } from '@/features/auth/pages/ResetPasswordPage';
+import { SignInPage } from '@/features/auth/pages/SignInPage';
+import { PublicOnlyRoute } from '@/features/auth/PublicOnlyRoute';
+import { RequireSession } from '@/features/auth/RequireSession';
+import { ResetTokenBoundary } from '@/features/auth/ResetTokenBoundary';
+import { AnonymousNotFoundPage } from '@/features/system/AnonymousNotFoundPage';
 import { ForbiddenPage } from '@/features/system/ForbiddenPage';
 import { NotFoundPage } from '@/features/system/NotFoundPage';
 import { PlaceholderPage } from '@/features/system/PlaceholderPage';
 import { RouteErrorPage } from '@/features/system/RouteErrorPage';
+import { DETAIL_PAGES, PROFILE_PAGE, SECTION_PAGES } from '@/layouts/app-pages';
 import { BareLayout } from '@/layouts/BareLayout';
-import { NAVIGATION, PROFILE_PATH } from '@/layouts/navigation';
 import type { RouteHandle } from '@/layouts/route-handle';
-import type { PermissionKey } from '@/lib/permissions';
 import { AppShell } from './AppShell';
-import { DevPreviewShell } from './dev/DevPreviewShell';
+import { DevShell } from './dev/DevShell';
 
 function page(path: string, element: ReactElement, handle: RouteHandle): RouteObject {
   return path === '/' ? { index: true, element, handle } : { path, element, handle };
 }
 
 /** One placeholder per navigation destination, from the same list as the sidebar. */
-const sectionRoutes = NAVIGATION.flatMap((group) => group.items).map(({ label, to, permission }) =>
-  page(to, <PlaceholderPage key={to} title={label} />, {
-    title: label,
-    crumbs: [{ label }],
-    // Every section is table-heavy except Settings, which is a form.
-    width: to === '/settings' ? 'form' : 'wide',
-    permission,
-    redirectWhenDenied: to === '/',
-  }),
+const sectionRoutes = SECTION_PAGES.map(({ path, handle }) =>
+  page(path, <PlaceholderPage key={path} title={handle.title} />, handle),
 );
 
-/** A record page keeps its section active and links back to the list. */
-function detailPage(
+const detailRoutes = DETAIL_PAGES.map(({ path, handle, parent }) =>
+  page(path, <PlaceholderPage key={path} title={handle.title} back={parent} />, handle),
+);
+
+function systemPage(
   path: string,
   title: string,
-  parent: { label: string; to: string },
-  permission: PermissionKey,
+  element: ReactElement,
+  handle?: Partial<RouteHandle>,
 ): RouteObject {
-  return page(path, <PlaceholderPage key={path} title={title} back={parent} />, {
-    title,
-    crumbs: [parent, { label: title }],
-    permission,
-  });
+  return page(path, element, { title, crumbs: [{ label: title }], ...handle });
 }
 
-function systemPage(path: string, title: string, element: ReactElement): RouteObject {
-  return page(path, element, { title, crumbs: [{ label: title }] });
-}
+const signedInShell = (
+  <RequireSession anonymous={<AnonymousNotFoundPage />}>
+    <AppShell />
+  </RequireSession>
+);
+
+const bareError = (
+  <BareLayout>
+    <RouteErrorPage />
+  </BareLayout>
+);
+
+/** A page for visitors without a session. */
+const publicPage = (element: ReactElement) => <PublicOnlyRoute>{element}</PublicOnlyRoute>;
 
 export const routes: RouteObject[] = [
   {
     path: '/',
-    // `import.meta.env.DEV` is a build-time constant: production keeps only AppShell.
-    element: import.meta.env.DEV ? <DevPreviewShell /> : <AppShell />,
-    errorElement: (
-      <BareLayout>
-        <RouteErrorPage />
-      </BareLayout>
-    ),
+    // `import.meta.env.DEV` is a build-time constant: production has no preview.
+    element: import.meta.env.DEV ? <DevShell>{signedInShell}</DevShell> : signedInShell,
+    errorElement: bareError,
     children: [
       {
         // A failing page keeps the shell around its error state.
         errorElement: <RouteErrorPage />,
         children: [
           ...sectionRoutes,
-          detailPage(
-            'customers/:id',
-            'Customer details',
-            { label: 'Customers', to: '/customers' },
-            'customers.view',
-          ),
-          detailPage(
-            'accounts/:id',
-            'Account details',
-            { label: 'Accounts', to: '/accounts' },
-            'accounts.view',
-          ),
+          ...detailRoutes,
           page(
-            PROFILE_PATH,
+            PROFILE_PAGE.path,
             <PlaceholderPage
-              key={PROFILE_PATH}
-              title="My profile"
+              key={PROFILE_PAGE.path}
+              title={PROFILE_PAGE.handle.title}
               description="Profile details and password changes will be added in a later stage."
             />,
-            { title: 'My profile', crumbs: [{ label: 'My profile' }], width: 'form' },
+            PROFILE_PAGE.handle,
           ),
           systemPage('403', 'Access denied', <ForbiddenPage />),
-          systemPage('*', 'Page not found', <NotFoundPage />),
+          systemPage('*', 'Page not found', <NotFoundPage />, { anonymous: true }),
         ],
       },
     ],
+  },
+  { path: '/login', element: publicPage(<SignInPage />), errorElement: bareError },
+  {
+    path: '/forgot-password',
+    element: publicPage(<ForgotPasswordPage />),
+    errorElement: bareError,
+  },
+  {
+    path: '/reset-password',
+    // Public with a token (05, section 3): a link also works where someone is signed in,
+    // and the page needs no session.
+    element: (
+      <ResetTokenBoundary>
+        <ResetPasswordPage />
+      </ResetTokenBoundary>
+    ),
+    errorElement: bareError,
   },
   // The component showcase exists only in development; builds drop the import.
   ...(import.meta.env.DEV

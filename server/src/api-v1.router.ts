@@ -1,11 +1,16 @@
-import { Router } from 'express';
+import type { RateLimiters } from './middlewares/rate-limit.js';
+import type { ApiRoute } from './middlewares/route-registry.js';
+import { authRoutes } from './modules/auth/auth.routes.js';
+import type { AuthDependencies } from './modules/auth/dependencies.js';
+import type { Logger } from './shared/logger.js';
 
 export const API_V1_PATH = '/api/v1';
 
-/**
- * Mount point for versioned business routes. It is intentionally empty until the
- * stage that delivers the first module.
- */
-export function apiV1Router(): Router {
-  return Router();
+/** The versioned routes. Each stage adds those it delivers. */
+export function apiV1Routes(
+  auth: AuthDependencies,
+  limiters: RateLimiters,
+  logger: Logger,
+): ApiRoute[] {
+  return [...authRoutes(auth, limiters, logger)];
 }

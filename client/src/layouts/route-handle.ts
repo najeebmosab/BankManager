@@ -19,6 +19,8 @@ export interface RouteHandle {
   permission?: PermissionKey;
   /** The start page sends a person without its permission to their landing page. */
   redirectWhenDenied?: boolean;
+  /** Also shown to a visitor who is not signed in, without the shell (not found). */
+  anonymous?: boolean;
 }
 
 export function isRouteHandle(value: unknown): value is RouteHandle {

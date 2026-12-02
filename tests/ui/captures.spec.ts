@@ -1,9 +1,9 @@
 /** Screenshots for the visual comparison with the approved captures (not assertions). */
-import { test } from '@playwright/test';
 import { mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { STATES } from './states.js';
 import { animationsDone, CAPTURES, open, SECTIONS } from './support.js';
+import { test } from './session.js';
 
 const PAGES: readonly (readonly [string, string])[] = [
   ['shell-overview', '/'],

@@ -1,7 +1,9 @@
 import type { ErrorRequestHandler, RequestHandler } from 'express';
+import { isDatabaseUnavailable } from '../shared/database-errors.js';
 import type { ErrorResponse } from '../shared/envelope.js';
-import { AppError } from '../shared/errors.js';
+import { AppError, concurrentModification } from '../shared/errors.js';
 import type { Logger } from '../shared/logger.js';
+import { TransactionError } from '../shared/transaction-runner.js';
 
 export const routeNotFound: RequestHandler = () => {
   throw new AppError(404, 'ROUTE_NOT_FOUND', 'The requested resource does not exist.');
@@ -22,9 +24,26 @@ function frameworkErrorStatus(error: unknown): number | undefined {
     : undefined;
 }
 
+const serviceUnavailable = () =>
+  new AppError(503, 'SERVICE_UNAVAILABLE', 'The service is temporarily unavailable.');
+
 /** Converts a thrown value to a safe, expected failure, or `undefined` if unexpected. */
-function toAppError(error: unknown): AppError | undefined {
+export function toAppError(error: unknown): AppError | undefined {
   if (error instanceof AppError) return error;
+  if (error instanceof TransactionError) {
+    // Attempts can be used up because the database is unreachable, not by a conflict.
+    if (error.code === 'CONCURRENT_MODIFICATION' && isDatabaseUnavailable(error.cause)) {
+      return serviceUnavailable();
+    }
+    return error.code === 'CONCURRENT_MODIFICATION'
+      ? concurrentModification()
+      : new AppError(
+          503,
+          'TRANSACTION_OUTCOME_UNKNOWN',
+          'The outcome of the operation is unknown.',
+        );
+  }
+  if (isDatabaseUnavailable(error)) return serviceUnavailable();
 
   const status = frameworkErrorStatus(error);
   if (status === undefined) return undefined;
@@ -55,8 +74,10 @@ export function errorHandler(logger: Logger): ErrorRequestHandler {
     const { requestId } = res.locals;
     const expected = toAppError(error);
 
-    if (expected === undefined || res.headersSent) {
-      logger.error(expected === undefined ? 'unhandled error' : 'error after response started', {
+    // A 5xx is logged also when it is expected: an operator needs to see it.
+    if (expected === undefined || expected.status >= 500 || res.headersSent) {
+      const description = res.headersSent ? 'error after response started' : 'request failed';
+      logger.error(expected === undefined ? 'unhandled error' : description, {
         requestId,
         errorName: error instanceof Error ? error.name : typeof error,
         stack: stackFrames(error),
@@ -74,7 +95,12 @@ export function errorHandler(logger: Logger): ErrorRequestHandler {
       expected ?? new AppError(500, 'INTERNAL_ERROR', 'An unexpected error occurred.');
     const body: ErrorResponse = {
       success: false,
-      error: { code: failure.code, message: failure.message, requestId },
+      error: {
+        code: failure.code,
+        message: failure.message,
+        requestId,
+        ...(failure.details === undefined ? {} : { details: [...failure.details] }),
+      },
     };
     res.status(failure.status).json(body);
   };

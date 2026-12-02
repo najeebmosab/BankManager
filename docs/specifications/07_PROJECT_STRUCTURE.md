@@ -56,7 +56,7 @@ client/src/
 
 shadcn-style components are owned source in `components/ui`, built on Radix; the shadcn command-line tool and `components.json` are not used (Stage 03B). The `@/` alias points to `client/src`.
 
-Stage 03B also added `features/system/` (403, 404, route error, placeholder pages) and `app/dev/` (development-only permission preview). `app/session-fixture.ts` is a synthetic stand-in until Stage 04. Files in `components/ui` are `kebab-case`. `lib/error-reporting.ts` is the only module in `client/src` that writes to the console (ESLint forbids other console use); it reports allowlisted values only. `lib/api-error.ts` holds `ApiError`.
+Stage 03B also added `features/system/` (403, 404, route error, placeholder pages) and `app/dev/` (development-only permission preview). Stage 04 replaced the synthetic session fixture with the real session in `features/auth/`; the fixture remains at `app/dev/session-fixture.ts` for the development preview only. Files in `components/ui` are `kebab-case`. `lib/error-reporting.ts` is the only module in `client/src` that writes to the console (ESLint forbids other console use); it reports allowlisted values only. `lib/api-error.ts` holds `ApiError`.
 
 A feature may contain pages, components, hooks, API functions, Zod schemas, types, and tests. The employee profile page lives in `features/auth` (self-service).
 

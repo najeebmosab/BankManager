@@ -1,6 +1,6 @@
 /** Sorting of the DataTable record list, which has no column headers (T-UI-08). */
 import AxeBuilder from '@axe-core/playwright';
-import { expect, type Page, test } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
 import axe from 'axe-core';
 import {
   animationsDone,
@@ -11,6 +11,7 @@ import {
   inspectLayout,
   open,
 } from './support.js';
+import { test } from './session.js';
 
 let errors: string[] = [];
 test.beforeEach(({ page }) => {

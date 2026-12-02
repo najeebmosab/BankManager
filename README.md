@@ -6,7 +6,7 @@ An internal bank management system for **bank employees**, being rebuilt from a 
 
 ## Current status
 
-**Design system and application shell (Stage 03B), closed on 2026-11-29 with the owner's visual approval.** A React client with the application shell, shared components, and a development-only component showcase (synthetic data, no business pages), an Express API with a health check and API documentation, and a MongoDB data layer: nine collections with validators and indexes, transaction and concurrency building blocks, and reference-data seeds. There is **no sign-in or business functionality**.
+**Authentication and authorization (Stage 04): closed on 2026-12-02 with the owner's approval; not production ready.** Employees can sign in, stay signed in across reloads and tabs, sign out, recover a password, and activate an account (through a local mail folder); the server enforces permissions and writes audit entries. The banking pages are placeholders: **there is no business functionality** (customers, accounts, transactions, and administration come in later stages).
 
 | Stage | Name | Status |
 |---|---|---|
@@ -17,7 +17,8 @@ An internal bank management system for **bank employees**, being rebuilt from a 
 | 03 | Design | Visual design approved; production part PARTIAL: [closure](docs/reports/STAGE_03_FINAL_CLOSURE.md) |
 | 03B | Production design system and application shell | Closed, verified locally; accessibility partly verified: [final closure](docs/reports/STAGE_03B_FINAL_CLOSURE.md) |
 | 04A | Security and implementation readiness | Closed 2026-11-30 with recorded exceptions: [final closure](docs/reports/STAGE_04A_FINAL_CLOSURE_REPORT.md) |
-| 04–11 | Implementation | Not started; each requires explicit owner approval |
+| 04 | Authentication and authorization | Closed 2026-12-02 (owner approved; [acceptance](docs/reports/STAGE_04_OWNER_ACCEPTANCE_REPORT.md)): [report](docs/reports/STAGE_04_REPORT.md), [closure](docs/reports/STAGE_04_FINAL_CLOSURE_REPORT.md) |
+| 05–11 | Implementation | Not started; each requires explicit owner approval |
 
 ## Requirements
 
@@ -46,29 +47,51 @@ A version manager reading `.nvmrc` works as well. On the owner's computer the ac
 
 ## Local setup
 
-From the repository root (PowerShell):
+From the repository root (PowerShell), with the project runtime active:
 
 ```powershell
-npm install
-Copy-Item .env.example .env   # server settings; contains safe local defaults, no secrets
-npm run db:setup              # starts, initializes, and seeds the development database
-npm run dev                   # starts the API and the client together
-npm run db:stop               # when finished
+npm ci
+Copy-Item .env.example .env            # no secrets
 ```
 
-On macOS or Linux use `cp .env.example .env`.
+In `.env`, set (uncomment) these values; the server refuses to start without them:
+
+```text
+APP_BASE_URL=http://localhost:5173
+PASSWORD_BLOCKLIST_MODE=rules-only
+MAIL_TRANSPORT=file
+MAIL_OUTBOX_DIR=.local/mail-outbox
+```
+
+`rules-only` screens for **no** breached password (see [S4-9](docs/progress/STAGE_04_DECISION_REGISTER.md#s4-9--blocklist-source-and-format)); production start is refused.
+
+```powershell
+npm run db:setup                        # starts, initializes, and seeds the development database
+npm run auth:secrets -- development     # once; secrets are written outside the repository
+
+# Once, in your own terminal; synthetic values only
+$env:SEED_ADMIN_EMAIL = 'admin@bank.example'
+$env:SEED_ADMIN_PASSWORD = Read-Host -MaskInput 'Administrator password (15 characters or more)'
+npm run db:seed-admin
+Remove-Item Env:SEED_ADMIN_EMAIL, Env:SEED_ADMIN_PASSWORD
+
+npm run dev                             # API and client together
+npm run db:stop                         # when finished
+```
+
+On macOS or Linux use `cp .env.example .env`. Details: [administrator seed](docs/database/08_SEED_DATA_AND_BOOTSTRAP.md#development-administrator).
 
 | Address | Content |
 |---|---|
-| http://localhost:5173 | Client application shell |
+| http://localhost:5173 | Client application (opens sign-in) |
 | http://localhost:5173/showcase | Component showcase (development only) |
 | http://127.0.0.1:3000/health | Liveness check |
 | http://127.0.0.1:3000/api/docs | Swagger UI (not available in production) |
 | http://127.0.0.1:3000/api/openapi.json | OpenAPI document (not available in production) |
 
-The API listens on `127.0.0.1` by default. Use that address rather than `localhost`, which some tools resolve to IPv6 first.
+Open the client as `localhost:5173`: its origin must equal `CLIENT_ORIGIN`. The development server forwards `/api` to the API. Recovery and activation messages are not sent: each is a JSON file in `.local/mail-outbox` containing a single-use link. Do not share those files.
 
-The API needs the database: without it, it exits with a sanitized error. `npm run dev` does not start the database.
+The API listens on `127.0.0.1` by default. Use that address rather than `localhost`, which some tools resolve to IPv6 first. The API needs the database: without it, it exits with a sanitized error. `npm run dev` does not start the database.
 
 Start the applications separately with `npm run dev:server` and `npm run dev:client`.
 
@@ -76,11 +99,11 @@ Start the applications separately with `npm run dev:server` and `npm run dev:cli
 
 | File | Read by | Content |
 |---|---|---|
-| `.env` (from `.env.example`) | Server and database tooling | `NODE_ENV` (required), `HOST`, `PORT`, `LOG_LEVEL`, `CLIENT_ORIGIN`; optional database overrides |
-| Generated credential files outside the repository | Server and tooling | Database credentials; never commit or share |
+| `.env` (from `.env.example`) | Server and database tooling | `NODE_ENV` (required), `HOST`, `PORT`, `LOG_LEVEL`, `CLIENT_ORIGIN`, authentication settings; optional database overrides |
+| Generated credential and secret files outside the repository | Server and tooling | Database credentials and token secrets; never commit or share |
 | `client/.env` (optional, from `client/.env.example`) | Client build | `VITE_API_BASE_URL`; every `VITE_` value is public |
 
-Variables already set in the environment take precedence over `.env`. The server refuses to start with invalid configuration and names the variable without printing its value. The client does not call the API yet, so no development proxy is configured.
+Variables already set in the environment take precedence over `.env`. The server refuses to start with invalid configuration and names the variable without printing its value.
 
 ## Commands
 
@@ -95,7 +118,8 @@ Variables already set in the environment take precedence over `.env`. The server
 | `npm run test:db` | Database integration tests on the isolated test instance |
 | `npm run db:setup` / `db:start` / `db:stop` / `db:status` / `db:verify` | Local database ([all commands](docs/database/09_LOCAL_DATABASE_SETUP.md#everyday-commands)) |
 | `npm run test:ui` | Client browser verification in installed Microsoft Edge (no API or database); on low memory, pass spec names to run batches |
-| `npm run test:e2e` | Playwright smoke tests (starts the test database and its own servers on ports 5174 and 3100) |
+| `npm run test:e2e` | End-to-end tests against the real API (starts the test database and its own servers on ports 5174 and 3100) |
+| `npm run auth:secrets -- <environment>`, `npm run db:seed-admin` | Authentication secrets and the development administrator |
 
 After `npm run build`, `npm run start --workspace server` runs the compiled API.
 
@@ -135,7 +159,7 @@ Installed in Stage 01 (exact versions are pinned in the manifests):
 | Client components (Stage 03B) | Radix 1.8, Lucide 1.73, Motion 14.14, React Hook Form 7.92, TanStack Table 9.3, Inter (self-hosted) |
 | Quality | Vitest 5.1, React Testing Library 16.3, Supertest 7.3, Playwright 1.65, ESLint 10.15, Prettier 3.10, GitHub Actions |
 
-Installed in Stage 04A for Stage 04, not yet used by application code: bcrypt 6.0, jose 6.2, express-rate-limit 8.7, cookie 2.0. Planned for later stages: Recharts. shadcn-style components are owned source in `client/src/components/ui`.
+Authentication (installed in Stage 04A, used since Stage 04): bcrypt 6.0, jose 6.2, express-rate-limit 8.7, cookie 2.0. Planned for later stages: Recharts. shadcn-style components are owned source in `client/src/components/ui`.
 
 ## Approved product scope
 

@@ -29,13 +29,40 @@ export const FORBIDDEN_TOP_LEVEL_FIELDS = [
   'connectionString',
 ] as const;
 
+/** Each of these takes time in proportion to the length of the value, whatever it is. */
 const SECRET_VALUES = [
   /mongodb(\+srv)?:\/\//i,
   /\$2[aby]\$\d{2}\$/,
-  /\beyJ[\w-]{5,}\.[\w-]{5,}\./,
   /-----BEGIN [A-Z ]*PRIVATE KEY-----/,
   /[?#&]token=/i,
 ];
+
+const NOT_BASE64URL = /[^\w-]/;
+const TOKEN_PAYLOAD = /^[\w-]{5,}$/;
+const TOKEN_HEADER_START = /\beyJ/;
+/** `eyJ` and at least five more characters. */
+const MIN_TOKEN_HEADER = 8;
+
+/**
+ * Whether the value holds the form of a JSON web token,
+ * `\beyJ[\w-]{5,}\.[\w-]{5,}\.`. Written as steps: as one expression it takes
+ * quadratic time on input such as a long run of `eyJ-`.
+ */
+function holdsWebToken(value: string): boolean {
+  const parts = value.split('.');
+  // A header and a payload, each followed by a dot.
+  for (let index = 0; index + 2 < parts.length; index += 1) {
+    const header = parts[index]?.split(NOT_BASE64URL).at(-1) ?? '';
+    // The first start leaves the longest header, so no later one needs a look.
+    const start = header.search(TOKEN_HEADER_START);
+    if (start < 0 || header.length - start < MIN_TOKEN_HEADER) continue;
+    if (TOKEN_PAYLOAD.test(parts[index + 1] ?? '')) return true;
+  }
+  return false;
+}
+
+const holdsSecret = (value: string) =>
+  SECRET_VALUES.some((pattern) => pattern.test(value)) || holdsWebToken(value);
 
 const MAX_DEPTH = 4;
 
@@ -45,7 +72,7 @@ export function findAuditChangeViolations(changes: unknown): string[] {
 
   const visit = (value: unknown, path: string, depth: number): void => {
     if (typeof value === 'string') {
-      if (SECRET_VALUES.some((pattern) => pattern.test(value))) violations.push(path);
+      if (holdsSecret(value)) violations.push(path);
       return;
     }
     if (value === null || ['number', 'bigint', 'boolean'].includes(typeof value)) return;

@@ -7,6 +7,8 @@ export const errorResponseSchema = z.strictObject({
     code: z.string(),
     message: z.string(),
     requestId: z.string(),
+    /** Validation errors only: field and fixed message. */
+    details: z.array(z.strictObject({ field: z.string(), message: z.string() })).optional(),
   }),
 });
 

@@ -2,7 +2,14 @@ import { DatabaseStartupError } from '../../../src/config/database.js';
 import { EnvValidationError } from '../../../src/config/env.js';
 import { describeDatabaseError } from '../../../src/shared/database-errors.js';
 
-const OWN_ERRORS = ['Error', 'SeedError', 'SeedTargetError', 'TransactionError'];
+const OWN_ERRORS = [
+  'Error',
+  'AdministratorSeedError',
+  'IdentifierGenerationError',
+  'SeedError',
+  'SeedTargetError',
+  'TransactionError',
+];
 
 /** Driver messages can contain values; only project messages are shown. */
 export function safeMessage(error: unknown): string {

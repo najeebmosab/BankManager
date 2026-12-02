@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router';
-import { PERMISSIONS_FIXTURE, SESSION_FIXTURE } from '../session-fixture';
+import { PERMISSIONS_FIXTURE, SESSION_FIXTURE } from './session-fixture';
 import { ShellFrame } from '../ShellFrame';
 import { parsePreviewPermissions, PREVIEW_PARAMETER } from './preview-permissions';
 

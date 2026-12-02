@@ -1,5 +1,5 @@
 /** Coarse pointer: 44px buttons and inputs, 24px minimum, 16px input text. */
-import { expect, type Page, test } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
 import {
   ALL_ROUTES,
   animationsDone,
@@ -8,6 +8,7 @@ import {
   collectBrowserErrors,
   open,
 } from './support.js';
+import { test } from './session.js';
 
 function undersized(page: Page, scope = 'body') {
   return page.evaluate((root) => {

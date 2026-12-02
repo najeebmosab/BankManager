@@ -37,6 +37,34 @@ describe('API client', () => {
     });
   });
 
+  it('adds the given headers and credentials mode', async () => {
+    const fetchImpl = respond(200, '{"success":true,"data":{"status":"ok"}}');
+
+    await createApiClient('/api/v1', fetchImpl).request('/probe', {
+      schema,
+      method: 'POST',
+      headers: { 'X-BankManager-CSRF': '1' },
+      credentials: 'include',
+    });
+
+    expect(fetchImpl).toHaveBeenCalledWith('/api/v1/probe', {
+      method: 'POST',
+      headers: { Accept: 'application/json', 'X-BankManager-CSRF': '1' },
+      credentials: 'include',
+    });
+  });
+
+  it('keeps the field details of a refusal', async () => {
+    const fetchImpl = respond(
+      400,
+      '{"success":false,"error":{"code":"VALIDATION_ERROR","message":"Invalid.","requestId":"req_1","details":[{"field":"email","message":"Invalid email."}]}}',
+    );
+
+    await expect(
+      createApiClient('', fetchImpl).request('/probe', { schema }),
+    ).rejects.toMatchObject({ details: [{ field: 'email', message: 'Invalid email.' }] });
+  });
+
   it('maps the error envelope to ApiError without retrying', async () => {
     const fetchImpl = respond(
       404,

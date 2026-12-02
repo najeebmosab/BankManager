@@ -41,15 +41,20 @@ export function ErrorState({
       reference={
         requestId ? (
           <div>
-            Request ID <CopyableValue value={requestId} label="request ID" />
+            Request ID <CopyableValue value={requestId} label="request ID" flow />
           </div>
         ) : null
       }
       actions={
         <>
           {onRetry ? (
-            <Button variant="primary" loading={retrying} onClick={onRetry}>
-              {retrying ? null : <RefreshCw aria-hidden="true" />}
+            <Button
+              variant="primary"
+              loading={retrying}
+              loadingText="Trying again…"
+              onClick={onRetry}
+            >
+              <RefreshCw aria-hidden="true" />
               Try again
             </Button>
           ) : null}

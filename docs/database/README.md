@@ -17,4 +17,4 @@ Status: describes the **implemented** database foundation of Stage 02 (MongoDB 8
 
 ## Not part of this foundation
 
-No authentication, authorization, business service, banking endpoint, or page exists. Deposits, withdrawals, transfers, account closing, role administration, audit writing, and idempotent request recovery belong to later [stages](../specifications/12_DEVELOPMENT_PLAN.md). The primitives here are building blocks and prove nothing about those future services.
+No banking business service, banking endpoint, or banking page exists. Stage 04 added authentication, authorization checks, the audit writer, and the [development administrator seed](08_SEED_DATA_AND_BOOTSTRAP.md#development-administrator) on top of this foundation, without a schema or index change. Deposits, withdrawals, transfers, account closing, role administration, and idempotent request recovery belong to later [stages](../specifications/12_DEVELOPMENT_PLAN.md). The primitives here are building blocks and prove nothing about those future services.

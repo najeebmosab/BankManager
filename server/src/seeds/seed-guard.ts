@@ -4,7 +4,12 @@
  */
 import type { Connection } from 'mongoose';
 import type { DatabaseConfig } from '../config/database-env.js';
-import { DATABASE_TARGETS, LOOPBACK_HOST, REPLICA_SET_NAME } from '../config/database-targets.js';
+import {
+  APP_ROLE_NAME,
+  DATABASE_TARGETS,
+  LOOPBACK_HOST,
+  REPLICA_SET_NAME,
+} from '../config/database-targets.js';
 
 export class SeedTargetError extends Error {
   override readonly name = 'SeedTargetError';
@@ -34,14 +39,18 @@ interface ConnectionStatus {
   };
 }
 
+const targetOf = (nodeEnv: string | undefined) =>
+  DATABASE_TARGETS[nodeEnv === 'test' ? 'test' : 'development'];
+
 /** The configuration checks, then proof from the server itself. */
-export async function assertSeedTarget(
+async function assertServerTarget(
   nodeEnv: string | undefined,
   config: DatabaseConfig,
   connection: Connection,
+  requiredRole: string,
 ): Promise<void> {
   assertSeedConfiguration(nodeEnv, config);
-  const target = DATABASE_TARGETS[nodeEnv === 'test' ? 'test' : 'development'];
+  const target = targetOf(nodeEnv);
   const { db } = connection;
   if (db === undefined || db.databaseName !== target.database) {
     throw new SeedTargetError('the connection does not use the expected database');
@@ -55,9 +64,27 @@ export async function assertSeedTarget(
   }
   const status = (await db.command({ connectionStatus: 1 })) as ConnectionStatus;
   const permitted = status.authInfo?.authenticatedUserRoles?.some(
-    (entry) => entry.role === target.ownerRole && entry.db === target.database,
+    (entry) => entry.role === requiredRole && entry.db === target.database,
   );
   if (permitted !== true) {
-    throw new SeedTargetError(`the user does not hold the ${target.ownerRole} role`);
+    throw new SeedTargetError(`the user does not hold the ${requiredRole} role`);
   }
+}
+
+/** The reference-data seed runs as the maintenance user of the target. */
+export function assertSeedTarget(
+  nodeEnv: string | undefined,
+  config: DatabaseConfig,
+  connection: Connection,
+): Promise<void> {
+  return assertServerTarget(nodeEnv, config, connection, targetOf(nodeEnv).ownerRole);
+}
+
+/** The administrator seed runs as the application user of the target (S4-14). */
+export function assertAdministratorSeedTarget(
+  nodeEnv: string | undefined,
+  config: DatabaseConfig,
+  connection: Connection,
+): Promise<void> {
+  return assertServerTarget(nodeEnv, config, connection, APP_ROLE_NAME);
 }

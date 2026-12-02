@@ -443,7 +443,10 @@ describe('DataTable states', () => {
     renderIn(table({ error: { onRetry: vi.fn(), retrying: true, title: 'Custom title' } }));
 
     expect(screen.getByRole('heading', { name: 'Custom title' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Try again' })).toHaveAttribute('aria-busy', 'true');
+    expect(screen.getByRole('button', { name: 'Trying again…' })).toHaveAttribute(
+      'aria-busy',
+      'true',
+    );
   });
 });
 

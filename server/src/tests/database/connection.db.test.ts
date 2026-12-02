@@ -13,6 +13,7 @@ import { findSchemaProblems, initializeSchema } from '../../database/schema.js';
 import { openApplicationDatabase } from '../../database/startup.js';
 import { createLogger } from '../../shared/logger.js';
 import { odm } from '../../shared/odm.js';
+import { authTestEnv } from '../support/auth-env.js';
 import { freePort, startServer } from '../support/server-process.js';
 import {
   cleanDatabase,
@@ -255,7 +256,12 @@ describe('T-DB-01 the real server process', () => {
 
   it('serves /health once the database is ready', async () => {
     const port = await freePort();
-    const server = startServer({ NODE_ENV: 'test', PORT: String(port), LOG_LEVEL: 'info' });
+    const server = startServer({
+      ...authTestEnv(),
+      NODE_ENV: 'test',
+      PORT: String(port),
+      LOG_LEVEL: 'info',
+    });
     try {
       await server.waitFor('server listening');
       const response = await request(`http://127.0.0.1:${String(port)}`).get('/health');
@@ -269,6 +275,7 @@ describe('T-DB-01 the real server process', () => {
 
   it('exits 1 without listening or leaking when authentication fails', async () => {
     const server = startServer({
+      ...authTestEnv(),
       NODE_ENV: 'test',
       PORT: String(await freePort()),
       TEST_MONGODB_PASSWORD: WRONG_PASSWORD,
@@ -283,7 +290,11 @@ describe('T-DB-01 the real server process', () => {
   it('exits 1 without listening when a required index is missing', async () => {
     await rawCollection(owner, 'customers').dropIndex('nationalId_unique');
     try {
-      const server = startServer({ NODE_ENV: 'test', PORT: String(await freePort()) });
+      const server = startServer({
+        ...authTestEnv(),
+        NODE_ENV: 'test',
+        PORT: String(await freePort()),
+      });
       expect(await server.exitCode()).toBe(1);
       expect(server.output()).toContain('DATABASE_SCHEMA_NOT_INITIALIZED');
       expect(server.output()).not.toContain('server listening');

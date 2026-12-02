@@ -1,14 +1,21 @@
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { createApp } from './app.js';
+import {
+  assertSameClientOrigin,
+  type AuthConfig,
+  loadAuthSecretFile,
+  parseAuthEnv,
+} from './config/auth-env.js';
 import { disconnectDatabase, DatabaseStartupError } from './config/database.js';
 import { type DatabaseConfig, parseDatabaseEnv } from './config/database-env.js';
 import { type AppConfig, EnvValidationError, parseEnv } from './config/env.js';
 import { credentialFile, REPOSITORY_ROOT } from './config/local-files.js';
 import { openApplicationDatabase } from './database/startup.js';
+import { type AuthDependencies, createAuthDependencies } from './modules/auth/dependencies.js';
+import { createFileMailSender, MailError } from './modules/auth/file-mail.js';
 import { createLogger } from './shared/logger.js';
-
-const SHUTDOWN_TIMEOUT_MS = 5_000;
+import { closeServer, drainAndDisconnect, SHUTDOWN_TIMEOUT_MS } from './shutdown.js';
 
 /** Loads an environment file if present. Existing variables take precedence. */
 function loadEnvFileIfPresent(file: string): void {
@@ -16,11 +23,11 @@ function loadEnvFileIfPresent(file: string): void {
 }
 
 /**
- * Reads the untracked root .env file and, in development and test, the application
- * credential file that the local database tooling generated. Production uses only the
- * environment.
+ * Reads the untracked root .env file and, in development and test, the files that the
+ * local tooling generated: the application database credentials and the authentication
+ * secrets. Production uses only the environment.
  */
-function loadConfig(): { app: AppConfig; database: DatabaseConfig } {
+function loadConfig(): { app: AppConfig; database: DatabaseConfig; auth: AuthConfig } {
   loadEnvFileIfPresent(path.join(REPOSITORY_ROOT, '.env'));
 
   try {
@@ -28,16 +35,45 @@ function loadConfig(): { app: AppConfig; database: DatabaseConfig } {
     if (app.nodeEnv !== 'production') {
       loadEnvFileIfPresent(credentialFile(process.env, app.nodeEnv, 'app'));
     }
-    return { app, database: parseDatabaseEnv(process.env, app.nodeEnv) };
+    const database = parseDatabaseEnv(process.env, app.nodeEnv);
+    loadAuthSecretFile(process.env, app.nodeEnv);
+    const auth = parseAuthEnv(process.env, app.nodeEnv);
+    assertSameClientOrigin(auth.appBaseUrl, app.clientOrigin);
+    return { app, database, auth };
   } catch (error) {
     if (!(error instanceof EnvValidationError)) throw error;
-    process.stderr.write(`${error.message}\nSee .env.example and npm run db:setup.\n`);
+    process.stderr.write(
+      `${error.message}\nSee .env.example, npm run db:setup, and npm run auth:secrets.\n`,
+    );
     process.exit(1);
   }
 }
 
 const config = loadConfig();
 const logger = createLogger(config.app.logLevel);
+
+// S4-9 is deferred: say so at every start, whatever the configured mode.
+logger.warn('compromised-password screening is not provided', {
+  blocklistMode: config.auth.blocklist.mode,
+});
+
+/** A refusal of the mail adapter (BR-AUTH-10) ends startup before any connection. */
+async function buildAuthDependencies(auth: AuthConfig): Promise<AuthDependencies> {
+  try {
+    const mail = await createFileMailSender({
+      config: auth.mail,
+      appBaseUrl: auth.appBaseUrl,
+      nodeEnv: config.app.nodeEnv,
+    });
+    return await createAuthDependencies(auth, { mail });
+  } catch (error) {
+    if (!(error instanceof MailError)) throw error;
+    logger.error('server failed to start', { reason: error.message });
+    process.exit(1);
+  }
+}
+
+const auth = await buildAuthDependencies(config.auth);
 
 try {
   await openApplicationDatabase(config.database, logger);
@@ -47,7 +83,8 @@ try {
   process.exit(1);
 }
 
-const server = createApp(config.app, logger).listen(config.app.port, config.app.host, (error) => {
+const app = createApp(config.app, logger, { auth });
+const server = app.listen(config.app.port, config.app.host, (error) => {
   if (error) {
     logger.error('server failed to start', { reason: error.message });
     void disconnectDatabase().finally(() => process.exit(1));
@@ -61,12 +98,13 @@ const server = createApp(config.app, logger).listen(config.app.port, config.app.
 function shutdown(signal: NodeJS.Signals): void {
   logger.info('shutting down', { signal });
   setTimeout(() => process.exit(1), SHUTDOWN_TIMEOUT_MS).unref();
-  server.close(() => {
-    disconnectDatabase().then(
+  closeServer({ server, logger })
+    // Accepted recovery requests finish first, within their own limit.
+    .then(() => drainAndDisconnect({ tasks: auth.tasks, disconnect: disconnectDatabase, logger }))
+    .then(
       () => process.exit(0),
       () => process.exit(1),
     );
-  });
 }
 
 process.once('SIGINT', shutdown);

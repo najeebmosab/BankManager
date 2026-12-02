@@ -9,9 +9,10 @@ import net from 'node:net';
 import path from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { LOOPBACK_HOST, REPLICA_SET_NAME } from '../../../src/config/database-targets.js';
-import { type InstanceLayout, mongodExecutable, systemProgram } from './layout.js';
+import { restrictToCurrentUser, systemProgram } from '../../../src/shared/restrict-access.js';
+import { type InstanceLayout, mongodExecutable } from './layout.js';
 import { adminClient } from './mongo.js';
-import { isDirectoryEmpty, prepareSecrets, restrictToCurrentUser } from './secrets.js';
+import { isDirectoryEmpty, prepareSecrets } from './secrets.js';
 
 /** Conservative limits for an 8 GB development machine. */
 export const CACHE_SIZE_GB = 0.25;

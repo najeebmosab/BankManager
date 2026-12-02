@@ -17,6 +17,35 @@ Refused unless: `NODE_ENV` is explicitly `development` or `test`; the host is `1
 
 It creates no employee, credential, administrator account, customer, account, transaction, or audit entry.
 
+## Development administrator
+
+`npm run db:seed-admin` (Stage 04; OI-18, S4-14, owner decision D3) creates **one** activated employee holding the protected role, with synthetic profile data (`Development Administrator`). It runs after `db:setup`, as the application database user, in one guarded transaction with its audit entry.
+
+| Input | Source |
+|---|---|
+| `NODE_ENV`, `PASSWORD_BLOCKLIST_MODE`, optional `BCRYPT_COST` | Shell or root `.env` |
+| `SEED_ADMIN_EMAIL`, `SEED_ADMIN_PASSWORD` | **Only** the environment of the calling terminal; never read from a `.env` file; no default |
+
+```powershell
+$env:SEED_ADMIN_EMAIL = 'admin@bank.example'   # a synthetic address
+$env:SEED_ADMIN_PASSWORD = Read-Host -MaskInput 'Administrator password'
+npm run db:seed-admin
+Remove-Item Env:SEED_ADMIN_EMAIL, Env:SEED_ADMIN_PASSWORD
+```
+
+The password follows the same policy as every password: at least 15 characters, at most 72 UTF-8 bytes, not built from the email address or the bank name, and not a short repeated pattern. It is never printed or logged.
+
+A repeat with the same email changes nothing, whatever the state of that employee. The command never changes an existing employee or password.
+
+| Refusal (nothing is changed) | Cause |
+|---|---|
+| `MISSING_CREDENTIALS`, `INVALID_EMAIL`, `PASSWORD_REFUSED` | Fix the variables |
+| `BLOCKLIST_UNAVAILABLE` | The configured synthetic index cannot be read |
+| `REFERENCE_DATA_MISSING` | Run `npm run db:seed` first |
+| `EMAIL_CONFLICT` | The email belongs to an employee without the protected role |
+| `ADMINISTRATOR_EXISTS` | Another employee already holds the protected role |
+| `SeedTargetError` | Wrong mode, host, database, replica set, port, or database role |
+
 ## Failures (nothing is changed)
 
 | Error | Cause | Action |

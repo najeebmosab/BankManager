@@ -84,16 +84,18 @@ No independent redesign. Material changes need owner approval. Visual approval d
 - Reuse `client/src/components/` (`ui`, `forms`, `dialogs`, `data-table`, `data-display`, `feedback`) and `layouts/`; see them at `/showcase` (`npm run dev:client`). The showcase stays out of production builds.
 - Use token utilities only (no raw colors or default Tailwind palette). Do not add a second component, icon, form, or table library.
 - Forms use `useZodForm` and `useFormSubmission`; dialogs that submit need a React Router data router.
-- Permission-aware display is presentation only; the server decides. Replace `app/session-fixture.ts` in Stage 04.
+- Permission-aware display is presentation only; the server decides. The session comes from `features/auth/`; the fixture remains for the development preview only.
 - Browser checks: `npm run test:ui -- <spec names>`, one batch at a time on this computer. Never disable an axe rule to pass.
 - Popups: menus and tooltips use `components/ui/popup-container.ts` (landmark or dialog placement); selects are native. Unexpected errors go only through `lib/error-reporting.ts`; never log raw errors.
 - Stage 03B is **closed**: visually approved by the owner on 2026-11-29 ([final closure](docs/reports/STAGE_03B_FINAL_CLOSURE.md)). Keep Motion and the approved dependencies.
 
 ## Stage 04 gate
 
-- Stage 04A is **closed** (2026-11-30, [final closure](docs/reports/STAGE_04A_FINAL_CLOSURE_REPORT.md)). Stage 04 has a [final plan](docs/progress/STAGE_04_PLAN.md) and is **not started**: do not implement it without the owner's start instruction.
+- Stage 04A is **closed** (2026-11-30, [final closure](docs/reports/STAGE_04A_FINAL_CLOSURE_REPORT.md)). The owner approved the Stage 04 [plan](docs/progress/STAGE_04_PLAN.md), decisions D1 to D4, and its start on 2026-11-30; see [project status](docs/progress/PROJECT_STATUS.md) for progress. It ends at the owner approval gate: do not start Stage 05.
 - Decision states are in the [decision register](docs/progress/STAGE_04_DECISION_REGISTER.md). **S4-9 is DEFERRED:** never claim compromised-password protection; rules-only mode only when set explicitly in development or test; production fails closed; no production deployment may be approved while it is open. Download no password list without approval.
 - The agent-run credential rotation of 2026-11-30 was a one-time owner exception. Rotating or opening secrets again needs new, explicit approval.
+
+- **Latest state (2026-12-02):** Stage 04 is **CLOSED** with the owner's approval after 15 of 15 manual checks ([owner acceptance](docs/reports/STAGE_04_OWNER_ACCEPTANCE_REPORT.md)) and committed locally (not pushed). Stage 05 is **not started**: its plan (`docs/progress/STAGE_05_PLAN.md`) and OI-26, Q-03, Q-04, Q-05 wait for the owner. No paid usage credits, no automatic resume tasks.
 
 ## Instruction precedence
 
