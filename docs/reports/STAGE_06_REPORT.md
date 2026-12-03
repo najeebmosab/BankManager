@@ -1,5 +1,9 @@
 # Stage 06 — Customer management: stage report
 
+> **Closed (2026-12-03):** the owner completed the combined manual acceptance (16 PASS, check 17 PARTIAL PASS) and approved the closure. See the [owner acceptance](STAGE_06_OWNER_ACCEPTANCE_REPORT.md) and the [final closure report](STAGE_06_FINAL_CLOSURE_REPORT.md), which supersede the state lines below.
+
+> **Update (2026-12-03, accelerated workflow):** the owner deferred this stage's acceptance to one combined Stage 06 and 07 gate (P6-05 to P6-08); the implementation is checkpointed in local commit `559ba90` (not a closure). The `test:e2e` item below is superseded: the combined regression passed the whole suite, Stage 06 specs included, in seven sequential parts (63 of 63; [Stage 07 report §5](STAGE_07_REPORT.md#5-verification)). The 17 checks below are carried, check 3 adjusted for the new Accounts tab, into the [combined checklist](STAGE_06_07_MANUAL_ACCEPTANCE.md).
+
 Date: 2026-12-03 (updated after the owner's decisions P6-01 to P6-04 and the final verification). State: **implementation complete, awaiting the owner's manual acceptance.** Nothing of the implementation is committed or pushed; Stage 07 is not started. Production readiness is **not claimed**.
 
 ## 1. Delivered

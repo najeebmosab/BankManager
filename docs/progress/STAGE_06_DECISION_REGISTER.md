@@ -98,3 +98,10 @@ Final owner decisions, recorded when the owner resumed Stage 06 for final verifi
 | P6-06 | One local checkpoint commit of the Stage 06 implementation, explicitly marked as pending final acceptance. It is not a stage closure | APPROVED |
 | P6-07 | Stage 07 may start before Stage 06 manual acceptance. Routine engineering decisions are delegated to the main agent and recorded; decisions that change business rules, security guarantees, schemas, dependencies, financial integrity, or scope still need the owner | APPROVED |
 | P6-08 | The agent manages memory autonomously: it stops only project-owned processes (development servers, test runners, test browsers, project MongoDB) when unused, runs heavy tasks one at a time, and keeps the memory thresholds. It never stops unrelated applications, services, or system processes | APPROVED |
+
+## Owner decision: closure (2026-12-03, after the combined acceptance)
+
+| ID | Decision | State |
+|---|---|---|
+| P6-09 | After the combined manual acceptance of Stages 06 and 07 (Stage 06 checks 1 to 16 PASS, check 17 PARTIAL PASS as reported by the owner), the owner approved the final closure of Stage 06, and of Stage 07, with local closure commits and no push ([owner acceptance](../reports/STAGE_06_OWNER_ACCEPTANCE_REPORT.md), [final closure](../reports/STAGE_06_FINAL_CLOSURE_REPORT.md)). The P6-04 API answer of check 17 is covered by automated evidence, not by the manual check | APPROVED |
+
