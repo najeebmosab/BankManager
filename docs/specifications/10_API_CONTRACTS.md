@@ -122,7 +122,7 @@ Change own password. **Auth:** Bearer. **Permission:** none. **Body:** `currentP
 
 ### API-09 `GET /customers`
 List customers. **Permission:** `customers.view`.
-**Query:** list parameters; `search` (number, name, national ID, email, phone); `status`; `from`, `to` (created); `sort`: `createdAt` `lastName` `customerNumber`.
+**Query:** list parameters; `search` (number, name, national ID, email, phone): escaped, case-insensitive prefix match; the national ID only when the whole term is exactly 9 digits, and then exact (S6-04, OI-10); `status`; `from`, `to` (created); `sort`: `createdAt` `lastName` `customerNumber`.
 **Response 200:** paginated Customer (list form). **Rules:** BR-CUS-01.
 
 ### API-10 `GET /customers/:id`

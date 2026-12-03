@@ -94,8 +94,8 @@ Status: roadmap **APPROVED**. **No stage starts automatically.** Each ends with 
 
 ### Stage 06 — Customer management
 - **Objective:** customer lifecycle and profiles.
-- **Scope:** API-09..13; API-14 and API-15 contracts with profile sections that show real data once Stages 07–08 exist; table, dialogs, search, pagination.
-- **Dependencies:** 04, 05; OI-07, 16.
+- **Scope:** API-09..13; table, dialogs, search, pagination; the customer profile with its Personal information section. Owner decision S6-01 (2026-12-03): the Accounts section arrives with API-14 in Stage 07, Transactions with API-15 in Stage 08, and Activity with API-47 in Stage 10; until Stage 07 the blocked deactivation dialog shows no open-account list.
+- **Dependencies:** 04, 05; OI-07, 16 (both approved 2026-12-03).
 - **Agents:** Main, Backend, Frontend, QA.
 - **Deliverables:** customers module, list and profile pages, tests, OpenAPI entries, report.
 - **Tests:** T-DOM-01, 02, 11; T-UI-11, 12.
@@ -104,7 +104,7 @@ Status: roadmap **APPROVED**. **No stage starts automatically.** Each ends with 
 
 ### Stage 07 — Bank accounts
 - **Objective:** account lifecycle.
-- **Scope:** API-14, API-16..22, account pages, history view.
+- **Scope:** API-14, API-16..22, account pages, history view; the Accounts section of the customer profile and the open-account list of the blocked deactivation dialog (S6-01).
 - **Dependencies:** 06; OI-11.
 - **Agents:** Main, Backend, Frontend, Database, QA.
 - **Deliverables:** accounts module, account pages, tests, OpenAPI entries, report.
@@ -113,7 +113,7 @@ Status: roadmap **APPROVED**. **No stage starts automatically.** Each ends with 
 
 ### Stage 08 — Financial transactions
 - **Objective:** correct, atomic, idempotent money movement.
-- **Scope:** API-15, API-23..27, review dialogs, history.
+- **Scope:** API-15, API-23..27, review dialogs, history; the Transactions section of the customer profile (S6-01).
 - **Dependencies:** 07; owner decisions on [ADR-014](../decisions/ADR-014-server-side-financial-recovery.md), D-08, D-12, the recovery access rule of D-07, Q-11, and Q-12.
 - **Agents:** Main, Backend, Database, Frontend, Security, QA.
 - **Deliverables:** transactions module, review dialogs, history, ledger-based synthetic seed, tests, OpenAPI entries, report.

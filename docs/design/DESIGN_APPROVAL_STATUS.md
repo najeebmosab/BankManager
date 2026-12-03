@@ -102,6 +102,13 @@ Built from approved components and tokens. Decided by the agent under the owner'
 | Footer on bare pages; busy retry label "Trying again…"; new field and failure messages | Authentication and restore screens |
 | Screen-reader only: the notice is read with the sign-in heading; a failed restore retry is announced | AUTH-01, AUTH-05, SYS-503 |
 
+## Stage 06 accepted deviations (owner decisions of 2026-12-03)
+
+| ID | Deviation | Where | Decision |
+|---|---|---|---|
+| S6-01 | The customer profile shows the Personal information section only; Accounts (Stage 07), Transactions (Stage 08), and Activity (Stage 10) arrive with their APIs. Until Stage 07 the blocked deactivation dialog shows the blocked message without the open-account list | CUS-02 to CUS-05, CUS-D5 `blocked-open-accounts` | Accepted as temporary ([register](../progress/STAGE_06_DECISION_REGISTER.md)) |
+| S6-05 | The breadcrumb reads "Customers / Customer profile" instead of "Customers / <customer name>"; the application shell is not changed for this | CUS-02 | Accepted |
+
 ## Plan deviation
 
 Stage 03 of the [development plan](../specifications/12_DEVELOPMENT_PLAN.md) included the production shell and base components. The Stage 03 request was design only. The owner's instruction of 2026-11-28 places that work in **Stage 03B**, delivered and closed on 2026-11-29 ([plan](../progress/STAGE_03B_PLAN.md), [final closure](../reports/STAGE_03B_FINAL_CLOSURE.md)).

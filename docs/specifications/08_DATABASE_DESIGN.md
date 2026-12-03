@@ -294,8 +294,8 @@ Seeding runs only when `NODE_ENV` is explicitly `development` or `test`; an unse
 |---|---|---|
 | 1 | Stored BSON numeric types | Money is stored as int64 and read as `bigint`; counters as int32. Aggregate result types are verified with the reports (Stage 09) |
 | 2 | Validators for balance and amount bounds | Implemented |
-| 3 | Index usage for search and history queries (`explain`) | DEFERRED to the stages that write the queries |
-| 4 | Search strategy (anchored, escaped prefix search proposed; no unescaped user regex) | DEFERRED |
+| 3 | Index usage for search and history queries (`explain`) | DEFERRED to the stages that write the queries; customers: Stage 06 records `explain` evidence (examined keys and documents, plans) and proposes any index change to the owner before applying it |
+| 4 | Search strategy (anchored, escaped prefix search proposed; no unescaped user regex) | **APPROVED for customers** (Stage 06, 2026-12-03, owner decision S6-04): escaped, case-insensitive prefix match on customer number, first name, last name, email, and phone; the national ID only when the whole term is exactly 9 digits, and then an exact match (OI-10). Other collections: DEFERRED to their stages |
 | 5 | Conflict behaviour and retry bounds | Tested on MongoDB 8.0.38 |
 | 6 | Case-insensitive unique role names | Implemented and tested |
 
