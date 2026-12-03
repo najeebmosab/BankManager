@@ -1,11 +1,11 @@
 # Next Tasks
 
-Stage 04 is **CLOSED** (2026-12-02, [owner acceptance](../reports/STAGE_04_OWNER_ACCEPTANCE_REPORT.md)). Stage 05 is **not started**; its implementation plan (`STAGE_05_PLAN.md` in this folder, prepared after the Stage 04 commit) waits for the owner's approval.
+Stage 04 is **CLOSED** (2026-12-02, [owner acceptance](../reports/STAGE_04_OWNER_ACCEPTANCE_REPORT.md)). **Stage 05 is IN PROGRESS** (approved and started 2026-12-03; [plan](STAGE_05_PLAN.md), [decisions](STAGE_05_DECISION_REGISTER.md), [checkpoint](STAGE_05_SESSION_CHECKPOINT.md)).
 
 ## Owner
 
-1. Review and approve the Stage 05 plan, then give a separate start instruction.
-2. Before Stage 05 implementation: decide OI-26 (equal-permission peers), Q-03 (own name and phone through the administrative API), Q-04 (reachability of `LAST_ADMINISTRATOR`), Q-05 (a role with no permissions).
+1. At the end of Stage 05: review the final report and perform the manual acceptance; closure and the implementation commit only on explicit approval.
+2. (Done 2026-12-03: Stage 05 plan approved; OI-26, Q-03, Q-04, Q-05 decided.)
 3. Confirm the OI-09 reading: a new recovery link is allowed within 5 minutes once the earlier one was used or removed ([closure report §5](../reports/STAGE_04_FINAL_CLOSURE_REPORT.md#5-for-the-owner)).
 4. Optional: inspect the "Someone is signed in on this browser" screen (R3-13), which was not among the acceptance checks.
 5. Complete the legacy credential remediation and confirm it ([closure report §21](../reports/STAGE_01_CLOSURE_REPORT.md#21-owner-actions-required); required before any publication).
@@ -16,7 +16,7 @@ Stage 04 is **CLOSED** (2026-12-02, [owner acceptance](../reports/STAGE_04_OWNER
 
 ## Agent
 
-1. Wait for the owner's approval of the Stage 05 plan and the decisions above. Do not start Stage 05.
+1. Execute Stage 05 work packages 0 to 8 in order (current package in the checkpoint); stop at the owner approval gate. Do not start Stage 06.
 
 ## Maintenance
 

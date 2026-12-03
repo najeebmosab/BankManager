@@ -1,6 +1,6 @@
 # ADR-008 — Dynamic RBAC
 
-- **Status:** APPROVED (OI-01, OI-04, and OI-27 approved in Stage 02; OI-03 and OI-20 approved in Stage 04A on 2026-11-30; OI-26 remains PROPOSED)
+- **Status:** APPROVED (OI-01, OI-04, and OI-27 approved in Stage 02; OI-03 and OI-20 approved in Stage 04A on 2026-11-30; OI-26 approved in Stage 05 on 2026-12-03)
 - **Related requirements:** FR-RBAC-01, FR-RBAC-03, FR-RBAC-04; BR-RBAC-01, BR-RBAC-03, BR-RBAC-05, BR-RBAC-06, BR-EMP-02, BR-EMP-03
 
 ## Context
@@ -16,4 +16,4 @@ Hard-coded role checks; multiple roles or per-employee overrides; permissions em
 Permission-subset comparison is simple, works for custom roles, and needs no hierarchy. Per-request loading applies changes immediately.
 
 ## Consequences
-Database reads on every request. Whether peers with equal authority can administer each other is PROPOSED (OI-26). Employee sign-in emails are immutable through application APIs, which closes the email-change takeover path by design (OI-27; not verified at runtime). The default Bank Manager cannot complete employee creation (intentional).
+Database reads on every request. Peers with equal authority may administer each other (OI-26, approved 2026-12-03). Employee sign-in emails are immutable through application APIs, which closes the email-change takeover path by design (OI-27; not verified at runtime). The default Bank Manager cannot complete employee creation (intentional).

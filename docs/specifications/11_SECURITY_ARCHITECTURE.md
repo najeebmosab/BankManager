@@ -110,7 +110,7 @@ Let `A` be the actor's permission set.
 | Edit role | `current ⊆ A`, `new ⊆ A`, not protected |
 | Delete role | `current ⊆ A`, unassigned, not protected |
 
-All are evaluated inside the transaction after taking the administration guard ([08 §7](08_DATABASE_DESIGN.md#7-concurrency-coordination)). Peers with equal permissions may administer each other (OI-26). Identity and recovery protection (OI-27): no application API changes a sign-in email. Self-service accepts name and phone only.
+All are evaluated inside the transaction after taking the administration guard ([08 §7](08_DATABASE_DESIGN.md#7-concurrency-coordination)). Peers with equal permissions may administer each other (OI-26, approved 2026-12-03); every other restriction still applies. Identity and recovery protection (OI-27): no application API changes a sign-in email. Self-service accepts name and phone only.
 
 This closes, by design, the takeover path in which an actor redirects another employee's email and then uses password recovery. It is **not verified at runtime** until the employee and authentication endpoints exist (T-SEC-27). The database does not enforce it: a direct database writer with update privileges could change an email, so no endpoint may accept the field. A verified email-change process needs separate approval.
 

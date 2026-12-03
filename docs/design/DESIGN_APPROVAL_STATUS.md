@@ -41,9 +41,9 @@ Binding for implementation: no independent redesign; a material change needs own
 |---|---|---|---|
 | Q-01 | The account response lacks customer status; the server decides (`CUSTOMER_NOT_ACTIVE`). Only account details, history tab, and close dialog read it (API-10, `customers.view`) | Deferred; any API change needs approval | 07–08 |
 | Q-02 | No date filter on the account list; customer filtering arrives through links | Deferred | 07 |
-| Q-03 | BR-EMP-04 and API-31 differ on an administrator editing their own name and phone; the design follows the API | Deferred; **owner confirms which rule holds** | 05 |
-| Q-04 | `LAST_ADMINISTRATOR` appears reachable only through concurrent changes | Deferred | 05 |
-| Q-05 | May a role have no permissions | Deferred | 05 |
+| Q-03 | BR-EMP-04 and API-31 differ on an administrator editing their own name and phone; the design follows the API | **Resolved** (2026-12-03): own name and phone allowed through API-31; self role and status refused ([register](../progress/STAGE_05_DECISION_REGISTER.md)) | 05 |
+| Q-04 | `LAST_ADMINISTRATOR` appears reachable only through concurrent changes | **Resolved** (2026-12-03): kept and enforced; the UI shows the error if it occurs | 05 |
+| Q-05 | May a role have no permissions | **Resolved** (2026-12-03): no, at least one permission is required | 05 |
 | Q-06 | Shapes of the daily arrays of the reports (API-43, API-44) are assumed | Deferred | 09 |
 | Q-07 | The audit employee filter needs `employees.view`; otherwise filter from an event; first 100 employees listed | Deferred | 10 |
 | Q-08 | No audit-entry-by-ID endpoint; the dialog uses list data | Deferred | 10 |

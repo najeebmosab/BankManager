@@ -208,6 +208,8 @@ Levels: U unit, C component, I integration, E end-to-end.
 | AC-SEC-07 | Safe audit and mail | FR-AUD-01 | BR-AUD-01..04, BR-AUTH-10 | — | T-SEC-25, 26 | 04 |
 | AC-SEC-12 | Safe seeds and no tracked secrets | NFR-DATA-03, NFR-REPO-01 | — | — | T-SEC-18 | 02–11 |
 
+Stage 05 owner decisions (2026-12-03) bind AC-SEC-05 and AC-SEC-06: peers with equal permissions qualify (OI-26); an actor may edit their own name and phone through API-31 but never their own role or status (Q-03, T-SEC-24); `LAST_ADMINISTRATOR` is enforced under concurrent requests (Q-04, T-CON-03); a custom role without a permission is rejected (Q-05, T-DOM-07); `allowedActions` is display-only and every operation is authorized on the server (T-UI-11, T-SEC-10).
+
 No unresolved critical or high finding at any stage gate.
 
 ## 6. UI/UX and accessibility acceptance

@@ -65,6 +65,8 @@ Per-endpoint "Errors" lists only the additional codes.
 | AuditLog | `id, employee: EmployeeRef \| null, action, entityType, entityId, changes, requestId, createdAt` |
 | Settings | `bankName, currency, timezone` (+ `updatedBy, updatedAt` with `settings.manage`) |
 
+`allowedActions` is computed by the server from the authority policy for the current actor; clients use it for presentation only, and every operation enforces authorization independently (owner decision 2026-12-03).
+
 Never returned: `passwordHash`, token hashes, `credentialToken`, `idempotencyKey`, `requestFingerprint`, internal version fields.
 
 Roles are referenced in requests by `permissionKeys`; the service maps keys to `permissionIds`.
@@ -251,7 +253,8 @@ List customers. **Permission:** `customers.view`.
 **Purpose:** Edit employee information.
 **Permission:** `employees.update`. **Body:** any of `firstName, lastName, phone`. `email` cannot be changed (OI-27); a body containing it is rejected with `VALIDATION_ERROR`.
 **Response 200:** Employee. **Errors:** 403 `PRIVILEGE_ESCALATION_DENIED`, 400 `VALIDATION_ERROR`.
-**Rules:** BR-EMP-03, 05.
+An actor may edit their own name and phone here (Q-03); self role and status changes stay forbidden.
+**Rules:** BR-EMP-03, 04, 05.
 
 ### API-32 `PATCH /employees/:id/status`
 **Purpose:** Activate or deactivate an employee.
@@ -282,13 +285,13 @@ Permission catalog. **Permission:** `roles.view`. **Response 200:** `Permission[
 
 ### API-37 `POST /roles`
 **Purpose:** Create a custom role.
-**Permission:** `roles.create`. **Body:** `name`, `description?`, `permissionKeys` (unique, known keys).
+**Permission:** `roles.create`. **Body:** `name`, `description?`, `permissionKeys` (unique, known keys, at least one; Q-05).
 **Response 201:** Role. **Errors:** 403 `PRIVILEGE_ESCALATION_DENIED`, 409 `DUPLICATE_ROLE_NAME`.
 **Rules:** BR-RBAC-03, 09.
 
 ### API-38 `PATCH /roles/:id`
 **Purpose:** Edit a role.
-**Permission:** `roles.update`. **Body:** any of `name, description, permissionKeys`.
+**Permission:** `roles.update`. **Body:** any of `name, description, permissionKeys` (if present: unique, known keys, at least one; Q-05).
 **Response 200:** Role. **Errors:** 403 `PRIVILEGE_ESCALATION_DENIED`, 409 `PROTECTED_ROLE`, 409 `DUPLICATE_ROLE_NAME`.
 **Rules:** BR-RBAC-02..05, BR-CON-07.
 

@@ -182,7 +182,7 @@ Mechanics: [08 §7](08_DATABASE_DESIGN.md#7-concurrency-coordination).
 ### BR-EMP-03 — Administering another employee (critical)
 
 - Applies to edit, activation, deactivation, and role assignment.
-- **Preconditions:** operation permission; target's current effective permissions ⊆ actor's; resulting permissions ⊆ actor's; a protected-role target only by a protected-role holder. Equal authority qualifies (OI-26). Evaluated inside the transaction.
+- **Preconditions:** operation permission; target's current effective permissions ⊆ actor's; resulting permissions ⊆ actor's; a protected-role target only by a protected-role holder. Equal authority qualifies (OI-26, approved 2026-12-03). Evaluated inside the transaction.
 - **Behavior:** take the administration guard, re-read actor, target, and roles, check authority, apply the change, increment the employee version.
 - **Rejections:** `PRIVILEGE_ESCALATION_DENIED`; `LAST_ADMINISTRATOR`.
 - **Postconditions:** change and audit committed. The sign-in email never changes (BR-EMP-05).
@@ -190,7 +190,7 @@ Mechanics: [08 §7](08_DATABASE_DESIGN.md#7-concurrency-coordination).
 
 | ID | Rule |
 |---|---|
-| BR-EMP-04 | Administrative endpoints reject the actor targeting themselves for role or status change (`SELF_OPERATION_FORBIDDEN`) (OI-03). Own name and phone change through self-service. Test: T-SEC-24. |
+| BR-EMP-04 | Administrative endpoints reject the actor targeting themselves for role or status change (`SELF_OPERATION_FORBIDDEN`) (OI-03). Own name and phone change through self-service, or through API-31 when the actor holds `employees.update` (Q-03, owner decision 2026-12-03); the email never changes. Test: T-SEC-24. |
 | BR-EMP-05 | The sign-in and recovery email is set at creation and cannot be changed through any application API, by anyone (OI-27). Password recovery delivers only to it. No administrator sets, sees, or receives another employee's password or token. Tests: T-SEC-10, T-SEC-27. |
 | BR-EMP-09 | Employee status transitions are `active → inactive` and `inactive → active` only; a no-op is rejected (`INVALID_STATUS_TRANSITION`). Activation through the link is not a status change. Tests: T-SEC-02, T-SEC-19. |
 
@@ -205,7 +205,7 @@ Mechanics: [08 §7](08_DATABASE_DESIGN.md#7-concurrency-coordination).
 | BR-RBAC-05 | The System Administrator role is identified by immutable `systemKey = SYSTEM_ADMINISTRATOR`, holds all 26 permissions, and cannot be deleted, modified, or re-identified (`PROTECTED_ROLE`) (OI-04). It is the only permanently protected role. Tests: T-DOM-07, T-SEC-11. |
 | BR-RBAC-07 | `GET /roles?assignable=true` needs `employees.assignRole` and returns only `id`, `name`, `description` of roles the actor may assign. Test: T-DOM-07. |
 | BR-RBAC-08 | Nested resources require both permissions: customer accounts (`customers.view` + `accounts.view`), customer transactions (`customers.view` + `transactions.view`), account transactions (`accounts.view` + `transactions.view`). Test: T-SEC-22. |
-| BR-RBAC-09 | Custom roles can be created and edited; names are unique; assigned roles cannot be deleted (`ROLE_IN_USE`). Tests: T-DOM-07, T-CON-02. |
+| BR-RBAC-09 | Custom roles can be created and edited; names are unique; every custom role holds at least one valid permission key (Q-05, owner decision 2026-12-03; otherwise `VALIDATION_ERROR`); assigned roles cannot be deleted (`ROLE_IN_USE`). Tests: T-DOM-07, T-CON-02. |
 | BR-RBAC-10 | Read access: permission catalog and role details need `roles.view`; employee list and detail need `employees.view`; own profile and minimum settings need only authentication. No broad permission is granted to fill a dropdown. |
 
 ### BR-RBAC-06 — Last active administrator (critical)
@@ -213,7 +213,7 @@ Mechanics: [08 §7](08_DATABASE_DESIGN.md#7-concurrency-coordination).
 - **Definition:** an *active administrator* is `status = active`, activated, and assigned the protected role.
 - **Preconditions:** the operation would deactivate or reassign a protected-role holder.
 - **Behavior:** deactivation or reassignment is rejected if it would leave none; enforced in a transaction holding the administration guard.
-- **Rejection:** `LAST_ADMINISTRATOR`. Pending-activation administrators do not count.
+- **Rejection:** `LAST_ADMINISTRATOR`. Pending-activation administrators do not count. Retained and enforced on the server even though self-targeting is refused, because concurrent administrative requests can reach it (Q-04, owner decision 2026-12-03; T-CON-03).
 - **Postcondition:** at least one active administrator at all times after bootstrap.
 - **Tests:** T-SEC-11, T-CON-03.
 
