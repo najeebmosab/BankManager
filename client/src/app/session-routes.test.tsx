@@ -50,6 +50,11 @@ function renderApp(path: string, api: FakeApi, browser = fakeBrowser()) {
 const heading = (name: string) => screen.findByRole('heading', { level: 1, name });
 const path = (router: ReturnType<typeof createMemoryRouter>) => router.state.location.pathname;
 
+// A page that loads with its route: a slow first import must not count against a test.
+beforeAll(async () => {
+  await import('@/features/accounts/AccountDetailsPage');
+});
+
 beforeAll(() => {
   // jsdom lacks it; the Radix checkbox of the sign-in form uses it.
   window.ResizeObserver = class {
@@ -180,7 +185,10 @@ describe('protected routes', () => {
     const api = signedInApi();
     api.on('GET /thing', () => refusal(401, 'SESSION_REVOKED'));
     const { session, visited } = renderApp('/accounts/synthetic-record', api);
-    await heading('Account details');
+    // A malformed identifier: the account page shows "not found" and requests nothing.
+    await heading('Account not found');
+    // The page loads with its route, which reports the arrival; only later moves count.
+    visited.splice(0);
 
     await act(async () => {
       await Promise.allSettled(

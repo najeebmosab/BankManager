@@ -1,7 +1,7 @@
 import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { PermissionKey } from '@/lib/permissions';
+import { PERMISSION_KEYS, type PermissionKey } from '@/lib/permissions';
 import { ok, refusal } from '@/test/session';
 import {
   adminApi,
@@ -887,8 +887,12 @@ describe('CUS-D3 to CUS-D5 status changes', () => {
     expect(screen.getByRole('alertdialog')).toBeInTheDocument();
   });
 
-  it('shows the blocked view for open accounts without any account request', async () => {
-    const admin = statusApi();
+  it('shows the blocked view without any account request when accounts.view is missing', async () => {
+    // With accounts.view the open accounts are listed (CUS-D5, Stage 07; see the accounts tests).
+    const admin = adminApi(
+      PERMISSION_KEYS.filter((key) => key !== 'accounts.view'),
+      { [`GET ${PATH}`]: () => ok(customerDetailDto(7)) },
+    );
     admin.on(`PATCH ${PATH}/status`, () => refusal(409, 'CUSTOMER_HAS_OPEN_ACCOUNTS'));
     renderCustomers(PATH, admin);
     const { dialog } = await open('Deactivate', 'Deactivate customer');

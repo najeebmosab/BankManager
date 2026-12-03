@@ -68,6 +68,9 @@ export function customerListPath(params: CustomerListParams): `/${string}` {
 
 export const customerPath = (id: string): `/${string}` => `/customers/${encodeURIComponent(id)}`;
 
+/** The Accounts section of the profile (CUS-03). */
+export const customerAccountsPath = (id: string): string => `${customerPath(id)}?section=accounts`;
+
 export function useCustomerList(params: CustomerListParams) {
   const api = useApiClient();
   return useQuery({

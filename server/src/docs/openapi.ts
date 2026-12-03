@@ -24,6 +24,7 @@ import {
   type AdministrationOperation,
   paginationSchema,
 } from './openapi-administration.js';
+import { ACCOUNT_OPERATIONS } from './openapi-accounts.js';
 import { CUSTOMER_OPERATIONS } from './openapi-customers.js';
 import { errorResponseSchema } from '../shared/envelope.js';
 
@@ -359,6 +360,7 @@ export function buildOpenApiDocument() {
       },
       ...authPaths(),
       ...administrationPaths(CUSTOMER_OPERATIONS),
+      ...administrationPaths(ACCOUNT_OPERATIONS),
       ...administrationPaths(ADMINISTRATION_OPERATIONS),
     },
   };

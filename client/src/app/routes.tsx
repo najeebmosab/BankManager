@@ -31,6 +31,10 @@ const SECTION_MODULES: Readonly<Record<string, () => Promise<Pick<RouteObject, '
     import('@/features/customers/CustomersPage').then(({ CustomersPage }) => ({
       Component: CustomersPage,
     })),
+  '/accounts': () =>
+    import('@/features/accounts/AccountsPage').then(({ AccountsPage }) => ({
+      Component: AccountsPage,
+    })),
   '/employees': () =>
     import('@/features/employees/EmployeesPage').then(({ EmployeesPage }) => ({
       Component: EmployeesPage,
@@ -53,6 +57,10 @@ const DETAIL_MODULES: Readonly<Record<string, () => Promise<Pick<RouteObject, 'C
   '/customers/:id': () =>
     import('@/features/customers/CustomerProfilePage').then(({ CustomerProfilePage }) => ({
       Component: CustomerProfilePage,
+    })),
+  '/accounts/:id': () =>
+    import('@/features/accounts/AccountDetailsPage').then(({ AccountDetailsPage }) => ({
+      Component: AccountDetailsPage,
     })),
 };
 

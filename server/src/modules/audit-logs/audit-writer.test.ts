@@ -11,12 +11,16 @@ const employee = new Types.ObjectId();
 const sessionId = new Types.ObjectId();
 const role = new Types.ObjectId();
 const customer = new Types.ObjectId();
+const account = new Types.ObjectId();
 
 type Actor = 'self' | 'other' | 'none';
 
 /** Hand-written from plan 4.1 and BR-AUD: the entity and actor of each action. */
 const EXPECTED: Readonly<
-  Record<TransactionalAuditAction, readonly ['Session' | 'Role' | 'Employee' | 'Customer', Actor]>
+  Record<
+    TransactionalAuditAction,
+    readonly ['Session' | 'Role' | 'Employee' | 'Customer' | 'Account', Actor]
+  >
 > = {
   'auth.login.succeeded': ['Employee', 'self'],
   'auth.logout': ['Session', 'other'],
@@ -35,15 +39,24 @@ const EXPECTED: Readonly<
   'customer.created': ['Customer', 'other'],
   'customer.updated': ['Customer', 'other'],
   'customer.status_changed': ['Customer', 'other'],
+  // Stage 07 accounts: the account is the entity (OI-16, D7-07).
+  'account.opened': ['Account', 'other'],
+  'account.frozen': ['Account', 'other'],
+  'account.unfrozen': ['Account', 'other'],
+  'account.closed': ['Account', 'other'],
   'role.created': ['Role', 'other'],
   'role.updated': ['Role', 'other'],
   'role.deleted': ['Role', 'other'],
 };
 
 const ENTITY_IDS: Readonly<
-  Record<'Session' | 'Role' | 'Employee' | 'Customer', InstanceType<typeof Types.ObjectId>>
+  Record<
+    'Session' | 'Role' | 'Employee' | 'Customer' | 'Account',
+    InstanceType<typeof Types.ObjectId>
+  >
 > = {
   Customer: customer,
+  Account: account,
   Session: sessionId,
   Role: role,
   Employee: employee,
@@ -144,6 +157,10 @@ describe('T-SEC-26 audit entries of each Stage 04 and 05 action', () => {
     ['customer.created', null],
     ['customer.updated', null],
     ['customer.status_changed', null],
+    ['account.opened', null],
+    ['account.frozen', null],
+    ['account.unfrozen', null],
+    ['account.closed', null],
     ['role.created', null],
     ['role.updated', null],
     ['role.deleted', null],
@@ -205,6 +222,36 @@ describe('T-SEC-26 audit entries of each Stage 04 and 05 action', () => {
     refused(entry('customer.status_changed', { changes: { nationalId: { to: '100000001' } } }));
     refused(entry('customer.updated', { changes: { customerNumber: { to: 'CUS-0000000A' } } }));
     refused(entry('customer.updated', { changes: { createdBy: { to: 'x' } } }));
+  });
+
+  it('records the account opening with the owner as an identifier, and statuses (D7-07)', () => {
+    const owner = new Types.ObjectId();
+    expect(
+      buildAuditRecord(
+        entry('account.opened', {
+          changes: {
+            accountNumber: { to: 'ACC-0000000A' },
+            customerId: { to: owner },
+            accountType: { to: 'savings' },
+            status: { to: 'active' },
+          },
+        }),
+      ).changes,
+    ).toStrictEqual({
+      accountNumber: { to: 'ACC-0000000A' },
+      customerId: { to: owner.toHexString() },
+      accountType: { to: 'savings' },
+      status: { to: 'active' },
+    });
+    for (const action of ['account.frozen', 'account.unfrozen', 'account.closed'] as const) {
+      expect(
+        buildAuditRecord(entry(action, { changes: { status: { from: 'active', to: 'frozen' } } }))
+          .changes,
+      ).toStrictEqual({ status: { from: 'active', to: 'frozen' } });
+      // No balance, customer, or other field is allowlisted for a status change.
+      refused(entry(action, { changes: { balanceMinor: { to: '0' } } }));
+    }
+    refused(entry('account.opened', { changes: { balanceMinor: { to: '0' } } }));
   });
 
   it('records the Stage 05 fields, with the phone redacted', () => {

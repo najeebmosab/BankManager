@@ -75,17 +75,19 @@ describe('CUS-02 customer profile', () => {
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
   });
 
-  it('renders only the Personal information tab, as the current page (S6-01)', async () => {
+  it('renders the Personal information and Accounts tabs, the first as the current page', async () => {
     const admin = profileApi();
     renderCustomers(PATH, admin);
     await screen.findByRole('heading', { level: 1, name: 'Given7 Family7' });
 
     const nav = screen.getByRole('navigation', { name: 'Customer sections' });
     const tabs = within(nav).getAllByRole('link');
-    expect(tabs.map((tab) => tab.textContent.trim())).toEqual(['Personal information']);
+    // Transactions (Stage 08) and Activity (Stage 10) arrive with their APIs (S6-01).
+    expect(tabs.map((tab) => tab.textContent.trim())).toEqual(['Personal information', 'Accounts']);
     expect(tabs[0]).toHaveAttribute('aria-current', 'page');
-    // A section that does not exist sends no request.
+    // A section that is not shown sends no request.
     expect(admin.sent('GET /accounts')).toHaveLength(0);
+    expect(admin.sent(`GET ${PATH}/accounts`)).toHaveLength(0);
   });
 
   it('warns about a suspended customer and offers only Reactivate', async () => {

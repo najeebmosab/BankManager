@@ -330,3 +330,18 @@ Stage 05, as of the [final closure](../reports/STAGE_05_FINAL_CLOSURE_REPORT.md)
 | T-UI-11, T-UI-12 | 05–10 | PASS for EMP-01 and ROL-01 to ROL-03; continue through Stage 10 |
 | AC-UI-02, AC-UI-03, AC-A11Y-01, AC-A11Y-02 | 03B–11 | PARTIAL: Stage 05 pages pass the automated responsive and axe checks and the owner's responsive and keyboard checks; screen readers, other browsers, and physical devices NOT_TESTED |
 | T-SEC-18 | 05 | PASS for the Stage 05 file set (12 synthetic matches) |
+
+Stages 06 and 07, as of the final closures of 2026-12-03 ([Stage 06](../reports/STAGE_06_FINAL_CLOSURE_REPORT.md), [Stage 07](../reports/STAGE_07_FINAL_CLOSURE_REPORT.md); local results on Windows 11 with installed Edge; owner manual acceptance owner-reported):
+
+| Item | Stage | Status |
+|---|---|---|
+| AC-FUN-04; T-DOM-01, T-DOM-02 | 06 | PASS |
+| T-CON-08 (stale customer edit, P6-03) | 06 | PASS (database tests; owner checks T14 to T16 with two employees and two browsers) |
+| T-SEC-28 (acknowledgement without `customers.view`, P6-04) | 06 | PASS by automated tests; the manual check T17 is PARTIAL PASS: the UI closed the dialog on the revoked permission, so the API answer was not exercised by hand |
+| AC-FUN-06; T-DOM-03, T-DOM-04, T-CON-01, T-FIN-20 | 07 | PASS (T-FIN-20 automated only: no balance can be created before Stage 08) |
+| AC-FUN-05 | 06–08, 10 | PARTIAL: the profile's Personal information and Accounts sections pass; Transactions (Stage 08) and Activity (Stage 10) follow |
+| AC-SEC-03, AC-SEC-04; T-SEC-08 route walker | 04–10 | PASS for the routes through Stage 07; repeats through Stage 10 |
+| T-UI-11, T-UI-12 | 05–10 | PASS for CUS-01 to CUS-03 and ACC-01 to ACC-03 with their dialogs; continue through Stage 10 |
+| AC-UI-02, AC-UI-03, AC-A11Y-01, AC-A11Y-02 | 03B–11 | PARTIAL: Stage 06 and 07 pages pass the automated responsive and axe checks and the owner's responsive and keyboard checks (T31 accepted without separate evidence); screen readers, other browsers, and physical devices NOT_TESTED |
+| T-SEC-18 | 06, 07 | PASS (45 matches, all classified synthetic or non-secret; none on a Stage 07 line) |
+

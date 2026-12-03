@@ -1,5 +1,63 @@
 # Session handoff — 2026-12-03 (end of day)
 
+## Update: Stages 06 and 07 closed; Stage 08 handoff (2026-12-03, night)
+
+This section supersedes the rest of this file. The older sections below are kept as history.
+
+### State
+
+| Item | Value |
+|---|---|
+| Stage 06 — Customers | **CLOSED** 2026-12-03 ([owner acceptance](../reports/STAGE_06_OWNER_ACCEPTANCE_REPORT.md), [final closure](../reports/STAGE_06_FINAL_CLOSURE_REPORT.md)) |
+| Stage 07 — Bank accounts | **CLOSED** 2026-12-03 ([owner acceptance](../reports/STAGE_07_OWNER_ACCEPTANCE_REPORT.md), [final closure](../reports/STAGE_07_FINAL_CLOSURE_REPORT.md)) |
+| Commits | Local only, on `rebuild/v2`; hashes in [PROJECT_STATUS](PROJECT_STATUS.md). **Not pushed**; publication waits until the whole project is complete |
+| Stage 08 | **Not started.** It needs the owner's plan approval and the financial decisions below |
+| Processes | None. The owner's `npm run dev` had already ended; the development database was stopped with `npm run db:stop` |
+| Development data | Preserved, never reset or reseeded: the administrator, the owner's synthetic customers, accounts, employees (including Omar Haddad and Youssef Ali), and test roles |
+
+### Tomorrow's starting point
+
+1. Read `CLAUDE.md`, [PROJECT_STATUS](PROJECT_STATUS.md), [NEXT_TASKS](NEXT_TASKS.md), and this section.
+2. Verify the branch `rebuild/v2`, HEAD (the Stage 07 closure commit), and a clean `git status`.
+3. Do **not** implement Stage 08. The first task is a **Stage 08 plan** (`docs/progress/STAGE_08_PLAN.md`, PROPOSED) for the owner's approval, together with the decisions below.
+
+### Stage 08 handoff — Financial transactions
+
+**Scope** ([12 Stage 08](../specifications/12_DEVELOPMENT_PLAN.md)): API-15 (`GET /customers/:id/transactions`, the profile's Transactions section, S6-01), API-23 and API-24 (transaction list and details), API-25 deposit, API-26 withdrawal, API-27 internal transfer; the review dialogs `TXN-D1` to `TXN-D3`, `TXN-01` to `TXN-03`; the money actions on account pages (D7-10), the TXN-02 links from ACC-03 (D7-09), and the ACC-D4 blocked-balance view with real data; a ledger-based synthetic seed; OpenAPI entries. Tests T-FIN-01 to 27, T-SEC-22, T-DOM-11, T-UI-09 to 11, reconciliation. Acceptance AC-FIN-*, AC-FUN-07, AC-UI-04.
+
+**Rules already approved (must hold):**
+
+| Topic | Rule |
+|---|---|
+| Money | Integer agorot, ILS only, int64 through `shared/money.ts`; no floating point, including the client (BR-FIN-01); amount at most 100,000,000 (`AMOUNT_EXCEEDS_LIMIT`) |
+| Atomicity | Balance changes and the immutable transaction record commit together in one `runInTransaction`; no non-atomic fallback (BR-FIN-04); records never modified or deleted (BR-FIN-08); corrections are new compensating transactions (BR-FIN-09) |
+| Funds and status | No overdraft or negative balance (BR-FIN-02); every account and owning customer `active`, evaluated **inside** the transaction (BR-FIN-03); business conditions in the update filter |
+| Concurrency | Cannot commit against a customer suspended or deactivated concurrently (BR-CON-01, coordination write, T-FIN-15); withdrawals refused on concurrently frozen or closed accounts (BR-CON-03); concurrent withdrawals and transfers never overdraw or lose updates (BR-CON-04); at most 5 body attempts, then `CONCURRENT_MODIFICATION`; never rerun a body after an unknown commit result (BR-CON-06) |
+| Idempotency | `Idempotency-Key` UUID required; SHA-256 fingerprint of the canonical payload; keys scoped to the employee; same key and fingerprint replays the original (201, `Idempotent-Replayed: true`); a different fingerprint is `IDEMPOTENCY_KEY_CONFLICT`; concurrent duplicates execute once by the unique index (BR-IDM-01 to 06, [ADR-007](../decisions/ADR-007-financial-idempotency.md)) |
+| Unknown outcome | `TRANSACTION_OUTCOME_UNKNOWN`: retried only with the same key and payload; nothing authorizes a replacement while unresolved (BR-IDM-07, 08); the client never claims success from a match alone (Stage 06 V-06, D7-11) |
+| Permissions | `transactions.view`, `transactions.deposit`, `transactions.withdraw`, `transactions.transfer`; deny by default; permissions and session re-read inside the transaction (`confirmLiveActor`); no balance or ownership detail in error messages |
+| Audit | Financial events audited in the same transaction, without sensitive values |
+| Reconciliation | For every account, balance equals credits minus debits; the total of balances equals total deposits minus withdrawals (BR-FIN-10) |
+
+**Owner decisions required before implementation** (none was taken in this session):
+
+| Item | Question | Source |
+|---|---|---|
+| ADR-014 (PROPOSED) | Server-side recovery of unresolved operations: option B (a tenth collection, an operation record with pending, executed, cancelled; new endpoints; ADR-007 and BR-IDM amendments), another option, or a written acceptance that the tab-closure guarantee is not met | [ADR-014](../decisions/ADR-014-server-side-financial-recovery.md) |
+| D-07 access rule | Who may open the recovery page (TXN-03) | [approval status](../design/DESIGN_APPROVAL_STATUS.md) |
+| D-08 | Financial and unknown-outcome wording (`TXN-03`, unknown state of `TXN-D2`) | Same |
+| D-12 | While an operation is unresolved, block only an exact replacement, or more | Same |
+| Q-11 | Who resolves an operation of an employee who is unavailable or lost a permission | Same, ADR-014 |
+| Q-12 | Does a cash retry require a confirmation | Same, ADR-014 |
+| Design 0.2.0 | The financial safety change on `TXN-03` and `TXN-D1` to `TXN-D3` is not approved yet (CLAUDE.md) | Same |
+
+A schema change (ADR-014 option B) and new endpoints change the approved database and API scope: they need explicit approval and `explain` evidence for any index.
+
+**Blockers carried forward:** S4-9 (compromised-password source) `DEFERRED`, blocks any deployment; no production mail transport; legacy credential remediation `OWNER_ACTION_REQUIRED`, blocks any push or publication; Node.js security release watch; a single uninterrupted `test:e2e` run does not fit in free memory on this 8 GB computer (run in sequential parts with `C:\Dev\tools\verify-stage07\run-gate.ps1`).
+
+**Recommended sequence after approval:** (1) plan and decisions recorded; (2) database: transaction model, validator and indexes already defined in 08 §4.3 checked against the live definition, plus any ADR-014 collection; (3) server: one transaction service for the three operations with idempotency, coordination writes, and audit; `test:db` concurrency and reconciliation tests first (T-FIN-12 to 16, T-CON); (4) read APIs 15, 23, 24; (5) independent security and financial review (gate); (6) frontend dialogs and history on the approved design, after the owner confirms the 0.2.0 change; (7) e2e and visual specs in parts; (8) final regression, report, owner acceptance.
+
+
 ## Update: resumed for final verification (2026-12-03, evening)
 
 The owner resumed Stage 06 explicitly and decided P6-01 a, P6-02 b, P6-03 (optimistic concurrency), P6-04 (minimal answer), and accepted V-01 to V-07. All four are implemented and independently reviewed (no Critical or High). New regression in `C:\Dev\tools\verify-stage06\final2`: every gate PASS except **`test:e2e`, BLOCKED by insufficient free memory** (stopped by the system after 3 tests; not restarted; no project process left). Current state and instructions: [Stage 06 report](../reports/STAGE_06_REPORT.md) (17 manual checks), [checkpoint](STAGE_06_SESSION_CHECKPOINT.md). Still uncommitted on HEAD `9af1191`; no push; Stage 07 not started. The sections below describe the state before the resumption.

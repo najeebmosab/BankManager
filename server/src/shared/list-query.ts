@@ -20,8 +20,8 @@ const positiveInteger = (maximum: number) =>
     .transform(Number)
     .pipe(z.int().min(1).max(maximum));
 
-/** The shared parameters, for a list whose sort fields are `sortFields`. */
-export function listQueryShape<const Sort extends readonly [string, ...string[]]>(
+/** Paging and sorting, for a list that names no search field. */
+export function pagedQueryShape<const Sort extends readonly [string, ...string[]]>(
   sortFields: Sort,
 ) {
   return {
@@ -29,6 +29,15 @@ export function listQueryShape<const Sort extends readonly [string, ...string[]]
     pageSize: positiveInteger(MAX_PAGE_SIZE).default(DEFAULT_PAGE_SIZE),
     sort: z.enum(sortFields).optional(),
     order: z.enum(['asc', 'desc']).optional(),
+  };
+}
+
+/** The shared parameters, for a list whose sort fields are `sortFields`. */
+export function listQueryShape<const Sort extends readonly [string, ...string[]]>(
+  sortFields: Sort,
+) {
+  return {
+    ...pagedQueryShape(sortFields),
     search: z
       .string()
       .trim()

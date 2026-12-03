@@ -1,5 +1,7 @@
 import type { RateLimiters } from './middlewares/rate-limit.js';
 import type { ApiRoute } from './middlewares/route-registry.js';
+import { accountRoutes } from './modules/accounts/account.routes.js';
+import { createAccountService } from './modules/accounts/account.service.js';
 import { authRoutes } from './modules/auth/auth.routes.js';
 import { customerRoutes } from './modules/customers/customer.routes.js';
 import { createCustomerService } from './modules/customers/customer.service.js';
@@ -21,6 +23,7 @@ export function apiV1Routes(
   return [
     ...authRoutes(auth, limiters, logger),
     ...customerRoutes(createCustomerService(auth)),
+    ...accountRoutes(createAccountService(auth)),
     ...employeeRoutes(createEmployeeService(auth, logger)),
     ...roleRoutes(createRoleService(auth)),
   ];

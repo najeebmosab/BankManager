@@ -40,6 +40,8 @@ beforeAll(async () => {
   await Promise.all([
     import('@/features/employees/EmployeesPage'),
     import('@/features/roles/RolesPage'),
+    import('@/features/accounts/AccountsPage'),
+    import('@/features/accounts/AccountDetailsPage'),
   ]);
 });
 
@@ -90,7 +92,6 @@ describe('application routes', () => {
   });
 
   it.each([
-    ['/accounts', 'Accounts'],
     ['/transactions', 'Transactions'],
     ['/reports', 'Reports'],
     ['/audit-logs', 'Audit Logs'],
@@ -107,7 +108,8 @@ describe('application routes', () => {
   it.each([
     ['/employees', 'Employees'],
     ['/roles', 'Roles & Permissions'],
-  ])('shows the Stage 05 page at %s instead of a placeholder', async (path, title) => {
+    ['/accounts', 'Accounts'],
+  ])('shows the implemented page at %s instead of a placeholder', async (path, title) => {
     renderAt(path);
 
     expect(await heading(title)).toBeInTheDocument();
@@ -116,8 +118,9 @@ describe('application routes', () => {
   });
 
   it('keeps the section active on a detail page, with breadcrumbs and a back link', async () => {
-    renderAt('/accounts/synthetic-id');
-    await heading('Account details');
+    // A well-formed identifier the synthetic API does not know: the page keeps its header.
+    renderAt('/accounts/0000000000000000000000a1');
+    await heading('Account');
 
     expect(within(mainNavigation()).getByRole('link', { name: 'Accounts' })).toHaveAttribute(
       'aria-current',
@@ -132,7 +135,7 @@ describe('application routes', () => {
     expect(
       within(screen.getByRole('main')).getByRole('link', { name: 'Accounts' }),
     ).toHaveAttribute('href', '/accounts');
-    expect(document.body).not.toHaveTextContent('synthetic-id');
+    expect(document.body).not.toHaveTextContent('0000000000000000000000a1');
   });
 
   it('moves focus to the heading and updates the title after navigation', async () => {

@@ -183,8 +183,18 @@ for (const accountStatus of ['active', 'frozen'] as const) {
   }) => {
     const [customer] = seedCustomers([{ firstName: 'Blocked', lastName: `By${accountStatus}` }]);
     if (customer === undefined) throw new Error('No customer was created.');
-    data({ command: 'account-fixture', customerId: customer.id, status: 'closed' });
-    data({ command: 'account-fixture', customerId: customer.id, status: accountStatus });
+    const closed = data({
+      command: 'account-fixture',
+      customerId: customer.id,
+      status: 'closed',
+    }) as {
+      accountNumber: string;
+    };
+    const open = data({
+      command: 'account-fixture',
+      customerId: customer.id,
+      status: accountStatus,
+    }) as { accountNumber: string };
     await signIn(page, createPerson({ permissions: MANAGER, firstName: 'Blocker' }));
     const accountRequests: string[] = [];
     page.on('request', (request) => {
@@ -196,8 +206,13 @@ for (const accountStatus of ['active', 'frozen'] as const) {
     await heading(page, `Blocked By${accountStatus}`);
     const { answered } = await statusAction(page, 'Deactivate', 'Deactivate customer');
     expect(answered.status()).toBe(409);
-    await expect(page.getByRole('alertdialog', { name: 'Deactivation is blocked' })).toBeVisible();
-    // S6-01: no account list and no account request before Stage 07.
+    const blocked = page.getByRole('alertdialog', { name: 'Deactivation is blocked' });
+    await expect(blocked).toBeVisible();
+    // Stage 07 (S6-01): with accounts.view the open accounts are listed through API-14;
+    // the closed account is not, and no other account endpoint is called.
+    const list = blocked.getByRole('list', { name: 'Open accounts' });
+    await expect(list.getByText(open.accountNumber)).toBeVisible();
+    await expect(list.getByText(closed.accountNumber)).toHaveCount(0);
     expect(accountRequests).toStrictEqual([]);
     expect(customerState(customer.id)).toMatchObject({
       status: 'active',
@@ -206,6 +221,35 @@ for (const accountStatus of ['active', 'frozen'] as const) {
     });
   });
 }
+
+test('the blocked deactivation lists no account without accounts.view', async ({ page }) => {
+  const [customer] = seedCustomers([{ firstName: 'Blocked', lastName: 'NoAccess' }]);
+  if (customer === undefined) throw new Error('No customer was created.');
+  data({ command: 'account-fixture', customerId: customer.id, status: 'active' });
+  await signIn(
+    page,
+    createPerson({
+      permissions: MANAGER.filter((key) => key !== 'accounts.view'),
+      firstName: 'NoAccess',
+    }),
+  );
+  const accountRequests: string[] = [];
+  page.on('request', (request) => {
+    const { pathname } = new URL(request.url());
+    if (pathname.startsWith('/api/v1/') && pathname.includes('/accounts')) {
+      accountRequests.push(request.url());
+    }
+  });
+  await page.goto(`/customers/${customer.id}`);
+  await heading(page, 'Blocked NoAccess');
+  const { answered } = await statusAction(page, 'Deactivate', 'Deactivate customer');
+  expect(answered.status()).toBe(409);
+  const blocked = page.getByRole('alertdialog', { name: 'Deactivation is blocked' });
+  await expect(blocked).toBeVisible();
+  await expect(blocked.getByText(/Your role cannot view accounts/)).toBeVisible();
+  await expect(blocked.getByRole('list', { name: 'Open accounts' })).toHaveCount(0);
+  expect(accountRequests).toStrictEqual([]);
+});
 
 test('roles see only the customer actions their permissions allow', async ({ browser }) => {
   const [customer] = seedCustomers([{ firstName: 'Visible', lastName: 'Person' }]);

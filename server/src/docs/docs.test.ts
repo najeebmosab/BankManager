@@ -21,6 +21,13 @@ describe('API documentation (OI-14)', () => {
       '/api/v1/customers',
       '/api/v1/customers/{id}',
       '/api/v1/customers/{id}/status',
+      '/api/v1/customers/{id}/accounts',
+      '/api/v1/accounts',
+      '/api/v1/accounts/{id}',
+      '/api/v1/accounts/{id}/freeze',
+      '/api/v1/accounts/{id}/unfreeze',
+      '/api/v1/accounts/{id}/close',
+      '/api/v1/accounts/{id}/transactions',
       '/api/v1/employees',
       '/api/v1/employees/{id}',
       '/api/v1/employees/{id}/status',
@@ -129,7 +136,7 @@ describe('API-01 to 13 and 28 to 39 in the document', () => {
     );
 
     expect(operations.map(({ name }) => name).sort()).toStrictEqual(registered.sort());
-    expect(operations).toHaveLength(26);
+    expect(operations).toHaveLength(34);
   });
 
   it('closes every request body, with the fields of the validation schema', () => {
@@ -163,6 +170,8 @@ describe('API-01 to 13 and 28 to 39 in the document', () => {
       // P6-03: the version an edit was prepared from, required.
       'patch /api/v1/customers/{id}': ['expectedUpdatedAt', ...CUSTOMER_FIELDS],
       'patch /api/v1/customers/{id}/status': ['status'],
+      // API-18: never a balance, currency, number, or status (BR-ACC-02).
+      'post /api/v1/accounts': ['customerId', 'accountType'],
       // API-30 alone takes a new employee's email (OI-27).
       'post /api/v1/employees': ['firstName', 'lastName', 'email', 'phone', 'roleId'],
       'patch /api/v1/employees/{id}': ['firstName', 'lastName', 'phone'],
@@ -187,6 +196,14 @@ describe('API-01 to 13 and 28 to 39 in the document', () => {
       'get /api/v1/customers/{id}',
       'patch /api/v1/customers/{id}',
       'patch /api/v1/customers/{id}/status',
+      'get /api/v1/customers/{id}/accounts',
+      'get /api/v1/accounts',
+      'post /api/v1/accounts',
+      'get /api/v1/accounts/{id}',
+      'post /api/v1/accounts/{id}/freeze',
+      'post /api/v1/accounts/{id}/unfreeze',
+      'post /api/v1/accounts/{id}/close',
+      'get /api/v1/accounts/{id}/transactions',
       'get /api/v1/employees',
       'post /api/v1/employees',
       'get /api/v1/employees/{id}',
@@ -213,6 +230,23 @@ describe('API-01 to 13 and 28 to 39 in the document', () => {
     expect(text).toContain('"required":["id","customerNumber","status","updatedAt"]');
     expect(JSON.stringify(edit)).toContain('CONCURRENT_MODIFICATION');
     expect(text).not.toContain('activityVersion');
+  });
+
+  it('documents the account answers without internal fields (OI-07, D7-04, D7-09)', () => {
+    const text = JSON.stringify(operations.filter(({ name }) => name.includes('/accounts')));
+    // The acknowledgement holds no balance or customer; the Account is the other answer.
+    expect(text).toContain('"required":["id","accountNumber","status","updatedAt"]');
+    expect(text).toContain('CUSTOMER_NOT_ACTIVE');
+    expect(text).toContain('ACCOUNT_BALANCE_NOT_ZERO');
+    expect(text).not.toMatch(/openedBy|idempotencyKey|requestFingerprint|nationalId|"email"/);
+    for (const action of ['freeze', 'unfreeze', 'close']) {
+      const operation = operations.find(
+        ({ name }) => name === `post /api/v1/accounts/{id}/${action}`,
+      )?.operation;
+      if (operation === undefined) throw new Error(`${action} is missing from the document.`);
+      // No body is defined for the status changes (10 §5).
+      expect(bodyOf(operation)).toBeUndefined();
+    }
   });
 
   it('names no stored secret in any response', () => {

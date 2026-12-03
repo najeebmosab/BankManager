@@ -1,24 +1,22 @@
 # Next Tasks
 
-**Resumed 2026-12-03 for final verification; the owner's decisions P6-01 to P6-04 and V-01 to V-07 are applied.** **Stage 06 (customer management): implementation complete, awaiting the owner's manual acceptance** ([Stage 06 report](../reports/STAGE_06_REPORT.md), [decision register](STAGE_06_DECISION_REGISTER.md), [checkpoint](STAGE_06_SESSION_CHECKPOINT.md)). Stage 05 is CLOSED ([final closure](../reports/STAGE_05_FINAL_CLOSURE_REPORT.md)).
+**2026-12-03, closure: Stages 06 and 07 are CLOSED** ([Stage 06 closure](../reports/STAGE_06_FINAL_CLOSURE_REPORT.md), [Stage 07 closure](../reports/STAGE_07_FINAL_CLOSURE_REPORT.md)); committed locally, not pushed. **Stage 08 is not started.** Starting point: [session handoff, Stage 08 section](SESSION_HANDOFF_2026-12-03.md).
 
 ## Owner
 
-1. **Free memory for the end-to-end run (OWNER_ACTION_REQUIRED):** close heavy programs (for example the browser) so that about 1.5 GB stays free, then ask for one clean full `test:e2e` run. The last attempt was stopped by the system for low memory after 3 tests.
-2. **Stage 06 manual acceptance:** the 17 checks of [report §5](../reports/STAGE_06_REPORT.md#5-manual-acceptance-instructions-owner), including the new concurrency (14 to 16) and response-privacy (17) checks. Then approve closure and the local implementation commit, or ask for changes.
-2. Stop the `npm run dev` window left from the manual acceptance (Ctrl+C); the agent could not stop it (access denied). The development database is already stopped.
-3. (Done 2026-12-03: Stage 05 manual acceptance 16 of 16 PASS; V9, V10, V11 accepted as implemented; closure and local commit authorized.)
-3. Confirm the OI-09 reading: a new recovery link is allowed within 5 minutes once the earlier one was used or removed ([closure report §5](../reports/STAGE_04_FINAL_CLOSURE_REPORT.md#5-for-the-owner)).
-4. Optional: inspect the "Someone is signed in on this browser" screen (R3-13), which was not among the acceptance checks.
-5. Complete the legacy credential remediation and confirm it ([closure report §21](../reports/STAGE_01_CLOSURE_REPORT.md#21-owner-actions-required); required before any publication).
-6. Before any deployment: decide the compromised-password source ([S4-9](STAGE_04_DECISION_REGISTER.md#s4-9--blocklist-source-and-format)).
-7. Open the Design Studio and inspect the changed `TXN-03` and unknown-outcome dialogs ([change history](../design/DESIGN_APPROVAL_STATUS.md#change-history)).
-8. Before Stage 08: [ADR-014](../decisions/ADR-014-server-side-financial-recovery.md), the recovery access rule of D-07, D-08, D-12, Q-11, Q-12. Before Stage 10: R4-2 (audit action for a session replaced at sign-in), or accept.
+1. **Before Stage 08:** decide [ADR-014](../decisions/ADR-014-server-side-financial-recovery.md) (option B, another option, or written acceptance of the gap), the recovery access rule of D-07, D-08, D-12, Q-11, Q-12, and confirm the 0.2.0 financial safety design change on `TXN-03` and `TXN-D1` to `TXN-D3` ([approval status](../design/DESIGN_APPROVAL_STATUS.md)). Then approve the Stage 08 plan the agent will propose.
+2. Optional: keep, restore, or adjust the test roles and employees created during the combined acceptance (T11, T14 to T17, T28, T29); the agent never deletes them.
+3. Optional: a single uninterrupted `test:e2e` run needs about 1.5 GB free throughout; the suite passes in sequential parts (63 of 63).
+4. Confirm the OI-09 reading: a new recovery link is allowed within 5 minutes once the earlier one was used or removed ([closure report §5](../reports/STAGE_04_FINAL_CLOSURE_REPORT.md#5-for-the-owner)).
+5. Optional: inspect the "Someone is signed in on this browser" screen (R3-13).
+6. Complete the legacy credential remediation and confirm it ([closure report §21](../reports/STAGE_01_CLOSURE_REPORT.md#21-owner-actions-required); required before any publication).
+7. Before any deployment: decide the compromised-password source ([S4-9](STAGE_04_DECISION_REGISTER.md#s4-9--blocklist-source-and-format)); apply the Node.js 24.x security release once published (pre-announced for 2026-12-09).
+8. Before Stage 10: R4-2 (audit action for a session replaced at sign-in), or accept.
 9. Optional: restrict the permissions of `C:\Dev` ([closure §7](../reports/STAGE_04A_FINAL_CLOSURE_REPORT.md#7-remaining-risks-and-open-items)).
 
 ## Agent
 
-1. Wait at the Stage 06 owner approval gate: run the clean full `test:e2e` when the owner has freed memory; close and commit locally only on explicit approval; no push; do not start Stage 07.
+1. On the owner's instruction only: write the **Stage 08 plan** (`STAGE_08_PLAN.md`, PROPOSED) from the [handoff](SESSION_HANDOFF_2026-12-03.md) and wait for its approval and the decisions above. Do not implement Stage 08 before then. No push.
 
 ## Maintenance
 
@@ -30,9 +28,9 @@
 - All Stage 03B limitations with their assigned stages: [final closure §5](../reports/STAGE_03B_FINAL_CLOSURE.md#5-remaining-limitations-and-where-they-belong).
 - Stage 04 notes for later stages: [stage report §5](../reports/STAGE_04_REPORT.md#5-notes-for-later-stages).
 - Stage 05 (done 2026-12-03): protected-role and last-administrator rules, protected and assigned role removal refused, OI-27 (T-SEC-27), one owning deactivation service (R2-6), in-flight requests (R3-9, I-04). Recorded limits: [final closure §1](../reports/STAGE_05_FINAL_CLOSURE_REPORT.md#1-result).
-- Stage 06: customer management (FR-CUS-01..04, API-09..13); in progress.
-- Stage 07 (from S6-01): the Accounts section of the customer profile and the open-account list of the blocked deactivation dialog; T-CON-01; OI-07 gates on the account DTO.
-- Stage 07: convert `bigint` money in responses; account status writes.
+- Stage 06 (closed 2026-12-03): customer management (FR-CUS-01..04, API-09..13). Open: P6-01 search optimization DEFERRED; R-B3 accepted.
+- Stage 07 (closed 2026-12-03): bank accounts (API-14, 16..22). Open: R7-B9 account identifier exhaustion not tested end to end; populated-history filters with Stage 08.
+- Stage 08 (from Stage 07): money actions on account pages (D7-10), TXN-02 links from ACC-03 (D7-09), the ACC-D4 balance view with API-10 data.
 - Stage 08: store normalized descriptions; HTTP idempotency replay; recovery for an unknown transaction outcome.
 - Stage 10: profile and password pages; the bank name; AUTH-01 `password-changed`.
 - After the first push, if ever approved: verify the GitHub Actions jobs; they have never run.

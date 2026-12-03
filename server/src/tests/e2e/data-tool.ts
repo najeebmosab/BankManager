@@ -76,15 +76,24 @@ const commandSchema = z.discriminatedUnion('command', [
       .min(1)
       .max(60),
   }),
-  /** An account fixture of a customer (Stage 06 blocked deactivation; no money moves). */
+  /**
+   * An account fixture of a customer (Stage 06 blocked deactivation; no money moves). A
+   * non-zero balance is inserted only here, in the test instance (T-FIN-20, Stage 07).
+   */
   z.object({
     command: z.literal('account-fixture'),
     customerId: z.string().regex(/^[0-9a-f]{24}$/),
     status: z.enum(['active', 'frozen', 'closed']),
+    balanceMinor: z.int().min(0).max(1_000_000_000).optional(),
   }),
   /** A customer's stored status and the actions of its audit entries. */
   z.object({
     command: z.literal('customer-state'),
+    customerId: z.string().regex(/^[0-9a-f]{24}$/),
+  }),
+  /** A customer's accounts as stored (number, status, balance) and their audit actions. */
+  z.object({
+    command: z.literal('account-state'),
     customerId: z.string().regex(/^[0-9a-f]{24}$/),
   }),
 ]);
@@ -138,10 +147,12 @@ async function run(command: Command): Promise<unknown> {
         accountNumber: businessNumber('ACC', randomInt(1, 100_000_000)),
         customerId: new Types.ObjectId(command.customerId),
         status: command.status,
+        // A closed account always has a zero balance (08 §4.2 validator).
+        balanceMinor: command.status === 'closed' ? 0n : BigInt(command.balanceMinor ?? 0),
         closedAt: command.status === 'closed' ? new Date('2026-11-02T08:00:00.000Z') : null,
       });
       await raw('accounts').insertOne(account);
-      return { id: account._id.toHexString() };
+      return { id: account._id.toHexString(), accountNumber: account.accountNumber };
     }
 
     if (command.command === 'customer-state') {
@@ -153,6 +164,28 @@ async function run(command: Command): Promise<unknown> {
       return {
         status: customer?.['status'] as unknown,
         activityVersion: customer?.['activityVersion'] as unknown,
+        audits: audits.map((entry) => entry['action'] as unknown),
+      };
+    }
+
+    if (command.command === 'account-state') {
+      const customerId = new Types.ObjectId(command.customerId);
+      const accounts = await raw('accounts')
+        .find({ customerId }, { sort: { _id: 1 } })
+        .toArray();
+      const audits = await raw('auditLogs')
+        .find(
+          { entityType: 'Account', entityId: { $in: accounts.map((account) => account._id) } },
+          { sort: { _id: 1 } },
+        )
+        .toArray();
+      return {
+        accounts: accounts.map((account) => ({
+          accountNumber: account['accountNumber'] as unknown,
+          accountType: account['accountType'] as unknown,
+          status: account['status'] as unknown,
+          balanceMinor: String(account['balanceMinor']),
+        })),
         audits: audits.map((entry) => entry['action'] as unknown),
       };
     }

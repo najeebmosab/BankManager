@@ -30,6 +30,14 @@ describe('T-SEC-08 route declarations', () => {
     'get /customers/:id permissions',
     'patch /customers/:id/status permissions',
     'patch /customers/:id permissions',
+    'get /customers/:id/accounts permissions',
+    'get /accounts permissions',
+    'post /accounts permissions',
+    'get /accounts/:id permissions',
+    'post /accounts/:id/freeze permissions',
+    'post /accounts/:id/unfreeze permissions',
+    'post /accounts/:id/close permissions',
+    'get /accounts/:id/transactions permissions',
     'get /employees permissions',
     'get /employees/:id permissions',
     'post /employees permissions',
@@ -116,8 +124,9 @@ describe('T-SEC-08 route declarations', () => {
       ({ access }) => access.kind !== 'public' || access.csrf,
     );
     // Refresh, logout, login, three self-service routes, 5 customer routes (API-09 to 13),
-    // 12 administration routes (API-28 to 39), and the two fixtures.
-    expect(guarded).toHaveLength(25);
+    // 8 account routes (API-14, 16 to 22), 12 administration routes (API-28 to 39), and
+    // the two fixtures.
+    expect(guarded).toHaveLength(33);
 
     for (const { method, path, access } of guarded) {
       const isBearer = access.kind === 'authenticated' || access.kind === 'permissions';

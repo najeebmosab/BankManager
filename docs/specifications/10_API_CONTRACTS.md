@@ -1,6 +1,6 @@
 # 10 — API Contracts
 
-Status: inventory **APPROVED** (49 versioned endpoints + 1 health = 50). Field-level contracts are the design baseline; items citing an OI marked PROPOSED in the register are **PROPOSED**. **Implemented: API-01 to API-08** (Stage 04), **API-28 to API-39** (Stage 05, awaiting owner acceptance) **and API-50** (Stage 01); the OpenAPI document describes implemented endpoints only. All other endpoints are not implemented. Any additional endpoint needs a documented justification and approval.
+Status: inventory **APPROVED** (49 versioned endpoints + 1 health = 50). Field-level contracts are the design baseline; items citing an OI marked PROPOSED in the register are **PROPOSED**. **Implemented: API-01 to API-08** (Stage 04), **API-09 to API-13** (Stage 06), **API-14 and API-16 to API-22** (Stage 07; Stages 06 and 07 await owner acceptance), **API-28 to API-39** (Stage 05) **and API-50** (Stage 01); the OpenAPI document describes implemented endpoints only. All other endpoints are not implemented. Any additional endpoint needs a documented justification and approval.
 
 ## 1. Conventions
 
@@ -57,6 +57,7 @@ Per-endpoint "Errors" lists only the additional codes.
 | Customer | `id, customerNumber, firstName, lastName, nationalId, email, phone, dateOfBirth, address, status, createdAt, updatedAt` (list: `nationalId` masked, no address or date of birth; OI-10) |
 | CustomerAcknowledgement | `id, customerNumber, status, updatedAt`: the answer of API-11 to API-13 to an actor without `customers.view`; no personal information (owner decision P6-04, 2026-12-03) |
 | CustomerSummary | `id, customerNumber, firstName, lastName` |
+| AccountAcknowledgement | `id, accountNumber, status, updatedAt`: the answer of API-18 to API-21 to an actor without `accounts.view`; no balance or customer (Stage 07 decision D7-04, following P6-04) |
 | Account | `id, accountNumber, customerId, customer?: CustomerSummary (only with customers.view), accountType, balanceMinor, currency, status, createdAt, updatedAt, closedAt` |
 | EmployeeRef | `id, employeeNumber, firstName, lastName` |
 | Transaction | `id, transactionNumber, type, source?: {id, accountNumber}, destination?: {id, accountNumber}, amountMinor, currency, description, balanceSnapshots (only with accounts.view, also in create and replay responses; OI-07), performedBy: EmployeeRef, createdAt` |
@@ -152,8 +153,8 @@ List customers. **Permission:** `customers.view`.
 
 ### API-14 `GET /customers/:id/accounts`
 **Purpose:** List a customer's accounts.
-**Permission:** `customers.view` **and** `accounts.view`. **Query:** list parameters; `status`; `sort`: `createdAt`.
-**Response 200:** paginated Account. **Rules:** BR-RBAC-08.
+**Permission:** `customers.view` **and** `accounts.view`. **Query:** `page`, `pageSize`, `sort`, `order` (no search field is named, so none is accepted: D7-12); `status`; `sort`: `createdAt`.
+**Response 200:** paginated Account. **Errors:** 404 `CUSTOMER_NOT_FOUND`. **Rules:** BR-RBAC-08.
 
 ### API-15 `GET /customers/:id/transactions`
 **Purpose:** List a customer's transaction history.
@@ -164,7 +165,7 @@ List customers. **Permission:** `customers.view`.
 
 ### API-16 `GET /accounts`
 **Purpose:** List accounts.
-**Permission:** `accounts.view`. **Query:** list parameters; `search` (account number); `status`; `accountType`; `customerId`; `sort`: `createdAt` `accountNumber` `balanceMinor`.
+**Permission:** `accounts.view`. **Query:** list parameters; `search` (account number: escaped, anchored prefix, case-insensitive for ASCII; D7-08); `status`; `accountType`; `customerId`; `sort`: `createdAt` `accountNumber` `balanceMinor` (`accountNumber` is unique and has no `_id` tie-breaker, as P6-02).
 **Response 200:** paginated Account. **Rules:** BR-ACC-01.
 
 ### API-17 `GET /accounts/:id`
@@ -174,27 +175,27 @@ List customers. **Permission:** `customers.view`.
 ### API-18 `POST /accounts`
 **Purpose:** Open an account.
 **Permission:** `accounts.create`. **Body:** `customerId`, `accountType`.
-**Response 201:** Account with zero balance. **Errors:** 404 `CUSTOMER_NOT_FOUND`, 409 `CUSTOMER_NOT_ACTIVE`, 500 `IDENTIFIER_GENERATION_FAILED`.
+**Response 201:** Account with zero balance, or AccountAcknowledgement without `accounts.view` (D7-04; judged on the permissions read in the transaction). **Errors:** 404 `CUSTOMER_NOT_FOUND`, 409 `CUSTOMER_NOT_ACTIVE`, 500 `IDENTIFIER_GENERATION_FAILED`.
 **Rules:** BR-ACC-01, 02, BR-ID-01, BR-CON-02.
 
 ### API-19 `POST /accounts/:id/freeze`
 **Purpose:** Freeze an account.
-**Permission:** `accounts.freeze`. **Body:** none. **Response 200:** Account.
+**Permission:** `accounts.freeze`. **Body:** none. **Response 200:** Account, or AccountAcknowledgement without `accounts.view` (D7-04).
 **Errors:** 409 `INVALID_STATUS_TRANSITION`. **Rules:** BR-ACC-03, 07, BR-CON-03.
 
 ### API-20 `POST /accounts/:id/unfreeze`
 **Purpose:** Unfreeze an account.
-**Permission:** `accounts.unfreeze`. **Body:** none. **Response 200:** Account.
+**Permission:** `accounts.unfreeze`. **Body:** none. **Response 200:** Account, or AccountAcknowledgement without `accounts.view` (D7-04).
 **Errors:** 409 `INVALID_STATUS_TRANSITION`. **Rules:** BR-ACC-03, 07.
 
 ### API-21 `POST /accounts/:id/close`
 **Purpose:** Close an account.
-**Permission:** `accounts.close`. **Body:** none. **Response 200:** Account.
+**Permission:** `accounts.close`. **Body:** none. **Response 200:** Account, or AccountAcknowledgement without `accounts.view` (D7-04).
 **Errors:** 409 `INVALID_STATUS_TRANSITION`, 409 `ACCOUNT_BALANCE_NOT_ZERO`. **Rules:** BR-ACC-04, 05, 07, BR-CON-03.
 
 ### API-22 `GET /accounts/:id/transactions`
 **Purpose:** List an account's transaction history.
-**Permission:** `accounts.view` **and** `transactions.view`. **Query:** as API-15.
+**Permission:** `accounts.view` **and** `transactions.view`. **Query:** as API-15, without `search` (D7-12).
 **Response 200:** paginated Transaction. **Rules:** BR-RBAC-08.
 
 ## 6. Transactions

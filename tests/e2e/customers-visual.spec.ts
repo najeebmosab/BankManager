@@ -201,7 +201,7 @@ for (const [width, height] of VIEWPORTS) {
     await expect(page.getByText('This customer is inactive')).toBeVisible();
     await check(page, 'CUS-02-inactive', width);
 
-    // CUS-D5 and its blocked view (S6-01: no account list before Stage 07).
+    // CUS-D5 and its blocked view; this role has no accounts.view, so no account list (Stage 07).
     await page.goto(`/customers/${blocked.id}`);
     await heading(page, 'Karim Aziz');
     const deactivate = await openDialog(
@@ -213,6 +213,8 @@ for (const [width, height] of VIEWPORTS) {
     await deactivate.getByRole('button', { name: 'Deactivate customer' }).click();
     const blockedView = page.getByRole('alertdialog', { name: 'Deactivation is blocked' });
     await expect(blockedView).toBeVisible();
+    await expect(blockedView.getByText(/Your role cannot view accounts/)).toBeVisible();
+    await expect(blockedView.getByRole('list', { name: 'Open accounts' })).toHaveCount(0);
     await check(page, 'CUS-D5-blocked', width);
     await closeDialog(page, blockedView);
 

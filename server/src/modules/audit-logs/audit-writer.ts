@@ -46,7 +46,7 @@ const CUSTOMER_FIELDS: Readonly<Record<string, FieldKind>> = {
   address: 'redacted',
 };
 
-/** The state-changing actions written in a transaction (Stage 04 plan 4.1, Stages 05, 06). */
+/** The state-changing actions written in a transaction (Stage 04 plan 4.1, Stages 05 to 07). */
 const RULES = {
   'auth.login.succeeded': { entityType: 'Employee', actor: 'self', fields: NO_FIELDS },
   'auth.logout': { entityType: 'Session', actor: 'required', fields: NO_FIELDS },
@@ -101,6 +101,21 @@ const RULES = {
     actor: 'required',
     fields: { status: 'text' },
   },
+  // Stage 07 accounts (API-18 to 21). The account is the entity (OI-16); its owner is
+  // recorded as an identifier. Statuses may be recorded (BR-AUD-03) (D7-07).
+  'account.opened': {
+    entityType: 'Account',
+    actor: 'required',
+    fields: {
+      accountNumber: 'text',
+      customerId: 'identifier',
+      accountType: 'text',
+      status: 'text',
+    },
+  },
+  'account.frozen': { entityType: 'Account', actor: 'required', fields: { status: 'text' } },
+  'account.unfrozen': { entityType: 'Account', actor: 'required', fields: { status: 'text' } },
+  'account.closed': { entityType: 'Account', actor: 'required', fields: { status: 'text' } },
   'role.created': { entityType: 'Role', actor: 'required', fields: ROLE_FIELDS },
   'role.updated': { entityType: 'Role', actor: 'required', fields: ROLE_FIELDS },
   'role.deleted': { entityType: 'Role', actor: 'required', fields: { name: 'text' } },

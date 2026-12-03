@@ -1,6 +1,6 @@
 import { FileQuestion } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import { Link, useParams } from 'react-router';
+import { Link, useParams, useSearchParams } from 'react-router';
 import { CopyableValue } from '@/components/data-display/CopyableValue';
 import { DescriptionList } from '@/components/data-display/DescriptionList';
 import { EmptyState } from '@/components/feedback/EmptyState';
@@ -11,20 +11,25 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { StatusBadge } from '@/components/ui/status-badge';
 import { LinkTabs } from '@/components/ui/tabs';
+import { CustomerAccountsSection } from '@/features/accounts/CustomerAccountsSection';
 import { PageHeader } from '@/layouts/PageHeader';
 import { ApiError } from '@/lib/api-error';
 import { formatDate, formatDateTime } from '@/lib/dates';
 import { useCan } from '@/lib/permissions';
 import { customerActions, type CustomerDialog, dialogFor } from './customer-actions';
 import { CustomerDialogs } from './CustomerDialogs';
-import { customerPath, useCustomer } from './customer-api';
+import { customerAccountsPath, customerPath, useCustomer } from './customer-api';
 import { type CustomerDetail, fullName, OBJECT_ID_PATTERN } from './customer-model';
 
 const BACK = { to: '/customers', label: 'Customers' };
 
-/** CUS-02 at /customers/:id: the Personal information section (S6-01). */
+/**
+ * CUS-02 at /customers/:id, and CUS-03 at `?section=accounts`. Transactions (Stage 08)
+ * and Activity (Stage 10) arrive with their APIs (S6-01).
+ */
 export function CustomerProfilePage() {
   const { id = '' } = useParams();
+  const [params] = useSearchParams();
   // A malformed identifier cannot name a customer: nothing is requested.
   const wellFormed = OBJECT_ID_PATTERN.test(id);
   const query = useCustomer(id, { enabled: wellFormed });
@@ -91,7 +96,12 @@ export function CustomerProfilePage() {
         }
       />
       {customer ? (
-        <CustomerSections customer={customer} canManage={can('customers.manageStatus')} />
+        <CustomerSections
+          customer={customer}
+          canManage={can('customers.manageStatus')}
+          // A section the person may not open is not shown and requests nothing.
+          showAccounts={params.get('section') === 'accounts' && can('accounts.view')}
+        />
       ) : query.isError ? (
         <Card>
           <ErrorState
@@ -135,9 +145,11 @@ function CustomerNotFound() {
 function CustomerSections({
   customer,
   canManage,
+  showAccounts,
 }: {
   customer: CustomerDetail;
   canManage: boolean;
+  showAccounts: boolean;
 }) {
   return (
     <>
@@ -159,8 +171,28 @@ function CustomerSections({
       {/* Only sections that exist are shown; later stages add their tabs here (S6-01). */}
       <LinkTabs
         label="Customer sections"
-        items={[{ to: customerPath(customer.id), label: 'Personal information', current: true }]}
+        items={[
+          { to: customerPath(customer.id), label: 'Personal information', current: !showAccounts },
+          {
+            to: customerAccountsPath(customer.id),
+            label: 'Accounts',
+            current: showAccounts,
+            permissions: ['accounts.view'],
+          },
+        ]}
       />
+      {showAccounts ? (
+        <CustomerAccountsSection customer={customer} />
+      ) : (
+        <PersonalInformation customer={customer} />
+      )}
+    </>
+  );
+}
+
+function PersonalInformation({ customer }: { customer: CustomerDetail }) {
+  return (
+    <>
       <div className="grid min-w-0 items-start gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
         <Card title="Personal information">
           <DescriptionList

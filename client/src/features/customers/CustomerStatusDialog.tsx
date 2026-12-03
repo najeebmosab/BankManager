@@ -1,6 +1,7 @@
 import { RefreshCw } from 'lucide-react';
 import { type ReactNode, useEffect, useId, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
+import { Link } from 'react-router';
 import { SubjectSummary } from '@/components/data-display/SubjectSummary';
 import { FailureAlert } from '@/components/forms/FailureAlert';
 import type { SubmitFailure } from '@/components/forms/submit-failure';
@@ -10,10 +11,12 @@ import { AlertDialog, AlertDialogContent, AlertDialogHeader } from '@/components
 import { Button } from '@/components/ui/button';
 import { DialogBody, DialogFooter } from '@/components/ui/dialog-layout';
 import { LiveRegion } from '@/components/ui/live-region';
+import { OpenAccountsList } from '@/features/accounts/OpenAccountsList';
 import { useToast } from '@/hooks/use-toast';
 import { ApiError } from '@/lib/api-error';
 import { reportUnexpectedError } from '@/lib/error-reporting';
-import { useCustomerChange, useRecheckCustomer } from './customer-api';
+import { useCan } from '@/lib/permissions';
+import { customerAccountsPath, useCustomerChange, useRecheckCustomer } from './customer-api';
 import { customerFailureOf } from './customer-failure';
 import {
   type Customer,
@@ -115,6 +118,10 @@ export function CustomerStatusDialog({
   const target = STATUS_TARGET[action];
   const change = useCustomerChange();
   const recheck = useRecheckCustomer();
+  const can = useCan();
+  // Account numbers and balances are shown only with accounts.view; API-14 also needs
+  // customers.view (CUS-D5, R7-F4).
+  const canViewAccounts = can('accounts.view', 'customers.view');
   const { toast } = useToast();
   const consequencesId = useId();
   const [status, setStatus] = useState<CustomerStatus>(customer.status);
@@ -242,7 +249,7 @@ export function CustomerStatusDialog({
             return;
           }
           case 'openAccounts':
-            // S6-01: no account list before Stage 07, so no account request is sent.
+            // The open accounts are requested only with accounts.view (CUS-D5).
             show({ kind: 'blocked' });
             return;
           case 'fields':
@@ -274,6 +281,7 @@ export function CustomerStatusDialog({
   const description = offersConfirm || offersCheck ? copy.description : undefined;
 
   let body: ReactNode;
+  let blockedDetail: ReactNode = null;
   switch (view.kind) {
     case 'notAvailable':
       body = (
@@ -298,6 +306,12 @@ export function CustomerStatusDialog({
             emptied, and then closed.
           </p>
         </OutcomeNotice>
+      );
+      // `blocked-open-accounts` lists them; `blocked-no-account-access` shows no account data.
+      blockedDetail = canViewAccounts ? (
+        <OpenAccountsList customerId={customer.id} />
+      ) : (
+        <p>Your role cannot view accounts. Ask a colleague with access to close them.</p>
       );
       break;
     case 'unknown':
@@ -372,6 +386,7 @@ export function CustomerStatusDialog({
           <div ref={statusRef} tabIndex={-1} className="space-y-4 focus:outline-none">
             {body}
           </div>
+          {blockedDetail}
           {view.kind === 'blocked' ? null : subject}
           <div id={consequencesId}>{offersConfirm ? <p>{copy.consequence}</p> : null}</div>
         </DialogBody>
@@ -379,6 +394,18 @@ export function CustomerStatusDialog({
           <Button disabled={working} onClick={close}>
             {offersConfirm ? 'Cancel' : 'Close'}
           </Button>
+          {view.kind === 'blocked' && canViewAccounts ? (
+            <Button variant="primary" asChild>
+              <Link
+                to={customerAccountsPath(customer.id)}
+                onClick={() => {
+                  onOpenChange(false);
+                }}
+              >
+                View accounts
+              </Link>
+            </Button>
+          ) : null}
           {offersCheck ? (
             <Button
               variant="primary"
