@@ -18,6 +18,9 @@ describe('API documentation (OI-14)', () => {
       '/api/v1/auth/forgot-password',
       '/api/v1/auth/reset-password',
       '/api/v1/auth/change-password',
+      '/api/v1/customers',
+      '/api/v1/customers/{id}',
+      '/api/v1/customers/{id}/status',
       '/api/v1/employees',
       '/api/v1/employees/{id}',
       '/api/v1/employees/{id}/status',
@@ -102,7 +105,7 @@ describe('API documentation (OI-14)', () => {
   );
 });
 
-describe('API-01 to 08 in the document', () => {
+describe('API-01 to 13 and 28 to 39 in the document', () => {
   const { paths } = buildOpenApiDocument();
   const operations = Object.entries(paths).flatMap(([path, item]) =>
     Object.entries(item).map(([method, operation]) => ({
@@ -126,10 +129,20 @@ describe('API-01 to 08 in the document', () => {
     );
 
     expect(operations.map(({ name }) => name).sort()).toStrictEqual(registered.sort());
-    expect(operations).toHaveLength(21);
+    expect(operations).toHaveLength(26);
   });
 
   it('closes every request body, with the fields of the validation schema', () => {
+    // API-11 and 12: never customerNumber, status, or createdBy (mass assignment).
+    const CUSTOMER_FIELDS = [
+      'firstName',
+      'lastName',
+      'nationalId',
+      'email',
+      'phone',
+      'dateOfBirth',
+      'address',
+    ];
     const bodies = Object.fromEntries(
       operations.flatMap(({ name, operation }) => {
         const schema = bodyOf(operation);
@@ -146,6 +159,10 @@ describe('API-01 to 08 in the document', () => {
       'post /api/v1/auth/forgot-password': ['email'],
       'post /api/v1/auth/reset-password': ['token', 'newPassword'],
       'post /api/v1/auth/change-password': ['currentPassword', 'newPassword'],
+      'post /api/v1/customers': CUSTOMER_FIELDS,
+      // P6-03: the version an edit was prepared from, required.
+      'patch /api/v1/customers/{id}': ['expectedUpdatedAt', ...CUSTOMER_FIELDS],
+      'patch /api/v1/customers/{id}/status': ['status'],
       // API-30 alone takes a new employee's email (OI-27).
       'post /api/v1/employees': ['firstName', 'lastName', 'email', 'phone', 'roleId'],
       'patch /api/v1/employees/{id}': ['firstName', 'lastName', 'phone'],
@@ -165,6 +182,11 @@ describe('API-01 to 08 in the document', () => {
       'get /api/v1/auth/me',
       'patch /api/v1/auth/me',
       'post /api/v1/auth/change-password',
+      'get /api/v1/customers',
+      'post /api/v1/customers',
+      'get /api/v1/customers/{id}',
+      'patch /api/v1/customers/{id}',
+      'patch /api/v1/customers/{id}/status',
       'get /api/v1/employees',
       'post /api/v1/employees',
       'get /api/v1/employees/{id}',
@@ -178,6 +200,19 @@ describe('API-01 to 08 in the document', () => {
       'patch /api/v1/roles/{id}',
       'delete /api/v1/roles/{id}',
     ]);
+  });
+
+  it('requires the edit version and documents the customer mutation answers (P6-03, P6-04)', () => {
+    const edit = operations.find(({ name }) => name === 'patch /api/v1/customers/{id}')?.operation;
+    if (edit === undefined) throw new Error('API-12 is missing from the document.');
+    expect(bodyOf(edit)?.['required']).toStrictEqual(['expectedUpdatedAt']);
+    const text = JSON.stringify(
+      operations.filter(({ name }) => name.includes('/api/v1/customers')),
+    );
+    // The acknowledgement holds no personal field; the detail form is the other answer.
+    expect(text).toContain('"required":["id","customerNumber","status","updatedAt"]');
+    expect(JSON.stringify(edit)).toContain('CONCURRENT_MODIFICATION');
+    expect(text).not.toContain('activityVersion');
   });
 
   it('names no stored secret in any response', () => {

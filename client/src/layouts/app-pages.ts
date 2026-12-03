@@ -52,9 +52,10 @@ function detailPage(
 }
 
 export const DETAIL_PAGES: readonly DetailPage[] = [
+  // S6-05 (b): the generic crumb "Customers / Customer profile" (CUS-02).
   detailPage(
     '/customers/:id',
-    'Customer details',
+    'Customer profile',
     { label: 'Customers', to: '/customers' },
     'customers.view',
   ),

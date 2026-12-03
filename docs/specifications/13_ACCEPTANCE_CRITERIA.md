@@ -53,6 +53,7 @@ Levels: U unit, C component, I integration, E end-to-end.
 | T-CON-05 | Identifier collision retries and bounded failure | U, I | 02 |
 | T-CON-06 | Sign-in racing password change, reset, or deactivation leaves no surviving session | I | 04 |
 | T-CON-07 | Token issuance racing deactivation leaves no usable token | I | 04, 05 |
+| T-CON-08 | A customer edit prepared from an older version is refused atomically with `CONCURRENT_MODIFICATION`: no lost update and no audit entry; of concurrent edits on one version exactly one applies; a status change makes earlier forms stale, account activity does not; the form keeps the typed values, shows the newer record, and sends nothing without the user's review (owner decision P6-03) | U, I, C | 06 |
 
 ### Security
 
@@ -85,6 +86,7 @@ Levels: U unit, C component, I integration, E end-to-end.
 | T-SEC-25 | Development mail adapter and seed refuse unset or non-development modes, non-loopback URL, or a path outside `.local/`; no token logged | U, I | 04 |
 | T-SEC-26 | Audit entries redacted and complete | I | 04, 10 |
 | T-SEC-27 | No application API changes an employee sign-in email, including by a protected-role holder or through self-service; credential fields never appear in responses | I | 04, 05 |
+| T-SEC-28 | A customer mutation (API-11 to 13) answers an actor without `customers.view`, judged on current permissions, with `id, customerNumber, status, updatedAt` only; with `customers.view` the full record (owner decision P6-04) | U, I, C | 06 |
 
 ### Database foundation
 
@@ -152,7 +154,7 @@ Levels: U unit, C component, I integration, E end-to-end.
 | AC-FUN-01 | FR-AUTH-01..07 | BR-AUTH-01..10, BR-CON-08 | API-01..04, 06..08 | T-SEC-01..07, 16, 17, 19, 20; T-CON-06, 07 | 04, 05 |
 | AC-FUN-02 | FR-EMP-01..05 | BR-EMP-01..09 | API-28..33 | T-DOM-05, 06; T-SEC-10, 19 | 05 |
 | AC-FUN-03 | FR-RBAC-01..05 | BR-RBAC-01..10, BR-CON-05, 07 | API-34..39 | T-DOM-07; T-SEC-08..11; T-CON-02, 03 | 04, 05 |
-| AC-FUN-04 | FR-CUS-01..04 | BR-ID-01, BR-CUS-01..05 | API-09..13 | T-DOM-01, 02, 11 | 06 |
+| AC-FUN-04 | FR-CUS-01..04 | BR-ID-01, BR-CUS-01..05 | API-09..13 | T-DOM-01, 02, 11; T-CON-08; T-SEC-28 | 06 |
 | AC-FUN-05 | FR-PRF-01, 02 | BR-RBAC-08, BR-AUD-05 | API-10, 14, 15, 47 | T-SEC-22; T-DOM-09 | 06–08, 10 |
 | AC-FUN-06 | FR-ACC-01..04 | BR-ACC-01..07, BR-CON-02, 03 | API-16..22 | T-DOM-03, 04; T-CON-01; T-FIN-20 | 07 |
 | AC-FUN-07 | FR-TXN-01..07 | BR-FIN-01..10, BR-IDM-01..08, BR-LIM-01..03 | API-23..27 | T-FIN-01..27; T-UI-09, 10 | 08 |

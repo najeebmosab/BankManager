@@ -27,6 +27,10 @@ function page(path: string, element: ReactElement, handle: RouteHandle): RouteOb
  * navigation completes, so the page heading is there to receive focus.
  */
 const SECTION_MODULES: Readonly<Record<string, () => Promise<Pick<RouteObject, 'Component'>>>> = {
+  '/customers': () =>
+    import('@/features/customers/CustomersPage').then(({ CustomersPage }) => ({
+      Component: CustomersPage,
+    })),
   '/employees': () =>
     import('@/features/employees/EmployeesPage').then(({ EmployeesPage }) => ({
       Component: EmployeesPage,
@@ -44,9 +48,20 @@ const sectionRoutes = SECTION_PAGES.map(({ path, handle }): RouteObject => {
     : page(path, <PlaceholderPage key={path} title={handle.title} />, handle);
 });
 
-const detailRoutes = DETAIL_PAGES.map(({ path, handle, parent }) =>
-  page(path, <PlaceholderPage key={path} title={handle.title} back={parent} />, handle),
-);
+/** Record pages that exist, loaded with their route like the sections. */
+const DETAIL_MODULES: Readonly<Record<string, () => Promise<Pick<RouteObject, 'Component'>>>> = {
+  '/customers/:id': () =>
+    import('@/features/customers/CustomerProfilePage').then(({ CustomerProfilePage }) => ({
+      Component: CustomerProfilePage,
+    })),
+};
+
+const detailRoutes = DETAIL_PAGES.map(({ path, handle, parent }): RouteObject => {
+  const lazy = DETAIL_MODULES[path];
+  return lazy
+    ? { path, lazy, handle, hydrateFallbackElement: <></> }
+    : page(path, <PlaceholderPage key={path} title={handle.title} back={parent} />, handle);
+});
 
 function systemPage(
   path: string,

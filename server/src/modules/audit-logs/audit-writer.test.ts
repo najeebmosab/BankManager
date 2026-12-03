@@ -10,12 +10,13 @@ import {
 const employee = new Types.ObjectId();
 const sessionId = new Types.ObjectId();
 const role = new Types.ObjectId();
+const customer = new Types.ObjectId();
 
 type Actor = 'self' | 'other' | 'none';
 
 /** Hand-written from plan 4.1 and BR-AUD: the entity and actor of each action. */
 const EXPECTED: Readonly<
-  Record<TransactionalAuditAction, readonly ['Session' | 'Role' | 'Employee', Actor]>
+  Record<TransactionalAuditAction, readonly ['Session' | 'Role' | 'Employee' | 'Customer', Actor]>
 > = {
   'auth.login.succeeded': ['Employee', 'self'],
   'auth.logout': ['Session', 'other'],
@@ -30,14 +31,19 @@ const EXPECTED: Readonly<
   'employee.updated': ['Employee', 'other'],
   'employee.status_changed': ['Employee', 'other'],
   'employee.role_changed': ['Employee', 'other'],
+  // Stage 06 customers: the customer is the entity (OI-16).
+  'customer.created': ['Customer', 'other'],
+  'customer.updated': ['Customer', 'other'],
+  'customer.status_changed': ['Customer', 'other'],
   'role.created': ['Role', 'other'],
   'role.updated': ['Role', 'other'],
   'role.deleted': ['Role', 'other'],
 };
 
 const ENTITY_IDS: Readonly<
-  Record<'Session' | 'Role' | 'Employee', InstanceType<typeof Types.ObjectId>>
+  Record<'Session' | 'Role' | 'Employee' | 'Customer', InstanceType<typeof Types.ObjectId>>
 > = {
+  Customer: customer,
   Session: sessionId,
   Role: role,
   Employee: employee,
@@ -135,11 +141,70 @@ describe('T-SEC-26 audit entries of each Stage 04 and 05 action', () => {
     ['employee.updated', null],
     ['employee.status_changed', null],
     ['employee.role_changed', null],
+    ['customer.created', null],
+    ['customer.updated', null],
+    ['customer.status_changed', null],
     ['role.created', null],
     ['role.updated', null],
     ['role.deleted', null],
   ])('refuses %s with an unfitting actor (%s)', (action, actorId) => {
     refused(entry(action, { actorId }));
+  });
+
+  it('records customer names and status, and every personal field only as redacted', () => {
+    expect(
+      buildAuditRecord(
+        entry('customer.created', {
+          changes: {
+            customerNumber: { to: 'CUS-0000000A' },
+            firstName: { to: 'Synthetic' },
+            lastName: { to: 'Customer' },
+            status: { to: 'active' },
+            nationalId: { to: '100000001' },
+            email: { to: 'customer@example.test' },
+            phone: { to: '+972500000000' },
+            dateOfBirth: { to: '1990-05-17' },
+            address: { to: '1 Example Street' },
+          },
+        }),
+      ).changes,
+    ).toStrictEqual({
+      customerNumber: { to: 'CUS-0000000A' },
+      firstName: { to: 'Synthetic' },
+      lastName: { to: 'Customer' },
+      status: { to: 'active' },
+      nationalId: '[REDACTED]',
+      email: '[REDACTED]',
+      phone: '[REDACTED]',
+      dateOfBirth: '[REDACTED]',
+      address: '[REDACTED]',
+    });
+    const updated = buildAuditRecord(
+      entry('customer.updated', {
+        changes: {
+          firstName: { from: 'Old', to: 'New' },
+          nationalId: { from: '100000001', to: '100000002' },
+          address: { from: '1 Example Street', to: '2 Example Street' },
+        },
+      }),
+    );
+    expect(updated.changes).toStrictEqual({
+      firstName: { from: 'Old', to: 'New' },
+      nationalId: '[REDACTED]',
+      address: '[REDACTED]',
+    });
+    expect(JSON.stringify(updated)).not.toMatch(/10000000[12]|Example Street/);
+    expect(
+      buildAuditRecord(
+        entry('customer.status_changed', {
+          changes: { status: { from: 'active', to: 'suspended' } },
+        }),
+      ).changes,
+    ).toStrictEqual({ status: { from: 'active', to: 'suspended' } });
+    // The status action records the status only; nothing else is allowlisted.
+    refused(entry('customer.status_changed', { changes: { nationalId: { to: '100000001' } } }));
+    refused(entry('customer.updated', { changes: { customerNumber: { to: 'CUS-0000000A' } } }));
+    refused(entry('customer.updated', { changes: { createdBy: { to: 'x' } } }));
   });
 
   it('records the Stage 05 fields, with the phone redacted', () => {

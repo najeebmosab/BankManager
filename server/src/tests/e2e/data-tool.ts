@@ -13,6 +13,7 @@ import { z } from 'zod';
 import { createPasswordService } from '../../modules/auth/password.service.js';
 import { PERMISSION_CATALOG } from '../../modules/roles/permission-catalog.js';
 import { describeDatabaseError } from '../../shared/database-errors.js';
+import { Types } from '../../shared/odm.js';
 import {
   cleanDatabase,
   openConnection,
@@ -22,7 +23,9 @@ import {
   testConfig,
 } from '../database/support/harness.js';
 import {
+  accountDocument,
   businessNumber,
+  customerDocument,
   employeeDocument,
   newId,
   protectedRoleDocument,
@@ -55,6 +58,35 @@ const commandSchema = z.discriminatedUnion('command', [
   /** Makes the pending link expired and older than the reissue cooldown. */
   z.object({ command: z.literal('expire-link'), email }),
   z.object({ command: z.literal('account'), email }),
+  /** Synthetic customers (Stage 06), inserted as stored; returns their IDs and numbers. */
+  z.object({
+    command: z.literal('customers'),
+    customers: z
+      .array(
+        z.object({
+          firstName: z.string().min(1).max(50),
+          lastName: z.string().min(1).max(50),
+          status: z.enum(['active', 'suspended', 'inactive']).default('active'),
+          nationalId: z
+            .string()
+            .regex(/^\d{9}$/)
+            .optional(),
+        }),
+      )
+      .min(1)
+      .max(60),
+  }),
+  /** An account fixture of a customer (Stage 06 blocked deactivation; no money moves). */
+  z.object({
+    command: z.literal('account-fixture'),
+    customerId: z.string().regex(/^[0-9a-f]{24}$/),
+    status: z.enum(['active', 'frozen', 'closed']),
+  }),
+  /** A customer's stored status and the actions of its audit entries. */
+  z.object({
+    command: z.literal('customer-state'),
+    customerId: z.string().regex(/^[0-9a-f]{24}$/),
+  }),
 ]);
 
 type Command = z.infer<typeof commandSchema>;
@@ -77,6 +109,52 @@ async function run(command: Command): Promise<unknown> {
         PERMISSION_CATALOG.map((entry) => ({ _id: newId(), ...entry })),
       );
       return {};
+    }
+
+    if (command.command === 'customers') {
+      const documents = command.customers.map((customer, index) =>
+        customerDocument({
+          firstName: customer.firstName,
+          lastName: customer.lastName,
+          status: customer.status,
+          // Synthetic, outside the 1xxxxxxxx range of the database fixtures.
+          nationalId: customer.nationalId ?? String(700_000_000 + randomInt(0, 99_999_000)),
+          customerNumber: businessNumber('CUS', randomInt(1, 100_000_000)),
+          email: `customer-${String(index)}-${String(randomInt(1, 1_000_000))}@e2e.example.test`,
+          createdAt: new Date(Date.parse('2026-11-01T08:00:00.000Z') + index * 3_600_000),
+          updatedAt: new Date(Date.parse('2026-11-01T08:00:00.000Z') + index * 3_600_000),
+        }),
+      );
+      await raw('customers').insertMany(documents);
+      return documents.map((document) => ({
+        id: document._id.toHexString(),
+        customerNumber: document.customerNumber,
+      }));
+    }
+
+    if (command.command === 'account-fixture') {
+      const account = accountDocument({
+        // One process per command: a random suffix, as for employees.
+        accountNumber: businessNumber('ACC', randomInt(1, 100_000_000)),
+        customerId: new Types.ObjectId(command.customerId),
+        status: command.status,
+        closedAt: command.status === 'closed' ? new Date('2026-11-02T08:00:00.000Z') : null,
+      });
+      await raw('accounts').insertOne(account);
+      return { id: account._id.toHexString() };
+    }
+
+    if (command.command === 'customer-state') {
+      const customerId = new Types.ObjectId(command.customerId);
+      const customer = await raw('customers').findOne({ _id: customerId });
+      const audits = await raw('auditLogs')
+        .find({ entityType: 'Customer', entityId: customerId }, { sort: { _id: 1 } })
+        .toArray();
+      return {
+        status: customer?.['status'] as unknown,
+        activityVersion: customer?.['activityVersion'] as unknown,
+        audits: audits.map((entry) => entry['action'] as unknown),
+      };
     }
 
     const permissionIds = async (keys: readonly string[]) => {

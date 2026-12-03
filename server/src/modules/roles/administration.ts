@@ -30,6 +30,21 @@ export async function beginAdministration(
   session: ClientSession,
 ): Promise<ActorAuthority> {
   await takeAdministrationGuard(session);
+  return confirmLiveActor(requester, required, at, session);
+}
+
+/**
+ * Inside a mutation's transaction (I-03 of Stage 06): the requesting session is still live (it is
+ * written, so a concurrent revocation conflicts), the actor may still use it, and the
+ * actor's role, read on current data, still holds every `required` key. Customer
+ * mutations (Stage 06) use this without the administration guard.
+ */
+export async function confirmLiveActor(
+  requester: AuthenticatedActor,
+  required: readonly PermissionKey[],
+  at: Date,
+  session: ClientSession,
+): Promise<ActorAuthority> {
   const employee = await EmployeeModel.findById(requester.employee._id).session(session).lean();
   if (employee === null || !mayUseSessions(employee)) throw sessionRevoked();
   if (!(await claimLiveSession(requester.sessionId, at, session))) throw sessionRevoked();

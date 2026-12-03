@@ -269,7 +269,11 @@ test('sign-out revokes the session on the server', async ({ page, context, baseU
   await expect(item).toBeFocused();
   await page.keyboard.press('Enter');
 
-  await expect(page.getByRole('status')).toHaveText('You are signed out');
+  // The customer list has live regions of its own (Stage 06), so the message is found
+  // among the status regions rather than assumed to be the only one.
+  await expect(page.getByRole('status').filter({ hasText: 'You are signed out' })).toHaveText(
+    'You are signed out',
+  );
   await heading(page, 'Sign in');
   await atPath(page, '/login');
   expect(await cookieCount(context)).toBe(0);

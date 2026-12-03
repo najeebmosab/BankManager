@@ -10,6 +10,8 @@ export const MAX_PAGE_SIZE = 100;
 /** Beyond any realistic list; it keeps `skip` bounded. */
 export const MAX_PAGE = 10_000;
 export const SEARCH_MAX_LENGTH = 100;
+// eslint-disable-next-line no-control-regex -- the control characters are what it finds.
+const CONTROL_CHARACTER = /[\u0000-\u001F\u007F]/;
 
 const positiveInteger = (maximum: number) =>
   z
@@ -31,6 +33,9 @@ export function listQueryShape<const Sort extends readonly [string, ...string[]]
       .string()
       .trim()
       .max(SEARCH_MAX_LENGTH)
+      // A control character can match no stored text, and the database refuses a NUL
+      // inside an expression (G1-F3 of Stage 06).
+      .refine((value) => !CONTROL_CHARACTER.test(value))
       .optional()
       .transform((value) => (value === '' ? undefined : value)),
   };

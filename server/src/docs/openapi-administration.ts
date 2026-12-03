@@ -23,7 +23,7 @@ export type ErrorsByStatus = Readonly<Record<number, readonly string[]>>;
 export interface AdministrationOperation {
   readonly operationId: string;
   readonly summary: string;
-  readonly tag: 'Employees' | 'Roles';
+  readonly tag: 'Customers' | 'Employees' | 'Roles';
   readonly permission: string;
   readonly path?: 'id';
   readonly query?: z.ZodObject;

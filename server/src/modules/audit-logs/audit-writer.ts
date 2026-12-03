@@ -35,7 +35,18 @@ const ROLE_FIELDS: Readonly<Record<string, FieldKind>> = {
   permissionKeys: 'text',
 };
 
-/** The state-changing actions written in a transaction (Stage 04 plan 4.1, Stage 05). */
+/** The editable customer fields (08 §4.1): names in text, personal data redacted. */
+const CUSTOMER_FIELDS: Readonly<Record<string, FieldKind>> = {
+  firstName: 'text',
+  lastName: 'text',
+  nationalId: 'redacted',
+  email: 'redacted',
+  phone: 'redacted',
+  dateOfBirth: 'redacted',
+  address: 'redacted',
+};
+
+/** The state-changing actions written in a transaction (Stage 04 plan 4.1, Stages 05, 06). */
 const RULES = {
   'auth.login.succeeded': { entityType: 'Employee', actor: 'self', fields: NO_FIELDS },
   'auth.logout': { entityType: 'Session', actor: 'required', fields: NO_FIELDS },
@@ -77,6 +88,19 @@ const RULES = {
     actor: 'required',
     fields: { roleId: 'identifier' },
   },
+  // Stage 06 customers (API-11 to 13). Names and status are recorded; every personal
+  // field only as `[REDACTED]` (BR-AUD-03). The customer is the entity (OI-16).
+  'customer.created': {
+    entityType: 'Customer',
+    actor: 'required',
+    fields: { ...CUSTOMER_FIELDS, customerNumber: 'text', status: 'text' },
+  },
+  'customer.updated': { entityType: 'Customer', actor: 'required', fields: CUSTOMER_FIELDS },
+  'customer.status_changed': {
+    entityType: 'Customer',
+    actor: 'required',
+    fields: { status: 'text' },
+  },
   'role.created': { entityType: 'Role', actor: 'required', fields: ROLE_FIELDS },
   'role.updated': { entityType: 'Role', actor: 'required', fields: ROLE_FIELDS },
   'role.deleted': { entityType: 'Role', actor: 'required', fields: { name: 'text' } },
@@ -96,7 +120,7 @@ export interface AuditEntry {
   readonly action: TransactionalAuditAction;
   /** The authenticated employee, or `null` when there is none. */
   readonly actorId: AuditId | null;
-  /** The employee, role, or for logout and reuse detection the session, affected. */
+  /** The employee, role, customer, or for logout and reuse detection the session, affected. */
   readonly entityId: AuditId;
   readonly requestId: string;
   /** A field whose `from` equals its `to` is left out. */

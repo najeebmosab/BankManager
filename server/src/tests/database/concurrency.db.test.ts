@@ -192,7 +192,7 @@ describe('T-DB-06 conditional account writes', () => {
 
 describe('T-DB-08 financial activity and customer suspension (BR-CON-01)', () => {
   const suspend = (customerId: ObjectId) => async (session: ClientSession) => {
-    if (!(await replaceCustomerStatus(customerId, 'active', 'suspended', session))) {
+    if (!(await replaceCustomerStatus(customerId, 'active', 'suspended', session, new Date()))) {
       throw new BusinessRejection('INVALID_STATUS_TRANSITION');
     }
   };
@@ -272,7 +272,7 @@ describe('T-DB-08 account opening and customer inactivation (BR-CON-02)', () => 
     await AccountModel.create([accountDocument({ customerId })], { session });
   };
   const inactivate = (customerId: ObjectId) => async (session: ClientSession) => {
-    if (!(await replaceCustomerStatus(customerId, 'active', 'inactive', session))) {
+    if (!(await replaceCustomerStatus(customerId, 'active', 'inactive', session, new Date()))) {
       throw new BusinessRejection('INVALID_STATUS_TRANSITION');
     }
     const openAccounts = await AccountModel.countDocuments({
@@ -465,7 +465,7 @@ describe('T-DB-08 coordination writes keep updatedAt', () => {
   it('changes updatedAt for a real status change', async () => {
     const customer = await CustomerModel.create(customerDocument());
     await runInTransaction(odm.connection, (session) =>
-      replaceCustomerStatus(customer._id, 'active', 'suspended', session),
+      replaceCustomerStatus(customer._id, 'active', 'suspended', session, new Date()),
     );
     const after = await CustomerModel.findById(customer._id).orFail();
     expect(after.updatedAt.getTime()).toBeGreaterThan(customer.updatedAt.getTime());
@@ -478,7 +478,7 @@ describe('T-DB-08 coordination writes keep updatedAt', () => {
     ).resolves.toBe(false);
     await expect(
       runInTransaction(odm.connection, (session) =>
-        replaceCustomerStatus(customer._id, 'active', 'inactive', session),
+        replaceCustomerStatus(customer._id, 'active', 'inactive', session, new Date()),
       ),
     ).resolves.toBe(false);
   });

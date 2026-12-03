@@ -22,7 +22,8 @@ describe('T-API-02 unknown routes', () => {
   it.each([
     ['get', '/missing'],
     ['get', '/api/v1'],
-    ['get', '/api/v1/customers'],
+    // Not implemented before Stage 07 (customers exist since Stage 06).
+    ['get', '/api/v1/accounts'],
     // A path that exists, with a method that does not.
     ['get', '/api/v1/auth/login'],
     ['post', '/api/v1/auth/unknown'],

@@ -24,6 +24,7 @@ import {
   type AdministrationOperation,
   paginationSchema,
 } from './openapi-administration.js';
+import { CUSTOMER_OPERATIONS } from './openapi-customers.js';
 import { errorResponseSchema } from '../shared/envelope.js';
 
 function jsonContent(schema: z.ZodType, io: 'input' | 'output' = 'output') {
@@ -263,7 +264,7 @@ function queryParameters(schema: z.ZodType) {
   }));
 }
 
-/** API-28 to 39: Bearer, a permission key, and transactional mutations. */
+/** API-09 to 13 and 28 to 39: Bearer, a permission key, and transactional mutations. */
 function administrationOperation(
   method: string,
   {
@@ -298,9 +299,11 @@ function administrationOperation(
   };
 }
 
-function administrationPaths() {
+function administrationPaths(
+  operations: Readonly<Record<string, Readonly<Record<string, AdministrationOperation>>>>,
+) {
   return Object.fromEntries(
-    Object.entries(ADMINISTRATION_OPERATIONS).map(([path, methods]) => [
+    Object.entries(operations).map(([path, methods]) => [
       path,
       Object.fromEntries(
         Object.entries(methods).map(([method, described]) => [
@@ -355,7 +358,8 @@ export function buildOpenApiDocument() {
         },
       },
       ...authPaths(),
-      ...administrationPaths(),
+      ...administrationPaths(CUSTOMER_OPERATIONS),
+      ...administrationPaths(ADMINISTRATION_OPERATIONS),
     },
   };
 }

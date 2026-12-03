@@ -28,7 +28,7 @@ Validation errors may add `error.details: [{ "field", "message" }]`, with field 
 
 ### 1.2 Lists
 
-`page` (≥1, default 1), `pageSize` (1–100, default 20), `sort` (allowlisted field), `order` (`asc` `desc`, default `desc` for `createdAt`). Every sort ends with `_id` as tie-breaker. `search` ≤100 characters, escaped. Date filters `from`, `to` are `YYYY-MM-DD` business dates with `from ≤ to` (BR-RPT-03).
+`page` (≥1, default 1), `pageSize` (1–100, default 20), `sort` (allowlisted field), `order` (`asc` `desc`, default `desc` for `createdAt`). Every sort ends with `_id` as tie-breaker, except a sort on a unique key, which is already total and needs none (owner decision P6-02, 2026-12-03: API-09 `sort=customerNumber`). `search` ≤100 characters, escaped. Date filters `from`, `to` are `YYYY-MM-DD` business dates with `from ≤ to` (BR-RPT-03).
 
 ### 1.3 Errors common to endpoints
 
@@ -55,6 +55,7 @@ Per-endpoint "Errors" lists only the additional codes.
 |---|---|
 | Me | `id, employeeNumber, firstName, lastName, email, phone, role {id, name}, permissions [key], lastLoginAt` |
 | Customer | `id, customerNumber, firstName, lastName, nationalId, email, phone, dateOfBirth, address, status, createdAt, updatedAt` (list: `nationalId` masked, no address or date of birth; OI-10) |
+| CustomerAcknowledgement | `id, customerNumber, status, updatedAt`: the answer of API-11 to API-13 to an actor without `customers.view`; no personal information (owner decision P6-04, 2026-12-03) |
 | CustomerSummary | `id, customerNumber, firstName, lastName` |
 | Account | `id, accountNumber, customerId, customer?: CustomerSummary (only with customers.view), accountType, balanceMinor, currency, status, createdAt, updatedAt, closedAt` |
 | EmployeeRef | `id, employeeNumber, firstName, lastName` |
@@ -133,19 +134,20 @@ List customers. **Permission:** `customers.view`.
 **Purpose:** Create a customer.
 **Permission:** `customers.create`.
 **Body:** `firstName, lastName, nationalId, email, phone, dateOfBirth, address` ([08 §4.1](08_DATABASE_DESIGN.md#41-customers)). Client may not set `customerNumber` or `status`.
-**Response 201:** Customer. **Errors:** 409 `DUPLICATE_NATIONAL_ID`, 500 `IDENTIFIER_GENERATION_FAILED`.
+**Response 201:** Customer with `customers.view`, otherwise CustomerAcknowledgement (P6-04; judged on the permissions read in the transaction). **Errors:** 409 `DUPLICATE_NATIONAL_ID`, 500 `IDENTIFIER_GENERATION_FAILED`.
 **Rules:** BR-ID-01, BR-CUS-01, 02.
 
 ### API-12 `PATCH /customers/:id`
 **Purpose:** Edit customer information.
 **Permission:** `customers.update`.
-**Body:** any of the API-11 fields (national ID editability: OI-10); at least one.
-**Response 200:** Customer. **Errors:** 409 `DUPLICATE_NATIONAL_ID`. **Rules:** BR-CUS-01, 02, BR-AUD-03.
+**Body:** `expectedUpdatedAt` (required) and any of the API-11 fields (national ID editability: OI-10); at least one field. `expectedUpdatedAt` is the `updatedAt` of the record the edit was prepared from, exactly as the API returned it (ISO 8601, UTC, milliseconds).
+**Optimistic concurrency** (owner decision P6-03, 2026-12-03): the edit applies only if the record's `updatedAt` still equals `expectedUpdatedAt`; the check and the write are atomic (the value is also in the update filter). Every change of the record's information or status gives it a new, strictly later `updatedAt`; account activity does not. Otherwise 409 `CONCURRENT_MODIFICATION`: nothing is written or audited. Authorization (403) and existence (404) are decided before the version. An unchanged request on the current version writes and audits nothing.
+**Response 200:** Customer with `customers.view`, otherwise CustomerAcknowledgement (P6-04). **Errors:** 409 `CONCURRENT_MODIFICATION`, 409 `DUPLICATE_NATIONAL_ID`. **Rules:** BR-CUS-01, 02, BR-AUD-03.
 
 ### API-13 `PATCH /customers/:id/status`
 **Purpose:** Change customer status.
 **Permission:** `customers.manageStatus`. **Body:** `status`.
-**Response 200:** Customer. **Errors:** 409 `INVALID_STATUS_TRANSITION`, 409 `CUSTOMER_HAS_OPEN_ACCOUNTS`.
+**Response 200:** Customer with `customers.view`, otherwise CustomerAcknowledgement (P6-04). A status change gives the record a new `updatedAt`, so an edit form opened before it is refused (P6-03). **Errors:** 409 `INVALID_STATUS_TRANSITION`, 409 `CUSTOMER_HAS_OPEN_ACCOUNTS`, 409 `CONCURRENT_MODIFICATION` (the status changed concurrently).
 **Rules:** BR-CUS-04, 05, BR-CON-01, 02.
 
 ### API-14 `GET /customers/:id/accounts`

@@ -244,9 +244,10 @@ Under snapshot isolation, **reading** a document does not conflict with another 
 
 | Operation (in one transaction) | Writes |
 |---|---|
-| Deposit, withdrawal, transfer | each involved **customer** (`activityVersion`+1, filter `status: active`); each involved **account** (conditional balance update, `version`+1); insert transaction; audit |
-| Customer status change | customer (conditional on expected current status, `activityVersion`+1); then, for deactivation, verify no non-closed account; audit |
-| Account opening | customer (`activityVersion`+1, filter `status: active`); insert account; audit |
+| Deposit, withdrawal, transfer | each involved **customer** (`activityVersion`+1, filter `status: active`, `updatedAt` unchanged); each involved **account** (conditional balance update, `version`+1); insert transaction; audit |
+| Customer status change | customer (conditional on expected current status, `activityVersion`+1, new `updatedAt`); then, for deactivation, verify no non-closed account; audit |
+| Customer edit (API-12) | customer (conditional on the `updatedAt` the client names, which is in the update filter; changed fields and a new, strictly later `updatedAt`; `activityVersion` unchanged); audit. Owner decision P6-03: `updatedAt` is the customer's edit version; `activityVersion` stays an internal coordination field that is never returned |
+| Account opening | customer (`activityVersion`+1, filter `status: active`, `updatedAt` unchanged); insert account; audit |
 | Freeze, unfreeze, close | account (conditional on status, and zero balance for close; `version`+1); audit |
 | Any administrative employee or role mutation | **first** the protected role's `guardVersion`+1 (administration guard); then re-read actor, target, and roles; then writes |
 | Role assignment, employee creation | guard; target **role** `version`+1 (must exist); employee |
@@ -294,7 +295,7 @@ Seeding runs only when `NODE_ENV` is explicitly `development` or `test`; an unse
 |---|---|---|
 | 1 | Stored BSON numeric types | Money is stored as int64 and read as `bigint`; counters as int32. Aggregate result types are verified with the reports (Stage 09) |
 | 2 | Validators for balance and amount bounds | Implemented |
-| 3 | Index usage for search and history queries (`explain`) | DEFERRED to the stages that write the queries; customers: Stage 06 records `explain` evidence (examined keys and documents, plans) and proposes any index change to the owner before applying it |
+| 3 | Index usage for search and history queries (`explain`) | DEFERRED to the stages that write the queries; customers: Stage 06 recorded `explain` evidence (examined keys and documents, plans). Owner decision P6-01 (2026-12-03): the linear cost of name and national-ID search is **accepted** at the current educational scale, with no index or schema change; search optimization is a deferred scalability improvement. P6-02: `sort=customerNumber` is served by the unique index without the `_id` tie-breaker (no new index) |
 | 4 | Search strategy (anchored, escaped prefix search proposed; no unescaped user regex) | **APPROVED for customers** (Stage 06, 2026-12-03, owner decision S6-04): escaped, case-insensitive prefix match on customer number, first name, last name, email, and phone; the national ID only when the whole term is exactly 9 digits, and then an exact match (OI-10). Other collections: DEFERRED to their stages |
 | 5 | Conflict behaviour and retry bounds | Tested on MongoDB 8.0.38 |
 | 6 | Case-insensitive unique role names | Implemented and tested |
