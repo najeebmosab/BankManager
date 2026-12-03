@@ -5,6 +5,21 @@ export { ApiError };
 
 const successEnvelopeSchema = z.object({ success: z.literal(true), data: z.unknown() });
 
+/** The `pagination` member of a list response (10, section 1.2). */
+export const paginationSchema = z.object({
+  page: z.number().int().positive(),
+  pageSize: z.number().int().positive(),
+  totalItems: z.number().int().nonnegative(),
+  totalPages: z.number().int().nonnegative(),
+});
+
+export type Pagination = z.infer<typeof paginationSchema>;
+
+/** A page of a list: its rows and the server's `pagination`. */
+export function pageSchema<T>(item: z.ZodType<T>) {
+  return z.object({ data: z.array(item), pagination: paginationSchema });
+}
+
 const errorEnvelopeSchema = z.object({
   success: z.literal(false),
   error: z.object({
@@ -18,6 +33,11 @@ const errorEnvelopeSchema = z.object({
 export interface RequestOptions<T> {
   /** Validates the `data` field of a successful response. */
   schema: z.ZodType<T>;
+  /**
+   * When true, `schema` validates the whole success envelope less `success`, so a list
+   * keeps its `pagination` (see `pageSchema`). Off by default: callers get `data` only.
+   */
+  envelope?: boolean;
   method?: 'GET' | 'POST' | 'PATCH' | 'DELETE';
   body?: object;
   signal?: AbortSignal;
@@ -36,7 +56,10 @@ export interface ApiClient {
  */
 export function createApiClient(baseUrl: string, fetchImpl?: typeof fetch): ApiClient {
   return {
-    async request(path, { schema, method = 'GET', body, signal, headers, credentials }) {
+    async request(
+      path,
+      { schema, envelope: whole = false, method = 'GET', body, signal, headers, credentials },
+    ) {
       const sent: Record<string, string> = { Accept: 'application/json' };
       const init: RequestInit = { method, headers: sent };
       if (body !== undefined) {
@@ -64,7 +87,7 @@ export function createApiClient(baseUrl: string, fetchImpl?: typeof fetch): ApiC
       if (response.ok) {
         const envelope = successEnvelopeSchema.safeParse(payload);
         if (envelope.success) {
-          const data = schema.safeParse(envelope.data.data);
+          const data = schema.safeParse(whole ? payload : envelope.data.data);
           if (data.success) return data.data;
         }
       } else {

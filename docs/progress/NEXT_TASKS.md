@@ -1,11 +1,12 @@
 # Next Tasks
 
-Stage 04 is **CLOSED** (2026-12-02, [owner acceptance](../reports/STAGE_04_OWNER_ACCEPTANCE_REPORT.md)). **Stage 05 is IN PROGRESS** (approved and started 2026-12-03; [plan](STAGE_05_PLAN.md), [decisions](STAGE_05_DECISION_REGISTER.md), [checkpoint](STAGE_05_SESSION_CHECKPOINT.md)).
+**Stage 05 is CLOSED** (2026-12-03, PASS with recorded exceptions; [owner acceptance](../reports/STAGE_05_OWNER_ACCEPTANCE_REPORT.md), [final closure](../reports/STAGE_05_FINAL_CLOSURE_REPORT.md)). Stage 06 (customer management) is **not started**: planning only, waiting for the owner's approval of its plan. Resume: [session handoff](SESSION_HANDOFF_2026-12-03.md).
 
 ## Owner
 
-1. At the end of Stage 05: review the final report and perform the manual acceptance; closure and the implementation commit only on explicit approval.
-2. (Done 2026-12-03: Stage 05 plan approved; OI-26, Q-03, Q-04, Q-05 decided.)
+1. **Owner:** review and approve the Stage 06 plan (`docs/progress/STAGE_06_PLAN.md`, written after the Stage 05 closure commit) and decide its open questions. Stage 06 implementation starts only on explicit approval.
+2. Stop the `npm run dev` window left from the manual acceptance (Ctrl+C); the agent could not stop it (access denied). The development database is already stopped.
+3. (Done 2026-12-03: Stage 05 manual acceptance 16 of 16 PASS; V9, V10, V11 accepted as implemented; closure and local commit authorized.)
 3. Confirm the OI-09 reading: a new recovery link is allowed within 5 minutes once the earlier one was used or removed ([closure report §5](../reports/STAGE_04_FINAL_CLOSURE_REPORT.md#5-for-the-owner)).
 4. Optional: inspect the "Someone is signed in on this browser" screen (R3-13), which was not among the acceptance checks.
 5. Complete the legacy credential remediation and confirm it ([closure report §21](../reports/STAGE_01_CLOSURE_REPORT.md#21-owner-actions-required); required before any publication).
@@ -16,7 +17,7 @@ Stage 04 is **CLOSED** (2026-12-02, [owner acceptance](../reports/STAGE_04_OWNER
 
 ## Agent
 
-1. Execute Stage 05 work packages 0 to 8 in order (current package in the checkpoint); stop at the owner approval gate. Do not start Stage 06.
+1. (Done 2026-12-03: Stage 05 closed and committed locally, not pushed.) Wait for the owner's approval of the Stage 06 plan. Do not implement Stage 06 before it. No push: publication is postponed until the project is complete.
 
 ## Maintenance
 
@@ -27,7 +28,8 @@ Stage 04 is **CLOSED** (2026-12-02, [owner acceptance](../reports/STAGE_04_OWNER
 
 - All Stage 03B limitations with their assigned stages: [final closure §5](../reports/STAGE_03B_FINAL_CLOSURE.md#5-remaining-limitations-and-where-they-belong).
 - Stage 04 notes for later stages: [stage report §5](../reports/STAGE_04_REPORT.md#5-notes-for-later-stages).
-- Stage 05: protected-role and last-administrator service rules; refuse removal of protected or assigned roles; OI-27 enforcement (T-SEC-27); one owning service for deactivation (R2-6); requests in flight discarded by a re-sign-in (R3-9).
+- Stage 05 (done 2026-12-03): protected-role and last-administrator rules, protected and assigned role removal refused, OI-27 (T-SEC-27), one owning deactivation service (R2-6), in-flight requests (R3-9, I-04). Recorded limits: [final closure §1](../reports/STAGE_05_FINAL_CLOSURE_REPORT.md#1-result).
+- Stage 06: customer management (FR-CUS-01..04, API-09..13); plan awaiting approval.
 - Stage 07: convert `bigint` money in responses; account status writes.
 - Stage 08: store normalized descriptions; HTTP idempotency replay; recovery for an unknown transaction outcome.
 - Stage 10: profile and password pages; the bank name; AUTH-01 `password-changed`.

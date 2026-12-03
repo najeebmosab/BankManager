@@ -4,7 +4,7 @@
  */
 import type { PermissionKey } from '@/lib/permissions';
 import { NAVIGATION, PROFILE_PATH } from './navigation';
-import type { RouteHandle } from './route-handle';
+import type { RouteHandle, SearchView } from './route-handle';
 
 export interface AppPage {
   /** An absolute path pattern. */
@@ -15,6 +15,15 @@ export interface AppPage {
 export interface DetailPage extends AppPage {
   parent: { label: string; to: string };
 }
+
+/** Views of a section reached by a search parameter (the design's breadcrumbs). */
+const SECTION_VIEWS: Readonly<Record<string, readonly SearchView[]>> = {
+  // A role's details win over the matrix, as on the page (ROL-02 before ROL-03).
+  '/roles': [
+    { param: 'role', title: 'Role details' },
+    { param: 'view', value: 'matrix', title: 'Permission matrix' },
+  ],
+};
 
 /** One page per navigation destination, from the same list as the sidebar. */
 export const SECTION_PAGES: readonly AppPage[] = NAVIGATION.flatMap((group) => group.items).map(
@@ -27,6 +36,7 @@ export const SECTION_PAGES: readonly AppPage[] = NAVIGATION.flatMap((group) => g
       width: to === '/settings' ? 'form' : 'wide',
       permission,
       redirectWhenDenied: to === '/',
+      ...(SECTION_VIEWS[to] ? { views: SECTION_VIEWS[to] } : {}),
     },
   }),
 );

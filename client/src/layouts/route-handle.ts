@@ -6,6 +6,14 @@ export interface Crumb {
   to?: string;
 }
 
+/** A view of a page chosen by a search parameter, with its own title and crumb. */
+export interface SearchView {
+  param: string;
+  /** Omitted: any value of the parameter selects the view. */
+  value?: string;
+  title: string;
+}
+
 export type PageWidth = 'default' | 'wide' | 'form';
 
 /** What the shell needs to know about a route; set as the route `handle`. */
@@ -13,6 +21,11 @@ export interface RouteHandle {
   /** Used for `document.title`. */
   title: string;
   crumbs: readonly Crumb[];
+  /**
+   * Views under this page, the first match winning as on the page itself: the page
+   * becomes a crumb linking back to it (ROL-02, ROL-03).
+   */
+  views?: readonly SearchView[];
   /** `wide` for table-heavy pages, `form` for single-column form pages. */
   width?: PageWidth;
   /** Without it the page is replaced by the 403 presentation. */

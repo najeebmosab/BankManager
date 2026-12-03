@@ -16,6 +16,17 @@ export type ErrorCode =
   | 'INVALID_OR_EXPIRED_TOKEN'
   | 'PASSWORD_POLICY_VIOLATION'
   | 'CURRENT_PASSWORD_INCORRECT'
+  | 'EMPLOYEE_NOT_FOUND'
+  | 'ROLE_NOT_FOUND'
+  | 'PRIVILEGE_ESCALATION_DENIED'
+  | 'SELF_OPERATION_FORBIDDEN'
+  | 'LAST_ADMINISTRATOR'
+  | 'INVALID_STATUS_TRANSITION'
+  | 'PROTECTED_ROLE'
+  | 'ROLE_IN_USE'
+  | 'DUPLICATE_ROLE_NAME'
+  | 'DUPLICATE_EMAIL'
+  | 'IDENTIFIER_GENERATION_FAILED'
   | 'CONCURRENT_MODIFICATION'
   | 'TRANSACTION_OUTCOME_UNKNOWN'
   | 'INTERNAL_ERROR'
@@ -50,3 +61,5 @@ export const sessionRevoked = () =>
 
 export const concurrentModification = () =>
   new AppError(409, 'CONCURRENT_MODIFICATION', 'The operation conflicted with concurrent changes.');
+
+export const forbidden = () => new AppError(403, 'FORBIDDEN', 'You are not allowed to do this.');

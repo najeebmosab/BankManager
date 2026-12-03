@@ -2,6 +2,8 @@
 
 Status: **APPROVED** by the owner on 2026-12-03, with the decisions of section 2 and the instruction to execute work packages 0 to 8 ([decision register](STAGE_05_DECISION_REGISTER.md)). Written 2026-12-02. Where this plan and an approved specification differ, the specification wins and the difference goes to the owner. Stage 05 ends at the owner approval gate; it is neither closed nor committed without the owner's manual acceptance.
 
+**Progress (2026-12-03):** work packages 0 to 8 and the owner's final corrections are complete; the final regression passed. **Stage 05 is CLOSED** after the owner's manual acceptance (16 of 16 PASS) ([final closure](../reports/STAGE_05_FINAL_CLOSURE_REPORT.md)).
+
 ## 1. Objective, scope, and sources
 
 Administration without escalation ([development plan](../specifications/12_DEVELOPMENT_PLAN.md#stage-05--employees-and-roles)): employee and role management on top of the Stage 04 authentication, RBAC middleware, and authority policy.

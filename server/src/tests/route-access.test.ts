@@ -25,6 +25,19 @@ describe('T-SEC-08 route declarations', () => {
     'post /auth/forgot-password public',
     'post /auth/reset-password public',
     'post /auth/change-password authenticated',
+    'get /employees permissions',
+    'get /employees/:id permissions',
+    'post /employees permissions',
+    'patch /employees/:id/status permissions',
+    'patch /employees/:id/role permissions',
+    'patch /employees/:id permissions',
+    // Two modes with two keys: the handler requires the mode's key (API-34).
+    'get /roles authenticated',
+    'get /roles/permissions permissions',
+    'get /roles/:id permissions',
+    'post /roles permissions',
+    'patch /roles/:id permissions',
+    'delete /roles/:id permissions',
   ];
   const DOCUMENTATION_ROUTES = ['get /api/openapi.json public', 'get /api/docs public'];
 
@@ -97,16 +110,19 @@ describe('T-SEC-08 route declarations', () => {
     const guarded = inspectRoutes(app).routes.filter(
       ({ access }) => access.kind !== 'public' || access.csrf,
     );
-    // Refresh, logout, login, three self-service routes, and the two fixtures.
-    expect(guarded).toHaveLength(8);
+    // Refresh, logout, login, three self-service routes, 12 administration routes (API-28
+    // to 39), and the two fixtures.
+    expect(guarded).toHaveLength(20);
 
     for (const { method, path, access } of guarded) {
       const isBearer = access.kind === 'authenticated' || access.kind === 'permissions';
-      const send = { get: 'get', post: 'post', patch: 'patch' } as const;
-      if (method !== 'get' && method !== 'post' && method !== 'patch') {
+      const send = { get: 'get', post: 'post', patch: 'patch', delete: 'delete' } as const;
+      if (method !== 'get' && method !== 'post' && method !== 'patch' && method !== 'delete') {
         throw new Error('Add the method to this test.');
       }
-      const response = await request(app)[send[method]](`/api/v1${path}`);
+      // A parameterized path is requested with a syntactically valid identifier.
+      const concrete = path.replace(':id', '0123456789abcdef01234567');
+      const response = await request(app)[send[method]](`/api/v1${concrete}`);
 
       expect(response.status, path).toBe(isBearer ? 401 : 403);
       expect(errorOf(response).code, path).toBe(isBearer ? 'UNAUTHENTICATED' : 'CSRF_REJECTED');

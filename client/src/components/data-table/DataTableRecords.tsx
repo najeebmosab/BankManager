@@ -16,7 +16,8 @@ function RecordItem({ row }: { row: RowView }) {
   return (
     <li className="border-b border-border px-4 py-3 last:border-b-0">
       <div className="flex flex-wrap items-center gap-2">
-        <div className="min-w-min flex-1 wrap-anywhere">
+        {/* The title keeps a usable width, so badges wrap before a name breaks. */}
+        <div className="min-w-[min(100%,10rem)] flex-1 wrap-anywhere">
           {row.link ? (
             <RowLink
               to={row.link.to}

@@ -17,6 +17,7 @@ import {
   cleanDatabase,
   openConnection,
   rawCollection,
+  type Raw,
   storedId,
   testConfig,
 } from '../database/support/harness.js';
@@ -24,6 +25,7 @@ import {
   businessNumber,
   employeeDocument,
   newId,
+  protectedRoleDocument,
   roleDocument,
 } from '../database/support/fixtures.js';
 import { assertSafeTestDatabase } from '../database/support/safety.js';
@@ -43,6 +45,8 @@ const commandSchema = z.discriminatedUnion('command', [
     firstName: z.string(),
     lastName: z.string(),
     permissions,
+    /** Holds the protected role (created once, with every key) instead of a role of its own. */
+    protectedRole: z.boolean().optional(),
   }),
   z.object({ command: z.literal('sessions'), email }),
   z.object({ command: z.literal('revoke-sessions'), email }),
@@ -85,11 +89,20 @@ async function run(command: Command): Promise<unknown> {
 
     if (command.command === 'employee') {
       const suffix = randomInt(1, 100_000_000);
-      const role = roleDocument({
-        name: `Synthetic Role ${String(suffix)}`,
-        permissionIds: await permissionIds(command.permissions),
-      });
-      await raw('roles').insertOne(role);
+      const existing = command.protectedRole
+        ? await raw('roles').findOne({ systemKey: 'SYSTEM_ADMINISTRATOR' })
+        : null;
+      const role: Raw =
+        existing ??
+        (command.protectedRole
+          ? protectedRoleDocument({
+              permissionIds: await permissionIds(PERMISSION_CATALOG.map(({ key }) => key)),
+            })
+          : roleDocument({
+              name: `Synthetic Role ${String(suffix)}`,
+              permissionIds: await permissionIds(command.permissions),
+            }));
+      if (existing === null) await raw('roles').insertOne(role);
       const passwords = await createPasswordService({ cost: BCRYPT_COST, nodeEnv: 'test' });
       const pending = command.state === 'pending';
       await raw('employees').insertOne(
@@ -101,10 +114,10 @@ async function run(command: Command): Promise<unknown> {
           passwordHash: pending ? null : await passwords.hash(command.password),
           activatedAt: pending ? null : new Date('2026-01-15T10:00:00.000Z'),
           status: command.state === 'inactive' ? 'inactive' : 'active',
-          roleId: role._id,
+          roleId: storedId(role._id),
         }),
       );
-      return { roleName: role.name };
+      return { roleName: String(role['name']) };
     }
 
     const employee = await raw('employees').findOne({ email: command.email });

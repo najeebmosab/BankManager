@@ -324,6 +324,22 @@ describe('business requests', () => {
     expect(session.getState()).toMatchObject({ permissionsChanged: false });
   });
 
+  it.each(['PRIVILEGE_ESCALATION_DENIED', 'SELF_OPERATION_FORBIDDEN'])(
+    'reload the identity after an administration refusal %s (05 section 8)',
+    async (code) => {
+      const { api, session } = await signedIn();
+      api.on(DATA, () => refusal(403, code));
+      api.on(ME, () => ok(syntheticUser({ permissions: ['reports.view'] })));
+
+      await expect(load(session)).rejects.toMatchObject({ code });
+
+      await vi.waitFor(() => {
+        expect(session.getState()).toMatchObject({ permissionsChanged: true });
+      });
+      expect(api.count(ME)).toBe(1);
+    },
+  );
+
   it('say nothing about permissions when the reloaded identity grants the same', async () => {
     const { api, session } = await signedIn();
     api.on(DATA, () => refusal(403, 'FORBIDDEN'));

@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { z } from 'zod';
-import { createApiClient } from './api-client';
+import { createApiClient, pageSchema } from './api-client';
 
 const schema = z.object({ status: z.literal('ok') });
 
@@ -19,6 +19,39 @@ describe('API client', () => {
       method: 'GET',
       headers: { Accept: 'application/json' },
     });
+  });
+
+  it('keeps the pagination of a list only when asked (P5-01)', async () => {
+    const body =
+      '{"success":true,"data":[{"status":"ok"}],"pagination":{"page":2,"pageSize":20,"totalItems":21,"totalPages":2}}';
+
+    const rows = await createApiClient('', respond(200, body)).request('/list', {
+      schema: z.array(schema),
+    });
+    const page = await createApiClient('', respond(200, body)).request('/list', {
+      schema: pageSchema(schema),
+      envelope: true,
+    });
+
+    expect(rows).toStrictEqual([{ status: 'ok' }]);
+    expect(page).toStrictEqual({
+      data: [{ status: 'ok' }],
+      pagination: { page: 2, pageSize: 20, totalItems: 21, totalPages: 2 },
+    });
+  });
+
+  it('refuses a list whose pagination is missing or malformed', async () => {
+    for (const pagination of [
+      '',
+      ',"pagination":{"page":0,"pageSize":20,"totalItems":0,"totalPages":0}',
+    ]) {
+      await expect(
+        createApiClient('', respond(200, `{"success":true,"data":[]${pagination}}`)).request(
+          '/list',
+          { schema: pageSchema(schema), envelope: true },
+        ),
+      ).rejects.toMatchObject({ code: 'INVALID_RESPONSE' });
+    }
   });
 
   it('sends a JSON body', async () => {

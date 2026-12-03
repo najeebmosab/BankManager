@@ -1,6 +1,6 @@
 # 10 — API Contracts
 
-Status: inventory **APPROVED** (49 versioned endpoints + 1 health = 50). Field-level contracts are the design baseline; items citing an OI marked PROPOSED in the register are **PROPOSED**. **Implemented: API-01 to API-08** (Stage 04) **and API-50** (Stage 01); the OpenAPI document describes implemented endpoints only. All other endpoints are not implemented. Any additional endpoint needs a documented justification and approval.
+Status: inventory **APPROVED** (49 versioned endpoints + 1 health = 50). Field-level contracts are the design baseline; items citing an OI marked PROPOSED in the register are **PROPOSED**. **Implemented: API-01 to API-08** (Stage 04), **API-28 to API-39** (Stage 05, awaiting owner acceptance) **and API-50** (Stage 01); the OpenAPI document describes implemented endpoints only. All other endpoints are not implemented. Any additional endpoint needs a documented justification and approval.
 
 ## 1. Conventions
 

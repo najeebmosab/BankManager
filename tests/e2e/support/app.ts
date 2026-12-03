@@ -79,12 +79,15 @@ export interface PersonOptions {
   state?: 'active' | 'inactive' | 'pending';
   permissions?: readonly string[];
   firstName?: string;
+  /** Holds the protected System Administrator role (Stage 05). */
+  protectedRole?: boolean;
 }
 
 export function createPerson({
   state = 'active',
   permissions = ALL_SECTIONS,
   firstName = 'Noor',
+  protectedRole = false,
 }: PersonOptions = {}): Person {
   const person = {
     email: syntheticEmail(),
@@ -93,7 +96,7 @@ export function createPerson({
     lastName: 'Haddad',
   };
   createdEmails.add(person.email);
-  data({ command: 'employee', ...person, state, permissions });
+  data({ command: 'employee', ...person, state, permissions, protectedRole });
   return person;
 }
 

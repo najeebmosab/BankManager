@@ -2,6 +2,26 @@
 
 Branch `rebuild/v2`. Local commits only; nothing was fetched, pulled, merged, rebased, or pushed.
 
+## Stage 05 checkpoint, 2026-12-03
+
+| Order | Hash | Message | Content |
+|---|---|---|---|
+| Base | `4452366a9ac352318e9907e40a680220422de487` | `docs: approve Stage 05 implementation plan and decisions` | Stage 05 plan and decisions |
+| Next | Recorded in [project status](../progress/PROJECT_STATUS.md) after the commit | `feat: complete employee, role, and permission administration with owner acceptance` | Stage 05 implementation, tests, and closure documents |
+
+Stage 04 was committed as `08bc653c8a1c8671eaabb7b475eb4bbec71b22d0` on 2026-12-02 (recorded in project status).
+
+| Check before the Stage 05 commit | Result |
+|---|---|
+| Repository, branch, parent | `C:\Dev\BankManager`, `rebuild/v2`, `4452366` |
+| Path inventory of the staged files | Only `client/src`, `server/src`, `tests/e2e`, `docs/`, `CLAUDE.md`. No dependency, build, test output, `.local/` (mail outbox), `.env`, secret, key, log, or database file |
+| `package.json` files and `package-lock.json` | Unchanged |
+| T-SEC-18 pattern scan of every trackable file | PASS: the same 12 synthetic matches in test fixtures and one error-code constant |
+| Closure checks | [Stage 05 owner acceptance §5](STAGE_05_OWNER_ACCEPTANCE_REPORT.md#5-agent-verification-on-the-closure-day) |
+| Push, merge, rebase | Not done. The owner postponed publication until the whole project is complete |
+
+The scan is pattern based and cannot prove that no secret exists. The database `secrets` folder and the development data were not opened.
+
 ## Stage 03B checkpoint, 2026-11-29
 
 | Order | Hash | Message | Content |

@@ -2,19 +2,23 @@ import { act, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createMemoryRouter, type RouteObject } from 'react-router';
 import { RouterProvider } from 'react-router/dom';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { SessionProvider } from '@/features/auth/SessionProvider';
 import { SIDEBAR_STORAGE_KEY } from '@/layouts/use-sidebar-collapsed';
 import { createTestSession, signedInApi } from '@/test/session';
+import { AppProviders } from './AppProviders';
+import { createQueryClient } from './query-client';
 import { routes } from './routes';
 
 /** Signed in as the synthetic employee holding every permission. */
 function renderAt(path: string, definitions: RouteObject[] = routes) {
   const router = createMemoryRouter(definitions, { initialEntries: [path] });
   render(
-    <SessionProvider controller={createTestSession(signedInApi())}>
-      <RouterProvider router={router} />
-    </SessionProvider>,
+    <AppProviders queryClient={createQueryClient()}>
+      <SessionProvider controller={createTestSession(signedInApi())}>
+        <RouterProvider router={router} />
+      </SessionProvider>
+    </AppProviders>,
   );
   return router;
 }
@@ -30,6 +34,14 @@ const linkNames = (container: HTMLElement) =>
     .map((link) => link.textContent);
 
 const heading = (name: string) => screen.findByRole('heading', { level: 1, name });
+
+// Pages that load with their route: a slow first import must not count against a test.
+beforeAll(async () => {
+  await Promise.all([
+    import('@/features/employees/EmployeesPage'),
+    import('@/features/roles/RolesPage'),
+  ]);
+});
 
 beforeEach(() => {
   // jsdom does not implement scrolling.
@@ -80,8 +92,6 @@ describe('application routes', () => {
   it.each([
     ['/accounts', 'Accounts'],
     ['/transactions', 'Transactions'],
-    ['/employees', 'Employees'],
-    ['/roles', 'Roles & Permissions'],
     ['/reports', 'Reports'],
     ['/audit-logs', 'Audit Logs'],
     ['/settings', 'Settings'],
@@ -91,6 +101,17 @@ describe('application routes', () => {
 
     expect(await heading(title)).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Not available yet' })).toBeInTheDocument();
+    expect(document.title).toBe(`${title} · BankManager`);
+  });
+
+  it.each([
+    ['/employees', 'Employees'],
+    ['/roles', 'Roles & Permissions'],
+  ])('shows the Stage 05 page at %s instead of a placeholder', async (path, title) => {
+    renderAt(path);
+
+    expect(await heading(title)).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Not available yet' })).not.toBeInTheDocument();
     expect(document.title).toBe(`${title} · BankManager`);
   });
 

@@ -21,10 +21,28 @@ function page(path: string, element: ReactElement, handle: RouteHandle): RouteOb
   return path === '/' ? { index: true, element, handle } : { path, element, handle };
 }
 
-/** One placeholder per navigation destination, from the same list as the sidebar. */
-const sectionRoutes = SECTION_PAGES.map(({ path, handle }) =>
-  page(path, <PlaceholderPage key={path} title={handle.title} />, handle),
-);
+/**
+ * Sections that exist, each loaded with its route so that the first download stays
+ * small; the others are placeholders until their stage. The module arrives before the
+ * navigation completes, so the page heading is there to receive focus.
+ */
+const SECTION_MODULES: Readonly<Record<string, () => Promise<Pick<RouteObject, 'Component'>>>> = {
+  '/employees': () =>
+    import('@/features/employees/EmployeesPage').then(({ EmployeesPage }) => ({
+      Component: EmployeesPage,
+    })),
+  '/roles': () =>
+    import('@/features/roles/RolesPage').then(({ RolesPage }) => ({ Component: RolesPage })),
+};
+
+/** One page per navigation destination, from the same list as the sidebar. */
+const sectionRoutes = SECTION_PAGES.map(({ path, handle }): RouteObject => {
+  const lazy = SECTION_MODULES[path];
+  return lazy
+    ? // Nothing is shown in the page area for the moment the first load takes.
+      { path, lazy, handle, hydrateFallbackElement: <></> }
+    : page(path, <PlaceholderPage key={path} title={handle.title} />, handle);
+});
 
 const detailRoutes = DETAIL_PAGES.map(({ path, handle, parent }) =>
   page(path, <PlaceholderPage key={path} title={handle.title} back={parent} />, handle),

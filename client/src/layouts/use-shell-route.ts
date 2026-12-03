@@ -1,4 +1,4 @@
-import { useMatches } from 'react-router';
+import { useLocation, useMatches } from 'react-router';
 import { useCan } from '@/lib/permissions';
 import { type Crumb, isRouteHandle, type PageWidth } from './route-handle';
 import { PRODUCT_NAME } from './shell-session';
@@ -15,6 +15,7 @@ const DENIED_TITLE = 'Access denied';
 /** Reads the deepest route handle and applies the permission presentation rule. */
 export function useShellRoute(): ShellRoute {
   const can = useCan();
+  const { pathname, search } = useLocation();
   const handle = useMatches()
     .map((match) => match.handle)
     .findLast(isRouteHandle);
@@ -28,6 +29,19 @@ export function useShellRoute(): ShellRoute {
       crumbs: [{ label: DENIED_TITLE }],
       width: 'default',
       access: handle.redirectWhenDenied ? 'redirect' : 'denied',
+    };
+  }
+
+  const query = new URLSearchParams(search);
+  const view = handle.views?.find(({ param, value }) =>
+    value === undefined ? query.has(param) : query.get(param) === value,
+  );
+  if (view) {
+    return {
+      title: view.title,
+      crumbs: [{ label: handle.title, to: pathname }, { label: view.title }],
+      width: handle.width ?? 'default',
+      access: 'granted',
     };
   }
 

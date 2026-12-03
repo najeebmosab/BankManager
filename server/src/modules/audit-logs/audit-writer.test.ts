@@ -14,7 +14,9 @@ const role = new Types.ObjectId();
 type Actor = 'self' | 'other' | 'none';
 
 /** Hand-written from plan 4.1 and BR-AUD: the entity and actor of each action. */
-const EXPECTED: Readonly<Record<TransactionalAuditAction, readonly [string, Actor]>> = {
+const EXPECTED: Readonly<
+  Record<TransactionalAuditAction, readonly ['Session' | 'Role' | 'Employee', Actor]>
+> = {
   'auth.login.succeeded': ['Employee', 'self'],
   'auth.logout': ['Session', 'other'],
   'auth.refresh.reuse_detected': ['Session', 'other'],
@@ -24,12 +26,27 @@ const EXPECTED: Readonly<Record<TransactionalAuditAction, readonly [string, Acto
   'auth.account.activated': ['Employee', 'none'],
   'profile.updated': ['Employee', 'self'],
   'employee.created': ['Employee', 'none'],
+  // Stage 05 administration: an administrator acts on another employee or a role.
+  'employee.updated': ['Employee', 'other'],
+  'employee.status_changed': ['Employee', 'other'],
+  'employee.role_changed': ['Employee', 'other'],
+  'role.created': ['Role', 'other'],
+  'role.updated': ['Role', 'other'],
+  'role.deleted': ['Role', 'other'],
+};
+
+const ENTITY_IDS: Readonly<
+  Record<'Session' | 'Role' | 'Employee', InstanceType<typeof Types.ObjectId>>
+> = {
+  Session: sessionId,
+  Role: role,
+  Employee: employee,
 };
 const ACTIONS = Object.keys(EXPECTED) as TransactionalAuditAction[];
 
 function entry(action: TransactionalAuditAction, changes: Partial<AuditEntry> = {}): AuditEntry {
   const [entityType, actor] = EXPECTED[action];
-  const entityId = entityType === 'Session' ? sessionId : employee;
+  const entityId = ENTITY_IDS[entityType];
   return {
     action,
     actorId: actor === 'none' ? null : employee,
@@ -61,14 +78,14 @@ const CREDENTIAL_LIKE = [
   'idempotencyKey',
 ];
 
-describe('T-SEC-26 audit entries of each Stage 04 action', () => {
+describe('T-SEC-26 audit entries of each Stage 04 and 05 action', () => {
   it.each(ACTIONS)('builds %s with its entity, actor, and null changes', (action) => {
     const [entityType, actor] = EXPECTED[action];
     expect(buildAuditRecord(entry(action))).toStrictEqual({
       employeeId: actor === 'none' ? null : employee,
       action,
       entityType,
-      entityId: entityType === 'Session' ? sessionId : employee,
+      entityId: ENTITY_IDS[entityType],
       changes: null,
       requestId: 'request-1',
     });
@@ -115,8 +132,47 @@ describe('T-SEC-26 audit entries of each Stage 04 action', () => {
     ['auth.password.reset', employee],
     ['auth.account.activated', employee],
     ['profile.updated', role],
+    ['employee.updated', null],
+    ['employee.status_changed', null],
+    ['employee.role_changed', null],
+    ['role.created', null],
+    ['role.updated', null],
+    ['role.deleted', null],
   ])('refuses %s with an unfitting actor (%s)', (action, actorId) => {
     refused(entry(action, { actorId }));
+  });
+
+  it('records the Stage 05 fields, with the phone redacted', () => {
+    const other = new Types.ObjectId();
+    expect(
+      buildAuditRecord(
+        entry('employee.updated', {
+          changes: {
+            lastName: { from: 'Old', to: 'New' },
+            phone: { from: '+1234567', to: '+7654321' },
+          },
+        }),
+      ).changes,
+    ).toStrictEqual({ lastName: { from: 'Old', to: 'New' }, phone: '[REDACTED]' });
+    expect(
+      buildAuditRecord(
+        entry('employee.role_changed', { changes: { roleId: { from: role, to: other } } }),
+      ).changes,
+    ).toStrictEqual({ roleId: { from: role.toHexString(), to: other.toHexString() } });
+    expect(
+      buildAuditRecord(
+        entry('role.updated', {
+          changes: {
+            permissionKeys: { from: 'customers.view', to: 'customers.view,accounts.view' },
+          },
+        }),
+      ).changes,
+    ).toStrictEqual({
+      permissionKeys: { from: 'customers.view', to: 'customers.view,accounts.view' },
+    });
+    refused(entry('role.created', { changes: { permissionIds: { to: 'x' } } }));
+    refused(entry('employee.updated', { changes: { email: { to: 'a@example.test' } } }));
+    refused(entry('employee.status_changed', { changes: { roleId: { to: role } } }));
   });
 
   it('lets a later stage name the actor who created an employee', () => {

@@ -313,3 +313,18 @@ Stage 03B, as of the [final closure](../reports/STAGE_03B_FINAL_CLOSURE.md) of 2
 | AC-UI-03 | 03B | PARTIAL: component states pass; feature pages and T-UI-12 continue through Stage 10 |
 | AC-A11Y-01, AC-A11Y-02 | 03B | PARTIAL: automated checks pass; manual audit and screen readers NOT_TESTED |
 | AC-PERF-04 | 03B (due 11) | PARTIAL: size limit met; no route-level splitting |
+
+Stage 05, as of the [final closure](../reports/STAGE_05_FINAL_CLOSURE_REPORT.md) of 2026-12-03 (local results on Windows 11 with installed Edge; owner manual acceptance 16 of 16 PASS, owner-reported; GitHub Actions NOT_TESTED):
+
+| Item | Stage | Status |
+|---|---|---|
+| AC-FUN-02; T-DOM-05, T-DOM-06 | 05 | PASS |
+| AC-FUN-03; T-DOM-07, T-DOM-11 | 04, 05 | PASS |
+| AC-SEC-05; T-SEC-10, T-SEC-24, T-SEC-27 | 05 | PASS |
+| AC-SEC-06; T-SEC-11, T-CON-03 | 05 | PASS |
+| T-CON-02, T-CON-07, T-SEC-19 | 05 | PASS |
+| AC-SEC-03, AC-SEC-04; T-SEC-08 route walker | 04–10 | PASS for the Stage 04 and 05 routes; repeats through Stage 10 |
+| AC-SEC-02, AC-FUN-01 | 04, 05 | PARTIAL: S4-9 DEFERRED, screening NOT_TESTED |
+| T-UI-11, T-UI-12 | 05–10 | PASS for EMP-01 and ROL-01 to ROL-03; continue through Stage 10 |
+| AC-UI-02, AC-UI-03, AC-A11Y-01, AC-A11Y-02 | 03B–11 | PARTIAL: Stage 05 pages pass the automated responsive and axe checks and the owner's responsive and keyboard checks; screen readers, other browsers, and physical devices NOT_TESTED |
+| T-SEC-18 | 05 | PASS for the Stage 05 file set (12 synthetic matches) |

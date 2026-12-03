@@ -77,6 +77,16 @@ type Renewal =
   | { kind: 'ended'; error: ApiError }
   | { kind: 'unavailable'; error: ApiError };
 
+/**
+ * Refusals after which the permissions held here may be stale (05 section 8). The Stage 05
+ * administration codes are authority decisions that a permission change can cause too.
+ */
+const PERMISSION_REFUSALS = [
+  'FORBIDDEN',
+  'PRIVILEGE_ESCALATION_DENIED',
+  'SELF_OPERATION_FORBIDDEN',
+] as const;
+
 const isRefusalOf = (error: unknown, status: number, code: string) =>
   error instanceof ApiError && error.status === status && error.code === code;
 
@@ -262,7 +272,7 @@ export function createSessionController({
         if (isDefinitiveEnd(error)) {
           if (!retried && accessToken !== used) continue;
           end('session-expired');
-        } else if (isRefusalOf(error, 403, 'FORBIDDEN')) {
+        } else if (PERMISSION_REFUSALS.some((code) => isRefusalOf(error, 403, code))) {
           void reloadIdentity();
         }
         throw error;

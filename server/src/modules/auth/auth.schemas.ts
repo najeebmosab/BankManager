@@ -15,7 +15,8 @@ export function normalizeEmail(email: string): string {
 }
 
 // `meta` only documents what the transforms and refinements already enforce.
-const emailInput = z
+/** Also the email of a new employee (API-30). */
+export const emailInput = z
   .string()
   .meta({ format: 'email', maxLength: EMAIL_MAX_LENGTH })
   .transform(normalizeEmail)
@@ -49,10 +50,11 @@ export const changePasswordBodySchema = z.strictObject({
 });
 
 /** What the audit writer would refuse to record is refused here, as invalid input. */
-const recordable = (value: string) =>
+export const recordable = (value: string) =>
   findAuditChangeViolations({ name: { to: value } }).length === 0;
 
-const name = z
+/** A first or last name; shared with the employee schemas (Stage 05). */
+export const employeeNameInput = z
   .string()
   .trim()
   // `abort`: nothing else looks at a value of the wrong length.
@@ -62,12 +64,14 @@ const name = z
   .refine(recordable)
   .meta({ minLength: 1, maxLength: EMPLOYEE_NAME_MAX_LENGTH });
 
+export const phoneInput = z.string().trim().regex(PHONE_PATTERN);
+
 /** API-05: own name and phone. Every other field, `email` included, is refused. */
 export const profileBodySchema = z
   .strictObject({
-    firstName: name.optional(),
-    lastName: name.optional(),
-    phone: z.string().trim().regex(PHONE_PATTERN).optional(),
+    firstName: employeeNameInput.optional(),
+    lastName: employeeNameInput.optional(),
+    phone: phoneInput.optional(),
   })
   .refine((body) => Object.keys(body).length > 0)
   .meta({ minProperties: 1 });

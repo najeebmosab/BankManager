@@ -19,6 +19,11 @@ import {
   resetPasswordBodySchema,
 } from '../modules/auth/auth.schemas.js';
 import { healthResponseSchema } from '../modules/health/health.schema.js';
+import {
+  ADMINISTRATION_OPERATIONS,
+  type AdministrationOperation,
+  paginationSchema,
+} from './openapi-administration.js';
 import { errorResponseSchema } from '../shared/envelope.js';
 
 function jsonContent(schema: z.ZodType, io: 'input' | 'output' = 'output') {
@@ -237,6 +242,76 @@ function authPaths() {
   };
 }
 
+const idParameter = {
+  name: 'id',
+  in: 'path',
+  required: true,
+  schema: { type: 'string', pattern: '^[0-9a-f]{24}$' },
+};
+
+/** One query parameter per field of a strict query schema. */
+function queryParameters(schema: z.ZodType) {
+  const json = z.toJSONSchema(schema, { target: 'draft-2020-12', io: 'input' }) as {
+    properties?: Record<string, object>;
+    required?: string[];
+  };
+  return Object.entries(json.properties ?? {}).map(([name, fieldSchema]) => ({
+    name,
+    in: 'query',
+    required: json.required?.includes(name) ?? false,
+    schema: fieldSchema,
+  }));
+}
+
+/** API-28 to 39: Bearer, a permission key, and transactional mutations. */
+function administrationOperation(
+  method: string,
+  {
+    operationId,
+    summary,
+    tag,
+    permission,
+    path,
+    query,
+    body,
+    status = 200,
+    data,
+    paginated,
+    errors = [],
+  }: AdministrationOperation,
+) {
+  const parameters = [...(path ? [idParameter] : []), ...(query ? queryParameters(query) : [])];
+  const response = paginated
+    ? z.strictObject({ success: z.literal(true), data, pagination: paginationSchema })
+    : success(data);
+  return {
+    operationId,
+    summary: `${summary}. Permission: ${permission}.`,
+    tags: [tag],
+    security: SECURITY.bearer,
+    ...(parameters.length > 0 ? { parameters } : {}),
+    ...(body ? { requestBody: { required: true, content: jsonContent(body, 'input') } } : {}),
+    responses: {
+      [status]: { description: 'Success.', content: jsonContent(response) },
+      ...errorResponses(BEARER, ...(method === 'get' ? [] : [TRANSACTION]), ...errors),
+    },
+  };
+}
+
+function administrationPaths() {
+  return Object.fromEntries(
+    Object.entries(ADMINISTRATION_OPERATIONS).map(([path, methods]) => [
+      path,
+      Object.fromEntries(
+        Object.entries(methods).map(([method, described]) => [
+          method,
+          administrationOperation(method, described),
+        ]),
+      ),
+    ]),
+  );
+}
+
 /** Describes implemented endpoints only. Each stage adds the endpoints it delivers. */
 export function buildOpenApiDocument() {
   return {
@@ -280,6 +355,7 @@ export function buildOpenApiDocument() {
         },
       },
       ...authPaths(),
+      ...administrationPaths(),
     },
   };
 }

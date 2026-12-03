@@ -2,10 +2,11 @@
  * The authority policy of 11, section 8, as pure functions: whether an actor may affect
  * an employee or a role. The operation's permission key is checked by the route, and
  * these are evaluated inside the transaction that holds the administration guard
- * (Stage 05). The last-administrator rule (BR-RBAC-06) needs counts and is Stage 05.
+ * (`administration.ts`). The last-administrator rule (BR-RBAC-06) needs counts and is
+ * checked by the services.
  *
  * "Within the actor's permissions" includes equal ones, so peers may administer each
- * other (OI-26, still PROPOSED: confirm before Stage 05 uses it).
+ * other (OI-26, approved 2026-12-03).
  * No function takes an email: nobody can change it (OI-27).
  */
 import type { PermissionKey } from './permission-catalog.js';
@@ -40,8 +41,11 @@ function holdsAll(actor: ActorAuthority, permissions: readonly PermissionKey[]):
   return permissions.every((key) => actor.permissions.has(key));
 }
 
-/** The role is within the actor's authority; the protected role needs a holder. */
-function isWithin(actor: ActorAuthority, role: RoleGrant): boolean {
+/**
+ * The role is within the actor's authority; the protected role needs a holder. This is
+ * also what makes a role assignable (BR-RBAC-07).
+ */
+export function isRoleWithin(actor: ActorAuthority, role: RoleGrant): boolean {
   return (!role.isProtected || actor.holdsProtectedRole) && holdsAll(actor, role.permissions);
 }
 
@@ -49,12 +53,12 @@ const escalationUnless = (condition: boolean) =>
   condition ? ALLOWED : deny('PRIVILEGE_ESCALATION_DENIED');
 
 export function canCreateEmployee(actor: ActorAuthority, role: RoleGrant): AuthorityDecision {
-  return escalationUnless(isWithin(actor, role));
+  return escalationUnless(isRoleWithin(actor, role));
 }
 
-/** Editing the actor's own record is not restricted here (Q-03, Stage 05). */
+/** The actor may edit their own name and phone (Q-03, approved 2026-12-03). */
 export function canEditEmployee(actor: ActorAuthority, target: TargetEmployee): AuthorityDecision {
-  return escalationUnless(isWithin(actor, target.role));
+  return escalationUnless(isRoleWithin(actor, target.role));
 }
 
 /** Activation and deactivation. */
@@ -63,7 +67,7 @@ export function canChangeEmployeeStatus(
   target: TargetEmployee,
 ): AuthorityDecision {
   if (actor.employeeId === target.employeeId) return deny('SELF_OPERATION_FORBIDDEN');
-  return escalationUnless(isWithin(actor, target.role));
+  return escalationUnless(isRoleWithin(actor, target.role));
 }
 
 export function canAssignRole(
@@ -72,7 +76,7 @@ export function canAssignRole(
   next: RoleGrant,
 ): AuthorityDecision {
   if (actor.employeeId === target.employeeId) return deny('SELF_OPERATION_FORBIDDEN');
-  return escalationUnless(isWithin(actor, target.role) && isWithin(actor, next));
+  return escalationUnless(isRoleWithin(actor, target.role) && isRoleWithin(actor, next));
 }
 
 export function canCreateRole(

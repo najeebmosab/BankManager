@@ -18,6 +18,13 @@ describe('API documentation (OI-14)', () => {
       '/api/v1/auth/forgot-password',
       '/api/v1/auth/reset-password',
       '/api/v1/auth/change-password',
+      '/api/v1/employees',
+      '/api/v1/employees/{id}',
+      '/api/v1/employees/{id}/status',
+      '/api/v1/employees/{id}/role',
+      '/api/v1/roles',
+      '/api/v1/roles/permissions',
+      '/api/v1/roles/{id}',
     ]);
     expect(document.info.version).toBe(packageJson.version);
   });
@@ -113,11 +120,13 @@ describe('API-01 to 08 in the document', () => {
     const { app } = buildTestApp({ NODE_ENV: 'production' });
     // Health is mounted outside the API base path.
     const registered = inspectRoutes(app).routes.map(({ method, path }) =>
-      path === '/health' ? `${method} ${path}` : `${method} /api/v1${path}`,
+      path === '/health'
+        ? `${method} ${path}`
+        : `${method} /api/v1${path.replace(/:([a-z]+)/g, '{$1}')}`,
     );
 
     expect(operations.map(({ name }) => name).sort()).toStrictEqual(registered.sort());
-    expect(operations).toHaveLength(9);
+    expect(operations).toHaveLength(21);
   });
 
   it('closes every request body, with the fields of the validation schema', () => {
@@ -137,10 +146,17 @@ describe('API-01 to 08 in the document', () => {
       'post /api/v1/auth/forgot-password': ['email'],
       'post /api/v1/auth/reset-password': ['token', 'newPassword'],
       'post /api/v1/auth/change-password': ['currentPassword', 'newPassword'],
+      // API-30 alone takes a new employee's email (OI-27).
+      'post /api/v1/employees': ['firstName', 'lastName', 'email', 'phone', 'roleId'],
+      'patch /api/v1/employees/{id}': ['firstName', 'lastName', 'phone'],
+      'patch /api/v1/employees/{id}/status': ['status'],
+      'patch /api/v1/employees/{id}/role': ['roleId'],
+      'post /api/v1/roles': ['name', 'description', 'permissionKeys'],
+      'patch /api/v1/roles/{id}': ['name', 'description', 'permissionKeys'],
     });
   });
 
-  it('requires a token for the self-service routes only', () => {
+  it('requires a token for the self-service and administration routes only', () => {
     const bearer = operations
       .filter(({ operation }) => JSON.stringify(operation['security']).includes('bearerAuth'))
       .map(({ name }) => name);
@@ -149,6 +165,18 @@ describe('API-01 to 08 in the document', () => {
       'get /api/v1/auth/me',
       'patch /api/v1/auth/me',
       'post /api/v1/auth/change-password',
+      'get /api/v1/employees',
+      'post /api/v1/employees',
+      'get /api/v1/employees/{id}',
+      'patch /api/v1/employees/{id}',
+      'patch /api/v1/employees/{id}/status',
+      'patch /api/v1/employees/{id}/role',
+      'get /api/v1/roles',
+      'post /api/v1/roles',
+      'get /api/v1/roles/permissions',
+      'get /api/v1/roles/{id}',
+      'patch /api/v1/roles/{id}',
+      'delete /api/v1/roles/{id}',
     ]);
   });
 

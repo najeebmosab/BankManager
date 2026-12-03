@@ -1,6 +1,10 @@
 import type { RateLimiters } from './middlewares/rate-limit.js';
 import type { ApiRoute } from './middlewares/route-registry.js';
 import { authRoutes } from './modules/auth/auth.routes.js';
+import { createEmployeeService } from './modules/employees/employee.service.js';
+import { employeeRoutes } from './modules/employees/employee.routes.js';
+import { roleRoutes } from './modules/roles/role.routes.js';
+import { createRoleService } from './modules/roles/role.service.js';
 import type { AuthDependencies } from './modules/auth/dependencies.js';
 import type { Logger } from './shared/logger.js';
 
@@ -12,5 +16,9 @@ export function apiV1Routes(
   limiters: RateLimiters,
   logger: Logger,
 ): ApiRoute[] {
-  return [...authRoutes(auth, limiters, logger)];
+  return [
+    ...authRoutes(auth, limiters, logger),
+    ...employeeRoutes(createEmployeeService(auth, logger)),
+    ...roleRoutes(createRoleService(auth)),
+  ];
 }

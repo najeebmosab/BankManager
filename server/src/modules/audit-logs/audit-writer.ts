@@ -28,7 +28,14 @@ interface ActionRule {
 
 const NO_FIELDS: Readonly<Record<string, FieldKind>> = {};
 
-/** The state-changing actions that Stage 04 writes (plan, section 4.1). */
+/** A role's permission keys are recorded as one comma-separated text in catalog order. */
+const ROLE_FIELDS: Readonly<Record<string, FieldKind>> = {
+  name: 'text',
+  description: 'text',
+  permissionKeys: 'text',
+};
+
+/** The state-changing actions written in a transaction (Stage 04 plan 4.1, Stage 05). */
 const RULES = {
   'auth.login.succeeded': { entityType: 'Employee', actor: 'self', fields: NO_FIELDS },
   'auth.logout': { entityType: 'Session', actor: 'required', fields: NO_FIELDS },
@@ -54,6 +61,25 @@ const RULES = {
       phone: 'redacted',
     },
   },
+  // Stage 05 administration (API-30 to 33, 37 to 39).
+  'employee.updated': {
+    entityType: 'Employee',
+    actor: 'required',
+    fields: { firstName: 'text', lastName: 'text', phone: 'redacted' },
+  },
+  'employee.status_changed': {
+    entityType: 'Employee',
+    actor: 'required',
+    fields: { status: 'text' },
+  },
+  'employee.role_changed': {
+    entityType: 'Employee',
+    actor: 'required',
+    fields: { roleId: 'identifier' },
+  },
+  'role.created': { entityType: 'Role', actor: 'required', fields: ROLE_FIELDS },
+  'role.updated': { entityType: 'Role', actor: 'required', fields: ROLE_FIELDS },
+  'role.deleted': { entityType: 'Role', actor: 'required', fields: { name: 'text' } },
 } as const satisfies Partial<Record<AuditLog['action'], ActionRule>>;
 
 export type TransactionalAuditAction = keyof typeof RULES;
@@ -70,7 +96,7 @@ export interface AuditEntry {
   readonly action: TransactionalAuditAction;
   /** The authenticated employee, or `null` when there is none. */
   readonly actorId: AuditId | null;
-  /** The employee, or for logout and reuse detection the session, that was affected. */
+  /** The employee, role, or for logout and reuse detection the session, affected. */
   readonly entityId: AuditId;
   readonly requestId: string;
   /** A field whose `from` equals its `to` is left out. */
