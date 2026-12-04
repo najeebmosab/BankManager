@@ -46,6 +46,17 @@ A repeat with the same email changes nothing, whatever the state of that employe
 | `ADMINISTRATOR_EXISTS` | Another employee already holds the protected role |
 | `SeedTargetError` | Wrong mode, host, database, replica set, port, or database role |
 
+## Financial demo data (Stage 08)
+
+`npm run db:seed-demo` (08 §8, FD-06) adds synthetic customers (reserved national IDs `990000001` to `990000006`, emails at `example.test`), their accounts, and 18 money movements. Everything goes **through the application's services**: customer creation, account opening, and registered, executed financial operations. No balance is ever written directly, so every ledger invariant holds.
+
+- It acts as the development administrator, inside a session of its own that it revokes at the end. Run `db:seed-admin` first.
+- It is additive and repeatable. Customers are found by national ID first, and accounts are opened only up to the plan. Each movement has a fixed idempotency key, so a repeated or interrupted run replays instead of moving money twice.
+- A planned national ID that already belongs to another customer stops the run. That customer is never used or changed.
+- It prints counts only.
+- **Development database:** it refuses unless the caller sets `SEED_DEMO_DATA_CONFIRM=add-synthetic-data`. The owner's separate approval is required (FD-06), and it was **not** run on the development database in Stage 08.
+- Tested on `bankmanager_test` (`demo-data.db.test.ts`).
+
 ## Failures (nothing is changed)
 
 | Error | Cause | Action |

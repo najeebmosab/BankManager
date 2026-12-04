@@ -46,6 +46,7 @@
     "db:init": "tsx server/scripts/db/cli.ts init",
     "db:seed": "tsx server/scripts/db/cli.ts seed",
     "db:seed-admin": "tsx server/scripts/db/cli.ts seed-admin",
+    "db:seed-demo": "tsx server/scripts/db/cli.ts seed-demo",
     "db:setup": "tsx server/scripts/db/cli.ts setup",
     "db:verify": "tsx server/scripts/db/cli.ts verify",
     "db:rotate": "tsx server/scripts/db/cli.ts rotate"

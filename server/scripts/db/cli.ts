@@ -7,7 +7,7 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import type { DatabaseEnvironment } from '../../src/config/database-targets.js';
 import { REPOSITORY_ROOT } from '../../src/config/local-files.js';
-import { initialize, seed, seedAdministrator, verify } from './lib/commands.js';
+import { initialize, seed, seedAdministrator, seedDemo, verify } from './lib/commands.js';
 import { inspectInstance, startInstance, stopInstance } from './lib/instance.js';
 import { instanceLayout, isExternalInstance, type InstanceLayout } from './lib/layout.js';
 import { provisionInstance } from './lib/provision.js';
@@ -24,6 +24,7 @@ const COMMANDS = [
   'init',
   'seed',
   'seed-admin',
+  'seed-demo',
   'setup',
   'verify',
   'rotate',
@@ -83,6 +84,10 @@ async function run(
       );
       return;
     }
+    case 'seed-demo':
+      // Counts only: no customer data, account number, or amount is printed.
+      print(`${label}: ${JSON.stringify(await seedDemo(layout, process.env))}`);
+      return;
     case 'setup':
       for (const step of ['start', 'provision', 'init', 'seed'] as const) await run(step, layout);
       return;

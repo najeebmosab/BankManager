@@ -52,6 +52,7 @@ All run from the repository root. The optional last argument is `development` (d
 | `npm run db:init` | Collections, validators, indexes; drops nothing |
 | `npm run db:seed` | Reference data ([08](08_SEED_DATA_AND_BOOTSTRAP.md)) |
 | `npm run db:seed-admin` | The development administrator ([08](08_SEED_DATA_AND_BOOTSTRAP.md#development-administrator)); development or test only |
+| `npm run db:seed-demo` | Ledger-based synthetic financial demo data ([08](08_SEED_DATA_AND_BOOTSTRAP.md#financial-demo-data-stage-08)); development only with `SEED_DEMO_DATA_CONFIRM=add-synthetic-data` (owner approval) |
 | `npm run auth:secrets -- <environment>` | Creates the authentication secrets outside the repository; `rotate` replaces them and ends every session |
 | `npm run db:verify` | Read-only evidence: server settings, users, collections, indexes, counts |
 | `npm run db:rotate -- <environment>` | Replaces the passwords and key file, keeping data ([below](#rotating-credentials-and-the-key-file)). The environment must be named |

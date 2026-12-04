@@ -6,7 +6,12 @@ import {
   readAdministratorCredentials,
   seedDevelopmentAdministrator,
 } from '../../../src/seeds/administrator.js';
-import { assertSeedConfiguration, assertSeedTarget } from '../../../src/seeds/seed-guard.js';
+import { seedDemoData } from '../../../src/seeds/demo-data.js';
+import {
+  assertAdministratorSeedTarget,
+  assertSeedConfiguration,
+  assertSeedTarget,
+} from '../../../src/seeds/seed-guard.js';
 import { seedReferenceData } from '../../../src/seeds/reference-data.js';
 import { describeDatabaseError } from '../../../src/shared/database-errors.js';
 import type { InstanceLayout } from './layout.js';
@@ -62,6 +67,33 @@ export function seedAdministrator(
     ...parsePasswordEnv(env, layout.target),
   };
   return withModelConnection(config, () => seedDevelopmentAdministrator(options));
+}
+
+/** The value that confirms demo data for the development database (FD-06). */
+export const DEMO_DATA_CONFIRMATION = 'add-synthetic-data';
+
+/**
+ * Ledger-based synthetic demo data (08 §8, FD-06), as the application user, through the
+ * application's services. The development database needs the owner's separate approval,
+ * expressed as SEED_DEMO_DATA_CONFIRM=add-synthetic-data in the caller's environment.
+ */
+export function seedDemo(
+  layout: InstanceLayout,
+  env: Readonly<Record<string, string | undefined>>,
+) {
+  const nodeEnv = env['NODE_ENV'];
+  assertSeedMode(layout, nodeEnv);
+  if (layout.target === 'development' && env['SEED_DEMO_DATA_CONFIRM'] !== DEMO_DATA_CONFIRMATION) {
+    throw new Error(
+      `Demo data for the development database needs SEED_DEMO_DATA_CONFIRM=${DEMO_DATA_CONFIRMATION} (owner approval, FD-06).`,
+    );
+  }
+  const config = readCredentials(layout, 'app');
+  assertSeedConfiguration(nodeEnv, config);
+  return withModelConnection(config, async (connection) => {
+    await assertAdministratorSeedTarget(nodeEnv, config, connection);
+    return seedDemoData({ now: () => new Date() });
+  });
 }
 
 interface CommandLineOptions {
