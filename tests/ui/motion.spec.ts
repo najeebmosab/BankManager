@@ -46,7 +46,8 @@ async function sampleTransition(page: Page) {
     while (performance.now() < end) {
       await new Promise(requestAnimationFrame);
       const heading = document.querySelector('main h1');
-      const wrapper = document.querySelector('main > div > div');
+      // The page transition wraps the heading; a banner container may precede it.
+      const wrapper = heading?.closest('main > div > div');
       if (heading?.textContent !== 'Reports' || !wrapper) continue;
       const computed = getComputedStyle(wrapper);
       samples.push({ opacity: Number(computed.opacity), transform: computed.transform });

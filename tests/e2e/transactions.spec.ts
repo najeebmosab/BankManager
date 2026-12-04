@@ -8,7 +8,7 @@
  * (T-OPS-08, T-OPS-11). Nothing financial is kept in browser storage.
  */
 import { expect, type Locator, type Page, test } from '@playwright/test';
-import { createPerson, data, heading, signIn } from './support/app.js';
+import { createPerson, data, heading, type Person, signIn } from './support/app.js';
 
 test.beforeAll(() => {
   data({ command: 'reset' });
@@ -291,4 +291,78 @@ test('an employee without money permissions is offered no money action (T-UI-11)
   for (const action of ['Deposit', 'Withdraw', 'Transfer']) {
     await expect(page.getByRole('button', { name: action, exact: true })).toHaveCount(0);
   }
+});
+
+test('a pending operation is recovered from the server, by its owner only (T-FIN-27, T-OPS-05, T-OPS-08)', async ({
+  page,
+  browser,
+}) => {
+  test.setTimeout(180_000);
+  const { first } = seedAccounts();
+  const state = () => data({ command: 'money-state', accountIds: [first.id] }) as MoneyState;
+  const owner: Person = createPerson({ permissions: TELLER, firstName: 'Owner' });
+  await signIn(page, owner);
+
+  // A registration whose answer is lost leaves a pending record on the server.
+  await page.route(
+    '**/api/v1/transactions/operations',
+    async (route) => {
+      await route.fetch();
+      await route.abort('failed');
+    },
+    { times: 1 },
+  );
+  const dialog = await openFromAccount(page, first.id, 'Withdraw', 'New withdrawal');
+  const review = await enter(page, dialog, { amount: '40', description: 'Synthetic recovery' });
+  await review.getByRole('button', { name: 'Withdraw ₪40.00' }).click();
+  await expect(page.getByRole('alertdialog', { name: 'Registration not confirmed' })).toBeVisible();
+
+  // Leaving drops the in-memory key: the leave guard asks first (G2-07), and the
+  // employee confirms. The server still lists the operation (B+).
+  const prompts: string[] = [];
+  page.once('dialog', (prompt) => {
+    prompts.push(prompt.type());
+    void prompt.accept();
+  });
+  await page.goto('/customers');
+  expect(prompts, 'the leave guard asked before leaving').toEqual(['beforeunload']);
+  await page.reload();
+  const warning = page.getByText('An operation has no confirmed outcome');
+  await expect(warning).toBeVisible();
+
+  // Another browser context of the same employee sees it after signing in (T-OPS-05).
+  const second = await browser.newContext();
+  const other = await second.newPage();
+  await signIn(other, owner);
+  await expect(other.getByText('An operation has no confirmed outcome')).toBeVisible();
+
+  // Another employee sees nothing (FD-03).
+  const third = await browser.newContext();
+  const colleague = await third.newPage();
+  await signIn(colleague, createPerson({ permissions: TELLER, firstName: 'Colleague' }));
+  await colleague.goto('/transactions/unresolved');
+  await expect(colleague.getByRole('heading', { name: 'Nothing to resolve' })).toBeVisible();
+  await third.close();
+
+  // The money permission is revoked: retry is no longer offered, cancel still is (T-OPS-08).
+  data({ command: 'set-permissions', email: owner.email, permissions: ['customers.view'] });
+  await other.goto('/transactions/unresolved');
+  await other.reload();
+  await heading(other, 'Unresolved withdrawal');
+  await expect(other.getByRole('button', { name: 'Retry safely' })).toHaveCount(0);
+  await other.getByRole('button', { name: 'Cancel operation' }).click();
+  await other
+    .getByRole('alertdialog', { name: 'Cancel the withdrawal of ₪40.00?' })
+    .getByRole('button', { name: 'Cancel withdrawal ₪40.00' })
+    .click();
+  await expect(other.getByRole('heading', { name: 'Withdrawal cancelled' })).toBeVisible();
+  await second.close();
+
+  const after = state();
+  expect(after.balances[first.id]).toBe('500000');
+  expect(after.transactions).toStrictEqual([]);
+  expect(after.operations).toStrictEqual([{ status: 'cancelled', operation: 'withdrawal' }]);
+  // The first tab learns it on its next check.
+  await page.reload();
+  await expect(warning).toBeHidden();
 });

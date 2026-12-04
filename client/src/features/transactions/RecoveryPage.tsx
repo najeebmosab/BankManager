@@ -289,7 +289,7 @@ export function RecoveryPage() {
         ) : null}
         <Card title="The request">
           <ReviewSummary
-            amountLabel={OPERATION_LABEL[kind]}
+            amountLabel={`${OPERATION_LABEL[kind]} amount`}
             amountMinor={open.amountMinor}
             currencyLabel={CURRENCY_LABEL}
             items={operationItems(

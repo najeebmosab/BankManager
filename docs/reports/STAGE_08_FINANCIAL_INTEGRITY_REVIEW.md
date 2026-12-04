@@ -44,3 +44,21 @@ Date: 2026-12-04. Reviewer: an independent, read-only sub-agent. It edited nothi
   - `financial-concurrency.db.test.ts`: 33 of 33 pass.
   - The financial suites together: 136 tests, of which 133 passed on the first run. The 3 failures were test-side corrections, after which 33 of 33 pass for that file.
 - **Repeated runs:** `financial-concurrency` plus `financial-operations` (79 tests) passed 3 of 3 runs. Logs: `C:\Dev\tools\verify-stage08\out\gate-db-concurrency-repeat-{1,2,3}.log`, outside the repository.
+
+## Final verification at G3 (2026-12-04)
+
+The financial core is unchanged since the G1 checkpoint `6aedec0` (`git diff` shows no change under `server/src/modules/` or `shared/`).
+
+At G3, an independent read-only reviewer confirmed the following in the code:
+- registration happens before execution;
+- the one-pending-operation rule is enforced by both the service and the partial unique index;
+- decisions are made from reads before any write, and conditional writes abort the transaction when they miss;
+- the pending-only record write and the model hook keep terminal states immutable;
+- after an unknown commit, only the commit is retried;
+- permission is re-checked inside each transaction;
+- every lookup is limited to the employee's own operations;
+- cancel by key writes a tombstone.
+
+It found no Critical, High, or Medium issue. One coverage gap is recorded (G3-R3): a permission removal that races an in-flight execution is ordered, not prevented. This is the accepted behaviour; see the [code review](STAGE_08_CODE_REVIEW.md#independent-final-review-g3).
+
+The suites were run fresh on the final source: `test:db` passed 1289 of 1289 (31 files), including the financial money, concurrency, and operation suites, with the INV-01 to INV-11 checks. The end-to-end recovery scenario (T-FIN-27, T-OPS-05, T-OPS-08) passed in part p09.

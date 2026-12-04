@@ -102,8 +102,23 @@ export async function frames(page: Page): Promise<void> {
   );
 }
 
+export interface SettleOptions {
+  /** `false` only to show the session restore screen itself, which keeps it open. */
+  pastRestore?: boolean;
+}
+
 /** Waits until the page has its heading, fonts, and any simulated first load. */
-export async function settle(page: Page): Promise<void> {
+export async function settle(
+  page: Page,
+  { pastRestore = true }: SettleOptions = {},
+): Promise<void> {
+  // The session restore screen has its own (visually hidden) h1; the page's heading
+  // replaces it only once the shell and the page's code have loaded.
+  if (pastRestore) {
+    await expect(
+      page.getByRole('heading', { level: 1, name: 'Restoring your session' }),
+    ).toHaveCount(0);
+  }
   await expect(page.locator('h1').first()).toBeVisible();
   await page.evaluate(async () => {
     await document.fonts.ready;
@@ -119,7 +134,7 @@ export async function settle(page: Page): Promise<void> {
  * requests of a page that is loading, and nothing renders. Only for that error is the
  * page loaded once more, with a note in the output; every other failure stands.
  */
-export async function open(page: Page, url: string): Promise<void> {
+export async function open(page: Page, url: string, options: SettleOptions = {}): Promise<void> {
   const seen = { networkChanged: false };
   const watch = (request: Request) => {
     seen.networkChanged ||= request.failure()?.errorText === 'net::ERR_NETWORK_CHANGED';
@@ -127,12 +142,12 @@ export async function open(page: Page, url: string): Promise<void> {
   page.on('requestfailed', watch);
   try {
     await page.goto(url);
-    await settle(page);
+    await settle(page, options);
   } catch (error) {
     if (!seen.networkChanged) throw error;
     console.warn(`Reloading ${url} once after net::ERR_NETWORK_CHANGED.`);
     await page.reload();
-    await settle(page);
+    await settle(page, options);
   } finally {
     page.off('requestfailed', watch);
   }

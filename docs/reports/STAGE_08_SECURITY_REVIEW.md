@@ -43,3 +43,22 @@ Date: 2026-12-04. Reviewer: an independent, read-only sub-agent. It edited nothi
   - The error handler logs only the error name and stack frames.
 - **Audit:** money movements and cancellations are audited in the same transaction, actor required.
 - **Database:** `financialOperations` has find, insert, and update, without remove; the validator is closed.
+
+## Final verification at G3 (2026-12-04)
+
+The server source is unchanged since G1, apart from the demo-data command and a read-only end-to-end data tool.
+
+The independent G3 review confirmed the following in the code:
+- authorization runs on the server, inside each transaction;
+- each employee sees only their own operations;
+- request schemas are strict;
+- error messages are fixed: no balance and no cause detail;
+- the audit entry is written in the same transaction;
+- the client keeps nothing in browser storage.
+
+Fresh checks on the final source:
+- `test:db` security and role tests passed, as part of the 1289;
+- the secret scan of 115 changed or new files found only synthetic fixtures;
+- `package-lock.json` is unchanged since `0d8dc1c` (audit: 0 vulnerabilities; signatures: 502 verified).
+
+No new finding.

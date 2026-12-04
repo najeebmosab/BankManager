@@ -463,7 +463,7 @@ export function FinancialDialog({ kind, onOpenChange, account }: FinancialDialog
     );
   const review = (request: FinancialRequest) => (
     <ReviewSummary
-      amountLabel={label}
+      amountLabel={`${label} amount`}
       amountMinor={request.amountMinor}
       currencyLabel={CURRENCY_LABEL}
       items={requestItems(request)}

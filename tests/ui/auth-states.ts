@@ -96,7 +96,7 @@ const busy = (page: Page, name: string) =>
 async function restoring(page: Page, handler: Answer, title: string) {
   await stubSession(page);
   await answer(page, '/auth/refresh', handler);
-  await open(page, '/');
+  await open(page, '/', { pastRestore: false });
   await heading(page, title);
 }
 

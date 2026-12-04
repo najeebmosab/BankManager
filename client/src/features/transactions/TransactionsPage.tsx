@@ -119,7 +119,7 @@ export function TransactionsPage() {
         {actions.map((action) => (
           <Button
             key={action.kind}
-            variant={action.kind === 'transfer' ? 'primary' : 'secondary'}
+            variant={action.kind === 'deposit' ? 'primary' : 'secondary'}
             onClick={() => {
               setOperation(action.kind);
             }}

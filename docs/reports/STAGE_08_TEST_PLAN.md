@@ -1,6 +1,6 @@
 # Stage 08 test plan and execution manifest
 
-Status: **PROPOSED** (2026-12-04). No Stage 08 test exists or has run; every row is `NOT_TESTED` until executed. Plan: [STAGE_08_PLAN.md](../progress/STAGE_08_PLAN.md). Invariants INV-01..11 and scenarios S1..S21: [architecture review](STAGE_08_FINANCIAL_ARCHITECTURE_REVIEW.md).
+Status: **EXECUTED** (2026-12-04); results in §4 and §5. (Planned as PROPOSED earlier the same day.) Plan: [STAGE_08_PLAN.md](../progress/STAGE_08_PLAN.md). Invariants INV-01..11 and scenarios S1..S21: [architecture review](STAGE_08_FINANCIAL_ARCHITECTURE_REVIEW.md).
 
 Layers: **U** server unit, **I** database integration on the real test replica set (`test:db`), **C** client (Vitest), **E** end to end (Playwright, Edge), **V** visual and axe (`test:ui`). Every **I** test that changes money ends with the invariant check of INV-01..11 on the affected accounts.
 
@@ -87,12 +87,48 @@ T-FIN-20 was completed in Stage 07 and stays in the regression.
 
 Gates run through `C:\Dev\tools\verify-stage08\run-gate.ps1`, one at a time. For each gate, the manifest records: batch name, exact command, list of spec or test files, counts passed, failed, skipped, duration, minimum free memory, and the log path. The list of files in all batches of a gate is compared with the full list returned by the runner (`vitest list`, `playwright test --list`); any difference is a `FAIL` of the manifest, not of a test.
 
-| Gate | Batches | Files | Passed | Failed | Skipped | Result |
-|---|---|---|---|---|---|---|
-| typecheck, lint, format, build | — | — | — | — | — | NOT_TESTED |
-| client | — | — | — | — | — | NOT_TESTED |
-| server | — | — | — | — | — | NOT_TESTED |
-| `test:db` | — | — | — | — | — | NOT_TESTED |
-| `test:ui` | — | — | — | — | — | NOT_TESTED |
-| `test:e2e` | — | — | — | — | — | NOT_TESTED |
-| union check | — | — | — | — | — | NOT_TESTED |
+Evidence folders: `C:\Dev\tools\verify-stage08\out\g3-ui3` (final, fresh), `g3-resume` (fresh earlier the same evening, reused where stated). **Fresh** means run on the final source. **Reused** means run on a source whose later changes cannot affect the result; the reason is given in the table.
+
+| Gate | Batches | Files | Passed | Failed | Skipped | Result | Evidence |
+|---|---|---|---|---|---|---|---|
+| typecheck (all workspaces and root) | 1 | — | exit 0 | 0 | — | PASS, fresh | `g3-ui3/gate-typecheck.log` |
+| lint client, server | 2 | — | exit 0 | 0 | — | PASS, reused: no client or server source changed after the run (15:49; client files last changed 15:08) | `g3-resume/gate-lint-client.log`, `gate-lint-server.log` |
+| lint tests and Playwright configs | 1 | — | exit 0 | 0 | — | PASS, fresh | `g3-ui3/gate-lint-tests.log` |
+| format (`prettier --check .`) | 1 | — | exit 0 | 0 | — | PASS, fresh | `g3-ui3/gate-format.log` |
+| build | 1 | — | exit 0 | 0 | — | PASS, reused: client and shared sources unchanged since the run | `g3-resume/gate-build.log` |
+| client (Vitest) | 1 | 53 | 930 | 0 | 0 | PASS, reused: client sources unchanged since the run | `g3-resume/gate-test-client.log` |
+| server (Vitest) | 1 | 46 | 1224 | 0 | 1 (platform) | PASS, fresh | `g3-ui3/gate-test-server.log` |
+| `test:db` (real replica set) | 1 | 31 of 31 | 1289 | 0 | 0 | PASS, fresh | `g3-ui3/gate-test-db.log` |
+| `test:ui` | 7 (ui-01..07) | 16 | 758 distinct (764 runs: the warmup repeats once per batch) | 0 | 0 | PASS, fresh, after harness fixes G3-01..03 | `g3-ui3/gate-ui-0*.log` |
+| `test:ui` union check | — | 16 | 758 listed = 758 executed | 0 differences | — | PASS | `g3-ui3/ui-list.txt`, `exec-u.txt`, `ui-union-diff.txt` |
+| `test:e2e` | 10 (p01..p10) | 15 | 71 | 0 | 0 | PASS. p01 and p09 fresh (they depend on the changed stub and on G3-R2). p02 to p08 and p10 reused: they import only `inspectLayout` and `animationsDone` from `tests/ui/support.ts`, which did not change | `g3-ui3/gate-e2e-p01.log`, `gate-e2e-p09.log`; `g3-resume/gate-e2e-p0*.log`, `gate-e2e-p10.log` |
+| `test:e2e` union check | — | 15 | 71 listed = 71 executed | 0 differences | — | PASS | `g3-resume/e2e-list.txt`, `e2e-union.txt` |
+| audit, signatures | — | — | 0 vulnerabilities; 502 verified, 215 attestations | — | — | PASS, reused: `package-lock.json` unchanged since `0d8dc1c` | `g3-resume/audit.txt` |
+| secret scan | — | 115 changed or new files | only synthetic fixtures | — | — | PASS, fresh | `g3-ui3/secret-scan.txt` |
+| `db:verify` on the development instance | — | — | — | — | — | NOT_TESTED: it is the owner's step 4 of the manual checklist (the development database must first be provisioned) | — |
+
+The earlier `test:ui` run in `g3-resume` (18 failures) is superseded. All of its failures were test-harness defects (G3-01..03), and the fresh run passes.
+
+## 5. Results by test (2026-12-04)
+
+Results from the final source (see §4 for which gates are fresh and which are reused). Files: database `server/src/tests/database/financial-money.db.test.ts`, `financial-concurrency.db.test.ts`, `financial-operations.db.test.ts`, `transactions-read.db.test.ts`, `transactions.db.test.ts`; client `client/src/features/transactions/*.test.ts(x)`; end to end `tests/e2e/transactions.spec.ts`, `transactions-visual.spec.ts`.
+
+| Tests | Layers run | Result |
+|---|---|---|
+| T-FIN-01 to 10, 17, 21, 22, 25, 26 | U, I (`financial-money`); E for 01, 03, 05 | PASS |
+| T-FIN-11 to 16, 19, 24 | I (`financial-concurrency`, seams and fault injection; stable over 3 repeats at G1); E for 24 (lost execution answer, retry executes once) | PASS |
+| T-FIN-18 | I (`transactions-read`, order-agnostic chain) | PASS |
+| T-FIN-20 | Stage 07 regression | PASS |
+| T-FIN-23 | U (amount schema), C (flow and dialog: `12.505` refused, exact agorot sent) | PASS |
+| T-FIN-27 | C, E (reload, second browser context, another employee, server-side recovery; e2e-p09 fresh in `g3-ui3`) | PASS |
+| T-OPS-01, 02, 04 to 10, 12 to 14 | I (`financial-operations`) | PASS |
+| T-OPS-03 | I (`financial-concurrency`) | PASS |
+| T-OPS-05 | I, E (two browser contexts of one employee) | PASS |
+| T-OPS-08 | I, E (permission revoked: retry hidden, cancel works) | PASS |
+| T-OPS-11 | C (unit and dialog), E (registration retry waits for confirmation) | PASS |
+| T-SEC-22, T-DOM-11 | I (`transactions-read`), C | PASS |
+| T-UI-09 | C, E | PASS |
+| T-UI-10 | C (double activation), E (double click on the transfer confirm) | PASS |
+| T-UI-11 | C (each money action and `accounts.view`), E (reader without money permissions; teller) | PASS for the Stage 08 screens; "each default role" is covered by permission sets, not by seeding every default role |
+| INV-01 to 11 | I (after every money-changing test and after the mixed load of T-FIN-19) | PASS |
+| Screen readers, other browsers, physical devices | — | `NOT_TESTED` |
