@@ -134,8 +134,12 @@ interface Sent {
   key: string;
 }
 
-/** Every answer a step of this dialog can receive. */
-type Outcome = SendOutcome | ExecutionOutcome | RegistrationOutcome;
+/**
+ * Every answer a step of this dialog can receive. An already-executed registration is
+ * turned into its replayed execution before it reaches a step (G2-05).
+ */
+type Outcome =
+  SendOutcome | ExecutionOutcome | Exclude<RegistrationOutcome, { kind: 'already-executed' }>;
 
 type Step =
   /** Decided by the API-52 answer read after opening (see `openingStep`). */
@@ -153,7 +157,7 @@ type Step =
   | { kind: 'unknown'; sent: Sent; notice: Notice | null }
   | { kind: 'registration-unknown'; sent: Sent; notice: Notice | null }
   /** Registered by an explicit retry and not performed: execution needs a confirmation (R8). */
-  | { kind: 'registered'; sent: Sent };
+  | { kind: 'registered'; sent: Sent; notice: Notice | null };
 
 export interface FinancialDialogProps {
   kind: TransactionType;
@@ -278,8 +282,7 @@ export function FinancialDialog({ kind, onOpenChange, account }: FinancialDialog
         setStep({ kind: 'cancelled', byKey: false });
         return;
       case 'registered':
-      case 'already-executed':
-        setStep({ kind: 'registered', sent });
+        setStep({ kind: 'registered', sent, notice: null });
         return;
       case 'unknown':
         setStep({
@@ -289,7 +292,11 @@ export function FinancialDialog({ kind, onOpenChange, account }: FinancialDialog
         });
         return;
       case 'refused':
-        setStep({ kind: 'unknown', sent, notice: refusalNotice(outcome.error, noun) });
+        setStep({
+          kind: 'unknown',
+          sent,
+          notice: refusalNotice(outcome.error, noun, { retry: byRetry }),
+        });
         return;
       case 'not-registered': {
         const refusal = registrationRefusal(outcome.error);
@@ -304,7 +311,7 @@ export function FinancialDialog({ kind, onOpenChange, account }: FinancialDialog
         setStep({
           kind: 'registration-unknown',
           sent,
-          notice: byRetry ? refusalNotice(outcome.error, noun) : null,
+          notice: byRetry ? refusalNotice(outcome.error, noun, { registration: true }) : null,
         });
         return;
     }
@@ -392,7 +399,7 @@ export function FinancialDialog({ kind, onOpenChange, account }: FinancialDialog
           from === 'registration-unknown'
             ? { kind: 'registration-unknown', sent, notice }
             : from === 'registered'
-              ? { kind: 'registered', sent }
+              ? { kind: 'registered', sent, notice }
               : { kind: 'unknown', sent, notice },
         );
         return;
@@ -780,6 +787,7 @@ export function FinancialDialog({ kind, onOpenChange, account }: FinancialDialog
                   that it never runs. It is never performed twice.
                 </p>
               </Alert>
+              {noticeAlert(step.notice)}
               {review(step.sent.request)}
             </>
           ),
@@ -821,13 +829,13 @@ export function FinancialDialog({ kind, onOpenChange, account }: FinancialDialog
                 </p>
               </Alert>
               {noticeAlert(step.notice)}
-              {review(step.sent.request)}
               <Alert tone="warning" title="If you close without resolving">
                 <p>
                   If this request reaches the server later, it will appear under “Resolve it”. It
                   will never run without your confirmation.
                 </p>
               </Alert>
+              {review(step.sent.request)}
             </>
           ),
           footer: (
@@ -1025,7 +1033,10 @@ export function FinancialDialog({ kind, onOpenChange, account }: FinancialDialog
           <LiveRegion>{sending ? step.label : ''}</LiveRegion>
         </DialogContent>
       </Dialog>
-      {sending || (details && isDirty) ? <UnsavedChangesGuard when busy={sending} /> : null}
+      {/* A lost registration also guards navigation: leaving loses the key (G2-07). */}
+      {sending || (details && isDirty) || step.kind === 'registration-unknown' ? (
+        <UnsavedChangesGuard when busy={sending} />
+      ) : null}
       <DiscardChangesDialog
         open={confirmingDiscard}
         onKeepEditing={() => {
@@ -1055,6 +1066,9 @@ export function FinancialDialog({ kind, onOpenChange, account }: FinancialDialog
         destructive
         progressText="Cancelling…"
         onConfirm={() => {
+          // Closed here: the dialog unmounts while cancelling, so its own close never
+          // runs, and it would reopen over an unconfirmed answer (G2-01).
+          setConfirmingCancel(false);
           if (step.kind === 'unknown') void cancel(step.sent, 'unknown');
           return Promise.resolve(undefined);
         }}

@@ -150,6 +150,8 @@ export async function register(
     }
     const known = error;
     if (known.code === 'OPERATION_CANCELLED') return { kind: 'cancelled' };
+    // An unreadable answer (for example from a proxy) is not the server's refusal (G2-04).
+    if (known.code === 'INVALID_RESPONSE') return { kind: 'registration-unknown', error: known };
     // A key collision with a concurrent registration of the same key: that registration
     // may be stored.
     if (afterUncertainRegistration || known.code === 'CONCURRENT_MODIFICATION') {

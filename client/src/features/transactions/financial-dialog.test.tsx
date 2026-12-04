@@ -11,6 +11,7 @@ import { ok } from '@/test/session';
 import {
   accountId,
   failure,
+  id,
   moneyApi,
   moneyTransactionDto,
   operationDto,
@@ -245,6 +246,118 @@ describe('definitive and unknown outcomes', () => {
       request.headers.get('Idempotency-Key'),
     );
     expect(new Set(keys).size).toBe(1);
+  });
+});
+
+describe('review findings G2 (unconfirmed answers, replay after a registration retry)', () => {
+  async function toUnknown(admin: ReturnType<typeof moneyApi>) {
+    renderApp('/transactions', admin);
+    const review = await reviewWithdrawal(await startOperation('Withdraw'));
+    await userEvent.click(within(review).getByRole('button', { name: 'Withdraw ₪1,250.00' }));
+  }
+
+  it('keeps the unknown state with a notice after an unconfirmed cancel; the confirmation stays closed', async () => {
+    const admin = moneyApi(undefined, {
+      [REGISTER]: () => ok(operationDto('pending'), 201),
+      [WITHDRAW]: () => failure(503, 'TRANSACTION_OUTCOME_UNKNOWN'),
+      [CANCEL_BY_KEY]: () => failure(503, 'TRANSACTION_OUTCOME_UNKNOWN'),
+    });
+    await toUnknown(admin);
+    const unknown = await screen.findByRole('alertdialog', { name: 'Outcome not confirmed' });
+    await userEvent.click(within(unknown).getByRole('button', { name: 'Cancel operation' }));
+    const confirm = await screen.findByRole('alertdialog', {
+      name: 'Cancel the withdrawal of ₪1,250.00?',
+    });
+    await userEvent.click(
+      within(confirm).getByRole('button', { name: 'Cancel withdrawal ₪1,250.00' }),
+    );
+    const again = await screen.findByRole('alertdialog', { name: 'Outcome not confirmed' });
+    expect(await within(again).findByText('Cancellation not confirmed')).toBeVisible();
+    expect(
+      screen.queryByRole('alertdialog', { name: 'Cancel the withdrawal of ₪1,250.00?' }),
+    ).toBeNull();
+    expect(admin.sent(CANCEL_BY_KEY)).toHaveLength(1);
+  });
+
+  it('names a refused first execution as the request, not a retry', async () => {
+    const admin = moneyApi(undefined, {
+      [REGISTER]: () => ok(operationDto('pending'), 201),
+      [WITHDRAW]: () => failure(429, 'RATE_LIMITED'),
+    });
+    await toUnknown(admin);
+    const unknown = await screen.findByRole('alertdialog', { name: 'Outcome not confirmed' });
+    expect(within(unknown).getByText('The request was not answered with a result')).toBeVisible();
+    expect(within(unknown).queryByText('The retry was not answered with a result')).toBeNull();
+  });
+
+  it('never says a lost registration is kept on the server after a refused retry', async () => {
+    let registrations = 0;
+    const admin = moneyApi(undefined, {
+      [REGISTER]: () => {
+        registrations += 1;
+        return registrations === 1
+          ? failure(503, 'TRANSACTION_OUTCOME_UNKNOWN')
+          : failure(429, 'RATE_LIMITED');
+      },
+    });
+    await toUnknown(admin);
+    const lost = await screen.findByRole('alertdialog', { name: 'Registration not confirmed' });
+    await userEvent.click(within(lost).getByRole('button', { name: 'Retry registration' }));
+    const again = await screen.findByRole('alertdialog', { name: 'Registration not confirmed' });
+    expect(
+      await within(again).findByText(/is still not known; it was not performed/),
+    ).toBeVisible();
+    expect(again).not.toHaveTextContent(/kept on the server/);
+    expect(admin.sent(WITHDRAW)).toHaveLength(0);
+  });
+
+  it('shows the original result when a retried registration finds it executed', async () => {
+    let registrations = 0;
+    const admin = moneyApi(undefined, {
+      [REGISTER]: () => {
+        registrations += 1;
+        return registrations === 1
+          ? failure(503, 'TRANSACTION_OUTCOME_UNKNOWN')
+          : ok(
+              operationDto('executed', {
+                transaction: { id: id(0x200), transactionNumber: 'TXN-TEST0001' },
+              }),
+              201,
+            );
+      },
+      [WITHDRAW]: () =>
+        new Response(JSON.stringify({ success: true, data: moneyTransactionDto() }), {
+          status: 201,
+          headers: { 'Idempotent-Replayed': 'true' },
+        }),
+    });
+    await toUnknown(admin);
+    const lost = await screen.findByRole('alertdialog', { name: 'Registration not confirmed' });
+    await userEvent.click(within(lost).getByRole('button', { name: 'Retry registration' }));
+    const receipt = await screen.findByRole('dialog', { name: 'Withdrawal completed' });
+    expect(within(receipt).getByText('This is the original result')).toBeVisible();
+    expect(screen.queryByRole('dialog', { name: 'Confirm the withdrawal' })).toBeNull();
+  });
+
+  it('shows a notice when cancelling a registered request is not confirmed', async () => {
+    let registrations = 0;
+    const admin = moneyApi(undefined, {
+      [REGISTER]: () => {
+        registrations += 1;
+        return registrations === 1
+          ? failure(503, 'TRANSACTION_OUTCOME_UNKNOWN')
+          : ok(operationDto('pending'), 201);
+      },
+      [CANCEL_BY_KEY]: () => failure(409, 'CONCURRENT_MODIFICATION'),
+    });
+    await toUnknown(admin);
+    const lost = await screen.findByRole('alertdialog', { name: 'Registration not confirmed' });
+    await userEvent.click(within(lost).getByRole('button', { name: 'Retry registration' }));
+    const registered = await screen.findByRole('dialog', { name: 'Confirm the withdrawal' });
+    await userEvent.click(within(registered).getByRole('button', { name: 'Cancel this request' }));
+    const again = await screen.findByRole('dialog', { name: 'Confirm the withdrawal' });
+    expect(await within(again).findByText('Cancellation not confirmed')).toBeVisible();
+    expect(admin.sent(WITHDRAW)).toHaveLength(0);
   });
 });
 

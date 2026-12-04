@@ -156,6 +156,8 @@ describe('confirm: register, then execute (T-UI-09)', () => {
       () => failure(500, 'INTERNAL_ERROR'),
       () => new Response('not json', { status: 201 }),
       () => failure(409, 'CONCURRENT_MODIFICATION'),
+      // A 4xx that is not the server's envelope (for example from a proxy), G2-04.
+      () => new Response('<html>Bad gateway page</html>', { status: 400 }),
     ]) {
       const { api, sent } = scripted(answer);
       expect(await registerAndExecute(api, KEY, WITHDRAWAL)).toMatchObject({

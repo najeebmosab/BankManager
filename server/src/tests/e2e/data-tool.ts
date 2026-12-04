@@ -96,6 +96,17 @@ const commandSchema = z.discriminatedUnion('command', [
     command: z.literal('account-state'),
     customerId: z.string().regex(/^[0-9a-f]{24}$/),
   }),
+  /**
+   * Stage 08: the stored balances of some accounts, and the ledger entries and financial
+   * operation records that touch them, as stored. Reads only.
+   */
+  z.object({
+    command: z.literal('money-state'),
+    accountIds: z
+      .array(z.string().regex(/^[0-9a-f]{24}$/))
+      .min(1)
+      .max(10),
+  }),
 ]);
 
 type Command = z.infer<typeof commandSchema>;
@@ -153,6 +164,42 @@ async function run(command: Command): Promise<unknown> {
       });
       await raw('accounts').insertOne(account);
       return { id: account._id.toHexString(), accountNumber: account.accountNumber };
+    }
+
+    if (command.command === 'money-state') {
+      const ids = command.accountIds.map((value) => new Types.ObjectId(value));
+      const accounts = await raw('accounts')
+        .find({ _id: { $in: ids } })
+        .toArray();
+      const transactions = await raw('transactions')
+        .find(
+          { $or: [{ sourceAccountId: { $in: ids } }, { destinationAccountId: { $in: ids } }] },
+          { sort: { _id: 1 } },
+        )
+        .toArray();
+      // Only the records of these accounts: other specs may share the database (G2-12).
+      const operations = await raw('financialOperations')
+        .find(
+          { $or: [{ sourceAccountId: { $in: ids } }, { destinationAccountId: { $in: ids } }] },
+          { sort: { _id: 1 } },
+        )
+        .toArray();
+      return {
+        balances: Object.fromEntries(
+          accounts.map((account) => [
+            String(storedId(account._id)),
+            String(account['balanceMinor']),
+          ]),
+        ),
+        transactions: transactions.map((entry) => ({
+          type: entry['type'] as unknown,
+          amountMinor: String(entry['amountMinor']),
+        })),
+        operations: operations.map((entry) => ({
+          status: entry['status'] as unknown,
+          operation: entry['operation'] as unknown,
+        })),
+      };
     }
 
     if (command.command === 'customer-state') {

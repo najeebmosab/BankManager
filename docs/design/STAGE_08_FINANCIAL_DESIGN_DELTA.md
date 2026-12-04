@@ -163,3 +163,22 @@ Read-only reviewer sub-agent, 2026-12-04, against financial-flows, the TXN page 
 | 12 | Low | Four footer buttons wrap at 320 px | Check history moved to the body (§6); Cancel is `secondary` (no destructive-secondary variant exists in the approved catalog; its confirmation is destructive) |
 | 13 | Low | Inherited states and transfer wording were not stated | §3, §4 |
 | 14 | Low | Wording about the owner's inspection | Kept as stated in the status line |
+
+## 10. Gate G2 findings on the integrated application (2026-12-04)
+
+An independent read-only review of the integrated screens (code, tests, captures at 1440, 768, 390, 320) found no Critical or High finding. Resolution:
+
+| ID | Severity | Finding | Resolution |
+|---|---|---|---|
+| G2-01 | Medium | After an unconfirmed cancel, the cancel confirmation could reopen by itself | Fixed: the confirmation closes before cancelling; component test |
+| G2-02 | Medium | An unconfirmed cancel from the `registered` step showed no notice | Fixed: the step carries the "Cancellation not confirmed" notice; component test |
+| G2-03 | Medium | A refused registration retry said the request was "kept on the server"; a first execution refusal was titled "The retry …" | Fixed: registration-specific wording ("Whether the server registered the withdrawal is still not known; it was not performed.") and "The request was not answered with a result" for a first attempt; component tests |
+| G2-04 | Low | A non-envelope 4xx at the first registration was treated as "nothing registered" | Fixed: `INVALID_RESPONSE` is `registration-unknown`; unit test |
+| G2-05 | Low | An unreachable mapping of an already-executed registration to the `registered` step | Fixed: excluded by type; it always becomes its replayed execution |
+| G2-06 | Low | After a definitive rejection, "Start again" keeps the entry, while §2 says "a new entry" | **Deviation, accepted (delegated):** the entry is kept so the employee can correct the amount; a new key is still created at the next confirmation |
+| G2-07 | Low | Browser navigation could leave a lost registration without a guard | Fixed: the leave guard is active in `registration-unknown`. A reload or tab close can still drop the in-memory key; this is the recorded residual risk (§2): a late registration stays inert and appears under "Resolve it" |
+| G2-08 | Low | `check-failed` offers Close besides Try again (§4 said "only action") | **Deviation, accepted (delegated):** a Close is needed to leave the dialog; nothing financial can start from it |
+| G2-09 | Low | At 390 px the "If you close without resolving" note was below the fold | Fixed: the note now precedes the review summary |
+| G2-10 | Medium (test) | End-to-end gaps for T-OPS-11 (registration retry), T-UI-10 (double activation), T-UI-11 (no money permission) | Fixed: steps and a test added to `tests/e2e/transactions.spec.ts` |
+| G2-11 | Low (test) | Component gaps (unconfirmed cancel, refused retry, replay after a registration retry) | Fixed for these cases. A 401 in the middle of the flow has no dialog test (`NOT_TESTED` at component level); token renewal with the same headers is covered by the session tests |
+| G2-12 | Low (test) | The end-to-end state read every operation record | Fixed: the data tool filters by the test's accounts |

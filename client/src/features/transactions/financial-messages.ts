@@ -93,12 +93,24 @@ export function registrationRefusal(error: ApiError): {
 }
 
 /**
- * A retry, or an execution, answered without a result: the operation stays unresolved
- * on the server. Amber, never "failed" (financial flows rule 6).
+ * A retry, or an execution, answered without a result: the operation stays unresolved.
+ * Amber, never "failed" (financial flows rule 6). `retry`: this answer came to a retry,
+ * not to the first attempt. `registration`: whether the server registered the request is
+ * itself unknown, so nothing is said to be kept on the server (G2-03).
  */
-export function refusalNotice(error: ApiError | undefined, noun: string): Notice {
+export function refusalNotice(
+  error: ApiError | undefined,
+  noun: string,
+  { retry = true, registration = false }: { retry?: boolean; registration?: boolean } = {},
+): Notice {
   const requestId = error?.requestId;
-  const still = `The ${noun} is still unresolved and kept on the server.`;
+  const still = registration
+    ? `Whether the server registered the ${noun} is still not known; it was not performed.`
+    : `The ${noun} is still unresolved and kept on the server.`;
+  const unanswered = retry
+    ? 'The retry was not answered with a result'
+    : 'The request was not answered with a result';
+  const attempt = retry ? 'the retry' : 'the request';
   if (error === undefined || error.code === SESSION_CHANGED || error.status === 0) {
     return {
       tone: 'warning',
@@ -111,7 +123,9 @@ export function refusalNotice(error: ApiError | undefined, noun: string): Notice
     return {
       tone: 'warning',
       title: 'Your session ended',
-      text: 'The operation is kept on the server; after you sign in, resolve it from “Resolve it”.',
+      text: registration
+        ? 'Whether the request was registered is not known; after you sign in, check “Resolve it”.'
+        : 'The operation is kept on the server; after you sign in, resolve it from “Resolve it”.',
       requestId,
     };
   }
@@ -127,21 +141,21 @@ export function refusalNotice(error: ApiError | undefined, noun: string): Notice
     case 'RATE_LIMITED':
       return {
         tone: 'warning',
-        title: 'The retry was not answered with a result',
-        text: `The server refused the retry (too many requests). ${still} Wait, then retry.`,
+        title: unanswered,
+        text: `The server refused ${attempt} (too many requests). ${still} Wait, then retry.`,
         requestId,
       };
     case 'CONCURRENT_MODIFICATION':
       return {
         tone: 'warning',
-        title: 'The retry was not answered with a result',
+        title: unanswered,
         text: `The server replied “the account changed while processing”. This does not tell whether it was performed. ${still}`,
         requestId,
       };
     default:
       return {
         tone: 'warning',
-        title: 'The retry was not answered with a result',
+        title: unanswered,
         text: `The server answered ${error.code}. This does not tell whether it was performed. ${still}`,
         requestId,
       };
