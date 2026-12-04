@@ -12,6 +12,8 @@ import { Card } from '@/components/ui/card';
 import { StatusBadge } from '@/components/ui/status-badge';
 import { LinkTabs } from '@/components/ui/tabs';
 import { CustomerAccountsSection } from '@/features/accounts/CustomerAccountsSection';
+import { CustomerTransactionsSection } from '@/features/transactions/CustomerTransactionsSection';
+import { customerTransactionsPath } from '@/features/transactions/transaction-api';
 import { PageHeader } from '@/layouts/PageHeader';
 import { ApiError } from '@/lib/api-error';
 import { formatDate, formatDateTime } from '@/lib/dates';
@@ -24,8 +26,8 @@ import { type CustomerDetail, fullName, OBJECT_ID_PATTERN } from './customer-mod
 const BACK = { to: '/customers', label: 'Customers' };
 
 /**
- * CUS-02 at /customers/:id, and CUS-03 at `?section=accounts`. Transactions (Stage 08)
- * and Activity (Stage 10) arrive with their APIs (S6-01).
+ * CUS-02 at /customers/:id, CUS-03 at `?section=accounts`, and CUS-04 at
+ * `?section=transactions` (Stage 08). Activity (Stage 10) arrives with its API (S6-01).
  */
 export function CustomerProfilePage() {
   const { id = '' } = useParams();
@@ -101,6 +103,7 @@ export function CustomerProfilePage() {
           canManage={can('customers.manageStatus')}
           // A section the person may not open is not shown and requests nothing.
           showAccounts={params.get('section') === 'accounts' && can('accounts.view')}
+          showTransactions={params.get('section') === 'transactions' && can('transactions.view')}
         />
       ) : query.isError ? (
         <Card>
@@ -146,10 +149,12 @@ function CustomerSections({
   customer,
   canManage,
   showAccounts,
+  showTransactions,
 }: {
   customer: CustomerDetail;
   canManage: boolean;
   showAccounts: boolean;
+  showTransactions: boolean;
 }) {
   return (
     <>
@@ -172,17 +177,30 @@ function CustomerSections({
       <LinkTabs
         label="Customer sections"
         items={[
-          { to: customerPath(customer.id), label: 'Personal information', current: !showAccounts },
+          {
+            to: customerPath(customer.id),
+            label: 'Personal information',
+            current: !showAccounts && !showTransactions,
+          },
           {
             to: customerAccountsPath(customer.id),
             label: 'Accounts',
             current: showAccounts,
             permissions: ['accounts.view'],
           },
+          // CUS-04 (Stage 08).
+          {
+            to: customerTransactionsPath(customer.id),
+            label: 'Transactions',
+            current: showTransactions,
+            permissions: ['transactions.view'],
+          },
         ]}
       />
       {showAccounts ? (
         <CustomerAccountsSection customer={customer} />
+      ) : showTransactions ? (
+        <CustomerTransactionsSection customerId={customer.id} />
       ) : (
         <PersonalInformation customer={customer} />
       )}

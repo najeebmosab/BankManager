@@ -1,8 +1,8 @@
 /**
  * The lifecycle changes offered for an account: from the actor's permissions and the
  * account's status only. The customer's status is not consulted (BR-ACC-07, D7-01).
- * Presentation only; the server decides every request. There is no money action before
- * Stage 08 (D7-10).
+ * Presentation only; the server decides every request. Money actions (Stage 08, D7-10)
+ * are on the balance card of the account page, not here.
  */
 import { Ban, type LucideIcon, Snowflake, Sun } from 'lucide-react';
 import type { PermissionKey } from '@/lib/permissions';

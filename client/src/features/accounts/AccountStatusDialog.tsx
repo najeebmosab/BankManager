@@ -292,6 +292,8 @@ export function AccountStatusDialog({
   const offersConfirm = view.kind === 'confirm' || (view.kind === 'refused' && view.retry);
   const offersCheck = view.kind === 'unknown' || view.kind === 'checkFailed';
   const canUnfreeze = onSwitch !== undefined && can(...ACTION_PERMISSIONS.unfreeze);
+  const canEmpty =
+    can('transactions.withdraw', 'accounts.view') || can('transactions.transfer', 'accounts.view');
 
   let title = copy.title;
   let body: ReactNode = null;
@@ -332,10 +334,11 @@ export function AccountStatusDialog({
           <Alert tone="warning" role="alert" title="The balance must be exactly ₪0.00">
             <p>The account still holds money.</p>
           </Alert>
-          {/* Money actions arrive in Stage 08 (D7-10), so none is offered here. */}
+          {/* ACC-D4: the wording depends on whether this employee can empty the account. */}
           <p>
-            The balance must first be withdrawn or transferred by an employee with that permission,
-            while the account and its customer are active.
+            {canEmpty
+              ? 'Withdraw or transfer the whole balance, then close the account.'
+              : 'The balance must first be withdrawn or transferred by an employee with that permission, while the account and its customer are active.'}
           </p>
         </>
       );

@@ -3,6 +3,7 @@ import { useLocation } from 'react-router';
 import { Banner } from '@/components/feedback/Banner';
 import { PermissionsChangedBanner } from '@/components/feedback/PermissionsChangedBanner';
 import { useSessionController, useSignedIn } from '@/features/auth/session-context';
+import { PendingOperationWarning } from '@/features/transactions/PendingOperationWarning';
 import { useOptionalToast } from '@/hooks/use-toast';
 import { PRODUCT_NAME } from '@/layouts/shell-session';
 import { ShellFrame } from './ShellFrame';
@@ -60,11 +61,15 @@ export function AppShell() {
       }}
       permissions={permissions}
       banner={
-        signingOut ? (
-          <Banner tone="info" title="Signing out…" />
-        ) : permissionsChanged ? (
-          <PermissionsChangedBanner />
-        ) : null
+        <>
+          {signingOut ? (
+            <Banner tone="info" title="Signing out…" />
+          ) : permissionsChanged ? (
+            <PermissionsChangedBanner />
+          ) : null}
+          {/* Stage 08: on every page while an operation has no confirmed outcome. */}
+          <PendingOperationWarning />
+        </>
       }
       onSignOut={signOut}
     />

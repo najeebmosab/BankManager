@@ -65,11 +65,37 @@ export const DETAIL_PAGES: readonly DetailPage[] = [
     { label: 'Accounts', to: '/accounts' },
     'accounts.view',
   ),
+  // TXN-02 opens over the list (TXN-01) at its own address.
+  detailPage(
+    '/transactions/:id',
+    'Transaction details',
+    { label: 'Transactions', to: '/transactions' },
+    'transactions.view',
+  ),
 ];
+
+/**
+ * TXN-03: authentication only (D-07), so that an operation stays reachable after a role
+ * change; each action is gated by its own permission (FD-03). A static segment, so it
+ * wins over `/transactions/:id`.
+ */
+export const RECOVERY_PAGE: AppPage = {
+  path: '/transactions/unresolved',
+  handle: {
+    title: 'Unresolved operation',
+    crumbs: [{ label: 'Unresolved operation' }],
+    width: 'form',
+  },
+};
 
 export const PROFILE_PAGE: AppPage = {
   path: PROFILE_PATH,
   handle: { title: 'My profile', crumbs: [{ label: 'My profile' }], width: 'form' },
 };
 
-export const APP_PAGES: readonly AppPage[] = [...SECTION_PAGES, ...DETAIL_PAGES, PROFILE_PAGE];
+export const APP_PAGES: readonly AppPage[] = [
+  ...SECTION_PAGES,
+  ...DETAIL_PAGES,
+  RECOVERY_PAGE,
+  PROFILE_PAGE,
+];

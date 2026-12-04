@@ -23,6 +23,8 @@ export interface ScriptedRequest {
   path: string;
   query: URLSearchParams;
   body: unknown;
+  /** As sent, including Authorization and Idempotency-Key. */
+  headers: Headers;
 }
 
 type Handler = (request: ScriptedRequest) => Response | Promise<Response>;
@@ -112,7 +114,13 @@ export function adminApi(
     const handler = scripted.get(`${method} ${path}`);
     if (!handler) return base.fetch(input, init);
     const body: unknown = typeof init?.body === 'string' ? JSON.parse(init.body) : undefined;
-    const request = { method, path, query: url.searchParams, body };
+    const request = {
+      method,
+      path,
+      query: url.searchParams,
+      body,
+      headers: new Headers(init?.headers),
+    };
     requests.push(request);
     return handler(request);
   };

@@ -11,7 +11,7 @@ import { ForbiddenPage } from '@/features/system/ForbiddenPage';
 import { NotFoundPage } from '@/features/system/NotFoundPage';
 import { PlaceholderPage } from '@/features/system/PlaceholderPage';
 import { RouteErrorPage } from '@/features/system/RouteErrorPage';
-import { DETAIL_PAGES, PROFILE_PAGE, SECTION_PAGES } from '@/layouts/app-pages';
+import { DETAIL_PAGES, PROFILE_PAGE, RECOVERY_PAGE, SECTION_PAGES } from '@/layouts/app-pages';
 import { BareLayout } from '@/layouts/BareLayout';
 import type { RouteHandle } from '@/layouts/route-handle';
 import { AppShell } from './AppShell';
@@ -41,6 +41,10 @@ const SECTION_MODULES: Readonly<Record<string, () => Promise<Pick<RouteObject, '
     })),
   '/roles': () =>
     import('@/features/roles/RolesPage').then(({ RolesPage }) => ({ Component: RolesPage })),
+  '/transactions': () =>
+    import('@/features/transactions/TransactionsPage').then(({ TransactionsPage }) => ({
+      Component: TransactionsPage,
+    })),
 };
 
 /** One page per navigation destination, from the same list as the sidebar. */
@@ -61,6 +65,10 @@ const DETAIL_MODULES: Readonly<Record<string, () => Promise<Pick<RouteObject, 'C
   '/accounts/:id': () =>
     import('@/features/accounts/AccountDetailsPage').then(({ AccountDetailsPage }) => ({
       Component: AccountDetailsPage,
+    })),
+  '/transactions/:id': () =>
+    import('@/features/transactions/TransactionsPage').then(({ TransactionsPage }) => ({
+      Component: TransactionsPage,
     })),
 };
 
@@ -108,6 +116,15 @@ export const routes: RouteObject[] = [
         children: [
           ...sectionRoutes,
           ...detailRoutes,
+          {
+            path: RECOVERY_PAGE.path,
+            lazy: () =>
+              import('@/features/transactions/RecoveryPage').then(({ RecoveryPage }) => ({
+                Component: RecoveryPage,
+              })),
+            handle: RECOVERY_PAGE.handle,
+            hydrateFallbackElement: <></>,
+          },
           page(
             PROFILE_PAGE.path,
             <PlaceholderPage

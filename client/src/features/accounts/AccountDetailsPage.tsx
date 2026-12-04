@@ -1,5 +1,5 @@
-import { FileQuestion } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { ArrowDownToLine, ArrowLeftRight, ArrowUpFromLine, FileQuestion } from 'lucide-react';
+import { type ReactNode, useEffect, useRef, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router';
 import { CopyableValue } from '@/components/data-display/CopyableValue';
 import { DescriptionList } from '@/components/data-display/DescriptionList';
@@ -20,6 +20,8 @@ import {
   fullName,
   OBJECT_ID_PATTERN,
 } from '@/features/customers/customer-model';
+import { FinancialDialog } from '@/features/transactions/FinancialDialog';
+import { startPermissions, type TransactionType } from '@/features/transactions/transaction-model';
 import { PageHeader } from '@/layouts/PageHeader';
 import { ApiError } from '@/lib/api-error';
 import { formatDateTime } from '@/lib/dates';
@@ -53,6 +55,7 @@ export function AccountDetailsPage() {
   // The history tab exists only with transactions.view; without it API-22 is not sent.
   const showHistory = params.get('section') === 'transactions' && can('transactions.view');
   const [dialog, setDialog] = useState<AccountDialog | null>(null);
+  const [operation, setOperation] = useState<TransactionType | null>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   const { error } = query;
   // The server answers 400 for an identifier it cannot read, and 404 for an unknown one.
@@ -146,6 +149,16 @@ export function AccountDetailsPage() {
               customerStatusFailed={customerStatusFailed}
               showCustomer={canViewCustomer}
               closeNote={account.status === 'frozen' && can('accounts.close')}
+              // D7-10 (Stage 08): offered only while money can move; the server decides.
+              moneyActions={
+                reason === null ? (
+                  <MoneyActions
+                    onStart={(kind) => {
+                      setOperation(kind);
+                    }}
+                  />
+                ) : null
+              }
             />
           )}
         </>
@@ -162,6 +175,16 @@ export function AccountDetailsPage() {
         <LoadingSkeleton shape="details" count={6} />
       )}
       <AccountDialogs dialog={dialog} onChange={setDialog} />
+      {operation && account ? (
+        <FinancialDialog
+          key={operation}
+          kind={operation}
+          account={account}
+          onOpenChange={(open) => {
+            if (!open) setOperation(null);
+          }}
+        />
+      ) : null}
     </div>
   );
 }
@@ -185,12 +208,21 @@ function AccountNotFound() {
 }
 
 /** The balance with its currency, as on ACC-02 and the summary of ACC-03. */
-function BalanceCard({ account, closeNote }: { account: Account; closeNote: boolean }) {
+function BalanceCard({
+  account,
+  closeNote,
+  moneyActions,
+}: {
+  account: Account;
+  closeNote: boolean;
+  moneyActions: ReactNode;
+}) {
   return (
     <Card title="Balance">
       {/* No control edits a balance; money moves only through transactions (Stage 08). */}
       <Money minor={account.balanceMinor} size="xl" />
       <p className="text-fg-muted">Israeli new shekel (ILS)</p>
+      {moneyActions}
       {closeNote ? (
         <p className="text-fg-muted">
           Closing is not available while the account is frozen. Unfreeze it first.
@@ -206,18 +238,20 @@ function AccountSections({
   customerStatusFailed,
   showCustomer,
   closeNote,
+  moneyActions,
 }: {
   account: Account;
   customerStatus: CustomerStatus | null;
   customerStatusFailed: boolean;
   showCustomer: boolean;
   closeNote: boolean;
+  moneyActions: ReactNode;
 }) {
   const holder = account.customer;
   return (
     <div className="grid min-w-0 items-start gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
       <div className="flex min-w-0 flex-col gap-4">
-        <BalanceCard account={account} closeNote={closeNote} />
+        <BalanceCard account={account} closeNote={closeNote} moneyActions={moneyActions} />
         <Card title="Account information">
           <DescriptionList
             items={[
@@ -265,6 +299,34 @@ function AccountSections({
           />
         </Card>
       ) : null}
+    </div>
+  );
+}
+
+const MONEY_ACTIONS = [
+  { kind: 'deposit', label: 'Deposit', icon: ArrowDownToLine },
+  { kind: 'withdrawal', label: 'Withdraw', icon: ArrowUpFromLine },
+  { kind: 'transfer', label: 'Transfer', icon: ArrowLeftRight },
+] as const;
+
+/** Deposit, Withdraw, Transfer with this account preselected (ACC-02, D7-10). */
+function MoneyActions({ onStart }: { onStart: (kind: TransactionType) => void }) {
+  const can = useCan();
+  const permitted = MONEY_ACTIONS.filter((action) => can(...startPermissions(action.kind)));
+  if (permitted.length === 0) return null;
+  return (
+    <div className="mt-4 flex flex-wrap gap-2">
+      {permitted.map((action) => (
+        <Button
+          key={action.kind}
+          onClick={() => {
+            onStart(action.kind);
+          }}
+        >
+          <action.icon aria-hidden="true" />
+          {action.label}
+        </Button>
+      ))}
     </div>
   );
 }

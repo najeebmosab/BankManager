@@ -44,6 +44,11 @@ export interface RequestOptions<T> {
   headers?: Readonly<Record<string, string>>;
   /** Left to the browser default (same origin) unless a route needs otherwise. */
   credentials?: RequestCredentials;
+  /**
+   * Called with the response headers of a successful answer, before it is returned
+   * (for example `Idempotent-Replayed`). Never called for a failure.
+   */
+  onHeaders?: (headers: Headers) => void;
 }
 
 export interface ApiClient {
@@ -58,7 +63,16 @@ export function createApiClient(baseUrl: string, fetchImpl?: typeof fetch): ApiC
   return {
     async request(
       path,
-      { schema, envelope: whole = false, method = 'GET', body, signal, headers, credentials },
+      {
+        schema,
+        envelope: whole = false,
+        method = 'GET',
+        body,
+        signal,
+        headers,
+        credentials,
+        onHeaders,
+      },
     ) {
       const sent: Record<string, string> = { Accept: 'application/json' };
       const init: RequestInit = { method, headers: sent };
@@ -88,7 +102,10 @@ export function createApiClient(baseUrl: string, fetchImpl?: typeof fetch): ApiC
         const envelope = successEnvelopeSchema.safeParse(payload);
         if (envelope.success) {
           const data = schema.safeParse(whole ? payload : envelope.data.data);
-          if (data.success) return data.data;
+          if (data.success) {
+            onHeaders?.(response.headers);
+            return data.data;
+          }
         }
       } else {
         const failure = errorEnvelopeSchema.safeParse(payload);

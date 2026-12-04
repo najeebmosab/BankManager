@@ -92,7 +92,6 @@ describe('application routes', () => {
   });
 
   it.each([
-    ['/transactions', 'Transactions'],
     ['/reports', 'Reports'],
     ['/audit-logs', 'Audit Logs'],
     ['/settings', 'Settings'],
@@ -109,6 +108,7 @@ describe('application routes', () => {
     ['/employees', 'Employees'],
     ['/roles', 'Roles & Permissions'],
     ['/accounts', 'Accounts'],
+    ['/transactions', 'Transactions'],
   ])('shows the implemented page at %s instead of a placeholder', async (path, title) => {
     renderAt(path);
 
@@ -458,17 +458,21 @@ describe('development-only routes', () => {
     vi.stubEnv('DEV', false);
     vi.resetModules();
     const production = await import('./routes');
-    // The reloaded modules have their own contexts, so the provider is reloaded too.
+    // The reloaded modules have their own contexts, so the providers are reloaded too.
     const { SessionProvider: Provider } = await import('@/features/auth/SessionProvider');
+    const { AppProviders: Providers } = await import('./AppProviders');
+    const { createQueryClient: createClient } = await import('./query-client');
 
     expect(paths(production.routes)).toEqual(PRODUCTION_PATHS);
     const router = createMemoryRouter(production.routes, {
       initialEntries: ['/settings?permissions='],
     });
     render(
-      <Provider controller={createTestSession(signedInApi())}>
-        <RouterProvider router={router} />
-      </Provider>,
+      <Providers queryClient={createClient()}>
+        <Provider controller={createTestSession(signedInApi())}>
+          <RouterProvider router={router} />
+        </Provider>
+      </Providers>,
     );
     expect(await heading('Settings')).toBeInTheDocument();
   });

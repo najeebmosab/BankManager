@@ -270,9 +270,12 @@ describe('ACC-D4 close account', () => {
     const { dialog } = await open('Close account', 'The account cannot be closed yet');
 
     expect(within(dialog).getByText('The balance must be exactly ₪0.00')).toBeInTheDocument();
-    expect(within(dialog).getByText(/withdrawn or transferred by an employee/)).toBeInTheDocument();
+    // An actor who may empty the account is told to (Stage 08); the dialog itself
+    // starts no money movement.
+    expect(
+      within(dialog).getByText('Withdraw or transfer the whole balance, then close the account.'),
+    ).toBeInTheDocument();
     expect(within(dialog).queryByRole('button', { name: /permanently/ })).toBeNull();
-    // No money action before Stage 08 (D7-10).
     expect(within(dialog).queryByRole('button', { name: /Withdraw|Transfer/ })).toBeNull();
     expect(within(dialog).getByRole('button', { name: 'Close' })).toBeInTheDocument();
     expect(admin.sent(`POST ${PATH}/close`)).toHaveLength(0);

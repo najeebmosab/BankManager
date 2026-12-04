@@ -93,8 +93,11 @@ describe('ACC-02 account details', () => {
         .getAllByRole('link')
         .map((tab) => tab.textContent.trim()),
     ).toEqual(['Details', 'Transaction history']);
-    // No money action before Stage 08 (D7-10), no reason banner, no history request.
-    expect(screen.queryByRole('button', { name: /Deposit|Withdraw|Transfer/ })).toBeNull();
+    // The money actions of an active account (Stage 08, D7-10); no reason banner, no
+    // history request.
+    for (const action of ['Deposit', 'Withdraw', 'Transfer']) {
+      expect(screen.getAllByRole('button', { name: action }).length).toBeGreaterThan(0);
+    }
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
     expect(admin.sent(`GET ${HISTORY}`)).toHaveLength(0);
   });
@@ -273,8 +276,11 @@ describe('ACC-03 account transaction history', () => {
     const incoming = rowOf('Transactions of account ACC-TEST0001', 'TXN-TEST0002');
     expect(within(incoming).getByText('+₪200.00')).toBeInTheDocument();
     expect(within(incoming).getByText('Cash')).toBeInTheDocument();
-    // Transaction details arrive in Stage 08 (D7-09).
-    expect(within(incoming).queryByRole('link', { name: /TXN-TEST/ })).toBeNull();
+    // Each row opens TXN-02 (Stage 08, D7-09).
+    expect(within(incoming).getByRole('link', { name: /TXN-TEST0002/ })).toHaveAttribute(
+      'href',
+      `/transactions/${id(0x202)}`,
+    );
     expect(screen.queryByRole('button', { name: /Edit|Delete/ })).toBeNull();
   });
 

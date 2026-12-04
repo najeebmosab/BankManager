@@ -112,7 +112,10 @@ export function AppLayout({ session, forbidden, onSignOut, banner }: AppLayoutPr
           className="flex-1 px-4 pt-4 pb-8 md:px-6 md:pt-6 md:pb-10 lg:px-8 lg:pt-8 lg:pb-12"
         >
           <div className={pageVariants({ width: route.width })}>
-            {banner ? <div className="mb-4 md:mb-6">{banner}</div> : null}
+            {banner ? (
+              // Empty when every banner is hidden; several banners stack.
+              <div className="mb-4 flex flex-col gap-3 empty:hidden md:mb-6">{banner}</div>
+            ) : null}
             <PageTransition key={pathname} className="space-y-4 md:space-y-6">
               {route.access === 'redirect' ? <Navigate to={landing} replace /> : null}
               {route.access === 'denied' ? forbidden : null}

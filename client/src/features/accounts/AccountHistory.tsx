@@ -1,5 +1,6 @@
 import { ReceiptText } from 'lucide-react';
 import { useMemo } from 'react';
+import { useLocation } from 'react-router';
 import { Money } from '@/components/data-display/Money';
 import { SubjectSummary } from '@/components/data-display/SubjectSummary';
 import { DataTable } from '@/components/data-table/DataTable';
@@ -7,6 +8,7 @@ import { defineSelectFilter } from '@/components/data-table/filter-bar';
 import { FilterBar } from '@/components/data-table/FilterBar';
 import { isoDate, type ListParamsConfig, oneOf } from '@/components/data-table/list-params';
 import { useListSearchParams } from '@/components/data-table/use-list-search-params';
+import { transactionPath } from '@/features/transactions/transaction-api';
 import { ApiError } from '@/lib/api-error';
 import { useAccountHistory } from './account-api';
 import { historyColumns } from './account-columns';
@@ -42,9 +44,10 @@ const TYPE_OPTIONS = [
 
 /**
  * ACC-03: the money movements of one account, read only (API-22). Mounted only for an
- * actor holding `transactions.view`. Rows do not open TXN-02 before Stage 08 (D7-09).
+ * actor holding `transactions.view`. A row opens TXN-02, which returns here (D7-09).
  */
 export function AccountHistory({ account }: { account: Account }) {
+  const location = useLocation();
   const list = useListSearchParams(HISTORY_LIST);
   const { state } = list;
   const { filters } = state;
@@ -106,6 +109,10 @@ export function AccountHistory({ account }: { account: Account }) {
         columns={columns}
         rows={rows}
         getRowId={(transaction) => transaction.id}
+        getRowLink={(transaction) => ({
+          to: transactionPath(transaction.id),
+          state: { returnTo: `${location.pathname}${location.search}` },
+        })}
         sorting={{
           fields: HISTORY_SORT_FIELDS,
           value: state.sort,

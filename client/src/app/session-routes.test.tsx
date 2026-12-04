@@ -273,7 +273,12 @@ describe('permission gates', () => {
       'href',
       '/customers',
     );
-    expect(api.sent.map((r) => r.path)).toEqual(['/auth/refresh']);
+    // The refused page requests no data. The shell asks only for the employee's own
+    // pending operation (API-52, D-07), which every employee may read.
+    expect(
+      api.sent.map((r) => r.path).filter((path) => path !== '/transactions/operations/pending'),
+    ).toEqual(['/auth/refresh']);
+    expect(api.sent.map((r) => r.path)).toContain('/transactions/operations/pending');
   });
 
   it('send the start page to the first permitted page', async () => {
