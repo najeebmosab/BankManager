@@ -15,7 +15,7 @@ import {
 import {
   type CollectionName,
   databaseOf,
-  NINE_COLLECTIONS,
+  APPROVED_COLLECTIONS,
   type Raw,
   rawCollection,
   useTestDatabase,
@@ -61,6 +61,15 @@ const EXPECTED: Record<CollectionName, Record<string, Expected>> = {
     createdAt_id: { key: 'createdAt:1,_id:1' },
     amountMinor_id: { key: 'amountMinor:1,_id:1' },
   },
+  // FD-01, FD-02 (Stage 08): one record per key, and one pending record per employee.
+  financialOperations: {
+    performedBy_idempotencyKey_unique: { key: 'performedBy:1,idempotencyKey:1', unique: true },
+    performedBy_pending_unique: {
+      key: 'performedBy:1',
+      unique: true,
+      partial: { status: 'pending' },
+    },
+  },
   employees: {
     employeeNumber_unique: { key: 'employeeNumber:1', unique: true },
     email_unique: { key: 'email:1', unique: true },
@@ -101,12 +110,12 @@ const EXPECTED: Record<CollectionName, Record<string, Expected>> = {
 };
 
 describe('T-DB-04 index inventory', () => {
-  it('has exactly the nine approved collections', async () => {
+  it('has exactly the ten approved collections', async () => {
     const found = await databaseOf(database.owner()).listCollections().toArray();
-    expect(found.map((entry) => entry.name).sort()).toStrictEqual([...NINE_COLLECTIONS].sort());
+    expect(found.map((entry) => entry.name).sort()).toStrictEqual([...APPROVED_COLLECTIONS].sort());
   });
 
-  it.each(NINE_COLLECTIONS)('matches on %s', async (name) => {
+  it.each(APPROVED_COLLECTIONS)('matches on %s', async (name) => {
     const found = await listIndexes(database.owner(), name);
     const actual = Object.fromEntries(
       found

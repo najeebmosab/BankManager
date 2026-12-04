@@ -10,6 +10,7 @@ import {
   auditDocument,
   customerDocument,
   depositDocument,
+  operationDocument,
   employeeDocument,
   newId,
   permissionDocument,
@@ -20,7 +21,7 @@ import {
 import {
   databaseOf,
   documentCounts,
-  NINE_COLLECTIONS,
+  APPROVED_COLLECTIONS,
   rawCollection,
   testConfig,
   useTestDatabase,
@@ -38,6 +39,7 @@ const SEEDS = {
   customers: () => customerDocument(),
   accounts: () => accountDocument(),
   transactions: () => depositDocument(),
+  financialOperations: () => operationDocument(),
   employees: () => employeeDocument(),
   roles: () => roleDocument(),
   permissions: () => permissionDocument(),
@@ -50,14 +52,14 @@ let before: unknown;
 
 async function contents() {
   const found: unknown[] = [];
-  for (const name of NINE_COLLECTIONS) {
+  for (const name of APPROVED_COLLECTIONS) {
     found.push(await rawCollection(database.owner(), name).find().toArray());
   }
   return found;
 }
 
 beforeAll(async () => {
-  for (const name of NINE_COLLECTIONS) {
+  for (const name of APPROVED_COLLECTIONS) {
     await rawCollection(database.owner(), name).insertOne({ ...SEEDS[name]() });
   }
   before = await contents();
@@ -109,6 +111,7 @@ describe('T-DB-11 the application user', () => {
       'bankmanager_test.customers': write,
       'bankmanager_test.accounts': write,
       'bankmanager_test.transactions': append,
+      'bankmanager_test.financialOperations': write,
       'bankmanager_test.employees': write,
       'bankmanager_test.roles': ['find', 'insert', 'remove', 'update'],
       'bankmanager_test.permissions': ['find'],
@@ -118,7 +121,7 @@ describe('T-DB-11 the application user', () => {
     });
   });
 
-  it.each(NINE_COLLECTIONS.filter((name) => name !== 'roles'))(
+  it.each(APPROVED_COLLECTIONS.filter((name) => name !== 'roles'))(
     'cannot remove from %s',
     async (name) => {
       await expect(app(name).deleteOne({})).rejects.toMatchObject(denied);

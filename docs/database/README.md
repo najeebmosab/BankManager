@@ -1,6 +1,6 @@
 # Database Documentation
 
-Status: describes the **implemented** database foundation of Stage 02 (MongoDB 8.0.38, Mongoose 9.13.1). The specifications remain authoritative for requirements and design: [08 Database Design](../specifications/08_DATABASE_DESIGN.md), [09 Business Rules](../specifications/09_BUSINESS_RULES.md), [11 Security](../specifications/11_SECURITY_ARCHITECTURE.md), and [ADR-011](../decisions/ADR-011-mongodb-environment-selection.md). If a page here disagrees with a specification or with the code, report it.
+Status: describes the **implemented** database foundation of Stage 02, extended in Stage 08 by the tenth collection `financialOperations` ([ADR-014](../decisions/ADR-014-server-side-financial-recovery.md) B+, 2026-12-04) (MongoDB 8.0.38, Mongoose 9.13.1). The specifications remain authoritative for requirements and design: [08 Database Design](../specifications/08_DATABASE_DESIGN.md), [09 Business Rules](../specifications/09_BUSINESS_RULES.md), [11 Security](../specifications/11_SECURITY_ARCHITECTURE.md), and [ADR-011](../decisions/ADR-011-mongodb-environment-selection.md). If a page here disagrees with a specification or with the code, report it.
 
 | Document | Content |
 |---|---|
@@ -17,4 +17,4 @@ Status: describes the **implemented** database foundation of Stage 02 (MongoDB 8
 
 ## Not part of this foundation
 
-No banking business service, banking endpoint, or banking page exists. Stage 04 added authentication, authorization checks, the audit writer, and the [development administrator seed](08_SEED_DATA_AND_BOOTSTRAP.md#development-administrator) on top of this foundation, without a schema or index change. Deposits, withdrawals, transfers, account closing, role administration, and idempotent request recovery belong to later [stages](../specifications/12_DEVELOPMENT_PLAN.md). The primitives here are building blocks and prove nothing about those future services.
+The banking services of Stages 05 to 08 (administration, customers, accounts, money movements and recovery) are built on this foundation; their guarantees are proven by their own database tests (`server/src/tests/database/`). Stage 04 added authentication, authorization checks, the audit writer, and the [development administrator seed](08_SEED_DATA_AND_BOOTSTRAP.md#development-administrator) on top of this foundation, without a schema or index change. Deposits, withdrawals, transfers, account closing, role administration, and idempotent request recovery belong to later [stages](../specifications/12_DEVELOPMENT_PLAN.md). The primitives here are building blocks and prove nothing about those future services.

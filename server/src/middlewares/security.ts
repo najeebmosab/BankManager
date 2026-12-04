@@ -28,6 +28,7 @@ export function corsPolicy(config: AppConfig): RequestHandler {
   return cors({
     origin: [config.clientOrigin],
     credentials: true,
-    exposedHeaders: [REQUEST_ID_HEADER],
+    // The replay marker of a financial answer (10 §6, OI-24).
+    exposedHeaders: [REQUEST_ID_HEADER, 'Idempotent-Replayed'],
   });
 }

@@ -21,6 +21,7 @@ Runtime privileges:
 |---|:-:|:-:|:-:|:-:|
 | customers, accounts, employees, sessions | ✔ | ✔ | ✔ | |
 | transactions, auditLogs | ✔ | ✔ | | |
+| financialOperations (Stage 08) | ✔ | ✔ | ✔ | |
 | roles | ✔ | ✔ | ✔ | ✔ |
 | permissions | ✔ | | | |
 | settings | ✔ | | ✔ | |

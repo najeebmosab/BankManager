@@ -12,11 +12,12 @@ import { findSchemaProblems, initializeSchema } from '../../../database/schema.j
 import { odm } from '../../../shared/odm.js';
 import { assertSafeTestDatabase, developmentPorts, testInstancePort } from './safety.js';
 
-/** Hand-written: the nine approved collections (08 §1). */
-export const NINE_COLLECTIONS = [
+/** Hand-written: the ten approved collections (08 §1; the tenth by FD-01, Stage 08). */
+export const APPROVED_COLLECTIONS = [
   'customers',
   'accounts',
   'transactions',
+  'financialOperations',
   'employees',
   'roles',
   'permissions',
@@ -25,7 +26,7 @@ export const NINE_COLLECTIONS = [
   'settings',
 ] as const;
 
-export type CollectionName = (typeof NINE_COLLECTIONS)[number];
+export type CollectionName = (typeof APPROVED_COLLECTIONS)[number];
 /** The identifiers used here: ObjectIds, and the string ID of the settings record. */
 export type StoredId = mongoose.mongo.ObjectId | string;
 
@@ -82,12 +83,12 @@ export function rawCollection(connection: Connection, name: string) {
 /** Deletes documents only, so collections, validators, and indexes stay. */
 export async function cleanDatabase(owner: Connection): Promise<void> {
   await assertSafeTestDatabase(owner, testConfig('owner'));
-  for (const name of NINE_COLLECTIONS) await rawCollection(owner, name).deleteMany({});
+  for (const name of APPROVED_COLLECTIONS) await rawCollection(owner, name).deleteMany({});
 }
 
 export async function documentCounts(connection: Connection): Promise<Record<string, number>> {
   const counts: Record<string, number> = {};
-  for (const name of NINE_COLLECTIONS) {
+  for (const name of APPROVED_COLLECTIONS) {
     counts[name] = await rawCollection(connection, name).countDocuments();
   }
   return counts;

@@ -23,7 +23,7 @@ export type ErrorsByStatus = Readonly<Record<number, readonly string[]>>;
 export interface AdministrationOperation {
   readonly operationId: string;
   readonly summary: string;
-  readonly tag: 'Customers' | 'Accounts' | 'Employees' | 'Roles';
+  readonly tag: 'Customers' | 'Accounts' | 'Transactions' | 'Employees' | 'Roles';
   readonly permission: string;
   readonly path?: 'id';
   readonly query?: z.ZodObject;
@@ -31,6 +31,10 @@ export interface AdministrationOperation {
   readonly status?: 200 | 201;
   readonly data: z.ZodType;
   readonly paginated?: true;
+  /** The request carries a required `Idempotency-Key` header (BR-IDM-01). */
+  readonly idempotencyKey?: true;
+  /** A replayed answer carries `Idempotent-Replayed: true` (10 §6). */
+  readonly replayHeader?: true;
   readonly errors?: readonly ErrorsByStatus[];
 }
 

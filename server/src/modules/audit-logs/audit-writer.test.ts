@@ -12,6 +12,8 @@ const sessionId = new Types.ObjectId();
 const role = new Types.ObjectId();
 const customer = new Types.ObjectId();
 const account = new Types.ObjectId();
+const transaction = new Types.ObjectId();
+const operation = new Types.ObjectId();
 
 type Actor = 'self' | 'other' | 'none';
 
@@ -19,7 +21,18 @@ type Actor = 'self' | 'other' | 'none';
 const EXPECTED: Readonly<
   Record<
     TransactionalAuditAction,
-    readonly ['Session' | 'Role' | 'Employee' | 'Customer' | 'Account', Actor]
+    readonly [
+      (
+        | 'Session'
+        | 'Role'
+        | 'Employee'
+        | 'Customer'
+        | 'Account'
+        | 'Transaction'
+        | 'FinancialOperation'
+      ),
+      Actor,
+    ]
   >
 > = {
   'auth.login.succeeded': ['Employee', 'self'],
@@ -44,6 +57,11 @@ const EXPECTED: Readonly<
   'account.frozen': ['Account', 'other'],
   'account.unfrozen': ['Account', 'other'],
   'account.closed': ['Account', 'other'],
+  // Stage 08 money: the ledger record is the entity; a cancellation names the operation.
+  'transaction.deposit': ['Transaction', 'other'],
+  'transaction.withdrawal': ['Transaction', 'other'],
+  'transaction.transfer': ['Transaction', 'other'],
+  'transaction.cancelled': ['FinancialOperation', 'other'],
   'role.created': ['Role', 'other'],
   'role.updated': ['Role', 'other'],
   'role.deleted': ['Role', 'other'],
@@ -51,12 +69,14 @@ const EXPECTED: Readonly<
 
 const ENTITY_IDS: Readonly<
   Record<
-    'Session' | 'Role' | 'Employee' | 'Customer' | 'Account',
+    'Session' | 'Role' | 'Employee' | 'Customer' | 'Account' | 'Transaction' | 'FinancialOperation',
     InstanceType<typeof Types.ObjectId>
   >
 > = {
   Customer: customer,
   Account: account,
+  Transaction: transaction,
+  FinancialOperation: operation,
   Session: sessionId,
   Role: role,
   Employee: employee,

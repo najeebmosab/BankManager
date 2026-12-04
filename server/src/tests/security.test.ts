@@ -35,7 +35,10 @@ describe('CORS', () => {
 
     expect(response.headers['access-control-allow-origin']).toBe(TEST_ORIGIN);
     expect(response.headers['access-control-allow-credentials']).toBe('true');
-    expect(response.headers['access-control-expose-headers']).toBe('X-Request-Id');
+    // The replay marker of a financial answer is readable by the client (10 §6).
+    expect(response.headers['access-control-expose-headers']).toBe(
+      'X-Request-Id,Idempotent-Replayed',
+    );
   });
 
   it('answers a preflight from the configured origin', async () => {

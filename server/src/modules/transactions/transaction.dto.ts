@@ -1,8 +1,9 @@
 /**
- * The Transaction shape of 10 §2 (OI-07), read only in Stage 07 (API-22). Nothing is
- * copied that is not named, so `idempotencyKey` and `requestFingerprint` never reach a
- * response. The performer is a minimal `EmployeeRef`; accounts appear as ID and number.
- * `balanceSnapshots` needs `accounts.view`, which every caller of API-22 holds.
+ * The Transaction shape of 10 §2 (OI-07): API-15, 22 to 27, and the execution of a
+ * financial operation (Stage 08). Nothing is copied that is not named, so
+ * `idempotencyKey` and `requestFingerprint` never reach a response. The performer is a
+ * minimal `EmployeeRef`; accounts appear as ID and number. `balanceSnapshots` is
+ * included only for an actor holding `accounts.view`.
  */
 import type { Types } from 'mongoose';
 import { z } from 'zod';
@@ -27,13 +28,15 @@ export const transactionSchema = z.strictObject({
   amountMinor: z.int().positive(),
   currency: z.literal('ILS'),
   description: z.string(),
-  balanceSnapshots: z.array(
-    z.strictObject({
-      accountId: z.string(),
-      beforeMinor: z.int().nonnegative(),
-      afterMinor: z.int().nonnegative(),
-    }),
-  ),
+  balanceSnapshots: z
+    .array(
+      z.strictObject({
+        accountId: z.string(),
+        beforeMinor: z.int().nonnegative(),
+        afterMinor: z.int().nonnegative(),
+      }),
+    )
+    .optional(),
   performedBy: employeeRefSchema,
   createdAt: z.iso.datetime(),
 });
@@ -92,6 +95,7 @@ function accountRef(
 export function toTransaction(
   transaction: StoredTransaction,
   references: TransactionReferences,
+  { withSnapshots }: { readonly withSnapshots: boolean },
 ): TransactionDto {
   const performedBy = references.employees.get(transaction.performedBy.toString());
   if (performedBy === undefined) throw missingReference('employee');
@@ -106,11 +110,15 @@ export function toTransaction(
     amountMinor: fromStoredMinor(transaction.amountMinor),
     currency: transaction.currency,
     description: transaction.description,
-    balanceSnapshots: transaction.balanceSnapshots.map((snapshot) => ({
-      accountId: snapshot.accountId.toString(),
-      beforeMinor: fromStoredMinor(snapshot.beforeMinor),
-      afterMinor: fromStoredMinor(snapshot.afterMinor),
-    })),
+    ...(withSnapshots
+      ? {
+          balanceSnapshots: transaction.balanceSnapshots.map((snapshot) => ({
+            accountId: snapshot.accountId.toString(),
+            beforeMinor: fromStoredMinor(snapshot.beforeMinor),
+            afterMinor: fromStoredMinor(snapshot.afterMinor),
+          })),
+        }
+      : {}),
     performedBy,
     createdAt: transaction.createdAt.toISOString(),
   };

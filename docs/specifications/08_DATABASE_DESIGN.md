@@ -1,6 +1,6 @@
 # 08 — Database Design
 
-Status: **APPROVED** and implemented in Stage 02 as models, validators, indexes, and coordination primitives. No business service uses them yet. As-built detail is in [docs/database](../database/README.md). Rules are in [09](09_BUSINESS_RULES.md).
+Status: **APPROVED** and implemented in Stage 02 as models, validators, indexes, and coordination primitives; used by the business services of Stages 04 to 08. The tenth collection `financialOperations` (§4.10) was added on 2026-12-04 (ADR-014 B+, FD-01). As-built detail is in [docs/database](../database/README.md). Rules are in [09](09_BUSINESS_RULES.md).
 
 ## 1. Conventions
 
@@ -51,6 +51,7 @@ A field without a stated default has none. "None" under concurrency means no cro
 | sessions | Sign-in sessions | Created, rotated, revoked, expired by TTL | Token hashes | Conditional rotation and revocation |
 | auditLogs | Activity record | Append only | Redacted changes, actor references | None |
 | settings | One system record | Seeded once; only bank name changes | None | Single-document atomic update; last write wins |
+| financialOperations | Registered financial operations and their resolution (ADR-014 B+, added 2026-12-04) | `pending` → exactly one of `executed`, `rejected`, `cancelled`; terminal for ever; never deleted or expired | Amounts, descriptions, idempotency metadata | Unique `{performedBy, idempotencyKey}`; partial unique `{performedBy}` where `pending`; transitions filtered on `status: 'pending'` (§7) |
 
 ### 4.1 customers
 
@@ -202,7 +203,7 @@ Indexes: `{employeeId, revokedAt}`; **TTL on `expiresAt`**. Revoked sessions rem
 |---|---|:-:|---|
 | employeeId | ObjectId \| null | | null when no authenticated employee (for example failed sign-in) |
 | action | string | ✓ | from the catalog in BR-AUD-02 |
-| entityType | `Customer` `Account` `Transaction` `Employee` `Role` `Session` `settings` | ✓ | `settings` is lowercase |
+| entityType | `Customer` `Account` `Transaction` `FinancialOperation` `Employee` `Role` `Session` `settings` | ✓ | `settings` is lowercase; `FinancialOperation` added 2026-12-04 (FD-01) |
 | entityId | ObjectId \| null | | null when unknown, and always null for `settings`, whose identifier is the string `system` |
 | changes | object \| null | | allowlisted, redacted (BR-AUD-03) |
 | requestId | string | ✓ | correlation (OI-21) |
@@ -220,6 +221,31 @@ Indexes: `{entityType, entityId, createdAt, _id}`; `{entityType, createdAt, _id}
 | timezone | `Asia/Jerusalem` | ✓ | `Asia/Jerusalem` | read-only |
 | updatedBy | ObjectId \| null | | null | null for seed |
 | updatedAt | Date | ✓ | auto | |
+
+### 4.10 financialOperations
+
+Added on 2026-12-04 by the owner's approval of [ADR-014](../decisions/ADR-014-server-side-financial-recovery.md) B+ (FD-01, FD-02).
+
+| Field | Type | R | Rules |
+|---|---|:-:|---|
+| performedBy | ObjectId | ✓ | the owner; every endpoint filters on it |
+| idempotencyKey | string | ✓ | lowercase UUID; never returned (`select: false`) |
+| requestFingerprint | string \| null | ✓ | SHA-256 hex of BR-IDM-02; null only for a tombstone; never returned |
+| operation | `deposit` `withdrawal` `transfer` \| null | ✓ | null only for a tombstone |
+| sourceAccountId | ObjectId \| null | ✓ | withdrawal and transfer only |
+| destinationAccountId | ObjectId \| null | ✓ | deposit and transfer only; differs from the source |
+| amountMinor | int64 \| null | ✓ | 1 to 100,000,000; null only for a tombstone |
+| currency | `ILS` \| null | ✓ | null only for a tombstone |
+| description | string \| null | ✓ | normalized, 1–200; null only for a tombstone |
+| status | `pending` `executed` `rejected` `cancelled` | ✓ | |
+| transactionId | ObjectId \| null | ✓ | set exactly when `executed` |
+| rejectionCode | one of `ACCOUNT_NOT_FOUND` `ACCOUNT_NOT_ACTIVE` `CUSTOMER_NOT_ACTIVE` `INSUFFICIENT_BALANCE` `BALANCE_LIMIT_EXCEEDED` \| null | ✓ | set exactly when `rejected` |
+| createdAt | Date | ✓ | immutable |
+| resolvedAt | Date \| null | ✓ | set exactly when not `pending` |
+
+A **tombstone** is a `cancelled` record without payload, written when an employee cancels a key that has no record (API-55), so that a delayed registration is refused.
+
+Indexes: `performedBy_idempotencyKey_unique` `{performedBy, idempotencyKey}` unique; `performedBy_pending_unique` `{performedBy}` unique with `partialFilterExpression {status: 'pending'}` (at most one pending operation per employee, BR-IDM-09). The validator is closed (no unknown field) and ties the state fields together. Records are never deleted or expired; the runtime role has `find`, `insert`, `update` only; the model refuses updates that are not filtered on `status: 'pending'`, deletions, and re-saves.
 
 ## 5. Relationships and referential integrity
 
@@ -244,7 +270,10 @@ Under snapshot isolation, **reading** a document does not conflict with another 
 
 | Operation (in one transaction) | Writes |
 |---|---|
-| Deposit, withdrawal, transfer | each involved **customer** (`activityVersion`+1, filter `status: active`, `updatedAt` unchanged); each involved **account** (conditional balance update, `version`+1); insert transaction; audit |
+| Deposit, withdrawal, transfer | the actor's **session** (live check, as Stages 05–07); each involved **customer** in ascending ID order (`activityVersion`+1, filter `status: active`, `updatedAt` unchanged); each involved **account** in ascending ID order (conditional balance update, `version`+1); insert transaction; audit; the **operation record** `pending` → `executed` (filter `status: 'pending'`). All decisions are taken from reads **before** the first write; a conditional write that then matches nothing aborts the whole transaction (review H1) |
+| Definitive rejection of a registered operation | the actor's session; the **operation record** `pending` → `rejected` with the code (filter `status: 'pending'`); nothing else |
+| Registration (API-51) | the actor's session; insert the **operation record** (`pending`; unique key and partial unique pending index) |
+| Cancellation (API-54, 55) | the owner's session; the **operation record** `pending` → `cancelled` (filter `status: 'pending'`), or insert a tombstone; audit |
 | Customer status change | customer (conditional on expected current status, `activityVersion`+1, new `updatedAt`); then, for deactivation, verify no non-closed account; audit |
 | Customer edit (API-12) | customer (conditional on the `updatedAt` the client names, which is in the update filter; changed fields and a new, strictly later `updatedAt`; `activityVersion` unchanged); audit. Owner decision P6-03: `updatedAt` is the customer's edit version; `activityVersion` stays an internal coordination field that is never returned |
 | Account opening | customer (`activityVersion`+1, filter `status: active`, `updatedAt` unchanged); insert account; audit |
@@ -264,6 +293,8 @@ Under snapshot isolation, **reading** a document does not conflict with another 
 | Withdrawal vs freeze or closure | account | Frozen or closed accounts never receive balance changes; closure only at zero |
 | Concurrent withdrawals or transfers | account | Funds are checked in the update filter; no negative balance |
 | Concurrent duplicates | unique `{performedBy, idempotencyKey}` and account writes | Exactly one execution |
+| Execution vs cancellation of one operation | operation record (both filter on `pending`) | Exactly one terminal state; a cancellation never reverses an execution |
+| Two registrations of one employee | partial unique pending index | At most one pending operation (BR-IDM-09) |
 | Sign-in vs password change, reset, or deactivation | employee | No session survives a revocation that it raced |
 | Token issuance vs deactivation | employee | No token is written or mailed for a superseded identity |
 | Role deletion vs assignment | guard and role | No employee references a deleted role |
@@ -285,7 +316,7 @@ Seeds are repeatable and arrive with the stage that can build them correctly.
 |---|---|
 | 02 | Permissions (upsert by key) and settings (insert if missing). In one transaction, first check whether the roles collection is empty: if so, insert all five default roles; otherwise ensure only the protected role (OI-22) |
 | 04 | Development administrator, only when `SEED_ADMIN_EMAIL` and `SEED_ADMIN_PASSWORD` are provided and satisfy the password policy (OI-18) |
-| 08 | Synthetic customers, accounts, and balances produced through ledger operations so reconciliation holds |
+| 08 | Synthetic customers, accounts, and balances produced through ledger operations so reconciliation holds. Run on `bankmanager_test` in tests; on the development database only on the owner's separate instruction, additively (FD-06) |
 
 Seeding runs only when `NODE_ENV` is explicitly `development` or `test`; an unset or other value is refused. No real personal or financial data.
 

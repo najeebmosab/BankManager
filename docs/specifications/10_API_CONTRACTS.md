@@ -1,6 +1,6 @@
 # 10 — API Contracts
 
-Status: inventory **APPROVED** (49 versioned endpoints + 1 health = 50). Field-level contracts are the design baseline; items citing an OI marked PROPOSED in the register are **PROPOSED**. **Implemented: API-01 to API-08** (Stage 04), **API-09 to API-13** (Stage 06), **API-14 and API-16 to API-22** (Stage 07; Stages 06 and 07 await owner acceptance), **API-28 to API-39** (Stage 05) **and API-50** (Stage 01); the OpenAPI document describes implemented endpoints only. All other endpoints are not implemented. Any additional endpoint needs a documented justification and approval.
+Status: inventory **APPROVED** (54 versioned endpoints + 1 health = 55; API-51 to API-55 added on 2026-12-04 by the owner's approval of [ADR-014](../decisions/ADR-014-server-side-financial-recovery.md) B+, FD-01). Field-level contracts are the design baseline; items citing an OI marked PROPOSED in the register are **PROPOSED**. **Implemented: API-01 to API-08** (Stage 04), **API-09 to API-13** (Stage 06), **API-14 and API-16 to API-22** (Stage 07; Stages 06 and 07 await owner acceptance), **API-28 to API-39** (Stage 05), **API-15, API-23 to API-27, and API-51 to API-55** (Stage 08, awaiting owner acceptance) **and API-50** (Stage 01); the OpenAPI document describes implemented endpoints only. All other endpoints are not implemented. Any additional endpoint needs a documented justification and approval.
 
 ## 1. Conventions
 
@@ -60,6 +60,7 @@ Per-endpoint "Errors" lists only the additional codes.
 | AccountAcknowledgement | `id, accountNumber, status, updatedAt`: the answer of API-18 to API-21 to an actor without `accounts.view`; no balance or customer (Stage 07 decision D7-04, following P6-04) |
 | Account | `id, accountNumber, customerId, customer?: CustomerSummary (only with customers.view), accountType, balanceMinor, currency, status, createdAt, updatedAt, closedAt` |
 | EmployeeRef | `id, employeeNumber, firstName, lastName` |
+| FinancialOperation | `id, operation (deposit \| withdrawal \| transfer \| null for a cancelled unknown key), source?: {id, accountNumber?}, destination?: {id, accountNumber?}, amountMinor \| null, currency \| null, description \| null, status (pending \| executed \| rejected \| cancelled), transaction?: {id, transactionNumber} (executed), rejectionCode? (rejected), createdAt, resolvedAt \| null`. Account numbers only with `accounts.view`. Never the key or fingerprint (FD-01, 2026-12-04) |
 | Transaction | `id, transactionNumber, type, source?: {id, accountNumber}, destination?: {id, accountNumber}, amountMinor, currency, description, balanceSnapshots (only with accounts.view, also in create and replay responses; OI-07), performedBy: EmployeeRef, createdAt` |
 | Employee | `id, employeeNumber, firstName, lastName, email, phone, role {id, name}, status, activationPending, lastLoginAt, createdAt, updatedAt, allowedActions [update, changeStatus, assignRole]` |
 | Role | `id, name, description, permissionKeys [], isSystemRole, assignedEmployeeCount, createdAt, updatedAt, allowedActions [update, delete]` |
@@ -211,11 +212,12 @@ List customers. **Permission:** `customers.view`.
 
 ### Financial mutation contract (API-25 to API-27)
 
-- **Header:** `Idempotency-Key: <UUID>` (required).
+- **Header:** `Idempotency-Key: <UUID>` (required). The key must first be registered with API-51 (ADR-014 B+); the body must match the registered payload.
 - **Response 201:** Transaction. A replay returns 201 with the original Transaction and header `Idempotent-Replayed: true` (OI-24; exposed through CORS where needed).
-- **Errors:** 400 `IDEMPOTENCY_KEY_REQUIRED`, 409 `IDEMPOTENCY_KEY_CONFLICT`, 404 `ACCOUNT_NOT_FOUND`, 409 `ACCOUNT_NOT_ACTIVE`, 409 `CUSTOMER_NOT_ACTIVE`, 422 `AMOUNT_EXCEEDS_LIMIT`, 503 `TRANSACTION_OUTCOME_UNKNOWN`, 500 `IDENTIFIER_GENERATION_FAILED`.
+- **Errors:** 400 `IDEMPOTENCY_KEY_REQUIRED`, 409 `IDEMPOTENCY_KEY_CONFLICT`, 409 `OPERATION_NOT_REGISTERED`, 409 `OPERATION_CANCELLED`, 404 `ACCOUNT_NOT_FOUND`, 409 `ACCOUNT_NOT_ACTIVE`, 409 `CUSTOMER_NOT_ACTIVE`, 422 `AMOUNT_EXCEEDS_LIMIT`, 503 `TRANSACTION_OUTCOME_UNKNOWN`, 500 `IDENTIFIER_GENERATION_FAILED`.
 - **Validation:** `amountMinor` positive integer (schema), maximum 100,000,000 checked by the service so that excess returns `AMOUNT_EXCEEDS_LIMIT`; `description` 1–200; no `currency` or balance fields accepted.
-- **Rules:** BR-LIM-01, BR-FIN-01..04, 08, BR-IDM-01..08, BR-CON-01, 03, 04, 06.
+- **Definitive rejections** (`ACCOUNT_NOT_FOUND`, `ACCOUNT_NOT_ACTIVE`, `CUSTOMER_NOT_ACTIVE`, `INSUFFICIENT_BALANCE`, `BALANCE_LIMIT_EXCEEDED`) close the operation as `rejected` and are replayed with the same status and code for that key. Every other refusal leaves it `pending`.
+- **Rules:** BR-LIM-01, BR-FIN-01..04, 08, BR-IDM-01..09, BR-CON-01, 03, 04, 06.
 - Balance and ownership details never appear in error messages.
 
 ### API-25 `POST /transactions/deposit`
@@ -232,6 +234,37 @@ List customers. **Permission:** `customers.view`.
 **Purpose:** Transfer between internal accounts.
 **Permission:** `transactions.transfer`. **Body:** `sourceAccountId, destinationAccountId, amountMinor, description`.
 **Additional errors:** 422 `SAME_ACCOUNT_TRANSFER`, 422 `INSUFFICIENT_BALANCE`, 422 `BALANCE_LIMIT_EXCEEDED`. **Rules:** BR-FIN-07, BR-LIM-02.
+
+### Financial operation records (API-51 to API-55; ADR-014 B+, approved 2026-12-04)
+
+Owner only: each endpoint addresses only the caller's own records; another employee's record answers exactly as an unknown one. No new permission. Answers carry the FinancialOperation DTO; replays of API-51 answer 201 with `Idempotent-Replayed: true`.
+
+### API-51 `POST /transactions/operations`
+**Purpose:** Register a financial operation before executing it. Moves no money.
+**Permission:** the operation's permission (`transactions.deposit`, `transactions.withdraw`, or `transactions.transfer`). **Header:** `Idempotency-Key: <UUID>`. **Body:** `{operation: 'deposit', destinationAccountId, amountMinor, description}` \| `{operation: 'withdrawal', sourceAccountId, ...}` \| `{operation: 'transfer', sourceAccountId, destinationAccountId, ...}`.
+**Response 201:** FinancialOperation (`pending`, or the existing record for the same key and payload, marked replayed).
+**Errors:** 400 `IDEMPOTENCY_KEY_REQUIRED`, 409 `IDEMPOTENCY_KEY_CONFLICT`, 409 `OPERATION_CANCELLED`, 409 `UNRESOLVED_OPERATION_EXISTS`, 422 `AMOUNT_EXCEEDS_LIMIT`, 422 `SAME_ACCOUNT_TRANSFER`. Account state, funds, and limits are decided at execution. **Rules:** BR-IDM-01..05, 09.
+
+### API-52 `GET /transactions/operations/pending`
+**Purpose:** The caller's unresolved operation, from any session or device.
+**Permission:** Auth only. **Response 200:** `{operation: FinancialOperation \| null}`. **Rules:** BR-IDM-08, 09.
+
+### API-53 `POST /transactions/operations/:id/execute`
+**Purpose:** Execute (retry) the caller's operation from its stored payload; the client asks for an explicit confirmation first (FD-04).
+**Permission:** Auth only at the route; the service requires the operation's permission, the live session, and an active employee, inside the money transaction. **Body:** none.
+**Response 201:** Transaction (`Idempotent-Replayed: true` when already executed).
+**Errors:** 404 `OPERATION_NOT_FOUND`, 409 `OPERATION_CANCELLED`, 403 `FORBIDDEN`, the definitive rejections of API-25 to 27, and the common transactional errors. **Rules:** BR-IDM-03..09.
+
+### API-54 `POST /transactions/operations/:id/cancel`
+**Purpose:** Cancel the caller's pending operation so that it can never execute.
+**Permission:** Auth only (an active owner; no money permission needed, FD-03). **Body:** none.
+**Response 200:** FinancialOperation: `cancelled`, or the record unchanged if it is already `executed` or `rejected` (a cancellation never reverses money).
+**Errors:** 404 `OPERATION_NOT_FOUND`. **Audit:** `transaction.cancelled` when a pending record is cancelled. **Rules:** BR-IDM-07..09.
+
+### API-55 `POST /transactions/operations/cancel`
+**Purpose:** Cancel by key an operation whose registration answer was lost; writes a cancelled record when none exists, so that a delayed registration is refused (R7).
+**Permission:** Auth only. **Header:** `Idempotency-Key: <UUID>`. **Body:** none.
+**Response 200:** FinancialOperation. **Errors:** 400 `IDEMPOTENCY_KEY_REQUIRED`. **Audit:** `transaction.cancelled`. **Rules:** BR-IDM-07..09.
 
 ## 7. Employees
 
@@ -423,5 +456,10 @@ Liveness only; no versions, hosts, or dependency details (OI-19, **APPROVED**). 
 | API-48 | GET | /settings | Auth only | ✓ | ✓ | ✓ | ✓ | ✓ |
 | API-49 | PATCH | /settings | settings.manage | ✓ | | | | |
 | API-50 | GET | /health | Public | – | – | – | – | – |
+| API-51 | POST | /transactions/operations | the operation's permission (deposit, withdraw, or transfer) | ✓ | ✓ | ✓ | | |
+| API-52 | GET | /transactions/operations/pending | Auth only (own record) | ✓ | ✓ | ✓ | ✓ | ✓ |
+| API-53 | POST | /transactions/operations/:id/execute | Auth only at the route; the operation's permission in the service (own record) | ✓ | ✓ | ✓ | | |
+| API-54 | POST | /transactions/operations/:id/cancel | Auth only (own record) | ✓ | ✓ | ✓ | ✓ | ✓ |
+| API-55 | POST | /transactions/operations/cancel | Auth only (own key) | ✓ | ✓ | ✓ | ✓ | ✓ |
 
 Role columns show default-role access before target-level authority rules (BR-EMP-03) are applied.

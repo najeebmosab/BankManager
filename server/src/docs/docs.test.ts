@@ -28,6 +28,17 @@ describe('API documentation (OI-14)', () => {
       '/api/v1/accounts/{id}/unfreeze',
       '/api/v1/accounts/{id}/close',
       '/api/v1/accounts/{id}/transactions',
+      '/api/v1/customers/{id}/transactions',
+      '/api/v1/transactions',
+      '/api/v1/transactions/{id}',
+      '/api/v1/transactions/deposit',
+      '/api/v1/transactions/withdraw',
+      '/api/v1/transactions/transfer',
+      '/api/v1/transactions/operations',
+      '/api/v1/transactions/operations/pending',
+      '/api/v1/transactions/operations/cancel',
+      '/api/v1/transactions/operations/{id}/execute',
+      '/api/v1/transactions/operations/{id}/cancel',
       '/api/v1/employees',
       '/api/v1/employees/{id}',
       '/api/v1/employees/{id}/status',
@@ -136,7 +147,7 @@ describe('API-01 to 13 and 28 to 39 in the document', () => {
     );
 
     expect(operations.map(({ name }) => name).sort()).toStrictEqual(registered.sort());
-    expect(operations).toHaveLength(34);
+    expect(operations).toHaveLength(45);
   });
 
   it('closes every request body, with the fields of the validation schema', () => {
@@ -151,9 +162,23 @@ describe('API-01 to 13 and 28 to 39 in the document', () => {
       'address',
     ];
     const bodies = Object.fromEntries(
-      operations.flatMap(({ name, operation }) => {
+      operations.flatMap(({ name, operation }): [string, string[] | string[][]][] => {
         const schema = bodyOf(operation);
         if (schema === undefined) return [];
+        // A discriminated union (API-51): every branch is closed.
+        const branches = (schema['oneOf'] ?? schema['anyOf']) as
+          Record<string, unknown>[] | undefined;
+        if (branches !== undefined) {
+          return [
+            [
+              name,
+              branches.map((branch) => {
+                expect(branch['additionalProperties'], name).toBe(false);
+                return Object.keys(branch['properties'] as object);
+              }),
+            ],
+          ];
+        }
         expect(schema['additionalProperties'], name).toBe(false);
         return [[name, Object.keys(schema['properties'] as object)]];
       }),
@@ -172,6 +197,20 @@ describe('API-01 to 13 and 28 to 39 in the document', () => {
       'patch /api/v1/customers/{id}/status': ['status'],
       // API-18: never a balance, currency, number, or status (BR-ACC-02).
       'post /api/v1/accounts': ['customerId', 'accountType'],
+      // API-25 to 27 and 51: never a currency, balance, number, or status (10 §6).
+      'post /api/v1/transactions/deposit': ['destinationAccountId', 'amountMinor', 'description'],
+      'post /api/v1/transactions/withdraw': ['sourceAccountId', 'amountMinor', 'description'],
+      'post /api/v1/transactions/transfer': [
+        'sourceAccountId',
+        'destinationAccountId',
+        'amountMinor',
+        'description',
+      ],
+      'post /api/v1/transactions/operations': [
+        ['destinationAccountId', 'amountMinor', 'description', 'operation'],
+        ['sourceAccountId', 'amountMinor', 'description', 'operation'],
+        ['sourceAccountId', 'destinationAccountId', 'amountMinor', 'description', 'operation'],
+      ],
       // API-30 alone takes a new employee's email (OI-27).
       'post /api/v1/employees': ['firstName', 'lastName', 'email', 'phone', 'roleId'],
       'patch /api/v1/employees/{id}': ['firstName', 'lastName', 'phone'],
@@ -204,6 +243,17 @@ describe('API-01 to 13 and 28 to 39 in the document', () => {
       'post /api/v1/accounts/{id}/unfreeze',
       'post /api/v1/accounts/{id}/close',
       'get /api/v1/accounts/{id}/transactions',
+      'get /api/v1/customers/{id}/transactions',
+      'get /api/v1/transactions',
+      'get /api/v1/transactions/{id}',
+      'post /api/v1/transactions/deposit',
+      'post /api/v1/transactions/withdraw',
+      'post /api/v1/transactions/transfer',
+      'post /api/v1/transactions/operations',
+      'get /api/v1/transactions/operations/pending',
+      'post /api/v1/transactions/operations/cancel',
+      'post /api/v1/transactions/operations/{id}/execute',
+      'post /api/v1/transactions/operations/{id}/cancel',
       'get /api/v1/employees',
       'post /api/v1/employees',
       'get /api/v1/employees/{id}',

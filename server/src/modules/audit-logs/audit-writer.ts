@@ -46,6 +46,14 @@ const CUSTOMER_FIELDS: Readonly<Record<string, FieldKind>> = {
   address: 'redacted',
 };
 
+/** A money movement: its number, its accounts, and its amount in integer agorot. */
+const TRANSACTION_FIELDS: Readonly<Record<string, FieldKind>> = {
+  transactionNumber: 'text',
+  sourceAccountId: 'identifier',
+  destinationAccountId: 'identifier',
+  amountMinor: 'text',
+};
+
 /** The state-changing actions written in a transaction (Stage 04 plan 4.1, Stages 05 to 07). */
 const RULES = {
   'auth.login.succeeded': { entityType: 'Employee', actor: 'self', fields: NO_FIELDS },
@@ -116,6 +124,30 @@ const RULES = {
   'account.frozen': { entityType: 'Account', actor: 'required', fields: { status: 'text' } },
   'account.unfrozen': { entityType: 'Account', actor: 'required', fields: { status: 'text' } },
   'account.closed': { entityType: 'Account', actor: 'required', fields: { status: 'text' } },
+  // Stage 08 money movements (API-25 to 27, API-53). The ledger record is the entity;
+  // amounts may be recorded (BR-AUD-03), as text of integer agorot. Never the
+  // idempotency key or the request fingerprint.
+  'transaction.deposit': {
+    entityType: 'Transaction',
+    actor: 'required',
+    fields: TRANSACTION_FIELDS,
+  },
+  'transaction.withdrawal': {
+    entityType: 'Transaction',
+    actor: 'required',
+    fields: TRANSACTION_FIELDS,
+  },
+  'transaction.transfer': {
+    entityType: 'Transaction',
+    actor: 'required',
+    fields: TRANSACTION_FIELDS,
+  },
+  // Stage 08 cancellation of a pending operation or a key (API-54, 55; FD-01 R7).
+  'transaction.cancelled': {
+    entityType: 'FinancialOperation',
+    actor: 'required',
+    fields: { status: 'text' },
+  },
   'role.created': { entityType: 'Role', actor: 'required', fields: ROLE_FIELDS },
   'role.updated': { entityType: 'Role', actor: 'required', fields: ROLE_FIELDS },
   'role.deleted': { entityType: 'Role', actor: 'required', fields: { name: 'text' } },

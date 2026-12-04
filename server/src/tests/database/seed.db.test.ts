@@ -32,6 +32,7 @@ const EMPTY = {
   sessions: 0,
   auditLogs: 0,
   settings: 0,
+  financialOperations: 0,
 };
 const SEEDED = { ...EMPTY, roles: 5, permissions: 26, settings: 1 };
 

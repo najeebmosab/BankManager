@@ -21,15 +21,10 @@ import type { AuthenticatedActor } from '../auth/identity.js';
 import { touchActiveCustomer } from '../customers/customer.coordination.js';
 import { CustomerModel } from '../customers/customer.model.js';
 import { customerNotFound } from '../customers/customer.service.js';
-import { EmployeeModel } from '../employees/employee.model.js';
 import { confirmLiveActor } from '../roles/administration.js';
 import type { PermissionKey } from '../roles/permission-catalog.js';
-import {
-  type EmployeeRefDto,
-  toTransaction,
-  TRANSACTION_PROJECTION,
-  type TransactionDto,
-} from '../transactions/transaction.dto.js';
+import { TRANSACTION_PROJECTION, type TransactionDto } from '../transactions/transaction.dto.js';
+import { presentTransactions } from '../transactions/transaction.references.js';
 import { TransactionModel } from '../transactions/transaction.model.js';
 import {
   ACCOUNT_PROJECTION,
@@ -265,7 +260,11 @@ export function createAccountService({ now }: Pick<AuthDependencies, 'now'>) {
     },
 
     /** API-22: the movements of one account, kept after closure (BR-ACC-06). */
-    async history(accountId: Types.ObjectId, query: AccountHistoryQuery): Promise<TransactionPage> {
+    async history(
+      accountId: Types.ObjectId,
+      query: AccountHistoryQuery,
+      permissions: ReadonlySet<string>,
+    ): Promise<TransactionPage> {
       if ((await AccountModel.exists({ _id: accountId })) === null) throw accountNotFound();
       const filter = accountHistoryFilter(accountId, query);
       const totalItems = await TransactionModel.countDocuments(filter);
@@ -274,46 +273,8 @@ export function createAccountService({ now }: Pick<AuthDependencies, 'now'>) {
         .skip((query.page - 1) * query.pageSize)
         .limit(query.pageSize)
         .lean();
-      const accountIds = new Map<string, Types.ObjectId>();
-      const employeeIds = new Map<string, Types.ObjectId>();
-      for (const transaction of transactions) {
-        for (const id of [transaction.sourceAccountId, transaction.destinationAccountId]) {
-          if (id !== null) accountIds.set(id.toString(), id);
-        }
-        employeeIds.set(transaction.performedBy.toString(), transaction.performedBy);
-      }
-      const [accounts, employees] = await Promise.all([
-        accountIds.size === 0
-          ? []
-          : AccountModel.find(
-              { _id: odm.trusted({ $in: [...accountIds.values()] }) },
-              { accountNumber: 1 },
-            ).lean(),
-        employeeIds.size === 0
-          ? []
-          : EmployeeModel.find(
-              { _id: odm.trusted({ $in: [...employeeIds.values()] }) },
-              { employeeNumber: 1, firstName: 1, lastName: 1 },
-            ).lean(),
-      ]);
-      const references = {
-        accountNumbers: new Map(
-          accounts.map((account) => [account._id.toString(), account.accountNumber]),
-        ),
-        employees: new Map<string, EmployeeRefDto>(
-          employees.map((employee) => [
-            employee._id.toString(),
-            {
-              id: employee._id.toString(),
-              employeeNumber: employee.employeeNumber,
-              firstName: employee.firstName,
-              lastName: employee.lastName,
-            },
-          ]),
-        ),
-      };
       return {
-        data: transactions.map((transaction) => toTransaction(transaction, references)),
+        data: await presentTransactions(transactions, permissions),
         pagination: paginationOf(query, totalItems),
       };
     },

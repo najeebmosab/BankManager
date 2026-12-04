@@ -45,5 +45,7 @@ Generated from the implemented definitions. Every collection also has the automa
 | auditLogs | `action_createdAt_id` | `action: 1, createdAt: 1, _id: 1` |  |  |  |  |
 | auditLogs | `createdAt_id` | `createdAt: 1, _id: 1` |  |  |  |  |
 | settings | (only `_id_`) | | | | | |
+| financialOperations | `performedBy_idempotencyKey_unique` | `performedBy: 1, idempotencyKey: 1` | yes |  |  |  |
+| financialOperations | `performedBy_pending_unique` | `performedBy: 1` | yes | `{"status":"pending"}` |  |  |
 
-Total secondary indexes: 40.
+Total secondary indexes: 42 (two added in Stage 08 for `financialOperations`; `explain` evidence for the pending lookup in the Stage 08 report).

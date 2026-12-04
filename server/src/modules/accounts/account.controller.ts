@@ -46,7 +46,11 @@ export function createAccountController(accounts: AccountService) {
   const history: RequestHandler = async (req, res) => {
     const accountId = idOf(req);
     const query = parseInput(accountHistoryQuerySchema, req.query, 'query');
-    const { data, pagination } = await accounts.history(accountId, query);
+    const { data, pagination } = await accounts.history(
+      accountId,
+      query,
+      requireActor(res).permissions,
+    );
     sendPage(res, data, pagination);
   };
 

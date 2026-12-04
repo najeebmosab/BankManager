@@ -110,6 +110,6 @@ describe('T-DB-10 destructive test cleanup guard', () => {
     }
     expect((await documentCounts(owner))['settings']).toBe(1);
     await cleanDatabase(owner);
-    expect(Object.values(await documentCounts(owner))).toStrictEqual(Array(9).fill(0));
+    expect(Object.values(await documentCounts(owner))).toStrictEqual(Array(10).fill(0));
   });
 });

@@ -7,6 +7,9 @@ import { customerRoutes } from './modules/customers/customer.routes.js';
 import { createCustomerService } from './modules/customers/customer.service.js';
 import { createEmployeeService } from './modules/employees/employee.service.js';
 import { employeeRoutes } from './modules/employees/employee.routes.js';
+import { createFinancialService } from './modules/transactions/financial.service.js';
+import { transactionRoutes } from './modules/transactions/transaction.routes.js';
+import { createTransactionService } from './modules/transactions/transaction.service.js';
 import { roleRoutes } from './modules/roles/role.routes.js';
 import { createRoleService } from './modules/roles/role.service.js';
 import type { AuthDependencies } from './modules/auth/dependencies.js';
@@ -24,6 +27,7 @@ export function apiV1Routes(
     ...authRoutes(auth, limiters, logger),
     ...customerRoutes(createCustomerService(auth)),
     ...accountRoutes(createAccountService(auth)),
+    ...transactionRoutes(createTransactionService(), createFinancialService(auth)),
     ...employeeRoutes(createEmployeeService(auth, logger)),
     ...roleRoutes(createRoleService(auth)),
   ];

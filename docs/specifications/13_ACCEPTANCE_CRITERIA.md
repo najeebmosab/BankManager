@@ -40,7 +40,21 @@ Levels: U unit, C component, I integration, E end-to-end.
 | T-FIN-24 | Lost response or unknown commit retried with same key executes once | I, E | 08 |
 | T-FIN-25 | No route modifies or deletes transactions; correction is a new record | I | 08 |
 | T-FIN-26 | Closed account and inactive customer rejected | I | 08 |
-| T-FIN-27 | Unresolved operation, including a reload during the first request, keeps its key through later errors; hidden from another employee and restored when the first signs in again; no abandonment or history-based resolution, and no replacement after any wait, history view, reload, or session interruption; behaviour after a closed tab as decided under ADR-014 | C, E | 08 |
+| T-FIN-27 | Unresolved operation, including a reload during the first request, keeps its key through later errors; hidden from another employee and restored when the first signs in again; no abandonment or history-based resolution, and no replacement after any wait, history view, reload, or session interruption; after a closed tab, another browser, or another device the server record (ADR-014 B+, approved 2026-12-04) restores it | C, E | 08 |
+| T-OPS-01 | Registration is idempotent; payload stored, key and fingerprint never returned | U, I | 08 |
+| T-OPS-02 | API-25..27 refuse an unregistered key; nothing moves | I | 08 |
+| T-OPS-03 | Execute and cancel race: exactly one terminal state, for every interleaving at the test seam | I | 08 |
+| T-OPS-04 | Concurrent registrations of one employee: at most one pending (partial unique index) | I | 08 |
+| T-OPS-05 | Two tabs and two browser contexts of one employee see the same pending operation | I, E | 08 |
+| T-OPS-06 | A definitive rejection closes the record and is replayed; non-final errors never close it | I | 08 |
+| T-OPS-07 | Another employee cannot list, execute, or cancel the operation: not found | I | 08 |
+| T-OPS-08 | Permission or session revoked: execution refused; cancellation allowed with only authentication | I, E | 08 |
+| T-OPS-09 | Delayed registration and delayed execution after a cancellation do nothing | I | 08 |
+| T-OPS-10 | Cancellation by key writes a tombstone; a later registration of that key is refused | I | 08 |
+| T-OPS-11 | After an uncertain or retried registration, the client never executes automatically (R8) | C, E | 08 |
+| T-OPS-12 | Pending operation of a deactivated, then reactivated employee stays inert (FD-03 b) | I | 08 |
+| T-OPS-13 | Cancellation audited without key; no audit for registration or rejection | I | 08 |
+| T-OPS-14 | A duplicate-key error is resolved by a fresh lookup (review M1) | I | 08 |
 
 ### Concurrency and integrity
 
@@ -94,7 +108,7 @@ Levels: U unit, C component, I integration, E end-to-end.
 |---|---|:-:|:-:|
 | T-DB-01 | Connection, startup failure, and shutdown cleanup with sanitized errors | U, I | 02 |
 | T-DB-02 | Replica set and transaction capability are required | U, I | 02 |
-| T-DB-03 | Models and database validators accept valid and reject invalid documents in all nine collections | I | 02 |
+| T-DB-03 | Models and database validators accept valid and reject invalid documents in all collections (nine in Stage 02; `financialOperations` added in Stage 08) | I | 02, 08 |
 | T-DB-04 | Index inventory, uniqueness, partial, collation, and TTL definitions; drift detection | I | 02 |
 | T-DB-05 | Seed first run, repetition, concurrency, preservation, recovery, and target guard | I | 02 |
 | T-DB-06 | Money limits, int64 storage, and exact conversion | U, I | 02 |
@@ -157,7 +171,7 @@ Levels: U unit, C component, I integration, E end-to-end.
 | AC-FUN-04 | FR-CUS-01..04 | BR-ID-01, BR-CUS-01..05 | API-09..13 | T-DOM-01, 02, 11; T-CON-08; T-SEC-28 | 06 |
 | AC-FUN-05 | FR-PRF-01, 02 | BR-RBAC-08, BR-AUD-05 | API-10, 14, 15, 47 | T-SEC-22; T-DOM-09 | 06–08, 10 |
 | AC-FUN-06 | FR-ACC-01..04 | BR-ACC-01..07, BR-CON-02, 03 | API-16..22 | T-DOM-03, 04; T-CON-01; T-FIN-20 | 07 |
-| AC-FUN-07 | FR-TXN-01..07 | BR-FIN-01..10, BR-IDM-01..08, BR-LIM-01..03 | API-23..27 | T-FIN-01..27; T-UI-09, 10 | 08 |
+| AC-FUN-07 | FR-TXN-01..07 | BR-FIN-01..10, BR-IDM-01..09, BR-LIM-01..03 | API-15, 23..27, 51..55 | T-FIN-01..27; T-OPS-01..14; T-UI-09, 10 | 08 |
 | AC-FUN-08 | FR-DSH-01, 02 | BR-RPT-01..06 | API-40..42 | T-DOM-10; T-SEC-23 | 09 |
 | AC-FUN-09 | FR-RPT-01..03 | BR-RPT-01..04, 06 | API-43..46 | T-DOM-10 | 09 |
 | AC-FUN-10 | FR-AUD-01, 02 | BR-AUD-01..06 | API-47 | T-DOM-09; T-SEC-26 | 04, 10 |
@@ -178,7 +192,7 @@ Levels: U unit, C component, I integration, E end-to-end.
 | ID | Criterion | Tests | Stage |
 |---|---|---|:-:|
 | AC-DB-01 | Authenticated local replica set; the server refuses to run without transactions or the expected schema | T-DB-01, 02 | 02 |
-| AC-DB-02 | Nine collections with verified validators and indexes | T-DB-03, 04 | 02 |
+| AC-DB-02 | Approved collections (nine in Stage 02, ten from Stage 08) with verified validators and indexes | T-DB-03, 04 | 02, 08 |
 | AC-DB-03 | Reference data seeds safely and repeatably | T-DB-05 | 02 |
 | AC-DB-04 | Money limits, atomic rollback, bounded retries, and coordination primitives | T-DB-06..09, T-CON-05 | 02 |
 | AC-DB-05 | Tests cannot reach or destroy non-test data | T-DB-10 | 02 |
@@ -221,7 +235,7 @@ No unresolved critical or high finding at any stage gate.
 | AC-UI-01 | Matches Midnight Indigo and component system | NFR-UX-01 | — | — | T-UI-05; review against [04](04_DESIGN_SYSTEM.md) and the approved [design](../design/DESIGN_MASTER_REFERENCE.md) | 03B |
 | AC-UI-02 | Responsive | NFR-UX-01 | — | — | T-UI-01 | 03B–11 |
 | AC-UI-03 | States and Modal First behavior | NFR-UX-01 | — | — | T-UI-07, 08, 12 | 03B–10 |
-| AC-UI-04 | Financial safety interactions | FR-TXN-06 | BR-IDM-07, 08 | API-25..27 | T-UI-09, 10; T-FIN-27 | 08 |
+| AC-UI-04 | Financial safety interactions | FR-TXN-06 | BR-IDM-07..09 | API-25..27, 51..55 | T-UI-09, 10; T-FIN-27; T-OPS-05, 08, 11 | 08 |
 | AC-UI-05 | Permission-aware interface | FR-DSH-02, FR-RBAC-03 | BR-RBAC-01, BR-RPT-05 | API-04 | T-UI-11 | 04–10 |
 | AC-UI-06 | Design record complete and visual direction approved by the owner before final UI implementation | NFR-UX-01, NFR-DOC-01 | — | — | review of [`docs/design/`](../design/README.md) and recorded approval | 03 |
 | AC-A11Y-01 | Keyboard and focus | NFR-A11Y-01 | — | — | T-UI-02, 03 | 03B–11 |

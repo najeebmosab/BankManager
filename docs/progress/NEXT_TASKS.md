@@ -2,9 +2,14 @@
 
 **2026-12-03, closure: Stages 06 and 07 are CLOSED** ([Stage 06 closure](../reports/STAGE_06_FINAL_CLOSURE_REPORT.md), [Stage 07 closure](../reports/STAGE_07_FINAL_CLOSURE_REPORT.md)); committed locally, not pushed. **Stage 08 is not started.** Starting point: [session handoff, Stage 08 section](SESSION_HANDOFF_2026-12-03.md).
 
+**2026-12-04, later: Stage 08 AUTHORIZED and IN PROGRESS** (FD-01 to FD-07 approved). Backend implemented and through gate G1; frontend, demo data, end-to-end, and the final regression remain (see Agent).
+
+**2026-12-04: Stage 08 plan PROPOSED** ([plan](STAGE_08_PLAN.md), [decisions FD-01 to FD-07](STAGE_08_DECISION_REGISTER.md)). Not implemented; waits for the owner.
+
 ## Owner
 
-1. **Before Stage 08:** decide [ADR-014](../decisions/ADR-014-server-side-financial-recovery.md) (option B, another option, or written acceptance of the gap), the recovery access rule of D-07, D-08, D-12, Q-11, Q-12, and confirm the 0.2.0 financial safety design change on `TXN-03` and `TXN-D1` to `TXN-D3` ([approval status](../design/DESIGN_APPROVAL_STATUS.md)). Then approve the Stage 08 plan the agent will propose.
+0. Done 2026-12-04: FD-01 to FD-07 approved. **Next owner action:** the Stage 08 manual acceptance on the running application, when the agent reports the stage complete.
+1. **Before Stage 08 (superseded by item 0, kept for traceability):** decide [ADR-014](../decisions/ADR-014-server-side-financial-recovery.md) (option B, another option, or written acceptance of the gap), the recovery access rule of D-07, D-08, D-12, Q-11, Q-12, and confirm the 0.2.0 financial safety design change on `TXN-03` and `TXN-D1` to `TXN-D3` ([approval status](../design/DESIGN_APPROVAL_STATUS.md)). Then approve the Stage 08 plan the agent will propose.
 2. Optional: keep, restore, or adjust the test roles and employees created during the combined acceptance (T11, T14 to T17, T28, T29); the agent never deletes them.
 3. Optional: a single uninterrupted `test:e2e` run needs about 1.5 GB free throughout; the suite passes in sequential parts (63 of 63).
 4. Confirm the OI-09 reading: a new recovery link is allowed within 5 minutes once the earlier one was used or removed ([closure report §5](../reports/STAGE_04_FINAL_CLOSURE_REPORT.md#5-for-the-owner)).
@@ -16,7 +21,8 @@
 
 ## Agent
 
-1. On the owner's instruction only: write the **Stage 08 plan** (`STAGE_08_PLAN.md`, PROPOSED) from the [handoff](SESSION_HANDOFF_2026-12-03.md) and wait for its approval and the decisions above. Do not implement Stage 08 before then. No push.
+1. Stage 08, in order: 08.5 ledger-based demo-data command (tested on `bankmanager_test` only; not run on development without approval); 08.1 design delta and independent design review; 08.6 client `features/transactions/` (TXN-01 to 03, TXN-D1 to D3, unresolved warning, CUS-04, account actions, ACC-03 links); 08.7 component, end-to-end, visual tests and gate G2; 08.8 full regression G3, reports, manual checklist, then stop at the owner gate.
+2. Done 2026-12-04: 08.0 (decisions and specifications), 08.2 to 08.4 (backend, G1). Earlier: Stage 08 plan written (PROPOSED). Next: on approval, sub-stage 08.0 (record decisions, amend specifications, baseline gates). Previously: write the **Stage 08 plan** (`STAGE_08_PLAN.md`, PROPOSED) from the [handoff](SESSION_HANDOFF_2026-12-03.md) and wait for its approval and the decisions above. Do not implement Stage 08 before then. No push.
 
 ## Maintenance
 

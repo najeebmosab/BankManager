@@ -25,6 +25,7 @@ import {
   paginationSchema,
 } from './openapi-administration.js';
 import { ACCOUNT_OPERATIONS } from './openapi-accounts.js';
+import { TRANSACTION_OPERATIONS } from './openapi-transactions.js';
 import { CUSTOMER_OPERATIONS } from './openapi-customers.js';
 import { errorResponseSchema } from '../shared/envelope.js';
 
@@ -252,6 +253,22 @@ const idParameter = {
 };
 
 /** One query parameter per field of a strict query schema. */
+const idempotencyKeyParameter = {
+  name: 'Idempotency-Key',
+  in: 'header',
+  required: true,
+  description:
+    'A UUID chosen by the client for one financial request, kept for every retry of it (BR-IDM-01).',
+  schema: { type: 'string', format: 'uuid' },
+};
+
+const replayedHeader = {
+  'Idempotent-Replayed': {
+    description: '`true` when the answer repeats an earlier result for the same key.',
+    schema: { type: 'string', const: 'true' },
+  },
+};
+
 function queryParameters(schema: z.ZodType) {
   const json = z.toJSONSchema(schema, { target: 'draft-2020-12', io: 'input' }) as {
     properties?: Record<string, object>;
@@ -279,10 +296,16 @@ function administrationOperation(
     status = 200,
     data,
     paginated,
+    idempotencyKey,
+    replayHeader,
     errors = [],
   }: AdministrationOperation,
 ) {
-  const parameters = [...(path ? [idParameter] : []), ...(query ? queryParameters(query) : [])];
+  const parameters = [
+    ...(path ? [idParameter] : []),
+    ...(query ? queryParameters(query) : []),
+    ...(idempotencyKey ? [idempotencyKeyParameter] : []),
+  ];
   const response = paginated
     ? z.strictObject({ success: z.literal(true), data, pagination: paginationSchema })
     : success(data);
@@ -294,7 +317,11 @@ function administrationOperation(
     ...(parameters.length > 0 ? { parameters } : {}),
     ...(body ? { requestBody: { required: true, content: jsonContent(body, 'input') } } : {}),
     responses: {
-      [status]: { description: 'Success.', content: jsonContent(response) },
+      [status]: {
+        description: 'Success.',
+        content: jsonContent(response),
+        ...(replayHeader ? { headers: replayedHeader } : {}),
+      },
       ...errorResponses(BEARER, ...(method === 'get' ? [] : [TRANSACTION]), ...errors),
     },
   };
@@ -361,6 +388,7 @@ export function buildOpenApiDocument() {
       ...authPaths(),
       ...administrationPaths(CUSTOMER_OPERATIONS),
       ...administrationPaths(ACCOUNT_OPERATIONS),
+      ...administrationPaths(TRANSACTION_OPERATIONS),
       ...administrationPaths(ADMINISTRATION_OPERATIONS),
     },
   };

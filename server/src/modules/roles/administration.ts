@@ -45,15 +45,30 @@ export async function confirmLiveActor(
   at: Date,
   session: ClientSession,
 ): Promise<ActorAuthority> {
+  const authority = await confirmLiveEmployee(requester, at, session);
+  if (required.length === 0 || !required.every((key) => authority.permissions.has(key))) {
+    throw forbidden();
+  }
+  return authority;
+}
+
+/**
+ * The same confirmation for an operation that needs authentication only (Stage 08
+ * cancellation of one's own financial operation, FD-03): the session is live and the
+ * employee may use it. The current permissions are returned, never required.
+ */
+export async function confirmLiveEmployee(
+  requester: AuthenticatedActor,
+  at: Date,
+  session: ClientSession,
+): Promise<ActorAuthority> {
   const employee = await EmployeeModel.findById(requester.employee._id).session(session).lean();
   if (employee === null || !mayUseSessions(employee)) throw sessionRevoked();
   if (!(await claimLiveSession(requester.sessionId, at, session))) throw sessionRevoked();
   const role = await readRole(employee.roleId, session);
-  const permissions = new Set(role?.permissions ?? []);
-  if (required.length === 0 || !required.every((key) => permissions.has(key))) throw forbidden();
   return {
     employeeId: employee._id.toString(),
-    permissions,
+    permissions: new Set(role?.permissions ?? []),
     holdsProtectedRole: role?.isProtected === true,
   };
 }

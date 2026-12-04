@@ -149,8 +149,8 @@ Model `AuditLog`.
 |---|---|:-:|---|---|---|
 | `_id` | objectId | yes |  |  |  |
 | `employeeId` | objectId \| null | yes |  |  | immutable |
-| `action` | string | yes |  | one of 27 values | immutable |
-| `entityType` | string | yes |  | one of `Customer`, `Account`, `Transaction`, `Employee`, `Role`, `Session`, `settings` | immutable |
+| `action` | string | yes |  | one of 28 values (`transaction.cancelled` added in Stage 08) | immutable |
+| `entityType` | string | yes |  | one of `Customer`, `Account`, `Transaction`, `FinancialOperation`, `Employee`, `Role`, `Session`, `settings` | immutable |
 | `entityId` | objectId \| null | yes |  |  | immutable |
 | `changes` | object \| null | yes |  |  | immutable |
 | `changes.nationalId` | string | no |  | one of `[REDACTED]` | immutable |
@@ -160,6 +160,30 @@ Model `AuditLog`.
 | `changes.address` | string | no |  | one of `[REDACTED]` | immutable |
 | `requestId` | string | yes |  | length 0–100; pattern `^[A-Za-z0-9_-]+(?![\s\S])` | immutable |
 | `createdAt` | date | yes | automatic |  | immutable |
+
+## financialOperations
+
+Model `FinancialOperation` (Stage 08, [08 §4.10](../specifications/08_DATABASE_DESIGN.md#410-financialoperations)). Closed validator: a document is either a **tombstone** (`operation`, `requestFingerprint`, `sourceAccountId`, `destinationAccountId`, `amountMinor`, `currency`, `description` all null; `status: cancelled`) or a full payload of one of three shapes, and its state fields agree with its status.
+
+| Field | BSON type | Required | Default | Database rules | Application behavior |
+|---|---|:-:|---|---|---|
+| `_id` | objectId | yes |  |  |  |
+| `performedBy` | objectId | yes |  |  | owner filter on every read and write |
+| `idempotencyKey` | string | yes |  | lowercase UUID pattern | `select: false`; never returned |
+| `requestFingerprint` | string \| null | yes | `null` | 64 lowercase hex, or null for a tombstone | `select: false`; never returned |
+| `operation` | string \| null | yes | `null` | `deposit`, `withdrawal`, `transfer` | |
+| `sourceAccountId` | objectId \| null | yes | `null` | null for a deposit; set for withdrawal and transfer | |
+| `destinationAccountId` | objectId \| null | yes | `null` | null for a withdrawal; set for deposit and transfer; differs from the source (`$expr`) | |
+| `amountMinor` | long \| null | yes | `null` | 1–100,000,000 | through `shared/money.ts` |
+| `currency` | string \| null | yes | `null` | one of `ILS` | |
+| `description` | string \| null | yes | `null` | length 1–200 | normalized (NFC, trimmed) |
+| `status` | string | yes |  | `pending`, `executed`, `rejected`, `cancelled` | only `pending` → terminal |
+| `transactionId` | objectId \| null | yes | `null` | set exactly when `executed` | |
+| `rejectionCode` | string \| null | yes | `null` | one of the five final rejection codes, exactly when `rejected` | |
+| `createdAt` | date | yes | automatic |  | immutable |
+| `resolvedAt` | date \| null | yes | `null` | set exactly when not `pending` | |
+
+The model refuses an update whose filter does not include `status: 'pending'`, every deletion, document re-saves, and replacements (`OperationTransitionViolation`).
 
 ## settings
 

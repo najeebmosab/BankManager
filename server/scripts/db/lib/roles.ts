@@ -17,6 +17,8 @@ export const APP_COLLECTION_ACTIONS: Readonly<Record<string, readonly string[]>>
   customers: WRITE,
   accounts: WRITE,
   transactions: APPEND,
+  // Registered, then updated once from pending to a terminal state; never removed.
+  financialOperations: WRITE,
   employees: WRITE,
   roles: [...WRITE, 'remove'],
   permissions: READ,

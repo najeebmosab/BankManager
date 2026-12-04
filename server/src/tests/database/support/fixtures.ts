@@ -1,5 +1,5 @@
 /**
- * Hand-written valid documents for the nine collections, as the database stores them
+ * Hand-written valid documents for the ten collections, as the database stores them
  * (money as bigint, counters as small integers). All data is synthetic.
  */
 import { createHash, randomUUID } from 'node:crypto';
@@ -107,6 +107,28 @@ export function transferDocument(overrides: Record<string, unknown> = {}) {
     ],
     ...overrides,
   });
+}
+
+/** A pending deposit registration (FD-01), as the database stores it. */
+export function operationDocument(overrides: Record<string, unknown> = {}) {
+  return {
+    _id: newId(),
+    performedBy: newId(),
+    idempotencyKey: randomUUID(),
+    requestFingerprint: sha256('operation'),
+    operation: 'deposit' as 'deposit' | 'withdrawal' | 'transfer' | null,
+    sourceAccountId: null as ObjectId | null,
+    destinationAccountId: newId() as ObjectId | null,
+    amountMinor: 500n as bigint | null,
+    currency: 'ILS' as 'ILS' | null,
+    description: 'Synthetic deposit' as string | null,
+    status: 'pending' as 'pending' | 'executed' | 'rejected' | 'cancelled',
+    transactionId: null as ObjectId | null,
+    rejectionCode: null as string | null,
+    createdAt: when(),
+    resolvedAt: null as Date | null,
+    ...overrides,
+  };
 }
 
 export function employeeDocument(overrides: Record<string, unknown> = {}) {

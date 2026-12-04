@@ -38,6 +38,19 @@ describe('T-SEC-08 route declarations', () => {
     'post /accounts/:id/unfreeze permissions',
     'post /accounts/:id/close permissions',
     'get /accounts/:id/transactions permissions',
+    // Stage 08: API-15, 23 to 27, and the financial operations API-51 to 55 (FD-01),
+    // which require the operation's permission or ownership in the service (FD-03).
+    'get /customers/:id/transactions permissions',
+    'get /transactions permissions',
+    'post /transactions/deposit permissions',
+    'post /transactions/withdraw permissions',
+    'post /transactions/transfer permissions',
+    'post /transactions/operations authenticated',
+    'get /transactions/operations/pending authenticated',
+    'post /transactions/operations/cancel authenticated',
+    'post /transactions/operations/:id/execute authenticated',
+    'post /transactions/operations/:id/cancel authenticated',
+    'get /transactions/:id permissions',
     'get /employees permissions',
     'get /employees/:id permissions',
     'post /employees permissions',
@@ -124,9 +137,9 @@ describe('T-SEC-08 route declarations', () => {
       ({ access }) => access.kind !== 'public' || access.csrf,
     );
     // Refresh, logout, login, three self-service routes, 5 customer routes (API-09 to 13),
-    // 8 account routes (API-14, 16 to 22), 12 administration routes (API-28 to 39), and
-    // the two fixtures.
-    expect(guarded).toHaveLength(33);
+    // 8 account routes (API-14, 16 to 22), 11 transaction routes (API-15, 23 to 27,
+    // 51 to 55), 12 administration routes (API-28 to 39), and the two fixtures.
+    expect(guarded).toHaveLength(44);
 
     for (const { method, path, access } of guarded) {
       const isBearer = access.kind === 'authenticated' || access.kind === 'permissions';
