@@ -1,7 +1,12 @@
 import { useState } from 'react';
 import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
-import { checkDateRange, type DateRangeRules, type DateRangeValue } from './date-range';
+import {
+  checkDateRange,
+  type DateRangeCheck,
+  type DateRangeRules,
+  type DateRangeValue,
+} from './date-range';
 import { Field } from './Field';
 
 export type DateRangeProps = DateRangeRules & {
@@ -9,6 +14,8 @@ export type DateRangeProps = DateRangeRules & {
   value: DateRangeValue;
   /** Called as soon as a changed range is valid (decision D-05). */
   onApply: (value: DateRangeValue) => void;
+  /** Every edit's check, also an invalid one that is not applied (reports, D9-10). */
+  onCheck?: ((check: DateRangeCheck) => void) | undefined;
   legend?: string | undefined;
   disabled?: boolean | undefined;
   className?: string | undefined;
@@ -18,6 +25,8 @@ export function DateRange({
   value,
   onApply,
   maxDays,
+  required,
+  onCheck,
   legend = 'Date range (Asia/Jerusalem)',
   disabled = false,
   className,
@@ -30,11 +39,13 @@ export function DateRange({
   }
 
   const { draft } = state;
-  const check = checkDateRange(draft, { maxDays });
+  const check = checkDateRange(draft, { maxDays, required });
 
   const change = (next: DateRangeValue) => {
     setState((current) => ({ ...current, draft: next }));
-    if (checkDateRange(next, { maxDays }).status === 'valid') onApply(next);
+    const result = checkDateRange(next, { maxDays, required });
+    onCheck?.(result);
+    if (result.status === 'valid') onApply(next);
   };
 
   return (

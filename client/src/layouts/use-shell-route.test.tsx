@@ -26,12 +26,12 @@ function Probe() {
 
 const rolesHandle = SECTION_PAGES.find(({ path }) => path === '/roles')?.handle;
 
-function renderAt(entry: string, handle: RouteHandle) {
-  const router = createMemoryRouter([{ path: '/roles', element: <Probe />, handle }], {
+function renderAt(entry: string, handle: RouteHandle, path = '/roles') {
+  const router = createMemoryRouter([{ path, element: <Probe />, handle }], {
     initialEntries: [entry],
   });
   render(
-    <PermissionContext.Provider value={new Set(['roles.view'])}>
+    <PermissionContext.Provider value={new Set(['roles.view', 'reports.view'])}>
       <RouterProvider router={router} />
     </PermissionContext.Provider>,
   );
@@ -74,6 +74,27 @@ describe('shell route views (ROL-03 breadcrumb)', () => {
     expect(screen.getByRole('heading', { name: 'Roles & Permissions' })).toBeInTheDocument();
     expect(screen.getAllByRole('listitem').map((item) => item.textContent)).toEqual([
       'Roles & Permissions',
+    ]);
+  });
+});
+
+const reportsHandle = SECTION_PAGES.find(({ path }) => path === '/reports')?.handle;
+
+describe('shell route views (RPT-01 to 04 breadcrumb)', () => {
+  it.each([
+    ['/reports', 'Financial report', 'Financial'],
+    ['/reports?report=other', 'Financial report', 'Financial'],
+    ['/reports?report=customers&from=2026-11-01', 'Customer statistics', 'Customers'],
+    ['/reports?report=accounts', 'Account statistics', 'Accounts'],
+    ['/reports?report=employees', 'Employee activity', 'Employee activity'],
+  ])('shows %s as "Reports / %s"', (entry, title, crumb) => {
+    if (!reportsHandle) throw new Error('The reports page is missing.');
+    renderAt(entry, reportsHandle, '/reports');
+
+    expect(screen.getByRole('heading', { name: title })).toBeInTheDocument();
+    expect(screen.getAllByRole('listitem').map((item) => item.textContent)).toEqual([
+      'Reports -> /reports',
+      crumb,
     ]);
   });
 });

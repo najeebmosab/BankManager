@@ -3,6 +3,7 @@ import { isDatabaseUnavailable } from '../shared/database-errors.js';
 import type { ErrorResponse } from '../shared/envelope.js';
 import { AppError, concurrentModification } from '../shared/errors.js';
 import type { Logger } from '../shared/logger.js';
+import { MoneyError } from '../shared/money.js';
 import { TransactionError } from '../shared/transaction-runner.js';
 
 export const routeNotFound: RequestHandler = () => {
@@ -30,6 +31,15 @@ const serviceUnavailable = () =>
 /** Converts a thrown value to a safe, expected failure, or `undefined` if unexpected. */
 export function toAppError(error: unknown): AppError | undefined {
   if (error instanceof AppError) return error;
+  // BR-LIM-03, BR-RPT-06: a sum that no safe integer holds is refused, never approximated.
+  // Every other money error is handled where it arises; an escaped one stays unexpected.
+  if (error instanceof MoneyError && error.code === 'AGGREGATE_OUT_OF_RANGE') {
+    return new AppError(
+      422,
+      'AGGREGATE_OUT_OF_RANGE',
+      'A total is outside the supported range and cannot be shown exactly.',
+    );
+  }
   if (error instanceof TransactionError) {
     // Attempts can be used up because the database is unreachable, not by a conflict.
     if (error.code === 'CONCURRENT_MODIFICATION' && isDatabaseUnavailable(error.cause)) {

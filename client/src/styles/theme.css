@@ -69,6 +69,9 @@
   --color-neutral-soft: var(--neutral-soft);
   --color-neutral-text: var(--neutral-text);
 
+  /* Charts (D9-09): the grid line; series fills are the utilities below. */
+  --color-chart-grid: var(--chart-grid);
+
   /* shadcn/ui names, pointing at the same tokens. */
   --color-background: var(--canvas);
   --color-foreground: var(--text);
@@ -132,6 +135,7 @@
   --animate-pop: bm-pop var(--duration-success) var(--ease-enter) backwards;
   --animate-spin: bm-spin 900ms linear infinite;
   --animate-pulse: bm-pulse 1.4s var(--ease-standard) infinite;
+  --animate-grow: bm-grow var(--duration-chart) var(--ease-enter) backwards;
 }
 
 /*
@@ -161,4 +165,56 @@
   --breakpoint-lg: 64rem;
   --breakpoint-xl: 80rem;
   --breakpoint-2xl: 96rem;
+}
+
+/*
+ * Chart series and distribution parts (prototype `.swatch--*`, `.chart__bar--*`). Series
+ * differ by fill pattern as well as colour: solid, diagonal hatching, and outline.
+ */
+@utility series-deposit {
+  background: var(--chart-deposit);
+}
+@utility series-withdrawal {
+  background: repeating-linear-gradient(
+    45deg,
+    var(--chart-withdrawal) 0 3px,
+    var(--warning-soft) 3px 5px
+  );
+  box-shadow: inset 0 0 0 1px var(--chart-withdrawal);
+}
+@utility series-transfer {
+  background: var(--surface);
+  box-shadow: inset 0 0 0 2px var(--chart-transfer);
+}
+@utility series-primary {
+  background: var(--primary);
+}
+@utility series-success {
+  background: var(--success);
+}
+@utility series-warning {
+  background: repeating-linear-gradient(45deg, var(--warning) 0 3px, var(--warning-soft) 3px 5px);
+}
+@utility series-info {
+  background: var(--surface);
+  box-shadow: inset 0 0 0 2px var(--info);
+}
+@utility series-neutral {
+  background: var(--control-border);
+}
+
+/* Blocks of a page enter one after another; reduced motion removes it (base.css). */
+@utility stagger {
+  & > * {
+    animation: bm-enter var(--duration-page) var(--ease-enter) backwards;
+  }
+  & > :nth-child(2) {
+    animation-delay: var(--duration-stagger-step);
+  }
+  & > :nth-child(3) {
+    animation-delay: calc(var(--duration-stagger-step) * 2);
+  }
+  & > :nth-child(n + 4) {
+    animation-delay: calc(var(--duration-stagger-step) * 3);
+  }
 }

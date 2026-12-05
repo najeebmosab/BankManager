@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { errorHandler } from '../middlewares/error-handler.js';
 import { requestId } from '../middlewares/request-id.js';
 import { createLogger } from '../shared/logger.js';
+import { MoneyError } from '../shared/money.js';
 import { mongo } from '../shared/odm.js';
 import { TransactionError } from '../shared/transaction-runner.js';
 import { errorOf } from './support/auth-requests.js';
@@ -59,6 +60,18 @@ describe('error mapping', () => {
       new mongo.MongoServerError({ message: 'secret-detail', code: 10107 }),
       503,
       'SERVICE_UNAVAILABLE',
+    ],
+    [
+      'a sum outside the safe range (BR-LIM-03, Stage 09)',
+      new MoneyError('AGGREGATE_OUT_OF_RANGE', 'secret-detail'),
+      422,
+      'AGGREGATE_OUT_OF_RANGE',
+    ],
+    [
+      'any other escaped money error',
+      new MoneyError('BALANCE_LIMIT_EXCEEDED', 'secret-detail'),
+      500,
+      'INTERNAL_ERROR',
     ],
     [
       'another database error',

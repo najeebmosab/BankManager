@@ -50,9 +50,13 @@ function renderApp(path: string, api: FakeApi, browser = fakeBrowser()) {
 const heading = (name: string) => screen.findByRole('heading', { level: 1, name });
 const path = (router: ReturnType<typeof createMemoryRouter>) => router.state.location.pathname;
 
-// A page that loads with its route: a slow first import must not count against a test.
+// Pages that load with their route: a slow first import must not count against a test.
 beforeAll(async () => {
-  await import('@/features/accounts/AccountDetailsPage');
+  await Promise.all([
+    import('@/features/accounts/AccountDetailsPage'),
+    import('@/features/dashboard/DashboardPage'),
+    import('@/features/reports/ReportsPage'),
+  ]);
 });
 
 beforeAll(() => {

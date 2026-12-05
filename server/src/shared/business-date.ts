@@ -58,3 +58,28 @@ export function businessDayEnd(date: string): Date {
   // No text round trip: 9999-12-31 is followed by the year 10000 (G3-CS-7).
   return startOfBusinessDay(Date.parse(`${date}T00:00:00Z`) + 24 * 60 * 60_000);
 }
+
+const DAY_MILLISECONDS = 24 * 60 * 60_000;
+
+/** UTC midnight of a calendar date: date arithmetic only, never a business instant. */
+const utcMidnight = (date: string) => Date.parse(`${date}T00:00:00Z`);
+
+/**
+ * The calendar date `days` after `date` (before it when negative). The arithmetic is on
+ * calendar dates at UTC midnight, where every day has 24 hours, so a daylight-saving
+ * change in the business time zone cannot skip or repeat a date.
+ */
+export function addCalendarDays(date: string, days: number): string {
+  return new Date(utcMidnight(date) + days * DAY_MILLISECONDS).toISOString().slice(0, 10);
+}
+
+/** The number of calendar dates from `from` to `to`, both included (`from ≤ to`). */
+export function calendarDaysInclusive(from: string, to: string): number {
+  return Math.round((utcMidnight(to) - utcMidnight(from)) / DAY_MILLISECONDS) + 1;
+}
+
+/** Every calendar date from `from` to `to`, both included, oldest first. */
+export function calendarDates(from: string, to: string): string[] {
+  const count = calendarDaysInclusive(from, to);
+  return Array.from({ length: Math.max(count, 0) }, (_, index) => addCalendarDays(from, index));
+}

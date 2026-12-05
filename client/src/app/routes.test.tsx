@@ -42,6 +42,8 @@ beforeAll(async () => {
     import('@/features/roles/RolesPage'),
     import('@/features/accounts/AccountsPage'),
     import('@/features/accounts/AccountDetailsPage'),
+    import('@/features/dashboard/DashboardPage'),
+    import('@/features/reports/ReportsPage'),
   ]);
 });
 
@@ -56,13 +58,13 @@ afterEach(() => {
 });
 
 describe('application routes', () => {
-  it('shows the Overview placeholder in the shell without moving focus', async () => {
+  it('shows the Overview in the shell without moving focus', async () => {
     renderAt('/');
 
     expect(await heading('Overview')).not.toHaveFocus();
     expect(document.body).toHaveFocus();
     expect(document.title).toBe('Overview · BankManager');
-    expect(screen.getByRole('heading', { name: 'Not available yet' })).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Not available yet' })).not.toBeInTheDocument();
     expect(screen.getByRole('main')).toHaveAttribute('id', 'main');
     expect(screen.getByText(/not a banking system/)).toBeInTheDocument();
   });
@@ -92,7 +94,6 @@ describe('application routes', () => {
   });
 
   it.each([
-    ['/reports', 'Reports'],
     ['/audit-logs', 'Audit Logs'],
     ['/settings', 'Settings'],
     ['/profile', 'My profile'],
@@ -115,6 +116,20 @@ describe('application routes', () => {
     expect(await heading(title)).toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'Not available yet' })).not.toBeInTheDocument();
     expect(document.title).toBe(`${title} · BankManager`);
+  });
+
+  it('shows the reports page with the report as a breadcrumb', async () => {
+    renderAt('/reports?report=customers');
+
+    expect(await heading('Reports')).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Not available yet' })).not.toBeInTheDocument();
+    expect(document.title).toBe('Customer statistics · BankManager');
+    const crumbs = screen.getByRole('navigation', { name: 'Breadcrumb' });
+    expect(within(crumbs).getByRole('link', { name: 'Reports' })).toHaveAttribute(
+      'href',
+      '/reports',
+    );
+    expect(crumbs).toHaveTextContent('Customers');
   });
 
   it('keeps the section active on a detail page, with breadcrumbs and a back link', async () => {
@@ -148,7 +163,8 @@ describe('application routes', () => {
     await waitFor(() => {
       expect(reports).toHaveFocus();
     });
-    expect(document.title).toBe('Reports · BankManager');
+    // The financial report is the default view (D9-10): "Reports / Financial".
+    expect(document.title).toBe('Financial report · BankManager');
     expect(router.state.location.pathname).toBe('/reports');
   });
 

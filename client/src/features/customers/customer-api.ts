@@ -12,6 +12,7 @@ import {
 } from '@tanstack/react-query';
 import type { SortOrder } from '@/components/data-table/data-table-features';
 import { useApiClient } from '@/features/auth/session-context';
+import { refreshFigures } from '@/features/dashboard/dashboard-keys';
 import type { ApiClient } from '@/lib/api-client';
 import { pageSchema } from '@/lib/api-client';
 import type { CustomerFormValues } from './customer-form-schemas';
@@ -152,9 +153,15 @@ export function useFindByNationalId(): (nationalId: string) => Promise<CustomerD
   };
 }
 
-/** Lists and records are refreshed after every attempt, whatever its outcome. */
+/**
+ * Lists and records are refreshed after every attempt, whatever its outcome; so are the
+ * customer figures of the overview and the reports.
+ */
 export function refreshCustomers(queryClient: QueryClient): Promise<void> {
-  return queryClient.invalidateQueries({ queryKey: customerKeys.all });
+  return Promise.all([
+    queryClient.invalidateQueries({ queryKey: customerKeys.all }),
+    refreshFigures(queryClient),
+  ]).then(() => undefined);
 }
 
 /** The changed fields of an edit. */

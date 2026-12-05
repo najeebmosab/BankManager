@@ -88,6 +88,11 @@ export interface DataTableProps<TRow extends RowData, TSortField extends string>
   /** Pass only while a search or filter is applied. */
   noResults?: DataTableNoResults | undefined;
   skeletonRows?: number | undefined;
+  /**
+   * A heading row inside the table's card, above the rows, for a table that is a block
+   * of a page (DSH-01 "Recent transactions"). Shown only with rows.
+   */
+  header?: ReactNode;
   className?: string | undefined;
 }
 
@@ -111,6 +116,7 @@ export function DataTable<TRow extends RowData, TSortField extends string = neve
   empty,
   noResults,
   skeletonRows = 8,
+  header,
   className,
 }: DataTableProps<TRow, TSortField>) {
   const can = useCan();
@@ -221,6 +227,7 @@ export function DataTable<TRow extends RowData, TSortField extends string = neve
           data-updating={updating || undefined}
           className="@container/table min-w-0 rounded-card border border-border bg-surface elevation-sm"
         >
+          {header}
           <DataTableGrid
             {...view}
             columns={columnViews}

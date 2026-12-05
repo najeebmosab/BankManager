@@ -7,6 +7,7 @@
 import { keepPreviousData, type QueryClient, useQuery } from '@tanstack/react-query';
 import type { SortOrder } from '@/components/data-table/data-table-features';
 import { accountKeys } from '@/features/accounts/account-api';
+import { refreshFigures } from '@/features/dashboard/dashboard-keys';
 import { useApiClient } from '@/features/auth/session-context';
 import { type ApiClient, pageSchema } from '@/lib/api-client';
 import {
@@ -174,13 +175,15 @@ export function usePendingOperation(options: { enabled?: boolean } = {}) {
 }
 
 /**
- * After any financial request, whatever its outcome: balances, histories, lists, and
- * the pending operation are read again. Not awaited by the caller's result.
+ * After any financial request, whatever its outcome: balances, histories, lists, the
+ * pending operation, and the overview and report figures (D9-12) are read again. Not
+ * awaited by the caller's result.
  */
 export function refreshAfterFinancial(queryClient: QueryClient): Promise<void> {
   return Promise.all([
     queryClient.invalidateQueries({ queryKey: transactionKeys.all }),
     queryClient.invalidateQueries({ queryKey: transactionKeys.pending }),
     queryClient.invalidateQueries({ queryKey: accountKeys.all }),
+    refreshFigures(queryClient),
   ]).then(() => undefined);
 }

@@ -99,6 +99,16 @@ describe('checkDateRange', () => {
   ])('treats %s as expected', (_name, value, maxDays, status) => {
     expect(checkDateRange(value, { maxDays }).status).toBe(status);
   });
+
+  it('requires both dates when the range is required (reports)', () => {
+    const rules = { maxDays: 366, required: true };
+    expect(checkDateRange({ from: '2026-03-01', to: '' }, rules)).toEqual({
+      status: 'invalid',
+      error: 'Choose both dates.',
+    });
+    expect(checkDateRange({ from: '0002-03-01', to: '' }, rules).status).toBe('incomplete');
+    expect(checkDateRange({ from: '2026-03-01', to: '2026-03-31' }, rules).status).toBe('valid');
+  });
 });
 
 describe('DateRange', () => {

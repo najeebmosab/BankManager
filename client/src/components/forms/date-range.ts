@@ -7,6 +7,8 @@ export interface DateRangeValue {
 export interface DateRangeRules {
   /** Longest inclusive span in days, for example 366 for reports. Needs both dates. */
   maxDays?: number | undefined;
+  /** Both dates must be given (reports): an empty end is an error, not "open". */
+  required?: boolean | undefined;
 }
 
 export type DateRangeCheck =
@@ -21,9 +23,12 @@ const isPartial = (date: string) => date !== '' && date < '1000';
 
 export function checkDateRange(
   { from, to }: DateRangeValue,
-  { maxDays }: DateRangeRules = {},
+  { maxDays, required = false }: DateRangeRules = {},
 ): DateRangeCheck {
   if (isPartial(from) || isPartial(to)) return { status: 'incomplete' };
+  if (required && (from === '' || to === '')) {
+    return { status: 'invalid', error: 'Choose both dates.' };
+  }
   if (from !== '' && to !== '' && from > to) {
     return { status: 'invalid', error: 'The end date must not be before the start date.' };
   }

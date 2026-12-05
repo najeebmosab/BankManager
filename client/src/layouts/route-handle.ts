@@ -12,6 +12,10 @@ export interface SearchView {
   /** Omitted: any value of the parameter selects the view. */
   value?: string;
   title: string;
+  /** The crumb's label, when it is shorter than the title ("Reports / Customers"). */
+  crumb?: string;
+  /** Also chosen when no other view matches, for the page's default view. */
+  fallback?: boolean;
 }
 
 export type PageWidth = 'default' | 'wide' | 'form';

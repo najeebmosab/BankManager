@@ -11,6 +11,7 @@ import {
 } from '@tanstack/react-query';
 import type { SortOrder } from '@/components/data-table/data-table-features';
 import { useApiClient } from '@/features/auth/session-context';
+import { refreshFigures } from '@/features/dashboard/dashboard-keys';
 import type { ApiClient } from '@/lib/api-client';
 import { pageSchema } from '@/lib/api-client';
 import {
@@ -225,9 +226,15 @@ export function useAccountHistory(
   });
 }
 
-/** Lists and records are refreshed after every attempt, whatever its outcome. */
+/**
+ * Lists and records are refreshed after every attempt, whatever its outcome; so are the
+ * account figures of the overview and the reports.
+ */
 export function refreshAccounts(queryClient: QueryClient): Promise<void> {
-  return queryClient.invalidateQueries({ queryKey: accountKeys.all });
+  return Promise.all([
+    queryClient.invalidateQueries({ queryKey: accountKeys.all }),
+    refreshFigures(queryClient),
+  ]).then(() => undefined);
 }
 
 export type AccountChange =

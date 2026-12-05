@@ -33,13 +33,14 @@ export function useShellRoute(): ShellRoute {
   }
 
   const query = new URLSearchParams(search);
-  const view = handle.views?.find(({ param, value }) =>
-    value === undefined ? query.has(param) : query.get(param) === value,
-  );
+  const view =
+    handle.views?.find(({ param, value }) =>
+      value === undefined ? query.has(param) : query.get(param) === value,
+    ) ?? handle.views?.find(({ fallback }) => fallback === true);
   if (view) {
     return {
       title: view.title,
-      crumbs: [{ label: handle.title, to: pathname }, { label: view.title }],
+      crumbs: [{ label: handle.title, to: pathname }, { label: view.crumb ?? view.title }],
       width: handle.width ?? 'default',
       access: 'granted',
     };

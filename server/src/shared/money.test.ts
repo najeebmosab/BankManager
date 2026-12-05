@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
+import { mongo } from './odm.js';
 import {
+  aggregateToBigInt,
   assertCurrency,
+  fromAggregateMinor,
   fromStoredMinor,
   MoneyError,
   parseBalance,
@@ -96,5 +99,48 @@ describe('T-DB-06 storage conversion and aggregates', () => {
       expect(codeOf(() => assertCurrency(value))).toBe('VALIDATION_ERROR');
     }
     expect(() => parseTransactionAmount(987_654_321)).not.toThrow(/987654321/);
+  });
+});
+
+describe('T-FIN-17 database aggregates (BR-LIM-03, BR-RPT-06, D9-04)', () => {
+  const MAX = BigInt(Number.MAX_SAFE_INTEGER);
+
+  it('accepts an int64 sum as bigint and an int32 sum or count as a safe number', () => {
+    expect(fromAggregateMinor(0)).toBe(0);
+    expect(fromAggregateMinor(0n)).toBe(0);
+    expect(fromAggregateMinor(2_147_483_647)).toBe(2_147_483_647);
+    expect(fromAggregateMinor(1_000_000_000_000n)).toBe(1_000_000_000_000);
+    expect(fromAggregateMinor(MAX)).toBe(Number.MAX_SAFE_INTEGER);
+    expect(aggregateToBigInt(MAX + 1n)).toBe(MAX + 1n);
+  });
+
+  it('refuses an int64 sum beyond the safe range, without a partial figure', () => {
+    expect(codeOf(() => fromAggregateMinor(MAX + 1n))).toBe('AGGREGATE_OUT_OF_RANGE');
+    expect(codeOf(() => fromAggregateMinor(9_223_372_036_854_775_807n))).toBe(
+      'AGGREGATE_OUT_OF_RANGE',
+    );
+  });
+
+  it.each<[string, unknown]>([
+    // The database answers a double when an int64 sum overflows.
+    ['an overflowed double', 2 ** 63],
+    ['an unsafe number', Number.MAX_SAFE_INTEGER + 1],
+    ['a fraction', 0.5],
+    ['NaN', Number.NaN],
+    ['infinity', Number.POSITIVE_INFINITY],
+    // A driver Long (no useBigInt64) is not trusted to be exact here.
+    ['a driver Long', mongo.Long.fromNumber(5)],
+    ['a decimal', mongo.Decimal128.fromString('5')],
+    ['a string', '5'],
+    ['null', null],
+    ['undefined', undefined],
+  ])('refuses %s as AGGREGATE_OUT_OF_RANGE', (_label, value) => {
+    expect(codeOf(() => aggregateToBigInt(value))).toBe('AGGREGATE_OUT_OF_RANGE');
+    expect(codeOf(() => fromAggregateMinor(value))).toBe('AGGREGATE_OUT_OF_RANGE');
+  });
+
+  it('never puts the refused value in the message', () => {
+    expect(() => fromAggregateMinor(9_876_543_210_987_654_321n)).not.toThrow(/9876543210/);
+    expect(() => fromAggregateMinor(MAX + 1n)).toThrow(MoneyError);
   });
 });

@@ -23,6 +23,13 @@ const SECTION_VIEWS: Readonly<Record<string, readonly SearchView[]>> = {
     { param: 'role', title: 'Role details' },
     { param: 'view', value: 'matrix', title: 'Permission matrix' },
   ],
+  // RPT-01 to 04: the report tab is a crumb; the financial report is the default.
+  '/reports': [
+    { param: 'report', value: 'customers', title: 'Customer statistics', crumb: 'Customers' },
+    { param: 'report', value: 'accounts', title: 'Account statistics', crumb: 'Accounts' },
+    { param: 'report', value: 'employees', title: 'Employee activity' },
+    { param: 'report', title: 'Financial report', crumb: 'Financial', fallback: true },
+  ],
 };
 
 /** One page per navigation destination, from the same list as the sidebar. */

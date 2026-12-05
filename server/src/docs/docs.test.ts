@@ -1,5 +1,6 @@
 import request from 'supertest';
 import { describe, expect, it } from 'vitest';
+import { z } from 'zod';
 import packageJson from '../../package.json' with { type: 'json' };
 import { inspectRoutes } from '../tests/support/route-walker.js';
 import { buildTestApp } from '../tests/test-app.js';
@@ -46,6 +47,13 @@ describe('API documentation (OI-14)', () => {
       '/api/v1/roles',
       '/api/v1/roles/permissions',
       '/api/v1/roles/{id}',
+      '/api/v1/dashboard/summary',
+      '/api/v1/dashboard/activity',
+      '/api/v1/dashboard/recent-transactions',
+      '/api/v1/reports/financial',
+      '/api/v1/reports/customers',
+      '/api/v1/reports/accounts',
+      '/api/v1/reports/employees',
     ]);
     expect(document.info.version).toBe(packageJson.version);
   });
@@ -147,7 +155,7 @@ describe('API-01 to 13 and 28 to 39 in the document', () => {
     );
 
     expect(operations.map(({ name }) => name).sort()).toStrictEqual(registered.sort());
-    expect(operations).toHaveLength(45);
+    expect(operations).toHaveLength(52);
   });
 
   it('closes every request body, with the fields of the validation schema', () => {
@@ -266,6 +274,13 @@ describe('API-01 to 13 and 28 to 39 in the document', () => {
       'get /api/v1/roles/{id}',
       'patch /api/v1/roles/{id}',
       'delete /api/v1/roles/{id}',
+      'get /api/v1/dashboard/summary',
+      'get /api/v1/dashboard/activity',
+      'get /api/v1/dashboard/recent-transactions',
+      'get /api/v1/reports/financial',
+      'get /api/v1/reports/customers',
+      'get /api/v1/reports/accounts',
+      'get /api/v1/reports/employees',
     ]);
   });
 
@@ -303,5 +318,44 @@ describe('API-01 to 13 and 28 to 39 in the document', () => {
     expect(JSON.stringify(paths)).not.toMatch(
       /passwordHash|credentialToken|tokenHash|refreshTokenHash|previousTokenHash|"version"/,
     );
+  });
+});
+
+describe('API-40 to 46 in the document (Stage 09)', () => {
+  const { paths } = buildOpenApiDocument();
+  const getParameters = z.object({
+    parameters: z.array(z.object({ name: z.string(), required: z.boolean() })).optional(),
+  });
+  const parametersOf = (path: string) => {
+    const item = Object.entries(paths).find(([name]) => name === path)?.[1];
+    if (item === undefined || !('get' in item)) throw new Error(`${path} has no get.`);
+    return (getParameters.parse(item.get).parameters ?? []).map(
+      ({ name, required }) => `${name}${required ? '' : '?'}`,
+    );
+  };
+
+  it('lists the allowlisted query parameters of each endpoint', () => {
+    expect(parametersOf('/api/v1/dashboard/summary')).toStrictEqual([]);
+    expect(parametersOf('/api/v1/dashboard/activity')).toStrictEqual(['days?']);
+    expect(parametersOf('/api/v1/dashboard/recent-transactions')).toStrictEqual(['limit?']);
+    for (const report of ['financial', 'customers', 'accounts']) {
+      expect(parametersOf(`/api/v1/reports/${report}`), report).toStrictEqual(['from', 'to']);
+    }
+    expect(parametersOf('/api/v1/reports/employees')).toStrictEqual([
+      'from',
+      'to',
+      'page?',
+      'pageSize?',
+      'sort?',
+      'order?',
+    ]);
+  });
+
+  it('documents AGGREGATE_OUT_OF_RANGE and names no employee field beyond EmployeeRef', () => {
+    const text = JSON.stringify(
+      Object.entries(paths).filter(([path]) => /\/(dashboard|reports)\//.test(path)),
+    );
+    expect(text).toContain('AGGREGATE_OUT_OF_RANGE');
+    expect(text).not.toMatch(/"email"|"phone"|roleId|nationalId|idempotencyKey/);
   });
 });

@@ -64,6 +64,15 @@ describe('T-SEC-08 route declarations', () => {
     'post /roles permissions',
     'patch /roles/:id permissions',
     'delete /roles/:id permissions',
+    // Stage 09: API-40 to 46 (dashboard.view, with transactions.view for 41 and 42;
+    // reports.view for the reports).
+    'get /dashboard/summary permissions',
+    'get /dashboard/activity permissions',
+    'get /dashboard/recent-transactions permissions',
+    'get /reports/financial permissions',
+    'get /reports/customers permissions',
+    'get /reports/accounts permissions',
+    'get /reports/employees permissions',
   ];
   const DOCUMENTATION_ROUTES = ['get /api/openapi.json public', 'get /api/docs public'];
 
@@ -138,8 +147,9 @@ describe('T-SEC-08 route declarations', () => {
     );
     // Refresh, logout, login, three self-service routes, 5 customer routes (API-09 to 13),
     // 8 account routes (API-14, 16 to 22), 11 transaction routes (API-15, 23 to 27,
-    // 51 to 55), 12 administration routes (API-28 to 39), and the two fixtures.
-    expect(guarded).toHaveLength(44);
+    // 51 to 55), 12 administration routes (API-28 to 39), 7 dashboard and report routes
+    // (API-40 to 46), and the two fixtures.
+    expect(guarded).toHaveLength(51);
 
     for (const { method, path, access } of guarded) {
       const isBearer = access.kind === 'authenticated' || access.kind === 'permissions';

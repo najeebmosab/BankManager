@@ -27,6 +27,10 @@ function page(path: string, element: ReactElement, handle: RouteHandle): RouteOb
  * navigation completes, so the page heading is there to receive focus.
  */
 const SECTION_MODULES: Readonly<Record<string, () => Promise<Pick<RouteObject, 'Component'>>>> = {
+  '/': () =>
+    import('@/features/dashboard/DashboardPage').then(({ DashboardPage }) => ({
+      Component: DashboardPage,
+    })),
   '/customers': () =>
     import('@/features/customers/CustomersPage').then(({ CustomersPage }) => ({
       Component: CustomersPage,
@@ -45,15 +49,19 @@ const SECTION_MODULES: Readonly<Record<string, () => Promise<Pick<RouteObject, '
     import('@/features/transactions/TransactionsPage').then(({ TransactionsPage }) => ({
       Component: TransactionsPage,
     })),
+  '/reports': () =>
+    import('@/features/reports/ReportsPage').then(({ ReportsPage }) => ({
+      Component: ReportsPage,
+    })),
 };
 
 /** One page per navigation destination, from the same list as the sidebar. */
 const sectionRoutes = SECTION_PAGES.map(({ path, handle }): RouteObject => {
   const lazy = SECTION_MODULES[path];
-  return lazy
-    ? // Nothing is shown in the page area for the moment the first load takes.
-      { path, lazy, handle, hydrateFallbackElement: <></> }
-    : page(path, <PlaceholderPage key={path} title={handle.title} />, handle);
+  if (!lazy) return page(path, <PlaceholderPage key={path} title={handle.title} />, handle);
+  // Nothing is shown in the page area for the moment the first load takes.
+  const loaded = { lazy, handle, hydrateFallbackElement: <></> };
+  return path === '/' ? { index: true, ...loaded } : { path, ...loaded };
 });
 
 /** Record pages that exist, loaded with their route like the sections. */

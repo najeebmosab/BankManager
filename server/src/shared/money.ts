@@ -78,6 +78,26 @@ export function fromStoredMinor(value: bigint): number {
   return Number(value);
 }
 
+const aggregateOutOfRange = () =>
+  new MoneyError('AGGREGATE_OUT_OF_RANGE', 'The aggregate is outside the supported range.');
+
+/**
+ * A database sum (`$sum` of int64 values, or a count) as an exact `bigint`. The driver
+ * reads int64 as `bigint` and int32 as a safe integer `number`; the database answers a
+ * double only when an int64 sum overflows, so any other value is refused
+ * (BR-LIM-03, BR-RPT-06: never an approximate figure).
+ */
+export function aggregateToBigInt(value: unknown): bigint {
+  if (typeof value === 'bigint') return value;
+  if (typeof value === 'number' && Number.isSafeInteger(value)) return BigInt(value);
+  throw aggregateOutOfRange();
+}
+
+/** A database sum as a safe-integer amount, or `AGGREGATE_OUT_OF_RANGE`. */
+export function fromAggregateMinor(value: unknown): number {
+  return fromStoredMinor(aggregateToBigInt(value));
+}
+
 /** BR-LIM-03: exact integer addition that fails instead of approximating. */
 export function sumMinor(values: readonly number[]): number {
   let total = 0n;

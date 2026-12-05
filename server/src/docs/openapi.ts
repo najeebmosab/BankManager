@@ -27,6 +27,8 @@ import {
 import { ACCOUNT_OPERATIONS } from './openapi-accounts.js';
 import { TRANSACTION_OPERATIONS } from './openapi-transactions.js';
 import { CUSTOMER_OPERATIONS } from './openapi-customers.js';
+import { DASHBOARD_OPERATIONS } from './openapi-dashboard.js';
+import { REPORT_OPERATIONS } from './openapi-reports.js';
 import { errorResponseSchema } from '../shared/envelope.js';
 
 function jsonContent(schema: z.ZodType, io: 'input' | 'output' = 'output') {
@@ -390,6 +392,8 @@ export function buildOpenApiDocument() {
       ...administrationPaths(ACCOUNT_OPERATIONS),
       ...administrationPaths(TRANSACTION_OPERATIONS),
       ...administrationPaths(ADMINISTRATION_OPERATIONS),
+      ...administrationPaths(DASHBOARD_OPERATIONS),
+      ...administrationPaths(REPORT_OPERATIONS),
     },
   };
 }
