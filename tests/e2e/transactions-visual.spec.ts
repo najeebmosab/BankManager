@@ -134,6 +134,9 @@ for (const [width, height] of VIEWPORTS) {
     await button(page, 'Deposit').click();
     let dialog = dialogNamed(page, 'New deposit');
     await expect(dialog.getByRole('textbox', { name: 'Description' })).toBeVisible();
+    // The picker lists the first 5 matches by account number, and every width adds two
+    // accounts with random numbers: search first, as an employee would (G3 Stage 09).
+    await dialog.getByPlaceholder('Find by account number').first().fill(funded.accountNumber);
     await dialog.getByRole('radio', { name: new RegExp(funded.accountNumber) }).check();
     await fill(dialog, '250.75', 'Synthetic cash deposit');
     await check(page, 'TXN-D1-details', width);

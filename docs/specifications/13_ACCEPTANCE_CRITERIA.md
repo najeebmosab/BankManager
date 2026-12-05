@@ -373,3 +373,13 @@ Stage 08, as of the [final closure](../reports/STAGE_08_FINAL_CLOSURE_REPORT.md)
 | AC-UI-01 for the Stage 08 screens | 08 | NOT_TESTED_MANUALLY: owner visual check waived |
 | AC-UI-02, AC-UI-03, AC-A11Y-01, AC-A11Y-02 | 03B–11 | PARTIAL: automated responsive, axe, and keyboard checks pass; manual checks waived; screen readers, other browsers, and physical devices NOT_TESTED |
 | T-SEC-18 | 08 | PASS (only synthetic fixtures) |
+
+Stage 09, engineering verification of 2026-12-05 ([report](../reports/STAGE_09_REPORT.md); local results on Windows 11 with installed Edge; owner manual acceptance pending):
+
+| Item | Stage | Status |
+|---|---|---|
+| AC-FUN-08; T-DOM-10, T-DOM-11, T-SEC-23 | 09 | PASS (automated: unit, database on the real replica set, component, end to end); owner manual acceptance pending |
+| AC-FUN-09 | 09 | PASS (automated); owner manual acceptance pending |
+| AC-SEC-03; T-SEC-08 route walker | 04–10 | PASS for the routes through Stage 09 (51 guarded routes) |
+| AC-UI-02, AC-UI-03, AC-A11Y-01, AC-A11Y-02 | 03B–11 | PARTIAL: DSH-01 and RPT-01 to 04 pass the automated responsive (1440, 768, 390, 320 px), axe, and keyboard checks; screen readers, other browsers, and physical devices NOT_TESTED |
+| T-SEC-18 | 09 | PASS (2 known synthetic fixtures) |

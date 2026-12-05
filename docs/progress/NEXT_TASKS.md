@@ -1,6 +1,6 @@
 # Next Tasks
 
-**2026-12-05: Stage 08 CLOSED WITH OWNER ACCEPTANCE EXCEPTIONS** ([closure](../reports/STAGE_08_FINAL_CLOSURE_REPORT.md)); committed locally, not pushed. **Stage 09 (Dashboard and reports) authorized and in progress.**
+**2026-12-05: Stage 08 CLOSED WITH OWNER ACCEPTANCE EXCEPTIONS** ([closure](../reports/STAGE_08_FINAL_CLOSURE_REPORT.md)); committed locally, not pushed. **Stage 09 (Dashboard and reports) ENGINEERING COMPLETE — READY FOR OWNER MANUAL ACCEPTANCE** ([report](../reports/STAGE_09_REPORT.md), [checklist](../reports/STAGE_09_MANUAL_ACCEPTANCE_CHECKLIST.md), [handoff](SESSION_HANDOFF_2026-12-05.md)). Not closed; nothing pushed; Stage 10 not started.
 
 **2026-12-04, night: Stage 08 ENGINEERING COMPLETE — READY FOR OWNER MANUAL ACCEPTANCE** ([report](../reports/STAGE_08_REPORT.md), [checklist](../reports/STAGE_08_MANUAL_ACCEPTANCE_CHECKLIST.md), [handoff](SESSION_HANDOFF_2026-12-04.md)). Not closed; nothing pushed; Stage 09 not started.
 
@@ -11,6 +11,8 @@
 **2026-12-04: Stage 08 plan PROPOSED** ([plan](STAGE_08_PLAN.md), [decisions FD-01 to FD-07](STAGE_08_DECISION_REGISTER.md)). Not implemented; waits for the owner.
 
 ## Owner
+
+- **Now:** the Stage 09 manual acceptance (14 checks, no provisioning) and D9-01 (OI-05, OI-06, OI-15 as specified).
 
 0. **Done 2026-12-05 (partial, T15 to T25 waived):** the Stage 08 manual acceptance ([checklist](../reports/STAGE_08_MANUAL_ACCEPTANCE_CHECKLIST.md)): back up and provision the development database (§1, additive), run checks 1 to 25, give the visual decision (check 25), and approve or reject closure. FD-01 to FD-07 were approved earlier on 2026-12-04.
 1. **Before Stage 08 (superseded by item 0, kept for traceability):** decide [ADR-014](../decisions/ADR-014-server-side-financial-recovery.md) (option B, another option, or written acceptance of the gap), the recovery access rule of D-07, D-08, D-12, Q-11, Q-12, and confirm the 0.2.0 financial safety design change on `TXN-03` and `TXN-D1` to `TXN-D3` ([approval status](../design/DESIGN_APPROVAL_STATUS.md)). Then approve the Stage 08 plan the agent will propose.
@@ -25,7 +27,7 @@
 
 ## Agent
 
-1. Stage 09: plan, implement, verify, and stop at the owner gate. Stage 08 closure done 2026-12-05. Earlier: Stage 08: **after owner acceptance only**, write the owner acceptance and final closure reports and the local closure commit; do not push; do not start Stage 09. (Done 2026-12-04: 08.5 to 08.8 and G3.) Former order: 08.5 ledger-based demo-data command (tested on `bankmanager_test` only; not run on development without approval); 08.1 design delta and independent design review; 08.6 client `features/transactions/` (TXN-01 to 03, TXN-D1 to D3, unresolved warning, CUS-04, account actions, ACC-03 links); 08.7 component, end-to-end, visual tests and gate G2; 08.8 full regression G3, reports, manual checklist, then stop at the owner gate.
+1. Stage 09: **after owner acceptance only**, write the owner acceptance and final closure reports and the local closure commit; do not push; do not start Stage 10. (Done 2026-12-05: plan, implementation, reviews, G3.) Stage 08 closure done 2026-12-05. Earlier: Stage 08: **after owner acceptance only**, write the owner acceptance and final closure reports and the local closure commit; do not push; do not start Stage 09. (Done 2026-12-04: 08.5 to 08.8 and G3.) Former order: 08.5 ledger-based demo-data command (tested on `bankmanager_test` only; not run on development without approval); 08.1 design delta and independent design review; 08.6 client `features/transactions/` (TXN-01 to 03, TXN-D1 to D3, unresolved warning, CUS-04, account actions, ACC-03 links); 08.7 component, end-to-end, visual tests and gate G2; 08.8 full regression G3, reports, manual checklist, then stop at the owner gate.
 2. Done 2026-12-04: 08.0 (decisions and specifications), 08.2 to 08.4 (backend, G1). Earlier: Stage 08 plan written (PROPOSED). Next: on approval, sub-stage 08.0 (record decisions, amend specifications, baseline gates). Previously: write the **Stage 08 plan** (`STAGE_08_PLAN.md`, PROPOSED) from the [handoff](SESSION_HANDOFF_2026-12-03.md) and wait for its approval and the decisions above. Do not implement Stage 08 before then. No push.
 
 ## Maintenance
