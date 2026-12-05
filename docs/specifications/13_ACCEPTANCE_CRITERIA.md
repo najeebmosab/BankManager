@@ -359,3 +359,17 @@ Stages 06 and 07, as of the final closures of 2026-12-03 ([Stage 06](../reports/
 | AC-UI-02, AC-UI-03, AC-A11Y-01, AC-A11Y-02 | 03B–11 | PARTIAL: Stage 06 and 07 pages pass the automated responsive and axe checks and the owner's responsive and keyboard checks (T31 accepted without separate evidence); screen readers, other browsers, and physical devices NOT_TESTED |
 | T-SEC-18 | 06, 07 | PASS (45 matches, all classified synthetic or non-secret; none on a Stage 07 line) |
 
+
+Stage 08, as of the [final closure](../reports/STAGE_08_FINAL_CLOSURE_REPORT.md) of 2026-12-05 (local results on Windows 11 with installed Edge; owner manual acceptance partial and owner-reported, T15 to T25 waived):
+
+| Item | Stage | Status |
+|---|---|---|
+| AC-FUN-07; T-FIN-01 to 27; T-OPS-01 to 14 | 08 | PASS (automated); owner manual evidence for deposit, transfer, double click, suspended customer, closure refusal, concurrent withdrawals, offline registration |
+| AC-FIN-01 to AC-FIN-08 | 08 | PASS (database tests on the real replica set; AC-FIN-01 also by the owner's two-browser check T12d) |
+| AC-DB-02 | 02, 08 | PASS: ten collections; the owner verified the development schema after provisioning |
+| AC-UI-04, T-FIN-27 | 08 | PASS by automated tests; the manual recovery checks T15 to T21 were waived |
+| T-UI-09, T-UI-10, T-UI-11 | 08 | PASS for the Stage 08 screens |
+| AC-FUN-05 | 06–08, 10 | PARTIAL: Transactions section delivered; Activity follows in Stage 10 |
+| AC-UI-01 for the Stage 08 screens | 08 | NOT_TESTED_MANUALLY: owner visual check waived |
+| AC-UI-02, AC-UI-03, AC-A11Y-01, AC-A11Y-02 | 03B–11 | PARTIAL: automated responsive, axe, and keyboard checks pass; manual checks waived; screen readers, other browsers, and physical devices NOT_TESTED |
+| T-SEC-18 | 08 | PASS (only synthetic fixtures) |

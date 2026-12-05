@@ -1,5 +1,7 @@
 # Session handoff — 2026-12-04 (night)
 
+> **Superseded on 2026-12-05:** Stage 08 is closed with owner acceptance exceptions ([final closure](../reports/STAGE_08_FINAL_CLOSURE_REPORT.md)); Stage 09 is authorized.
+
 ## State
 
 - **Stage 08 is ENGINEERING COMPLETE and READY FOR OWNER MANUAL ACCEPTANCE.** It is not closed.

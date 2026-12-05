@@ -127,3 +127,13 @@ Also needed (not financial design):
 | D (accept the gap in writing) | No new collection or endpoint. Client keeps the key in tab-session storage (05 §7 as written). FD-02 becomes "exact match, client only" or "strict, client only"; FD-03 "authentication only, own tab only"; FD-04 unchanged. T-FIN-27 and AC-UI-04 PARTIAL, written into the closure. Sub-stage 08.1 becomes wording only |
 | B as written | As B+, plus several pending entries per employee; more tests (T-OPS-15 to 16) |
 | A or C | Not recommended; the plan would be revised and resubmitted |
+
+## 4. Owner decisions at closure (2026-12-05)
+
+| ID | Decision | State |
+|---|---|---|
+| C8-01 | Close Stage 08 with owner acceptance exceptions: T01 to T13 accepted (T12b, T12c, T12d, T13 PASS), T14 accepted without manual confirmation of the final balance and single record, T15 to T25 waived (NOT_TESTED_MANUALLY / OWNER_WAIVED) ([acceptance](../reports/STAGE_08_OWNER_ACCEPTANCE_REPORT.md)) | APPROVED |
+| C8-02 | Reuse the G3 automated evidence for the unchanged source; rerun only the inexpensive gates at closure | APPROVED |
+| C8-03 | Local closure commit; no push | APPROVED |
+| C8-04 | The visual acceptance of the Stage 08 screens (check 25) is waived, not given; the 0.2.0 financial safety design stays without the owner's visual inspection | Recorded |
+| C8-05 | Stage 09 (Dashboard and reports) is authorized in the same instruction; routine technical decisions are delegated | APPROVED |
