@@ -24,3 +24,12 @@ Date: 2026-12-05. The owner authorized Stage 09 and delegated routine technical 
 | D9-11 | The dashboard range lives in the URL (`?days=`); any other value falls back to 30 | DSH-01 validation |
 | D9-12 | Dashboard queries are invalidated after a completed deposit, withdrawal, or transfer | DSH-01 interaction |
 | D9-13 | The account distribution state of DSH-01 (`proposed-distribution`) is not built | Not approved; not in API-40 |
+
+## 3. Owner decisions at closure (2026-12-05)
+
+| ID | Decision | State |
+|---|---|---|
+| D9-01 | OI-05, OI-06, OI-15 as specified, on the owner's condition that the implementation matches the approved permission and date-range rules; the match was verified against the tests ([acceptance §3](../reports/STAGE_09_OWNER_ACCEPTANCE_REPORT.md#3-decision-d9-01)). The register in 03 §9 marks the three items APPROVED | APPROVED |
+| C9-01 | Close Stage 09 without manual checks: all 14 recorded NOT_TESTED_MANUALLY / OWNER_WAIVED (check 8 not applicable); the automated verification, reviews, and evidence accepted | APPROVED |
+| C9-02 | Reuse the G3 evidence for the unchanged source; only inexpensive closure gates rerun | APPROVED |
+| C9-03 | Local closure commit; no push; Stage 10 and 11 not started on 2026-12-05 | APPROVED |

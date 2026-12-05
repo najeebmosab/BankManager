@@ -383,3 +383,5 @@ Stage 09, engineering verification of 2026-12-05 ([report](../reports/STAGE_09_R
 | AC-SEC-03; T-SEC-08 route walker | 04–10 | PASS for the routes through Stage 09 (51 guarded routes) |
 | AC-UI-02, AC-UI-03, AC-A11Y-01, AC-A11Y-02 | 03B–11 | PARTIAL: DSH-01 and RPT-01 to 04 pass the automated responsive (1440, 768, 390, 320 px), axe, and keyboard checks; screen readers, other browsers, and physical devices NOT_TESTED |
 | T-SEC-18 | 09 | PASS (2 known synthetic fixtures) |
+
+Stage 09, as of the [final closure](../reports/STAGE_09_FINAL_CLOSURE_REPORT.md) of 2026-12-05 (supersedes "owner manual acceptance pending" above): AC-FUN-08 and AC-FUN-09 PASS by automated evidence; the 14 manual checks are NOT_TESTED_MANUALLY / OWNER_WAIVED; OI-05, OI-06, OI-15 APPROVED (D9-01); AC-UI-01 for DSH-01 and RPT-01 to 04 NOT_TESTED_MANUALLY (owner visual check waived).
