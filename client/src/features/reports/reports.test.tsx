@@ -225,6 +225,22 @@ describe('report range validation (BR-RPT-03, OI-15)', () => {
     expect(screen.getByText('Correct the date range')).toBeVisible();
     expect(field('To')).toHaveAttribute('aria-invalid', 'true');
     expect(admin.sent(FINANCIAL)).toHaveLength(0);
+    // On a phone the narrow-screen panel stays open, so the error is visible (review M1).
+    const toggle = screen.getByRole('button', { name: 'Filters' });
+    expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    const panel = document.getElementById(toggle.getAttribute('aria-controls') ?? '');
+    expect(panel?.className).not.toContain('max-md:hidden');
+    expect(screen.getByRole('group', { name: 'Report period' })).toBeInTheDocument();
+  });
+
+  it('keeps the narrow-screen panel closed by default for a valid range', async () => {
+    const admin = reportsApi();
+    renderApp('/reports?from=2026-11-01&to=2026-11-07', admin);
+    await reports();
+    expect(screen.getByRole('button', { name: 'Filters' })).toHaveAttribute(
+      'aria-expanded',
+      'false',
+    );
   });
 
   it('refuses 367 days and accepts 366, both ends included', async () => {

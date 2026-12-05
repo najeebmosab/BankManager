@@ -88,6 +88,8 @@ describe('DSH-01 permissions (BR-RPT-05, T-SEC-23)', () => {
     ).toBeInTheDocument();
     expect(region('Customers by status')).toBeVisible();
     expect(await screen.findByRole('table', { name: 'Recent transactions' })).toBeVisible();
+    // Landmark names are unique (axe landmark-unique; found by the visual QA run).
+    expect(screen.getAllByRole('region', { name: 'Recent transactions' })).toHaveLength(1);
 
     const actions = quickActions();
     if (!actions) throw new Error('No quick actions.');

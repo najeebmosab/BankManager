@@ -35,6 +35,126 @@ const REQUEST_ID = 'req_00000000-0000-4000-8000-000000000000';
 /** The list endpoints that the shell pages request on arrival (API-09, 14, 23, 28, 34). */
 const LIST_PATHS = new Set(['/customers', '/accounts', '/transactions', '/employees', '/roles']);
 
+/* Stage 09: the answers of an empty bank to API-40 to 46 (plan §2), zero-filled. */
+
+const DAY_MS = 86_400_000;
+const zero = () => ({ count: 0, amountMinor: 0 });
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+
+/** Today's business date (Asia/Jerusalem), `YYYY-MM-DD`. */
+function businessToday(): string {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Jerusalem',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(new Date());
+}
+
+/** Calendar dates from `from` to `to`, both included. */
+function datesBetween(from: string, to: string): string[] {
+  const dates: string[] = [];
+  for (let at = Date.parse(from); at <= Date.parse(to); at += DAY_MS) {
+    dates.push(new Date(at).toISOString().slice(0, 10));
+  }
+  return dates;
+}
+
+const emptyDay = (date: string) => ({
+  date,
+  deposits: zero(),
+  withdrawals: zero(),
+  transfers: zero(),
+});
+
+/**
+ * The envelope fields (`data`, and `pagination` for API-46) of an empty bank; `null`
+ * for a query the contract rejects; `undefined` when the path is not a Stage 09 read.
+ * The stubbed employee holds every view permission, so every API-40 field is present.
+ */
+function emptyFigures(path: string, query: URLSearchParams): object | null | undefined {
+  const asOf = new Date().toISOString();
+  const today = businessToday();
+  if (path === '/dashboard/summary') {
+    return {
+      data: {
+        asOf,
+        totalBalanceMinor: 0,
+        customers: { total: 0, byStatus: { active: 0, suspended: 0, inactive: 0 } },
+        activeAccounts: 0,
+        today: emptyDay(today),
+      },
+    };
+  }
+  if (path === '/dashboard/activity') {
+    const days = Number(query.get('days') ?? '30');
+    if (![7, 30, 90].includes(days)) return null;
+    const from = new Date(Date.parse(today) - (days - 1) * DAY_MS).toISOString().slice(0, 10);
+    return { data: datesBetween(from, today).map(emptyDay) };
+  }
+  if (path === '/dashboard/recent-transactions') return { data: [] };
+  if (!path.startsWith('/reports/')) return undefined;
+
+  const from = query.get('from') ?? '';
+  const to = query.get('to') ?? '';
+  if (!ISO_DATE.test(from) || !ISO_DATE.test(to) || from > to) return null;
+  const dates = datesBetween(from, to);
+  if (dates.length > 366) return null;
+  const period = { from, to };
+  switch (path) {
+    case '/reports/financial':
+      return {
+        data: {
+          period,
+          deposits: zero(),
+          withdrawals: zero(),
+          netExternalFlowMinor: 0,
+          transfers: zero(),
+          daily: dates.map(emptyDay),
+          currentTotalBalanceMinor: 0,
+          asOf,
+        },
+      };
+    case '/reports/customers':
+      return {
+        data: {
+          period,
+          currentByStatus: { active: 0, suspended: 0, inactive: 0 },
+          newCustomers: { total: 0, daily: dates.map((date) => ({ date, count: 0 })) },
+          asOf,
+        },
+      };
+    case '/reports/accounts':
+      return {
+        data: {
+          period,
+          currentByTypeAndStatus: {
+            current: { active: 0, frozen: 0, closed: 0 },
+            savings: { active: 0, frozen: 0, closed: 0 },
+          },
+          currentBalanceByTypeMinor: { current: 0, savings: 0 },
+          opened: 0,
+          closed: 0,
+          asOf,
+        },
+      };
+    case '/reports/employees': {
+      const pageSize = Number(query.get('pageSize') ?? '20');
+      return {
+        data: [],
+        pagination: {
+          page: Number(query.get('page') ?? '1'),
+          pageSize,
+          totalItems: 0,
+          totalPages: 0,
+        },
+      };
+    }
+    default:
+      return undefined;
+  }
+}
+
 export interface StubOptions {
   /** `false`: no session, as for a first visit. */
   signedIn?: boolean;
@@ -65,6 +185,17 @@ export async function stubSession(
     // API-52); the stubbed employee has none.
     if (path === '/transactions/operations/pending' && signedIn) {
       return route.fulfill(success({ operation: null }));
+    }
+    // DSH-01 and RPT-01 to 04 (Stage 09) read their figures on arrival: an empty bank.
+    if (signedIn && route.request().method() === 'GET') {
+      const figures = emptyFigures(path, new URL(route.request().url()).searchParams);
+      if (figures !== undefined) {
+        return route.fulfill(
+          figures === null
+            ? failure(400, 'VALIDATION_ERROR')
+            : { status: 200, json: { success: true, ...figures } },
+        );
+      }
     }
     // The list pages of Stages 05 to 08 load their rows on arrival; the stubbed server
     // has none. Any other API route stays unknown.

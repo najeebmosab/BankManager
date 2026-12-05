@@ -38,7 +38,7 @@ export function RecentTransactions() {
       </Card>
     );
   }
-  if (!rows) return <LoadingSkeleton count={6} />;
+  if (!rows) return <LoadingSkeleton count={RECENT_LIMIT} />;
   if (rows.length === 0) {
     return (
       <Card title={TITLE}>
@@ -53,7 +53,8 @@ export function RecentTransactions() {
   }
 
   return (
-    <section aria-labelledby={headingId}>
+    // Not a landmark: the table's own region already carries the name (axe landmark-unique).
+    <div>
       <DataTable
         caption={TITLE}
         columns={RECENT_COLUMNS}
@@ -75,6 +76,6 @@ export function RecentTransactions() {
           </div>
         }
       />
-    </section>
+    </div>
   );
 }

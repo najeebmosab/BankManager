@@ -19,6 +19,10 @@ export interface FilterBarProps {
   /** Removes every filter in one change. */
   onClearAll: () => void;
   updating?: boolean | undefined;
+  /** Keeps the narrow-screen panel open, for example while a field in it has an error. */
+  forceOpen?: boolean | undefined;
+  /** The group's accessible name. */
+  label?: string | undefined;
   className?: string | undefined;
 }
 
@@ -73,6 +77,8 @@ export function FilterBar({
   chips = [],
   onClearAll,
   updating = false,
+  forceOpen = false,
+  label = 'Search and filters',
   className,
 }: FilterBarProps) {
   const [open, setOpen] = useState(false);
@@ -96,7 +102,7 @@ export function FilterBar({
     <div
       ref={root}
       role="group"
-      aria-label="Search and filters"
+      aria-label={label}
       tabIndex={-1}
       className={cn('flex min-w-0 flex-col gap-4', className)}
     >
@@ -109,7 +115,7 @@ export function FilterBar({
             <>
               <Button
                 className="md:hidden"
-                aria-expanded={open}
+                aria-expanded={open || forceOpen}
                 aria-controls={panelId}
                 onClick={() => {
                   setOpen((value) => !value);
@@ -123,7 +129,7 @@ export function FilterBar({
                 className={cn(
                   'flex flex-wrap items-end gap-3 max-md:basis-full max-md:rounded-control',
                   'max-md:border max-md:border-border max-md:bg-surface max-md:p-3',
-                  open ? 'max-md:animate-menu' : 'max-md:hidden',
+                  open || forceOpen ? 'max-md:animate-menu' : 'max-md:hidden',
                 )}
               >
                 {filters.map((filter) => (

@@ -63,6 +63,9 @@ export function ReportsPage() {
         }))}
       />
       <FilterBar
+        label="Report period"
+        // An invalid range keeps its fields and their error visible on a phone (review M1).
+        forceOpen={invalid}
         dateRange={{
           ...REPORT_RANGE_RULES,
           legend: 'Report period (Asia/Jerusalem business dates)',
@@ -81,7 +84,7 @@ export function ReportsPage() {
           <EmptyState
             icon={Calendar}
             title="Correct the date range"
-            description="No report is requested until the range is valid."
+            description="No report is requested until the range is valid. The error is shown under the dates above."
           />
         </Card>
       ) : report === 'financial' ? (

@@ -1,3 +1,4 @@
+import { refreshFigures } from '@/features/dashboard/dashboard-keys';
 /**
  * API-28 to API-34 through the session's client. Query keys hold list parameters and
  * record identifiers only, never a name, email, or phone of a record.
@@ -96,6 +97,8 @@ export function refreshAdministration(queryClient: QueryClient): Promise<void> {
   return Promise.all([
     queryClient.invalidateQueries({ queryKey: employeeKeys.all }),
     queryClient.invalidateQueries({ queryKey: ['roles'] }),
+    // Employee names appear in the employee report and recent transactions (review S9-F-L5).
+    refreshFigures(queryClient),
   ]).then(() => undefined);
 }
 

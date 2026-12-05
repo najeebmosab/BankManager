@@ -1,8 +1,9 @@
 /**
- * Fills of chart series and distribution parts (D9-09). Each tone differs by pattern as
- * well as colour, so no value depends on colour alone (WCAG 1.4.1): `deposit` and
- * `success` are solid, `withdrawal` and `warning` hatched, `transfer` and `info`
- * outlined. The utilities are defined in styles/theme.css from the design tokens.
+ * Fills of chart series and distribution parts (D9-09). The three movement series differ
+ * by pattern as well as colour: `deposit` solid, `withdrawal` hatched, `transfer`
+ * outlined. Among the distribution tones `success`, `primary`, and `neutral` are all
+ * solid and differ by colour only, so every distribution also lists each value and its
+ * share as text (WCAG 1.4.1); `warning` is hatched and `info` outlined. The utilities are defined in styles/theme.css from the design tokens.
  */
 export type SeriesTone = 'deposit' | 'withdrawal' | 'transfer';
 

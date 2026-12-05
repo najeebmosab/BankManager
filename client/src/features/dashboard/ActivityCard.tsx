@@ -4,7 +4,7 @@ import { BarChart, type BarSeries } from '@/components/data-display/BarChart';
 import { CopyableValue } from '@/components/data-display/CopyableValue';
 import { EmptyState } from '@/components/feedback/EmptyState';
 import { ErrorState } from '@/components/feedback/ErrorState';
-import { Skeleton } from '@/components/ui/skeleton';
+import { LoadingSkeleton } from '@/components/feedback/LoadingSkeleton';
 import { Card } from '@/components/ui/card';
 import { LinkTabs } from '@/components/ui/tabs';
 import { formatMoney } from '@/lib/money';
@@ -19,23 +19,6 @@ const SERIES: readonly BarSeries<SeriesKey>[] = [
   { key: 'withdrawals', label: 'Withdrawals', tone: 'withdrawal' },
   { key: 'transfers', label: 'Transfers', tone: 'transfer' },
 ];
-
-function ChartSkeleton() {
-  return (
-    <div role="status">
-      <span className="sr-only">Loading</span>
-      <div aria-hidden="true" className="flex h-60 items-end gap-2">
-        {Array.from({ length: 14 }, (_, index) => (
-          <Skeleton
-            key={index}
-            className="flex-1"
-            style={{ height: `${String(30 + ((index * 37) % 60))}%` }}
-          />
-        ))}
-      </div>
-    </div>
-  );
-}
 
 /**
  * DSH-01 "Transaction activity" (API-41): daily amounts for 7, 30, or 90 business dates.
@@ -85,7 +68,7 @@ export function ActivityCard({ days }: { days: ActivityDays }) {
       );
     }
     const series = query.data;
-    if (!series) return <ChartSkeleton />;
+    if (!series) return <LoadingSkeleton shape="chart" />;
     const empty = series.every(
       (day) => day.deposits.count === 0 && day.withdrawals.count === 0 && day.transfers.count === 0,
     );

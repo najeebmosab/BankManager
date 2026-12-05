@@ -26,14 +26,17 @@ import {
   accountDocument,
   businessNumber,
   customerDocument,
+  depositDocument,
   employeeDocument,
   newId,
   protectedRoleDocument,
   roleDocument,
 } from '../database/support/fixtures.js';
 import { assertSafeTestDatabase } from '../database/support/safety.js';
+import { addCalendarDays, businessDate, businessDayStart } from '../../shared/business-date.js';
 
 const email = z.string().regex(/^[a-z0-9.-]+@e2e\.example\.test$/);
+const objectId = z.string().regex(/^[0-9a-f]{24}$/);
 const permissions = z.array(z.enum(PERMISSION_CATALOG.map((entry) => entry.key)));
 
 const commandSchema = z.discriminatedUnion('command', [
@@ -71,6 +74,8 @@ const commandSchema = z.discriminatedUnion('command', [
             .string()
             .regex(/^\d{9}$/)
             .optional(),
+          /** Stage 09: when the customer was added (new customers in a report period). */
+          createdAt: z.iso.datetime().optional(),
         }),
       )
       .min(1)
@@ -85,6 +90,9 @@ const commandSchema = z.discriminatedUnion('command', [
     customerId: z.string().regex(/^[0-9a-f]{24}$/),
     status: z.enum(['active', 'frozen', 'closed']),
     balanceMinor: z.int().min(0).max(1_000_000_000).optional(),
+    /** Stage 09: the account type and the opening (and closing) instant of a report. */
+    accountType: z.enum(['current', 'savings']).optional(),
+    createdAt: z.iso.datetime().optional(),
   }),
   /** A customer's stored status and the actions of its audit entries. */
   z.object({
@@ -106,6 +114,39 @@ const commandSchema = z.discriminatedUnion('command', [
       .array(z.string().regex(/^[0-9a-f]{24}$/))
       .min(1)
       .max(10),
+  }),
+  /**
+   * Stage 09: employees who never sign in (pending, no password), to perform fixture
+   * transactions; returns their minimal identity.
+   */
+  z.object({
+    command: z.literal('staff'),
+    lastNames: z.array(z.string().min(1).max(50)).min(1).max(30),
+  }),
+  /**
+   * Stage 09: ledger entries at chosen instants, inserted as stored, for the dashboard
+   * and report figures. Balances are not changed: the figures of balances come from the
+   * accounts, never from movements (BR-RPT-02). An entry is placed either at `createdAt`
+   * or at 10:00 Asia/Jerusalem `daysAgo` business dates before today (today: one second
+   * ago, later entries newer). Returns today's business date and the entries.
+   */
+  z.object({
+    command: z.literal('transactions-fixture'),
+    entries: z
+      .array(
+        z.object({
+          type: z.enum(['deposit', 'withdrawal', 'transfer']),
+          sourceAccountId: objectId.optional(),
+          destinationAccountId: objectId.optional(),
+          amountMinor: z.int().min(1).max(1_000_000_000),
+          performedById: objectId,
+          description: z.string().min(1).max(100).optional(),
+          createdAt: z.iso.datetime().optional(),
+          daysAgo: z.int().min(0).max(400).optional(),
+        }),
+      )
+      .min(1)
+      .max(100),
   }),
 ]);
 
@@ -141,8 +182,12 @@ async function run(command: Command): Promise<unknown> {
           nationalId: customer.nationalId ?? String(700_000_000 + randomInt(0, 99_999_000)),
           customerNumber: businessNumber('CUS', randomInt(1, 100_000_000)),
           email: `customer-${String(index)}-${String(randomInt(1, 1_000_000))}@e2e.example.test`,
-          createdAt: new Date(Date.parse('2026-11-01T08:00:00.000Z') + index * 3_600_000),
-          updatedAt: new Date(Date.parse('2026-11-01T08:00:00.000Z') + index * 3_600_000),
+          createdAt: customer.createdAt
+            ? new Date(customer.createdAt)
+            : new Date(Date.parse('2026-11-01T08:00:00.000Z') + index * 3_600_000),
+          updatedAt: customer.createdAt
+            ? new Date(customer.createdAt)
+            : new Date(Date.parse('2026-11-01T08:00:00.000Z') + index * 3_600_000),
         }),
       );
       await raw('customers').insertMany(documents);
@@ -158,9 +203,16 @@ async function run(command: Command): Promise<unknown> {
         accountNumber: businessNumber('ACC', randomInt(1, 100_000_000)),
         customerId: new Types.ObjectId(command.customerId),
         status: command.status,
+        ...(command.accountType ? { accountType: command.accountType } : {}),
+        ...(command.createdAt
+          ? { createdAt: new Date(command.createdAt), updatedAt: new Date(command.createdAt) }
+          : {}),
         // A closed account always has a zero balance (08 §4.2 validator).
         balanceMinor: command.status === 'closed' ? 0n : BigInt(command.balanceMinor ?? 0),
-        closedAt: command.status === 'closed' ? new Date('2026-11-02T08:00:00.000Z') : null,
+        closedAt:
+          command.status === 'closed'
+            ? new Date(command.createdAt ?? '2026-11-02T08:00:00.000Z')
+            : null,
       });
       await raw('accounts').insertOne(account);
       return { id: account._id.toHexString(), accountNumber: account.accountNumber };
@@ -198,6 +250,71 @@ async function run(command: Command): Promise<unknown> {
         operations: operations.map((entry) => ({
           status: entry['status'] as unknown,
           operation: entry['operation'] as unknown,
+        })),
+      };
+    }
+
+    if (command.command === 'staff') {
+      const base = randomInt(1, 90_000_000);
+      const documents = command.lastNames.map((lastName, index) =>
+        employeeDocument({
+          employeeNumber: businessNumber('EMP', base + index),
+          firstName: 'Staff',
+          lastName,
+          email: `staff-${String(base + index)}@e2e.example.test`,
+        }),
+      );
+      await raw('employees').insertMany(documents);
+      return documents.map((document) => ({
+        id: document._id.toHexString(),
+        employeeNumber: document.employeeNumber,
+        firstName: document.firstName,
+        lastName: document.lastName,
+      }));
+    }
+
+    if (command.command === 'transactions-fixture') {
+      const now = Date.now();
+      const today = businessDate(new Date(now));
+      const count = command.entries.length;
+      const base = randomInt(1, 90_000_000);
+      const documents = command.entries.map((entry, index) => {
+        const placed = entry.createdAt
+          ? Date.parse(entry.createdAt)
+          : entry.daysAgo === undefined || entry.daysAgo === 0
+            ? now - 1_000 - (count - index)
+            : businessDayStart(addCalendarDays(today, -entry.daysAgo)).getTime() +
+              10 * 3_600_000 +
+              index;
+        const source = entry.sourceAccountId ? new Types.ObjectId(entry.sourceAccountId) : null;
+        const destination = entry.destinationAccountId
+          ? new Types.ObjectId(entry.destinationAccountId)
+          : null;
+        const amount = BigInt(entry.amountMinor);
+        // Shaped like a stored movement; the before and after values are illustrative.
+        const snapshots = [
+          ...(source ? [{ accountId: source, beforeMinor: amount, afterMinor: 0n }] : []),
+          ...(destination ? [{ accountId: destination, beforeMinor: 0n, afterMinor: amount }] : []),
+        ];
+        return depositDocument({
+          transactionNumber: businessNumber('TRX', base + index),
+          type: entry.type,
+          sourceAccountId: source,
+          destinationAccountId: destination,
+          amountMinor: amount,
+          balanceSnapshots: snapshots,
+          performedBy: new Types.ObjectId(entry.performedById),
+          description: entry.description ?? `Synthetic ${entry.type}`,
+          createdAt: new Date(placed),
+        });
+      });
+      await raw('transactions').insertMany(documents);
+      return {
+        today,
+        transactions: documents.map((document) => ({
+          id: document._id.toHexString(),
+          transactionNumber: document.transactionNumber,
+          createdAt: document.createdAt.toISOString(),
         })),
       };
     }
@@ -263,19 +380,19 @@ async function run(command: Command): Promise<unknown> {
       if (existing === null) await raw('roles').insertOne(role);
       const passwords = await createPasswordService({ cost: BCRYPT_COST, nodeEnv: 'test' });
       const pending = command.state === 'pending';
-      await raw('employees').insertOne(
-        employeeDocument({
-          employeeNumber: businessNumber('EMP', suffix),
-          firstName: command.firstName,
-          lastName: command.lastName,
-          email: command.email,
-          passwordHash: pending ? null : await passwords.hash(command.password),
-          activatedAt: pending ? null : new Date('2026-01-15T10:00:00.000Z'),
-          status: command.state === 'inactive' ? 'inactive' : 'active',
-          roleId: storedId(role._id),
-        }),
-      );
-      return { roleName: String(role['name']) };
+      const created = employeeDocument({
+        employeeNumber: businessNumber('EMP', suffix),
+        firstName: command.firstName,
+        lastName: command.lastName,
+        email: command.email,
+        passwordHash: pending ? null : await passwords.hash(command.password),
+        activatedAt: pending ? null : new Date('2026-01-15T10:00:00.000Z'),
+        status: command.state === 'inactive' ? 'inactive' : 'active',
+        roleId: storedId(role._id),
+      });
+      await raw('employees').insertOne(created);
+      // Stage 09: the ID lets fixture transactions name this employee as the performer.
+      return { roleName: String(role['name']), id: created._id.toHexString() };
     }
 
     const employee = await raw('employees').findOne({ email: command.email });
