@@ -54,6 +54,9 @@ describe('extended demo ledger plan', () => {
     const plan = planExtraOperations();
     expect(planExtraOperations()).toStrictEqual(plan);
     expect(plan.length).toBeGreaterThan(20);
+    expect(new Set(plan.map((op) => op.operation))).toStrictEqual(
+      new Set(['deposit', 'withdrawal', 'transfer']),
+    );
 
     const balance = new Map<string, number>();
     const key = ([c, a]: readonly [number, number]) => `${String(c)}:${String(a)}`;

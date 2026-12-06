@@ -21,7 +21,8 @@ import { signInSchema } from '../auth-form-schemas';
 import { authFailureOf } from '../auth-failure';
 import { useSession } from '../session-context';
 import { type SignInContextValue, useSignInContext } from '../use-sign-in-context';
-import { DemoSignIn, isDemoBuild } from './DemoSignIn';
+import { DemoSignIn } from './DemoSignIn';
+import { isDemoBuild } from './demo-mode';
 
 const COPY: FailureCopy = {
   rateLimited: {

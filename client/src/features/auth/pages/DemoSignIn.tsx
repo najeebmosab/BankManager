@@ -12,8 +12,6 @@ import { ApiError } from '@/lib/api-error';
 import type { DemoPersona } from '../auth-api';
 import { useSession } from '../session-context';
 
-export const isDemoBuild = () => import.meta.env.VITE_DEMO_MODE === 'true';
-
 type Load =
   { status: 'loading' } | { status: 'ready'; personas: DemoPersona[] } | { status: 'failed' };
 

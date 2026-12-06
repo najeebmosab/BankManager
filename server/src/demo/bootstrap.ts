@@ -203,5 +203,7 @@ export function startDemoMaintenance({
   };
   const timer = setInterval(() => void check(), intervalMs);
   timer.unref();
-  return () => clearInterval(timer);
+  return () => {
+    clearInterval(timer);
+  };
 }

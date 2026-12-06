@@ -244,7 +244,7 @@ describe('demo money and dataset', () => {
     expect(account).not.toBeNull();
     const key = randomUUID();
     const body = {
-      destinationAccountId: first?.id,
+      destinationAccountId: first.id,
       amountMinor: 1234,
       description: 'Demo test deposit',
     };
@@ -285,10 +285,12 @@ describe('demo money and dataset', () => {
         String(account['accountNumber']),
       ).toBe(delta.get(String(account['_id'])) ?? 0n);
     }
-    const statuses = new Set(accounts.map((account) => account['status']));
+    const statuses = new Set(accounts.map((account) => account['status'] as string));
     expect(statuses).toStrictEqual(new Set(['active', 'frozen', 'closed']));
     const customerStatuses = new Set(
-      (await rawCollection(owner, 'customers').find({}).toArray()).map((c) => c['status']),
+      (await rawCollection(owner, 'customers').find({}).toArray()).map(
+        (c) => c['status'] as string,
+      ),
     );
     expect(customerStatuses).toStrictEqual(new Set(['active', 'suspended', 'inactive']));
     expect(transactions.length).toBeGreaterThan(40);
@@ -317,18 +319,22 @@ describe('demo reset safeguards', () => {
   it('refuses any target that is not a hosted *_demo database', () => {
     const connection = { db: { databaseName: 'bankmanager_demo' } } as never;
     const good = { database: 'bankmanager_demo', srv: true } as const;
-    expect(() => assertDemoTarget(good, connection)).not.toThrow();
+    expect(() => {
+      assertDemoTarget(good, connection);
+    }).not.toThrow();
     for (const bad of [
       { database: 'bankmanager_demo' },
       { database: 'bankmanager_dev', srv: true as const },
       { database: 'bankmanager_test', srv: true as const },
       { database: 'bankmanager', srv: true as const },
     ]) {
-      expect(() => assertDemoTarget(bad, connection)).toThrow(DemoTargetError);
+      expect(() => {
+        assertDemoTarget(bad, connection);
+      }).toThrow(DemoTargetError);
     }
-    expect(() => assertDemoTarget(good, { db: { databaseName: 'other_demo' } } as never)).toThrow(
-      DemoTargetError,
-    );
+    expect(() => {
+      assertDemoTarget(good, { db: { databaseName: 'other_demo' } } as never);
+    }).toThrow(DemoTargetError);
   });
 
   it('empties every application collection and seeds the same dataset again', async () => {

@@ -69,7 +69,7 @@ export function planExtraOperations(): readonly DemoOperation[] {
   let state = 20_261_206;
   const next = (bound: number) => {
     state = (Math.imul(state, 1_103_515_245) + 12_345) >>> 0;
-    return state % bound;
+    return (state >>> 8) % bound;
   };
   for (const slot of slots) {
     const amountMinor = 400_000 + next(40) * 25_000;
