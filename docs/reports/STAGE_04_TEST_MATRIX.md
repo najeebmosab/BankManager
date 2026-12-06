@@ -1,10 +1,10 @@
 # Stage 04 — test matrix
 
-Date: 2026-12-01. Windows 11, isolated Node.js 24.22.3, MongoDB 8.0.38 test replica set, installed Microsoft Edge. Evidence (outside the repository): `C:\Dev\tools\verify-stage04\wp9` (this session) and `wp8` (earlier the same day).
+Date: 2026-12-01. Windows 11, isolated Node.js 24.22.3, MongoDB 8.0.38 test replica set, installed Microsoft Edge. Evidence (outside the repository): `<dev-root>\tools\verify-stage04\wp9` (this session) and `wp8` (earlier the same day).
 
 ## 1. Runs on the final source
 
-Final source manifest: `C:\Dev\tools\verify-stage04\checkpoint5\source-manifest.sha256` (476 files; Markdown and `docs/` excluded). The last edit (V-2a: one link and its test) came after the first `checkpoint5` run: type check, lint, format check, build, and all client tests were repeated after it; server, database, and end-to-end runs were not, because it touches no server file and no flow the end-to-end suite follows.
+Final source manifest: `<dev-root>\tools\verify-stage04\checkpoint5\source-manifest.sha256` (476 files; Markdown and `docs/` excluded). The last edit (V-2a: one link and its test) came after the first `checkpoint5` run: type check, lint, format check, build, and all client tests were repeated after it; server, database, and end-to-end runs were not, because it touches no server file and no flow the end-to-end suite follows.
 
 | Check | Result |
 |---|---|
@@ -21,7 +21,7 @@ The skipped test is `server/src/modules/auth/file-mail.test.ts` (outbox folder m
 
 ### 1.1 Closure regression of 2026-12-02
 
-On the same source (manifest `checkpoint5` matched; evidence `C:\Dev\tools\verify-stage04\closure`): typecheck, lint, format:check, build PASS; client 589, server 1049 (1 skipped), `test:db` 941, `test:e2e` 37 of 37, browser batch `production-smoke` 18 of 18 PASS; `npm audit` 0, 502 signatures, `npm ls` PASS; T-SEC-18 PASS with the same 12 synthetic matches. This repeats the server, database, and end-to-end runs that had not followed V-2a. The owner's manual checks are separate evidence ([owner acceptance](STAGE_04_OWNER_ACCEPTANCE_REPORT.md)).
+On the same source (manifest `checkpoint5` matched; evidence `<dev-root>\tools\verify-stage04\closure`): typecheck, lint, format:check, build PASS; client 589, server 1049 (1 skipped), `test:db` 941, `test:e2e` 37 of 37, browser batch `production-smoke` 18 of 18 PASS; `npm audit` 0, 502 signatures, `npm ls` PASS; T-SEC-18 PASS with the same 12 synthetic matches. This repeats the server, database, and end-to-end runs that had not followed V-2a. The owner's manual checks are separate evidence ([owner acceptance](STAGE_04_OWNER_ACCEPTANCE_REPORT.md)).
 
 ## 2. Browser batches
 

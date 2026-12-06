@@ -41,7 +41,7 @@ Read at the start: `PROJECT_STATUS.md`, `NEXT_TASKS.md`, the Stage 01 closure an
 
 ## 4. Repository preflight
 
-Root `C:\Dev\BankManager`, branch `rebuild/v2`, HEAD `1f1dc85`, clean tree at the start. Nothing was fetched, pulled, merged, or pushed. The legacy repository and unrelated projects were not touched.
+Root `<repo>`, branch `rebuild/v2`, HEAD `1f1dc85`, clean tree at the start. Nothing was fetched, pulled, merged, or pushed. The legacy repository and unrelated projects were not touched.
 
 ## 5. Environment preparation
 
@@ -66,10 +66,10 @@ npm: `mongoose` 9.13.1 added with an exact pin (driver `mongodb` 7.9.1, `bson` 7
 
 | Path | Content | Size |
 |---|---|---|
-| `C:\Dev\tools\mongodb-8.0.38` | Server | 2,163 MB |
-| `C:\Dev\tools\mongosh-2.14.3` | Shell | 198 MB |
-| `C:\Dev\tools\downloads` | Verified archives (may be removed by the owner) | about 0.9 GB |
-| `C:\Dev\data\bankmanager` | Data, configuration, logs, secrets | about 420 MB |
+| `<dev-root>\tools\mongodb-8.0.38` | Server | 2,163 MB |
+| `<dev-root>\tools\mongosh-2.14.3` | Shell | 198 MB |
+| `<dev-root>\tools\downloads` | Verified archives (may be removed by the owner) | about 0.9 GB |
+| `<dev-root>\data\bankmanager` | Data, configuration, logs, secrets | about 420 MB |
 
 Development uses port 27117 and `bankmanager_dev`; tests use port 27118 and `bankmanager_test`. Each has its own process, data directory, users, and key file. Details: [local setup](../database/09_LOCAL_DATABASE_SETUP.md).
 

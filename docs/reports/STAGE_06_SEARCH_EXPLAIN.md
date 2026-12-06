@@ -7,7 +7,7 @@ Evidence required by the owner's Stage 06 authorization (search and performance)
 - Test `server/src/tests/database/customers-explain.db.test.ts`, run with `npm run test:db -- customers` on the isolated test replica set (MongoDB 8.0.38, database `bankmanager_test`), 2026-12-03. Newly executed.
 - 20,000 synthetic customers: 10 first names, 8 last names, generated emails and phones, nine-digit synthetic national IDs from `500000000`, 10 % suspended, about 4 % inactive, one creation about every 26 minutes over 2025. No real data.
 - Each query is the exact filter, projection, sort, skip, and limit of API-09 (`customerListFilter`, `customerListSort`, `LIST_PROJECTION`), explained with `executionStats`. "Count filter" rows explain the same filter without sort or limit, which is the work `countDocuments` does for the pagination total.
-- Raw evidence (outside the repository): `C:\Dev\tools\verify-stage06\wp3\customer-explain.json` (before I-02) and `customer-explain-2.json` (after I-02).
+- Raw evidence (outside the repository): `<dev-root>\tools\verify-stage06\wp3\customer-explain.json` (before I-02) and `customer-explain-2.json` (after I-02).
 - The test asserts only what the 08 §4.1 indexes guarantee (default, last-name, status, and date paths use an index without an in-memory sort; the exact national ID is found); the search plans are recorded, not asserted.
 
 ## 2. Results (after I-02)
@@ -64,7 +64,7 @@ The first run matched all five search fields with a case-insensitive expression.
 
 ## 6. After the owner decisions (new evidence, 2026-12-03)
 
-Executed after P6-02 was implemented, on the same 20,000 synthetic customers (`customers-explain.db.test.ts`, test replica set; raw output `C:\Dev\tools\verify-stage06\p6\customer-explain.json`, outside the repository). Each row is one `find` with the API-09 projection, sort, skip, and limit.
+Executed after P6-02 was implemented, on the same 20,000 synthetic customers (`customers-explain.db.test.ts`, test replica set; raw output `<dev-root>\tools\verify-stage06\p6\customer-explain.json`, outside the repository). Each row is one `find` with the API-09 projection, sort, skip, and limit.
 
 | Query | Keys examined | Docs examined | Returned | ms | Plan |
 |---|---|---|---|---|---|

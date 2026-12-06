@@ -9,7 +9,7 @@ Date: 2026-12-05. Branch `rebuild/v2`. **Not pushed.** Stage 10 and Stage 11 are
 | Exception or limitation | Status |
 |---|---|
 | Manual checks 1–14 | OWNER_WAIVED; automated coverage listed in the acceptance report |
-| Owner visual acceptance of DSH-01, RPT-01 to 04 | Not given (waived); captures in `C:\Dev\tools\verify-stage09\captures` |
+| Owner visual acceptance of DSH-01, RPT-01 to 04 | Not given (waived); captures in `<dev-root>\tools\verify-stage09\captures` |
 | Accepted Low findings | S9-L2 (time-zone database mismatch fails closed with 500), F9-L1 (client `z.object` convention), F9-L6 (no "as of" line when the summary is out of range) ([reviews](STAGE_09_CODE_REVIEW.md)) |
 | Current-stock reads | Scan `accounts` and `customers` (bounded; D9-08) |
 | Snapshot consistency | Figures read by separate queries; `asOf` taken before the reads |
@@ -24,7 +24,7 @@ Date: 2026-12-05. Branch `rebuild/v2`. **Not pushed.** Stage 10 and Stage 11 are
 
 ## 3. Verification
 
-### 3.1 Closure checks (fresh, `C:\Dev\tools\verify-stage09\out\closure`)
+### 3.1 Closure checks (fresh, `<dev-root>\tools\verify-stage09\out\closure`)
 
 | Check | Result |
 |---|---|

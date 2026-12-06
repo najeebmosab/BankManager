@@ -6,7 +6,7 @@ Status: **PAUSED by the owner.** No project work is in progress. Do not resume, 
 
 | Item | Value |
 |---|---|
-| Root | `C:\Dev\BankManager` |
+| Root | `<repo>` |
 | Branch | `rebuild/v2` |
 | Remote | `origin` = `https://github.com/najeebmosab/BankManeger.git` (never fetched or pushed) |
 | HEAD | `08bc653c8a1c8671eaabb7b475eb4bbec71b22d0` — `feat: complete authentication and authorization with owner acceptance` (Stage 04, local only, not pushed) |
@@ -29,7 +29,7 @@ Ignored local content that must stay: `.env`, `.local/`, `node_modules/` (root, 
 ## 2. Runtime and data state
 
 - No BankManager development server, test runner, browser test, or MongoDB process was running at handoff (process list checked for `node`, `mongod`, `mongo`, `vite`, `playwright`).
-- Development data is preserved under `C:\Dev\data\bankmanager` (`development`, `test`, `logs`, `secrets`); nothing was opened, cleaned, reseeded, or dropped. The administrator account created by the owner for the Stage 04 acceptance checks is unchanged.
+- Development data is preserved under `<dev-root>\data\bankmanager` (`development`, `test`, `logs`, `secrets`); nothing was opened, cleaned, reseeded, or dropped. The administrator account created by the owner for the Stage 04 acceptance checks is unchanged.
 - No tests, installations, or builds were run in this handoff session.
 
 ## 3. Stage state
@@ -47,7 +47,7 @@ Before Stage 05 can start:
 4. Give a separate start instruction.
 5. Decide whether to commit the Stage 05 planning documents (not authorized yet).
 
-Other open owner items (not blocking the Stage 05 plan review): see [NEXT_TASKS.md](NEXT_TASKS.md) "Owner" items 3–9 (OI-09 reading, R3-13, legacy credential remediation, S4-9, `TXN-03` design inspection, pre-Stage 08 and pre-Stage 10 decisions, `C:\Dev` permissions).
+Other open owner items (not blocking the Stage 05 plan review): see [NEXT_TASKS.md](NEXT_TASKS.md) "Owner" items 3–9 (OI-09 reading, R3-13, legacy credential remediation, S4-9, `TXN-03` design inspection, pre-Stage 08 and pre-Stage 10 decisions, `<dev-root>` permissions).
 
 Not authorized: push, publication, Stage 05 implementation, dependency changes.
 
@@ -57,4 +57,4 @@ Not authorized: push, publication, Stage 05 implementation, dependency changes.
 2. Verify: branch `rebuild/v2`, HEAD `08bc653`, `git status` shows only the files in §1 (plus any change the owner made). Check the plan hash in §1; if it differs, report it before continuing. Stop and report any other unexpected change.
 3. Confirm no stray project process is running.
 4. Ask the owner (in Arabic) for the decisions in §4. Do not implement anything until the plan is approved and a start instruction is given.
-5. When Stage 05 starts: follow plan §3 (P4 Node.js 24.x and advisory check on the start day, P5 baseline regression as work package 0). Activate the isolated runtime in every shell call (`. C:\Dev\tools\use-bankmanager-node.ps1`), and run one test, browser, build, or database process at a time.
+5. When Stage 05 starts: follow plan §3 (P4 Node.js 24.x and advisory check on the start day, P5 baseline regression as work package 0). Activate the isolated runtime in every shell call (`. <dev-root>\tools\use-bankmanager-node.ps1`), and run one test, browser, build, or database process at a time.

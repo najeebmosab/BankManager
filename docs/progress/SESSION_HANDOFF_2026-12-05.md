@@ -8,9 +8,9 @@
 
 ## Evidence
 
-- `C:\Dev\tools\verify-stage09\out\g3` (static gates, unit suites, `test:db`, secret scan), `g3-ui` (seven `test:ui` batches, union files), `g3-e2e` (twelve `test:e2e` parts).
-- `C:\Dev\tools\verify-stage09\captures`: 80 captures and `report.jsonl`.
-- Runners: `C:\Dev\tools\verify-stage09\run-gate.ps1`, `run-ui-parts.ps1 [-Only ui-0x]`, `run-e2e-parts.ps1 [-Only e2e-pxx]` (p11 and p12 are the Stage 09 specs).
+- `<dev-root>\tools\verify-stage09\out\g3` (static gates, unit suites, `test:db`, secret scan), `g3-ui` (seven `test:ui` batches, union files), `g3-e2e` (twelve `test:e2e` parts).
+- `<dev-root>\tools\verify-stage09\captures`: 80 captures and `report.jsonl`.
+- Runners: `<dev-root>\tools\verify-stage09\run-gate.ps1`, `run-ui-parts.ps1 [-Only ui-0x]`, `run-e2e-parts.ps1 [-Only e2e-pxx]` (p11 and p12 are the Stage 09 specs).
 
 ## Resume rules
 

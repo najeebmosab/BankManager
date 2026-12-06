@@ -73,7 +73,7 @@ No product defect was found at G3. The financial core is unchanged since the G1 
 
 ## 4. Verification (final)
 
-Full manifest, with fresh and reused results and the reason for each reuse: [test plan §4](STAGE_08_TEST_PLAN.md#4-execution-manifest-filled-during-execution). The evidence is in `C:\Dev\tools\verify-stage08\out\g3-ui3` and `g3-resume`.
+Full manifest, with fresh and reused results and the reason for each reuse: [test plan §4](STAGE_08_TEST_PLAN.md#4-execution-manifest-filled-during-execution). The evidence is in `<dev-root>\tools\verify-stage08\out\g3-ui3` and `g3-resume`.
 
 | Gate | Result |
 |---|---|

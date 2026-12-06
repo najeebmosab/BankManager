@@ -37,4 +37,4 @@ All run on 2026-12-06, final source commit `1c661a2` plus the documents.
 
 ## 4. Manifest
 
-Logs and summaries are kept in `C:\Dev\tools\verify-stage10\out` (outside the repository): `gates-summary.txt` and one log per gate.
+Logs and summaries are kept in `<dev-root>\tools\verify-stage10\out` (outside the repository): `gates-summary.txt` and one log per gate.

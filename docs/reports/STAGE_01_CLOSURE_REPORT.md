@@ -26,7 +26,7 @@ Read: `CLAUDE.md`, `README.md`, both progress files, the 00A, 00B, and 01 report
 
 | Check | Result |
 |---|---|
-| Root | `C:\Dev\BankManager` |
+| Root | `<repo>` |
 | Branch | `rebuild/v2` |
 | Commit | `8c26b86755196befa296dbaf2ec78e815b241025`, as expected |
 | Staged | nothing |
@@ -105,13 +105,13 @@ Status: **OWNER_ACTION_REQUIRED.** Nothing was downloaded or installed.
 | Download | `https://nodejs.org/dist/v24.22.3/node-v24.22.3-win-x64.zip`, 37,762,649 bytes (about 36 MiB) |
 | SHA-256 | `e612af99f626ab415ea225af6bce5c971feb448cb5cae250bb1c3fa50c5f7d9f` (from the release `SHASUMS256.txt`) |
 | Disk | about 150 MB for archive and extraction (estimate; the installed 24.8.0 folder is 104 MB). 91 GB free |
-| Location | `C:\Dev\tools\node-v24.22.3-win-x64`, outside the repository |
+| Location | `<dev-root>\tools\node-v24.22.3-win-x64`, outside the repository |
 
 Activation, current PowerShell session only:
 
 ```powershell
-$env:Path = 'C:\Dev\tools\node-v24.22.3-win-x64;' + $env:Path
-$env:npm_config_prefix = 'C:\Dev\tools\npm-prefix-bankmanager'
+$env:Path = '<dev-root>\tools\node-v24.22.3-win-x64;' + $env:Path
+$env:npm_config_prefix = '<dev-root>\tools\npm-prefix-bankmanager'
 ```
 
 The prefix line matters: the bundled `npm.cmd` hands over to any npm found in the user's global prefix, which here is npm 11.2.0 beside the Angular CLI. A separate prefix keeps the bundled npm 11.19.1 in use and keeps any global install away from other projects.

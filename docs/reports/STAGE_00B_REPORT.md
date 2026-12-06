@@ -53,7 +53,7 @@ Neither tag was pushed.
 
 ## 6. New workspace verification — PASS
 
-- `C:\Dev` and `C:\Dev\BankManager` did not exist beforehand; both were created.
+- `<dev-root>` and `<repo>` did not exist beforehand; both were created.
 - `git init --initial-branch=rebuild/v2`; `origin` added without fetch.
 - Before the commit: `HEAD` → `refs/heads/rebuild/v2` (unborn), 0 refs, 0 objects.
 - No object alternates; only Git's inactive `.sample` hooks.
@@ -264,4 +264,4 @@ MongoDB environment (Stage 02); package versions and Node.js policy (Stage 01); 
 
 ## 26. Recommended next action
 
-Complete credential remediation, review this report, then open a new session in `C:\Dev\BankManager` and explicitly approve Stage 01. Do not start it before approval.
+Complete credential remediation, review this report, then open a new session in `<repo>` and explicitly approve Stage 01. Do not start it before approval.

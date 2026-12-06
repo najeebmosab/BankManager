@@ -43,7 +43,7 @@ Date: 2026-12-04. Reviewer: an independent, read-only sub-agent. It edited nothi
 - **After the fixes:**
   - `financial-concurrency.db.test.ts`: 33 of 33 pass.
   - The financial suites together: 136 tests, of which 133 passed on the first run. The 3 failures were test-side corrections, after which 33 of 33 pass for that file.
-- **Repeated runs:** `financial-concurrency` plus `financial-operations` (79 tests) passed 3 of 3 runs. Logs: `C:\Dev\tools\verify-stage08\out\gate-db-concurrency-repeat-{1,2,3}.log`, outside the repository.
+- **Repeated runs:** `financial-concurrency` plus `financial-operations` (79 tests) passed 3 of 3 runs. Logs: `<dev-root>\tools\verify-stage08\out\gate-db-concurrency-repeat-{1,2,3}.log`, outside the repository.
 
 ## Final verification at G3 (2026-12-04)
 

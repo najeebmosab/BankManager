@@ -23,7 +23,7 @@ Date: 2026-12-05. Branch `rebuild/v2`. **Not pushed.**
 
 ## 3. Verification
 
-### 3.1 Closure checks (fresh, `C:\Dev\tools\verify-stage08\out\closure`)
+### 3.1 Closure checks (fresh, `<dev-root>\tools\verify-stage08\out\closure`)
 
 Run on 2026-12-05 on the source of checkpoint `5ec256a` (clean tree), one at a time under the memory guard.
 

@@ -46,4 +46,4 @@ Query validation (unknown parameters rejected, 400 `VALIDATION_ERROR`): API-41 `
 
 ## 4. Verification
 
-Gates one at a time under the memory guard (`C:\Dev\tools\verify-stage08\run-gate.ps1`; evidence in `C:\Dev\tools\verify-stage09\out`): typecheck, lint, format, build, server, client, `test:db`, `test:ui` (batches), `test:e2e` (parts), audit, secret scan. Results are recorded as fresh or reused, never assumed.
+Gates one at a time under the memory guard (`<dev-root>\tools\verify-stage08\run-gate.ps1`; evidence in `<dev-root>\tools\verify-stage09\out`): typecheck, lint, format, build, server, client, `test:db`, `test:ui` (batches), `test:e2e` (parts), audit, secret scan. Results are recorded as fresh or reused, never assumed.

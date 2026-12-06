@@ -255,7 +255,7 @@ Release facts (MongoDB download feed and lifecycle page): current production rel
 - No Windows service and no global PATH change; remove it by deleting its folders.
 - Real transactions and concurrency tests without free-tier throttling.
 
-Proposed shape, to be confirmed with exact commands before any installation: binaries in `C:\Dev\tools\mongodb-8.0.x`, data in `C:\Dev\data\bankmanager`, started on demand, bound to `127.0.0.1`, a non-default port, replica set name `rs0`, cache capped. Decide whether to enable authentication (a replica set then also needs a key file); recommended for habit and safety, optional for loopback synthetic data.
+Proposed shape, to be confirmed with exact commands before any installation: binaries in `<dev-root>\tools\mongodb-8.0.x`, data in `<dev-root>\data\bankmanager`, started on demand, bound to `127.0.0.1`, a non-default port, replica set name `rs0`, cache capped. Decide whether to enable authentication (a replica set then also needs a key file); recommended for habit and safety, optional for loopback synthetic data.
 
 Choose C if reproducibility matters more than memory and Home support is confirmed. Choose B only if local installation is not acceptable. A fourth possibility recorded in ADR-011, an in-memory replica set for tests, adds a package that downloads database binaries and does not cover development use.
 

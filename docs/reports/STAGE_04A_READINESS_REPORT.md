@@ -57,7 +57,7 @@ Rules:
 - Use **your own PowerShell 7 window**, not an agent session.
 - Paste each block **whole**, from `& {` to the closing `}`. Go on only after its success line. **At the first error, stop** and use Step 5.
 - Never paste or share the content of a secrets or log file. The blocks print no password or key.
-- The instances covered are the default ones under `C:\Dev\data\bankmanager`: development on port 27117 and test on port 27118.
+- The instances covered are the default ones under `<dev-root>\data\bankmanager`: development on port 27117 and test on port 27118.
 
 | Step | Does | Success line |
 |---|---|---|
@@ -73,8 +73,8 @@ Rules:
 Close the application server, tests, and other database commands. Then:
 
 ```powershell
-Set-Location C:\Dev\BankManager
-. C:\Dev\tools\use-bankmanager-node.ps1
+Set-Location <repo>
+. <dev-root>\tools\use-bankmanager-node.ps1
 ```
 
 The second line must report `node v24.22.3, npm 11.19.1`. Then:
@@ -85,7 +85,7 @@ The second line must report `node v24.22.3, npm 11.19.1`. Then:
   $PSNativeCommandUseErrorActionPreference = $false
   $problems = @()
   if ($PSVersionTable.PSVersion.Major -lt 7) { $problems += 'Use PowerShell 7 (pwsh).' }
-  if ((Get-Location).Path -ne 'C:\Dev\BankManager') { $problems += 'The current folder is not the repository root.' }
+  if ((Get-Location).Path -ne '<repo>') { $problems += 'The current folder is not the repository root.' }
   if ((node -v) -ne 'v24.22.3') { $problems += 'The isolated Node.js is not active.' }
   $pattern = '^(TEST_)?MONGODB_|^BANKMANAGER_|^NODE_ENV$'
   Get-ChildItem Env: | Where-Object Name -match $pattern | ForEach-Object { $problems += "Variable set in this window: $($_.Name)" }
@@ -99,10 +99,10 @@ The second line must report `node v24.22.3, npm 11.19.1`. Then:
   if (Get-Process mongod -ErrorAction SilentlyContinue) { $problems += 'A mongod process is running.' }
   if (Get-NetTCPConnection -State Listen -ErrorAction SilentlyContinue | Where-Object LocalPort -in 27117, 27118) { $problems += 'Port 27117 or 27118 is in use.' }
   foreach ($folder in 'secrets', 'development', 'test') {
-    if (-not (Test-Path "C:\Dev\data\bankmanager\$folder")) { $problems += "Missing folder: $folder" }
+    if (-not (Test-Path "<dev-root>\data\bankmanager\$folder")) { $problems += "Missing folder: $folder" }
   }
   foreach ($folder in 'development', 'test') {
-    if (Test-Path "C:\Dev\data\bankmanager\$folder\rotate.lock") { $problems += "rotate.lock exists for $folder (Step 5)." }
+    if (Test-Path "<dev-root>\data\bankmanager\$folder\rotate.lock") { $problems += "rotate.lock exists for $folder (Step 5)." }
   }
   if ($problems) { $problems; throw 'Preflight FAILED. Nothing was changed.' }
   'Preflight passed.'
@@ -128,8 +128,8 @@ The copy **contains the current secrets**. It stays outside the repository and c
 & {
   $ErrorActionPreference = 'Stop'
   $PSNativeCommandUseErrorActionPreference = $false
-  $data = 'C:\Dev\data\bankmanager'
-  $backup = 'C:\Dev\backup\bankmanager-pre-rotation'
+  $data = '<dev-root>\data\bankmanager'
+  $backup = '<dev-root>\backup\bankmanager-pre-rotation'
   if (Get-Process mongod -ErrorAction SilentlyContinue) { throw 'A mongod process is running. Nothing was copied.' }
   if (-not (Test-Path "$data\secrets")) { throw "Nothing to back up under $data" }
   if (Test-Path $backup) { throw "Backup folder already exists, nothing was copied: $backup" }
@@ -151,7 +151,7 @@ If it fails and **no rotation has ever run**, remove the partial backup folder a
 & {
   $ErrorActionPreference = 'Stop'
   $PSNativeCommandUseErrorActionPreference = $false
-  if (-not (Test-Path 'C:\Dev\backup\bankmanager-pre-rotation\backup-complete.marker')) { throw 'No completed backup. Nothing was rotated.' }
+  if (-not (Test-Path '<dev-root>\backup\bankmanager-pre-rotation\backup-complete.marker')) { throw 'No completed backup. Nothing was rotated.' }
   foreach ($target in @(@('development', 27117), @('test', 27118))) {
     $name, $port = $target
     $label = "$name (127.0.0.1:$port)"
@@ -232,7 +232,7 @@ Step 3 proves the new application and maintenance passwords by signing in; this 
 | Message about `rotate.lock` | Confirm that no rotation is running, delete the named lock file, then as above |
 | `db:status` shows `foreign` after an interruption | Rerun the rotation for that instance. If another program holds the port, identify it yourself |
 | An instance is left running | `npm run db:stop -- <name>`, then `npm run db:status -- <name>` must show `stopped` |
-| A start failed or timed out | A `mongod` process may still be starting: wait a minute, check the status, stop it. Read `C:\Dev\data\bankmanager\logs\<name>.log` yourself |
+| A start failed or timed out | A `mongod` process may still be starting: wait a minute, check the status, stop it. Read `<dev-root>\data\bankmanager\logs\<name>.log` yourself |
 | `db:stop` refuses a `foreign` instance | Identify the process yourself. Do not restore while any `mongod` of this project runs |
 | Only the collection or schema checks fail, on **test** | `npm run db:start -- test`, `npm run db:init -- test` (drops nothing), `npm run db:stop -- test`, then Step 4 again |
 | The same checks fail on **development**, or any other check fails | Stop and report the check names only |
@@ -242,9 +242,9 @@ Step 3 proves the new application and maintenance passwords by signing in; this 
 & {
   $ErrorActionPreference = 'Stop'
   $PSNativeCommandUseErrorActionPreference = $false
-  $data = 'C:\Dev\data\bankmanager'
-  $failed = 'C:\Dev\data\bankmanager-failed'
-  $backup = 'C:\Dev\backup\bankmanager-pre-rotation'
+  $data = '<dev-root>\data\bankmanager'
+  $failed = '<dev-root>\data\bankmanager-failed'
+  $backup = '<dev-root>\backup\bankmanager-pre-rotation'
   if (Get-Process mongod -ErrorAction SilentlyContinue) { throw 'A mongod process is running. Stop this project''s instances first.' }
   if (-not (Test-Path "$backup\backup-complete.marker") -or -not (Test-Path "$backup\secrets")) { throw "No completed backup, nothing was changed: $backup" }
   if (Test-Path $failed) { throw "Folder already exists, nothing was changed: $failed" }
@@ -267,7 +267,7 @@ Only after Step 4 passed:
 ```powershell
 & {
   $ErrorActionPreference = 'Stop'
-  $backup = 'C:\Dev\backup\bankmanager-pre-rotation'
+  $backup = '<dev-root>\backup\bankmanager-pre-rotation'
   if (Get-Process mongod -ErrorAction SilentlyContinue) { throw 'A mongod process is running. Nothing was removed.' }
   Remove-Item -Recurse -Force -LiteralPath $backup
   if (Test-Path $backup) { throw "The backup still exists: $backup" }
@@ -275,7 +275,7 @@ Only after Step 4 passed:
 }
 ```
 
-If `C:\Dev\data\bankmanager-failed` exists, delete it too. Do not move either folder to the Recycle Bin or a cloud folder. Deletion is not secure erasure.
+If `<dev-root>\data\bankmanager-failed` exists, delete it too. Do not move either folder to the Recycle Bin or a cloud folder. Deletion is not secure erasure.
 
 Then reply: **"Credentials rotated and verified for development and test."** with no secret output. Only then is rotation recorded as complete, and an agent may run `npm run test:db` and `npm run test:e2e`. Rotation does not address the legacy credential exposure.
 

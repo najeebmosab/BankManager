@@ -10,18 +10,18 @@ Prepared 2026-11-29 for the next session. State: [session checkpoint](STAGE_04A_
 
 ```text
 BankManager V2 — Resume Stage 04A
-Project: C:\Dev\BankManager | Branch: rebuild/v2 | Expected HEAD: ad48e76
+Project: <repo> | Branch: rebuild/v2 | Expected HEAD: ad48e76
 
 Recover context from the repository: CLAUDE.md,
 docs/progress/STAGE_04A_SESSION_CHECKPOINT.md,
 docs/progress/STAGE_04A_RESUME_PLAN.md, PROJECT_STATUS.md, NEXT_TASKS.md.
 
 First verify the branch, HEAD, and working tree against the checkpoint, and
-compare the file hashes in C:\Dev\tools\verify-stage04a-final\checkpoint-hashes.txt.
+compare the file hashes in <dev-root>\tools\verify-stage04a-final\checkpoint-hashes.txt.
 Report any difference before changing anything. Do not discard, reset, or stash.
 
 Activate the project runtime in every shell call:
-. C:\Dev\tools\use-bankmanager-node.ps1
+. <dev-root>\tools\use-bankmanager-node.ps1
 
 Then continue in the order of the resume plan. I perform the MongoDB credential
 rotation myself; start no database work until I confirm it. Never open protected

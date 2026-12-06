@@ -69,7 +69,7 @@ No commit, push, fetch, pull, merge, or rebase. No database writes or credential
 
 ## Open the work for inspection
 
-`npm run dev:client` from `C:\Dev\BankManager`, then http://localhost:5173/ , http://localhost:5173/showcase , and http://localhost:5173/settings?permissions=customers.view . Stop with Ctrl+C.
+`npm run dev:client` from `<repo>`, then http://localhost:5173/ , http://localhost:5173/showcase , and http://localhost:5173/settings?permissions=customers.view . Stop with Ctrl+C.
 
 ## Working tree when saved
 

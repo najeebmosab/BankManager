@@ -25,8 +25,8 @@ Date: 2026-12-03. Branch `rebuild/v2`. **Not pushed. Stage 06 is not started.**
 | Evidence | Result |
 |---|---|
 | Gates G1, G2, G3 and the re-review of the final corrections | PASS; no Critical, High, or open Medium finding ([security](STAGE_05_SECURITY_REVIEW.md), [code](STAGE_05_CODE_REVIEW.md), [visual](STAGE_05_VISUAL_COMPARISON.md)) |
-| Final regression (`C:\Dev\tools\verify-stage05\final3`) | typecheck, lint, format, build PASS; client 692; server 1084, 1 skipped; `test:db` 1000; `test:e2e` 43 of 43; audit 0; signatures 502; T-SEC-18 PASS ([report §3](STAGE_05_REPORT.md#3-final-regression)) |
-| Closure checks (`C:\Dev\tools\verify-stage05\closure`) | Freshly run and PASS: typecheck, lint, format, build, `npm audit`, signatures, `npm ls --all`, T-SEC-18 (920 files, the same 12 synthetic matches), ignore rules ([owner acceptance §5](STAGE_05_OWNER_ACCEPTANCE_REPORT.md#5-agent-verification-on-the-closure-day)) |
+| Final regression (`<dev-root>\tools\verify-stage05\final3`) | typecheck, lint, format, build PASS; client 692; server 1084, 1 skipped; `test:db` 1000; `test:e2e` 43 of 43; audit 0; signatures 502; T-SEC-18 PASS ([report §3](STAGE_05_REPORT.md#3-final-regression)) |
+| Closure checks (`<dev-root>\tools\verify-stage05\closure`) | Freshly run and PASS: typecheck, lint, format, build, `npm audit`, signatures, `npm ls --all`, T-SEC-18 (920 files, the same 12 synthetic matches), ignore rules ([owner acceptance §5](STAGE_05_OWNER_ACCEPTANCE_REPORT.md#5-agent-verification-on-the-closure-day)) |
 | Test suites at closure | **Reused**, not run again: client 692, server 1084 (1 skipped), database 1000, end to end 43. No source file changed after they ran |
 | Owner manual acceptance | 16 of 16 PASS (owner-reported) |
 

@@ -56,7 +56,7 @@ The owner accepted the three open copy and crumb deviations as implemented ([vis
 
 ## 5. Agent verification on the closure day
 
-Source state: no file outside the documentation changed after the final regression of 2026-12-03 started (`C:\Dev\tools\verify-stage05\final3`, first gate 10:28). The last code file changes were at 10:28:07 (client test) and 10:37:10 (database test); each suite that covers them ran after that time. A SHA-256 manifest of every trackable file was taken before the closure gates and compared again before the commit. Closure evidence: `C:\Dev\tools\verify-stage05\closure`.
+Source state: no file outside the documentation changed after the final regression of 2026-12-03 started (`<dev-root>\tools\verify-stage05\final3`, first gate 10:28). The last code file changes were at 10:28:07 (client test) and 10:37:10 (database test); each suite that covers them ran after that time. A SHA-256 manifest of every trackable file was taken before the closure gates and compared again before the commit. Closure evidence: `<dev-root>\tools\verify-stage05\closure`.
 
 | Check | Result | Run |
 |---|---|---|

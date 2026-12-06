@@ -26,7 +26,7 @@ The rest of this report is the pre-acceptance record and is kept as written, exc
 
 ## 3. Final regression
 
-Windows 11, isolated Node.js 24.22.3, MongoDB 8.0.38 test replica set, installed Microsoft Edge. Evidence is kept outside the repository, in `C:\Dev\tools\verify-stage05\final3`. Each gate ran on its own, under a memory monitor that stops a gate when free memory stays below 450 MB for 15 seconds.
+Windows 11, isolated Node.js 24.22.3, MongoDB 8.0.38 test replica set, installed Microsoft Edge. Evidence is kept outside the repository, in `<dev-root>\tools\verify-stage05\final3`. Each gate ran on its own, under a memory monitor that stops a gate when free memory stays below 450 MB for 15 seconds.
 
 | Check | Result |
 |---|---|
@@ -72,10 +72,10 @@ These checks use the real client, API and development database.
 
 ### 5.1 Start
 
-1. In PowerShell, in `C:\Dev\BankManager`, run `. C:\Dev\tools\use-bankmanager-node.ps1`.
+1. In PowerShell, in `<repo>`, run `. <dev-root>\tools\use-bankmanager-node.ps1`.
 2. Run `npm run db:start`, then `npm run dev`. Keep that window open.
 3. Open `http://localhost:5173` in Chrome and sign in with your administrator account.
-4. Activation messages are not sent by email. Each one is a JSON file in `C:\Dev\BankManager\.local\mail-outbox` containing a single-use link. Do not share those files.
+4. Activation messages are not sent by email. Each one is a JSON file in `<repo>\.local\mail-outbox` containing a single-use link. Do not share those files.
 
 ### 5.2 Checks
 

@@ -4,7 +4,7 @@
 
 Written 2026-11-27. Read with the [checkpoint](STAGE_03_SESSION_CHECKPOINT.md) (requirements and boundaries in §1) and the [review findings](STAGE_03_REVIEW_FINDINGS.md). Execution needs the owner's instruction to resume.
 
-All commands run from `C:\Dev\BankManager` in Git Bash.
+All commands run from `<repo>` in Git Bash.
 
 ## Rules while executing
 
@@ -112,4 +112,4 @@ Write `docs/reports/STAGE_03_DESIGN_REPORT.md` with the contents listed in check
 
 ### 11. Owner inspection
 
-Give the owner, in Arabic: Studio path `C:\Dev\BankManager\docs\design\prototype\index.html`, decisions D-01 onwards, specification questions, limitations, the pending Stage 02 checkpoint, and Git status. Leave the design `OWNER_APPROVAL_REQUIRED` and stop.
+Give the owner, in Arabic: Studio path `<repo>\docs\design\prototype\index.html`, decisions D-01 onwards, specification questions, limitations, the pending Stage 02 checkpoint, and Git status. Leave the design `OWNER_APPROVAL_REQUIRED` and stop.

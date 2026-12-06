@@ -4,11 +4,11 @@ The owner ordered a stop so that work can continue later, possibly in a new sess
 
 ## 000-C. Closure of 2026-12-02 — CURRENT STATE
 
-**Stage 04 is CLOSED.** The owner reported 15 of 15 manual acceptance checks PASS and approved the stage ([owner acceptance](../reports/STAGE_04_OWNER_ACCEPTANCE_REPORT.md)). The source matched `checkpoint5` and did not change. With the owner's permission the agent stopped the development server and database left running after the owner's checks (clean `db:stop`; data and administrator untouched). Closure regression PASS (evidence `C:\Dev\tools\verify-stage04\closure`); the runner of the `production-smoke` batch added its usual result line to section 000. A local commit was authorized; its hash is recorded in [project status](PROJECT_STATUS.md). Nothing was pushed. Stage 05 is not started. Sections 000-B and below are history.
+**Stage 04 is CLOSED.** The owner reported 15 of 15 manual acceptance checks PASS and approved the stage ([owner acceptance](../reports/STAGE_04_OWNER_ACCEPTANCE_REPORT.md)). The source matched `checkpoint5` and did not change. With the owner's permission the agent stopped the development server and database left running after the owner's checks (clean `db:stop`; data and administrator untouched). Closure regression PASS (evidence `<dev-root>\tools\verify-stage04\closure`); the runner of the `production-smoke` batch added its usual result line to section 000. A local commit was authorized; its hash is recorded in [project status](PROJECT_STATUS.md). Nothing was pushed. Stage 05 is not started. Sections 000-B and below are history.
 
 ## 000-B. Completion of 2026-12-01, evening — history
 
-The owner resumed the work; **work package 8 is complete and the stage waits for the owner's approval**. Results and open points: [closure report](../reports/STAGE_04_FINAL_CLOSURE_REPORT.md). Source manifest: `checkpoint5`; evidence: `C:\Dev\tools\verify-stage04\wp9`. Done after section 000-A: `touch-390` and `touch-820` (29 PASS each), dependency checks, secret scan, third review round, fixes (R3-13, R3-10, R3-8, R2-4, R1-5, V-1 to V-5, V-2a), final regression, development environment, documents. One background browser run was stopped by the agent to apply V-2a and then continued. The batch lines that the runner appended for this session are at the end of section 000. Sections 000-A and below are history.
+The owner resumed the work; **work package 8 is complete and the stage waits for the owner's approval**. Results and open points: [closure report](../reports/STAGE_04_FINAL_CLOSURE_REPORT.md). Source manifest: `checkpoint5`; evidence: `<dev-root>\tools\verify-stage04\wp9`. Done after section 000-A: `touch-390` and `touch-820` (29 PASS each), dependency checks, secret scan, third review round, fixes (R3-13, R3-10, R3-8, R2-4, R1-5, V-1 to V-5, V-2a), final regression, development environment, documents. One background browser run was stopped by the agent to apply V-2a and then continued. The batch lines that the runner appended for this session are at the end of section 000. Sections 000-A and below are history.
 
 ## 000-A. Stop of 2026-12-01, about 16:00 (+02:00) — history
 
@@ -26,7 +26,7 @@ The owner ordered a stop to continue later from home. **Stage 04 is PARTIAL: WP8
 
 ### Final regression on the current source
 
-Source manifest: `C:\Dev\tools\verify-stage04\checkpoint4\source-manifest.sha256` (474 files, Markdown and `docs/` excluded; matched at the stop). Evidence: `C:\Dev\tools\verify-stage04\wp8\final`.
+Source manifest: `<dev-root>\tools\verify-stage04\checkpoint4\source-manifest.sha256` (474 files, Markdown and `docs/` excluded; matched at the stop). Evidence: `<dev-root>\tools\verify-stage04\wp8\final`.
 
 | Check | Result |
 |---|---|
@@ -101,8 +101,8 @@ Branch `rebuild/v2`, HEAD `db337765491055505be4fc5e725c7e5a5796e462`, no upstrea
 ### Remaining tasks, in order
 
 1. Check Git and `sha256sum -c --quiet /c/Dev/tools/verify-stage04/checkpoint4/source-manifest.sha256`.
-2. Run `touch-390` and `touch-820`: `& C:\Dev\tools\verify-stage04\wp8\run-next.ps1` (runs only batches without a PASS).
-3. `npm audit`, signature verification, `python C:\Dev\tools\verify-stage04\wp8\secret-scan.py C:\Dev\BankManager`.
+2. Run `touch-390` and `touch-820`: `& <dev-root>\tools\verify-stage04\wp8\run-next.ps1` (runs only batches without a PASS).
+3. `npm audit`, signature verification, `python <dev-root>\tools\verify-stage04\wp8\secret-scan.py <repo>`.
 4. Prepare the development environment ([resume plan §6](STAGE_04_RESUME_PLAN.md#6-draft-of-the-owners-run-instructions-verify-before-giving-them)); the owner types the administrator password in their own terminal.
 5. Documents: `STAGE_04_REPORT.md`, `STAGE_04_SECURITY_REVIEW.md` (complete the interim), `STAGE_04_CODE_REVIEW.md`, `STAGE_04_TEST_MATRIX.md`, `STAGE_04_FINAL_CLOSURE_REPORT.md`; update `STAGE_04_VISUAL_COMPARISON.md` (the "Signing out…" banner, focus after sign-in, notice after a refusal); README; specification status lines (06, 10); `docs/database` 08 to 10 (administrator seed); 07 §2 fixture path; `.env.example` `API_PROXY_TARGET`; client `env.ts` comment; checkpoint §8 to §10 points; process deviations.
 6. Final Arabic report (list the web sources of the `cross-spawn` check), then stop at the approval gate.
@@ -111,16 +111,16 @@ Sources for the `cross-spawn` check: <https://github.com/moxystudio/node-cross-s
 
 ## 000. Resume of 2026-12-01 — progress log (history behind section 000-A)
 
-Owner's rules for this session: main agent only; sub-agent reviews (WP8) postponed until the weekly limit renews (13:59 Jerusalem), not cancelled; no paid usage; no push; no shutdown; no Stage 05. Evidence folder: `C:\Dev\tools\verify-stage04\wp7b`.
+Owner's rules for this session: main agent only; sub-agent reviews (WP8) postponed until the weekly limit renews (13:59 Jerusalem), not cancelled; no paid usage; no push; no shutdown; no Stage 05. Evidence folder: `<dev-root>\tools\verify-stage04\wp7b`.
 
 1. PASS — Git (`db33776`) and source manifest matched the third stop.
 2. PASS — package 7 test edits reviewed (main agent): the 8 first end-to-end failures were wrong test expectations or key timing; the edited assertions are equal or stricter; `data-tool.ts` runs behind the test database guard.
 3. `CopyableValue.tsx`: the invisible U+2060 literal replaced by the `\u2060` escape (same behaviour). Client tests 575 PASS before that edit.
 4. PASS — gates on the current source (`wp7b`): typecheck, lint, format:check, test (575 client; 1018 server, 1 skip), build, `test:db` (940).
 5. `test:e2e`: first attempt 35/36 (`MongoWriteConcernError` while the test data tool inserted an employee; the 5 s write-concern timeout, cause under load inferred, not proven); second attempt PASS (exit 0).
-6. Running: every browser batch on the current source, `C:\Dev\tools\verify-stage04\run-ui-all.ps1` → `wp7b\ui\browser-summary.txt`. Then check completeness against `wp7\ui-list.txt` (740 tests).
+6. Running: every browser batch on the current source, `<dev-root>\tools\verify-stage04\run-ui-all.ps1` → `wp7b\ui\browser-summary.txt`. Then check completeness against `wp7\ui-list.txt` (740 tests).
 7. STOPPED — the system stopped that background run for low memory. PASS before the stop (8 batches, 0 failed): the six `a11y-*`, `captures-pages-large`, `captures-pages-small`. All other batches are NOT_TESTED on the current source. No project process was left running (1605 MB free afterwards). Restart only when the owner asks; skip the 8 passed batches while client and test files are unchanged.
-8. Restarted at the owner's request (about 09:35): the remaining 22 batches, in the foreground, one at a time, one worker, with `C:\Dev\tools\verify-stage04\run-ui-one.ps1 -Name <batch>`. No client or test file changed since the 8 passes. Results as they finish:
+8. Restarted at the owner's request (about 09:35): the remaining 22 batches, in the foreground, one at a time, one worker, with `<dev-root>\tools\verify-stage04\run-ui-one.ps1 -Name <batch>`. No client or test file changed since the 8 passes. Results as they finish:
    - PASS `responsive-routes exit=0 passed=28 failed=0 flaky=0 skipped=0 seconds=318 freeMB_before=1248 freeMB_after=1913`; leftover test processes: 0; free after: 1923 MB.
    - PASS `responsive-states exit=0 passed=36 failed=0 flaky=0 skipped=0 seconds=226 freeMB_before=1865 freeMB_after=2180`; leftover test processes: 0; free after: 2182 MB.
    - PASS `states-1440-other exit=0 passed=23 failed=0 flaky=0 skipped=0 seconds=146 freeMB_before=2227 freeMB_after=2441`; leftover test processes: 0; free after: 2442 MB.
@@ -147,7 +147,7 @@ Owner's rules for this session: main agent only; sub-agent reviews (WP8) postpon
 10. Next, not started: visual comparison (resume plan §3 step 5), then WP8 independent reviews (only after the weekly limit renews), final regression, documentation, run instructions, approval gate. WP7 stays PARTIAL until the visual comparison is completed; WP8 NOT_STARTED.
 
 11. Owner's instruction (2026-12-01, about 10:30): complete the visual comparison to close WP7; the owner authorized the agent to decide G-1 to G-4, V-1 to V-3, and the new interface copy while keeping the approved design. Main agent only; no WP8, push, or Stage 05.
-12. PASS — comparison on the current source at 390×844, 768×1024, and 1440×900: 28 states against the prototype (`C:\Dev\tools\verify-stage04\vis\sheets.mjs`, evidence `vis\before`).
+12. PASS — comparison on the current source at 390×844, 768×1024, and 1440×900: 28 states against the prototype (`<dev-root>\tools\verify-stage04\vis\sheets.mjs`, evidence `vis\before`).
 13. Corrected: G-3 (footer added to `BareLayout`; one `SIMULATION_NOTE` constant) and V-3 (busy retry button reads "Trying again…"). Accepted: G-1, G-2, G-4, V-1, V-2 (reasons in the comparison report). Changed test expectations: the busy button name (`DataTable.test.tsx`, `auth-states.ts`); added: footer on the restore failure (`session-routes.test.tsx`).
 14. PASS — typecheck, lint, format:check, build, client tests 575/575 with `--maxWorkers=2` (`vis\gates`). The first two full client runs failed on timeouts under processor load (1, then 4 tests; no assertion changed).
 15. Affected browser batches and `test:e2e` on the corrected source (results below as they finish):
@@ -168,7 +168,7 @@ Owner's rules for this session: main agent only; sub-agent reviews (WP8) postpon
 18. PASS — visual comparison [rewritten](../reports/STAGE_04_VISUAL_COMPARISON.md); no unaccepted difference. **WP7 PASS (G2 closed by the main agent).** Not covered and recorded: Firefox, Safari, physical devices, screen readers; AUTH-01 password-changed NOT_APPLICABLE. The corrections of item 13 are not independently reviewed: include them in WP8.
 19. Next, not started: WP8 independent reviews (only after the weekly limit renews **and** the owner approves resuming), final regression, documentation, run instructions, approval gate.
 
-20. Owner's instruction (2026-12-01, about 13:38): resume and finish Stage 04 (WP8, final regression, run preparation, documents). The agent may decide technical points inside the approved scope, including M-1 by the proposed solution. Main agent only until the weekly limit renews (13:59), then specialized reviewers. Zero extra cost; no push, Stage 05, or shutdown. Evidence: `C:\Dev\tools\verify-stage04\wp8`.
+20. Owner's instruction (2026-12-01, about 13:38): resume and finish Stage 04 (WP8, final regression, run preparation, documents). The agent may decide technical points inside the approved scope, including M-1 by the proposed solution. Main agent only until the weekly limit renews (13:59), then specialized reviewers. Zero extra cost; no push, Stage 05, or shutdown. Evidence: `<dev-root>\tools\verify-stage04\wp8`.
 21. PASS — state check: manifest `checkpoint3` matched, HEAD `db33776`, nothing staged.
 22. PASS — M-1 implemented (`ip-rate-limit.ts`, `csrf.ts`, `app.ts`, `express.d.ts`, `openapi.ts`; new tests; existing tests now send the client origin; one form-submission case split into foreign 403 and own 400). typecheck, lint, format:check, server tests 1034 passed, 1 skipped (`wp8\m1`). Database and end-to-end tests: pending the final regression. Specifications 06, 10, 11 and the decision register updated. Independent review pending.
 23. PASS — `test:db` on the M-1 source: 940 passed (19 files); test database stopped.
@@ -229,7 +229,7 @@ Owner's rules for this session: main agent only; sub-agent reviews (WP8) postpon
 
 **This section supersedes sections 0 to 5 and 11 where they differ.** The owner resumed the stage in the evening, then ordered a stop (weekly usage limit) and a computer shutdown. No test, build, or commit was run for this stop.
 
-**Git:** `rebuild/v2`, HEAD `db33776`, no upstream, never pushed; 87 tracked changes, 128 new files, nothing staged, no stash. New source manifest (473 files, all non-documentation): `C:\Dev\tools\verify-stage04\checkpoint2\source-manifest.sha256`.
+**Git:** `rebuild/v2`, HEAD `db33776`, no upstream, never pushed; 87 tracked changes, 128 new files, nothing staged, no stash. New source manifest (473 files, all non-documentation): `<dev-root>\tools\verify-stage04\checkpoint2\source-manifest.sha256`.
 
 | WP | Status |
 |---|---|
@@ -297,7 +297,7 @@ All results in sections 3 to 5 are those of the first checkpoint; none was execu
 
 `git status --untracked-files=all` is the authoritative file list. By area: `server/src/modules/auth/` (new services, tokens, policy, mail, routes), `server/src/middlewares/`, `server/src/modules/{audit-logs,employees,roles,settings}/`, `server/src/seeds/administrator.ts`, `server/src/shared/`, `server/src/shutdown.ts`, `server/scripts/{auth,db}/`, server tests, `client/src/features/auth/`, `client/src/app/`, `client/src/layouts/`, `client/src/lib/`, `client/vite.config.ts`, `tests/{e2e,ui}/`, both Playwright configs, `package.json` (scripts `auth:secrets`, `db:seed-admin`), `.gitignore`, both `.env.example` files, and documentation. No dependency, lockfile, schema, or index change.
 
-Change detection: SHA-256 of every non-documentation file (458 files, `CLAUDE.md` excluded) is in `C:\Dev\tools\verify-stage04\checkpoint\source-manifest.sha256`. From the repository root, in Git Bash: `sha256sum -c --quiet /c/Dev/tools/verify-stage04/checkpoint/source-manifest.sha256` (it does not detect added files; compare `git status`).
+Change detection: SHA-256 of every non-documentation file (458 files, `CLAUDE.md` excluded) is in `<dev-root>\tools\verify-stage04\checkpoint\source-manifest.sha256`. From the repository root, in Git Bash: `sha256sum -c --quiet /c/Dev/tools/verify-stage04/checkpoint/source-manifest.sha256` (it does not detect added files; compare `git status`).
 
 ## 3. Work packages and gates
 
@@ -333,7 +333,7 @@ Last full server verification (`n1fix`, 13:53), **valid for the server**: no fil
 
 The N-1 regression tests were shown to fail without the fix (2 failed, 46 passed in the rate-limit file).
 
-Evidence folders under `C:\Dev\tools\verify-stage04\`: `baseline`, `wp1`, `wp2`, `wp3`, `wp4`, `g1fix`, `n1fix`, `checkpoint` (manifest, review probes, an unrun screenshot script). Runner: `run-gates.ps1 -Out <folder> -Gates "typecheck,lint,format:check,test,build,test:db,test:e2e"` (one comma-separated string). Browser batches: `run-ui-batches-baseline.ps1` (all, writes into `baseline`: change its `$log` first) and `run-ui-batch-one.ps1 -Only <batch>` (same). Both folders are local and untracked.
+Evidence folders under `<dev-root>\tools\verify-stage04\`: `baseline`, `wp1`, `wp2`, `wp3`, `wp4`, `g1fix`, `n1fix`, `checkpoint` (manifest, review probes, an unrun screenshot script). Runner: `run-gates.ps1 -Out <folder> -Gates "typecheck,lint,format:check,test,build,test:db,test:e2e"` (one comma-separated string). Browser batches: `run-ui-batches-baseline.ps1` (all, writes into `baseline`: change its `$log` first) and `run-ui-batch-one.ps1 -Only <batch>` (same). Both folders are local and untracked.
 
 ## 5. Work package 6
 

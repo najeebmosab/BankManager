@@ -104,7 +104,7 @@ Database and database end-to-end tests; server-dependent smoke tests; Chrome, Fi
 
 ## 8. Inspecting the application
 
-From `C:\Dev\BankManager`:
+From `<repo>`:
 
 ```
 npm run dev:client

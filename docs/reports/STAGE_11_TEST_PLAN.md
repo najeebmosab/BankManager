@@ -31,4 +31,4 @@ AC-PERF-01 to 03 (p95), human accessibility audit, screen readers, zoom, Firefox
 
 Stale tests (`production.spec.ts`, `customer-accounts.test.tsx`, `errors.test.ts`), an e2e selector ambiguity, a cold-start warm-up timeout (rerun unchanged), a stale README, and stale acceptance-criteria text. No product defect was found by the final review.
 
-Logs: `C:\Dev\tools\verify-stage10\out` (outside the repository).
+Logs: `<dev-root>\tools\verify-stage10\out` (outside the repository).

@@ -12,7 +12,7 @@ Date: 2026-12-01 (replaces the comparison of 2026-11-30). Work package 7. Scope:
 - 28 states: 27 with a reference and one application-only state (sign-in field errors).
 - First pass on the source before the corrections of section 3; the four session-restore states were captured and viewed again afterwards. All authentication states were also re-captured; the correction to them is a refactor of the footer text with identical markup.
 - Sample names, email addresses, and request IDs differ because the data differs. This is not counted.
-- Evidence (outside the repository): `C:\Dev\tools\verify-stage04\vis` (`sheets.mjs`, `before\sheets`, `after\sheets`).
+- Evidence (outside the repository): `<dev-root>\tools\verify-stage04\vis` (`sheets.mjs`, `before\sheets`, `after\sheets`).
 
 ## 2. Decisions on the differences
 

@@ -32,7 +32,7 @@ Stage 07 is **CLOSED**: the owner completed the combined manual acceptance and a
 - Client delivered by the frontend sub-agent: `client/src/features/accounts/**` (ACC-01 to ACC-04, ACC-D1 to D4, CUS-03 Accounts, CUS-D5 list), plus routes and the customer profile and status dialog.
 - Reviews: R7-B (backend), R7-F (frontend), R7-RR (re-review). The fixes are applied; R7-RR1 was fixed by the main agent.
 - End-to-end: `data-tool.ts` gains `account-state`; new `accounts.spec.ts` and `accounts-visual.spec.ts`; `customers.spec.ts` and `customers-visual.spec.ts` were updated for the CUS-D5 list, plus a variant without `accounts.view`.
-- Regression evidence: `C:\Dev\tools\verify-stage07\final`.
+- Regression evidence: `<dev-root>\tools\verify-stage07\final`.
   - A single full `test:e2e` run is stopped by the memory guard.
   - The suite passed in seven parts, each with fresh processes.
 - Documents:
@@ -45,5 +45,5 @@ Stage 07 is **CLOSED**: the owner completed the combined manual acceptance and a
 
 - New: `server/src/modules/accounts/account.{schemas,dto,service,controller,routes}.ts` and `account.schemas.test.ts`; `server/src/modules/transactions/transaction.dto.ts`; `server/src/docs/openapi-accounts.ts`; `server/src/tests/database/accounts.db.test.ts`, `accounts-explain.db.test.ts`.
 - Changed: `api-v1.router.ts`, `shared/errors.ts` (3 codes), `shared/list-query.ts` (`pagedQueryShape`), `audit-writer.ts` (4 account actions) and its test, `docs/openapi.ts`, `openapi-administration.ts` (tag), `docs.test.ts`, `route-access.test.ts`, `errors.test.ts` (unimplemented-route example now `/api/v1/transactions`), `tests/e2e/data-tool.ts` (test-only balance on account fixtures, T-FIN-20).
-- No schema, validator, index, or dependency change. `explain` on 20,000 accounts and 5,000 movements: every list sort and filter uses an existing index; evidence `C:\Dev\tools\verify-stage07\wp1\account-explain.json`.
+- No schema, validator, index, or dependency change. `explain` on 20,000 accounts and 5,000 movements: every list sort and filter uses an existing index; evidence `<dev-root>\tools\verify-stage07\wp1\account-explain.json`.
 - Race tests (T-CON-01, closure versus a balance change) accept either the business refusal or `CONCURRENT_MODIFICATION`: which one ends a write conflict depends on whether the bounded retries (BR-CON-06) outlast the competing transaction; both are correct, and the invariant is asserted.

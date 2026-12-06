@@ -53,14 +53,14 @@ This section supersedes the rest of this file. The older sections below are kept
 
 A schema change (ADR-014 option B) and new endpoints change the approved database and API scope: they need explicit approval and `explain` evidence for any index.
 
-**Blockers carried forward:** S4-9 (compromised-password source) `DEFERRED`, blocks any deployment; no production mail transport; legacy credential remediation `OWNER_ACTION_REQUIRED`, blocks any push or publication; Node.js security release watch; a single uninterrupted `test:e2e` run does not fit in free memory on this 8 GB computer (run in sequential parts with `C:\Dev\tools\verify-stage07\run-gate.ps1`).
+**Blockers carried forward:** S4-9 (compromised-password source) `DEFERRED`, blocks any deployment; no production mail transport; legacy credential remediation `OWNER_ACTION_REQUIRED`, blocks any push or publication; Node.js security release watch; a single uninterrupted `test:e2e` run does not fit in free memory on this 8 GB computer (run in sequential parts with `<dev-root>\tools\verify-stage07\run-gate.ps1`).
 
 **Recommended sequence after approval:** (1) plan and decisions recorded; (2) database: transaction model, validator and indexes already defined in 08 §4.3 checked against the live definition, plus any ADR-014 collection; (3) server: one transaction service for the three operations with idempotency, coordination writes, and audit; `test:db` concurrency and reconciliation tests first (T-FIN-12 to 16, T-CON); (4) read APIs 15, 23, 24; (5) independent security and financial review (gate); (6) frontend dialogs and history on the approved design, after the owner confirms the 0.2.0 change; (7) e2e and visual specs in parts; (8) final regression, report, owner acceptance.
 
 
 ## Update: resumed for final verification (2026-12-03, evening)
 
-The owner resumed Stage 06 explicitly and decided P6-01 a, P6-02 b, P6-03 (optimistic concurrency), P6-04 (minimal answer), and accepted V-01 to V-07. All four are implemented and independently reviewed (no Critical or High). New regression in `C:\Dev\tools\verify-stage06\final2`: every gate PASS except **`test:e2e`, BLOCKED by insufficient free memory** (stopped by the system after 3 tests; not restarted; no project process left). Current state and instructions: [Stage 06 report](../reports/STAGE_06_REPORT.md) (17 manual checks), [checkpoint](STAGE_06_SESSION_CHECKPOINT.md). Still uncommitted on HEAD `9af1191`; no push; Stage 07 not started. The sections below describe the state before the resumption.
+The owner resumed Stage 06 explicitly and decided P6-01 a, P6-02 b, P6-03 (optimistic concurrency), P6-04 (minimal answer), and accepted V-01 to V-07. All four are implemented and independently reviewed (no Critical or High). New regression in `<dev-root>\tools\verify-stage06\final2`: every gate PASS except **`test:e2e`, BLOCKED by insufficient free memory** (stopped by the system after 3 tests; not restarted; no project process left). Current state and instructions: [Stage 06 report](../reports/STAGE_06_REPORT.md) (17 manual checks), [checkpoint](STAGE_06_SESSION_CHECKPOINT.md). Still uncommitted on HEAD `9af1191`; no push; Stage 07 not started. The sections below describe the state before the resumption.
 
 Development is paused by the owner. Nothing was decided on the owner's behalf. Stage 06 is not closed and Stage 07 is not started.
 
@@ -69,7 +69,7 @@ Development is paused by the owner. Nothing was decided on the owner's behalf. S
 | Item | Value |
 |---|---|
 | Stage 06 | **Implementation complete, awaiting the owner's manual acceptance** ([report](../reports/STAGE_06_REPORT.md)) |
-| Repository | `C:\Dev\BankManager` |
+| Repository | `<repo>` |
 | Branch | `rebuild/v2` |
 | HEAD | `9af1191b9ce7313029b473e540a8fd610150e358` (`docs: approve Stage 06 implementation plan and decisions`) |
 | Stage 06 implementation | **Uncommitted** (working tree only). It must not be committed before owner acceptance. Never reset, stash, discard, or delete it |
@@ -109,7 +109,7 @@ Ignored folders as usual: `.env`, `.local/`, `node_modules/`, `dist/`, `test-res
 
 ## 4. Test results (executed 2026-12-03)
 
-Evidence is kept outside the repository, in `C:\Dev\tools\verify-stage06\{baseline,wp3,wp4,wp5,wp6,final}`, with the gate runner `run-gate.ps1` and the scanner `secret-scan.ps1`.
+Evidence is kept outside the repository, in `<dev-root>\tools\verify-stage06\{baseline,wp3,wp4,wp5,wp6,final}`, with the gate runner `run-gate.ps1` and the scanner `secret-scan.ps1`.
 
 | Check | Result |
 |---|---|
@@ -197,17 +197,17 @@ Status: **Stage 05 CLOSED** (PASS with recorded exceptions). **Stage 06 is plann
 #### 1. How to resume
 
 1. Read [CLAUDE.md](../../CLAUDE.md), [project status](PROJECT_STATUS.md), [next tasks](NEXT_TASKS.md), and the [Stage 05 final closure](../reports/STAGE_05_FINAL_CLOSURE_REPORT.md).
-2. Verify the repository: root `C:\Dev\BankManager`, branch `rebuild/v2`, HEAD is the Stage 05 closure commit (hash in project status), `origin` never fetched or pushed.
+2. Verify the repository: root `<repo>`, branch `rebuild/v2`, HEAD is the Stage 05 closure commit (hash in project status), `origin` never fetched or pushed.
 3. The Stage 06 plan, `docs/progress/STAGE_06_PLAN.md`, is written after the closure commit and is intentionally **uncommitted** until the owner approves it, as the Stage 05 plan was. Do not discard it.
 
 #### 2. Runtime and data
 
 | Item | State |
 |---|---|
-| Node.js | Isolated 24.22.3, activated per shell with `. C:\Dev\tools\use-bankmanager-node.ps1` |
-| Development database | Stopped cleanly after the closure (`db:stop`). Data under `C:\Dev\data\bankmanager`, including the owner's administrator and the synthetic Stage 05 acceptance employees and roles, preserved |
+| Node.js | Isolated 24.22.3, activated per shell with `. <dev-root>\tools\use-bankmanager-node.ps1` |
+| Development database | Stopped cleanly after the closure (`db:stop`). Data under `<dev-root>\data\bankmanager`, including the owner's administrator and the synthetic Stage 05 acceptance employees and roles, preserved |
 | `npm run dev` | Started by the owner in their own window; the agent could not stop it (access denied). The owner stops it with Ctrl+C |
-| Evidence | `C:\Dev\tools\verify-stage05\{baseline,wp4,g2,final3,closure}`, outside the repository |
+| Evidence | `<dev-root>\tools\verify-stage05\{baseline,wp4,g2,final3,closure}`, outside the repository |
 | Memory | 8 GB: one heavy process at a time; `test:e2e` needs about 1.5 GB free |
 
 #### 3. Restrictions in force

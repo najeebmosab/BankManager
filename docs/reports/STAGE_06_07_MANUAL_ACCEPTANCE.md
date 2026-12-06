@@ -6,7 +6,7 @@ These checks use the real client, API, and development database. **Data note:** 
 
 ## 1. Start
 
-1. In PowerShell, in `C:\Dev\BankManager`, run `. C:\Dev\tools\use-bankmanager-node.ps1`.
+1. In PowerShell, in `<repo>`, run `. <dev-root>\tools\use-bankmanager-node.ps1`.
 2. Run `npm run db:start`, then `npm run dev`. Keep that window open.
 3. Open `http://localhost:5173` in Chrome and sign in with your administrator account.
 

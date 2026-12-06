@@ -33,7 +33,7 @@ Date: 2026-12-03 (updated after the owner's decisions P6-01 to P6-04 and the fin
 
 | Gate | Result |
 |---|---|
-| WP0 baseline | PASS (evidence `C:\Dev\tools\verify-stage06\baseline`) |
+| WP0 baseline | PASS (evidence `<dev-root>\tools\verify-stage06\baseline`) |
 | G1 backend security review | PASS: no Critical or High; F1, F3, F4, F5 (a, c, d), F6, and F8 fixed; F2 resolved by P6-04 ([security review](STAGE_06_SECURITY_REVIEW.md)) |
 | G2 real end to end, visual, responsive, accessibility | PASS ([visual comparison](STAGE_06_VISUAL_COMPARISON.md)) |
 | G3 independent code, security, and QA reviews | No Critical or High. 1 Medium (code and security) and 3 Medium (QA), all fixed or recorded ([code review](STAGE_06_CODE_REVIEW.md)) |
@@ -42,7 +42,7 @@ Date: 2026-12-03 (updated after the owner's decisions P6-01 to P6-04 and the fin
 
 ## 3. Final regression
 
-Windows 11, isolated Node.js 24.22.3, MongoDB 8.0.38 test replica set, installed Microsoft Edge. **All results in this table are new**, executed on 2026-12-03 after the corrections and review fixes, one gate at a time under the memory monitor. Evidence: `C:\Dev\tools\verify-stage06\final2` (outside the repository).
+Windows 11, isolated Node.js 24.22.3, MongoDB 8.0.38 test replica set, installed Microsoft Edge. **All results in this table are new**, executed on 2026-12-03 after the corrections and review fixes, one gate at a time under the memory monitor. Evidence: `<dev-root>\tools\verify-stage06\final2` (outside the repository).
 
 | Check | Result |
 |---|---|
@@ -59,7 +59,7 @@ Windows 11, isolated Node.js 24.22.3, MongoDB 8.0.38 test replica set, installed
 
 ### 3.1 Classification of the 45 secret-pattern matches (T-SEC-18)
 
-Classified with `C:\Dev\tools\verify-stage06\secret-classify.ps1` and `secret-shape.ps1`, which print the pattern, location, the value's length and character shape (letters as `a`/`A`, digits as `9`), and the enclosing test title, **never a value**. The 12 matches classified in Stage 05 are among them; the 33 others are now classified too.
+Classified with `<dev-root>\tools\verify-stage06\secret-classify.ps1` and `secret-shape.ps1`, which print the pattern, location, the value's length and character shape (letters as `a`/`A`, digits as `9`), and the enclosing test title, **never a value**. The 12 matches classified in Stage 05 are among them; the 33 others are now classified too.
 
 | Class | Count | Basis |
 |---|---|---|
@@ -106,7 +106,7 @@ These checks use the real client, API, and development database.
 
 ### 5.1 Start
 
-1. In PowerShell, in `C:\Dev\BankManager`, run `. C:\Dev\tools\use-bankmanager-node.ps1`.
+1. In PowerShell, in `<repo>`, run `. <dev-root>\tools\use-bankmanager-node.ps1`.
 2. Run `npm run db:start`, then `npm run dev`. Keep that window open.
 3. Open `http://localhost:5173` in Chrome and sign in with your administrator account.
 

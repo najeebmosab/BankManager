@@ -8,8 +8,8 @@ This is also your first look at the Stage 08 financial screens. The visual desig
 
 ## 1. Start
 
-1. In PowerShell, in `C:\Dev\BankManager`, run `. C:\Dev\tools\use-bankmanager-node.ps1`.
-2. **Once only, recommended backup** (the agent may not copy database files, so this is yours): with the database stopped (`npm run db:status` reports `stopped`), copy the folder: `Copy-Item C:\Dev\data\bankmanager\development C:\Dev\data\bankmanager\development-backup-2026-12-04 -Recurse`. To restore it later, stop the database and copy it back.
+1. In PowerShell, in `<repo>`, run `. <dev-root>\tools\use-bankmanager-node.ps1`.
+2. **Once only, recommended backup** (the agent may not copy database files, so this is yours): with the database stopped (`npm run db:status` reports `stopped`), copy the folder: `Copy-Item <dev-root>\data\bankmanager\development <dev-root>\data\bankmanager\development-backup-2026-12-04 -Recurse`. To restore it later, stop the database and copy it back.
 3. Run `npm run db:start`.
 4. **Once only**, add the Stage 08 collection, indexes, and permissions to the development database (additive: nothing is dropped or reset; existing records are kept): `npm run db:provision`, then `npm run db:init`, then `npm run db:verify` (expect no error).
 5. Run `npm run dev`. Keep that window open.

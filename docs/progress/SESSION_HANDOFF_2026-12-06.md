@@ -16,7 +16,7 @@ Production readiness is not claimed. Nothing has ever been pushed.
 
 ## 2. Git
 
-- Repository `C:\Dev\BankManager`, branch `rebuild/v2`; the default branch `main` and the legacy project are never touched.
+- Repository `<repo>`, branch `rebuild/v2`; the default branch `main` and the legacy project are never touched.
 - Latest commits: the Stage 09 closure commit ("docs: close Stage 09 with owner acceptance exceptions"), `a8e5d47` (Stage 09 G3 checkpoint), `35df5bf`, `59dfbdb` (Stage 09 checkpoints), `68234e9` (Stage 08 closure).
 - Expected at resume: a clean working tree. Check with `git status --short` and `git status --short --ignored` (ignored: `node_modules`, `dist`, `test-results`, `.local`, and similar).
 
@@ -72,7 +72,7 @@ No open item of 03 §9 is still PROPOSED except those named here; OI-05, OI-06, 
 ## 8. Memory management (8 GB)
 
 - One heavy process at a time (test suite, browser, build, database server).
-- Gates through `C:\Dev\tools\verify-stage09\run-gate.ps1` (stops a gate when free memory stays below 450 MB for 15 s). Copy the folder to `verify-stage10` for the new stage and add parts for the new specs.
+- Gates through `<dev-root>\tools\verify-stage09\run-gate.ps1` (stops a gate when free memory stays below 450 MB for 15 s). Copy the folder to `verify-stage10` for the new stage and add parts for the new specs.
 - `test:ui` in 7 batches (`run-ui-parts.ps1 -Only ui-0x`) and `test:e2e` in 12 parts (`run-e2e-parts.ps1 -Only e2e-pxx`), **in the foreground**, each tool call under 10 minutes. Claude Code stops background shells under memory pressure. A name filter passed through `npm run test:ui --` is not applied.
 - Lint in three parts (server, client, tests and configs); a single full lint can exceed the guard.
 - Before heavy work, check free memory; ask the owner to close heavy programs rather than terminating them.
@@ -82,7 +82,7 @@ No open item of 03 §9 is still PROPOSED except those named here; OI-05, OI-06, 
 
 1. Follow CLAUDE.md "Start of every session": read `PROJECT_STATUS.md`, `NEXT_TASKS.md`, this handoff, and the [Stage 09 closure](../reports/STAGE_09_FINAL_CLOSURE_REPORT.md).
 2. Verify: `git rev-parse --show-toplevel`, `git branch --show-current` (`rebuild/v2`), `git log --oneline -5`, `git status --short --ignored`.
-3. Activate the runtime in every shell that runs node or npm: `. C:\Dev\tools\use-bankmanager-node.ps1`.
+3. Activate the runtime in every shell that runs node or npm: `. <dev-root>\tools\use-bankmanager-node.ps1`.
 4. Start the database: `npm run db:start` (then `npm run db:status`). Development data needs no provisioning (Stage 09 changed no schema); Stage 10 must check whether it does.
 5. Baseline gates before changing code: `npm run typecheck`, the three lint parts, `npm run format:check`.
 6. With the owner's authorization: write `docs/progress/STAGE_10_PLAN.md` and a decision register, then implement with Backend, Frontend, Security, and QA agents (disjoint file ownership; the main agent owns root configuration and the lockfile), independent reviews, fixes, G3, reports, checklist, and stop at the Stage 10 gate. Then Stage 11 only if authorized.

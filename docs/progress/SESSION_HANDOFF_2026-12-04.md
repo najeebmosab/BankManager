@@ -16,9 +16,9 @@
 
 ## Evidence
 
-- `C:\Dev\tools\verify-stage08\out\g3-ui3`: the final fresh runs, with `gates-summary.txt`, the logs, and the union lists.
-- `C:\Dev\tools\verify-stage08\out\g3-resume`: earlier fresh runs, reused only where the manifest gives the reason.
-- `C:\Dev\tools\verify-stage08\captures-g3`: 80 captures and `report.jsonl`.
+- `<dev-root>\tools\verify-stage08\out\g3-ui3`: the final fresh runs, with `gates-summary.txt`, the logs, and the union lists.
+- `<dev-root>\tools\verify-stage08\out\g3-resume`: earlier fresh runs, reused only where the manifest gives the reason.
+- `<dev-root>\tools\verify-stage08\captures-g3`: 80 captures and `report.jsonl`.
 
 ## Resume rules
 

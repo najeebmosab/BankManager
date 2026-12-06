@@ -16,7 +16,7 @@ Specifications and approved decisions win over the design document.
 
 ## 2. Owner's standing execution rules
 
-Arabic with the owner; English for code and documents. Isolated Node (`. C:\Dev\tools\use-bankmanager-node.ps1`) in **every** shell that runs `node` or `npm`. One heavy process at a time (8 GB); never disable the system's memory protection. If a background run is stopped for memory, report it and ask. Main agent with specialized sub-agents, one code writer at a time, read-only reviewers, claims verified by the main agent. Never weaken tests. Re-review every Critical or High fix independently. Never open secrets.
+Arabic with the owner; English for code and documents. Isolated Node (`. <dev-root>\tools\use-bankmanager-node.ps1`) in **every** shell that runs `node` or `npm`. One heavy process at a time (8 GB); never disable the system's memory protection. If a background run is stopped for memory, report it and ask. Main agent with specialized sub-agents, one code writer at a time, read-only reviewers, claims verified by the main agent. Never weaken tests. Re-review every Critical or High fix independently. Never open secrets.
 
 ## 3. First task
 
@@ -29,7 +29,7 @@ The owner's authorization of 2026-12-01 stays valid when the owner asks to resum
 ### Resume prompt
 
 ```text
-استأنف Stage 04 لمشروع BankManager في C:\Dev\BankManager.
+استأنف Stage 04 لمشروع BankManager في <repo>.
 اقرأ CLAUDE.md ثم القسم 000-A من docs/progress/STAGE_04_SESSION_CHECKPOINT.md
 ثم القسم 3 من docs/progress/STAGE_04_RESUME_PLAN.md، وتحقق من Git وبصمات checkpoint4.
 أوافق على استئناف العمل من "Current first task" حتى بوابة الموافقة النهائية.
@@ -52,7 +52,7 @@ Read [checkpoint §00](STAGE_04_SESSION_CHECKPOINT.md). Steps 1 and 2 below are 
 ### Resume prompt
 
 ```text
-استأنف Stage 04 لمشروع BankManager في C:\Dev\BankManager.
+استأنف Stage 04 لمشروع BankManager في <repo>.
 اقرأ CLAUDE.md ثم القسم 00 من docs/progress/STAGE_04_SESSION_CHECKPOINT.md
 ثم القسم 3 من docs/progress/STAGE_04_RESUME_PLAN.md، وتحقق من Git وبصمات الملفات.
 أطلب استئناف العمل من "Current first task" حتى بوابة الموافقة النهائية.
@@ -70,7 +70,7 @@ The source manifest was re-checked at about 18:08 on 2026-11-30 and matched ([ch
 **Step 1 — verify the client work before adding to it.**
 
 1. `git status`, HEAD, and the manifest check (checkpoint §2). Report unexpected changes.
-2. `typecheck, lint, format:check, test, build, test:e2e` (the client agent's results are unverified; `PLAYWRIGHT_CHANNEL=msedge`). Use a new evidence folder `C:\Dev\tools\verify-stage04\wp6a`.
+2. `typecheck, lint, format:check, test, build, test:e2e` (the client agent's results are unverified; `PLAYWRIGHT_CHANNEL=msedge`). Use a new evidence folder `<dev-root>\tools\verify-stage04\wp6a`.
 3. Browser specs `shell` and `keyboard` (stale since the last edit), one at a time. Other batches run in package 7.
 4. Add the regression test for `start()` after `signIn()`.
 

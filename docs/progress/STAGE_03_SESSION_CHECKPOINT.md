@@ -26,7 +26,7 @@ Saved 2026-11-27, end of session. Companions: [resume plan](STAGE_03_RESUME_PLAN
 
 ## 2. Repository state at save time
 
-- Workspace `C:\Dev\BankManager`, branch `rebuild/v2`, HEAD `1f1dc85d36f7f9a1591b0d671d5170f53fdd0d5e`. Nothing staged. No commit, push, merge, fetch, or pull was done.
+- Workspace `<repo>`, branch `rebuild/v2`, HEAD `1f1dc85d36f7f9a1591b0d671d5170f53fdd0d5e`. Nothing staged. No commit, push, merge, fetch, or pull was done.
 - Before the checkpoint documents: 30 modified tracked files and 1,142 untracked files, 1,052 of them under `docs/design` (including untracked captures). `docs/design/README.md` is the only **tracked** file changed by Stage 03 work before this checkpoint.
 - After saving and verifying the checkpoint: same branch and HEAD, nothing staged, 30 modified tracked files, 61 untracked status entries, 1,146 untracked files (1,052 under `docs/design`). The seven checkpoint and progress documents had 72 relative links with 0 broken, and passed the Prettier check.
 - **Stage 02 is still uncommitted and awaiting owner review.** All 119 baseline files matched their SHA-256 values immediately before the checkpoint documents were written ([baseline](STAGE_02_BASELINE.sha256), taken at the start of Stage 03). The checkpoint then edited three of them on the owner's instruction: `CLAUDE.md`, `PROJECT_STATUS.md`, `NEXT_TASKS.md`. Expect exactly those three to differ.
@@ -35,7 +35,7 @@ Saved 2026-11-27, end of session. Companions: [resume plan](STAGE_03_RESUME_PLAN
 
 ## 3. Design Studio structure
 
-Entry point: `C:\Dev\BankManager\docs\design\prototype\index.html` (opens from disk; no server, network, or database).
+Entry point: `<repo>\docs\design\prototype\index.html` (opens from disk; no server, network, or database).
 
 | Path under `docs/design/` | Content | Source or generated |
 |---|---|---|

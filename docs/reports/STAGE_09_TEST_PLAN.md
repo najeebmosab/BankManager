@@ -16,7 +16,7 @@ U unit, I database integration on the real replica set, C component, E end to en
 
 ## 2. Execution manifest (G3, final source)
 
-Gates through `C:\Dev\tools\verify-stage09\run-gate.ps1` (memory guard: 450 MB sustained for 15 s), one at a time. Evidence: `C:\Dev\tools\verify-stage09\out\g3`, `g3-ui`, `g3-e2e`.
+Gates through `<dev-root>\tools\verify-stage09\run-gate.ps1` (memory guard: 450 MB sustained for 15 s), one at a time. Evidence: `<dev-root>\tools\verify-stage09\out\g3`, `g3-ui`, `g3-e2e`.
 
 | Gate | Result | Evidence |
 |---|---|---|
@@ -29,7 +29,7 @@ Gates through `C:\Dev\tools\verify-stage09\run-gate.ps1` (memory guard: 450 MB s
 | `test:db` (real replica set) | 1342 PASS, 32 files (53 new) | `g3/gate-test-db.log` |
 | `test:ui` | 764 runs PASS, 0 failed, in 7 batches (758 tests plus warmups, as Stage 08); union: 740 distinct titles listed = executed, 0 differences | `g3-ui/gate-ui-0*.log`, `ui-list.txt`, `ui-exec.txt`, `ui-union-diff.txt` |
 | `test:e2e` | 84 PASS in 12 parts (71 of Stages 04 to 08, 13 of Stage 09); union 84 = 84, 0 differences | `g3-e2e/gate-e2e-p*.log`, `e2e-list.txt`, `e2e-exec.txt`, `e2e-union-diff.txt` |
-| Visual | 80 captures, 0 blocking axe violations, no page overflow | `C:\Dev\tools\verify-stage09\captures`, `report.jsonl` |
+| Visual | 80 captures, 0 blocking axe violations, no page overflow | `<dev-root>\tools\verify-stage09\captures`, `report.jsonl` |
 | Dependencies | No package or lockfile change since Stage 08 (`git diff`); audit and signatures of Stage 08 apply (0 vulnerabilities; 502 verified) | — |
 | Secret scan (Stage 09 change set, 89 files) | PASS: 2 matches, both known synthetic fixtures (`bank.example` sign-in input; the Stage 04 error-mapping string) | `g3/secret-scan.txt` |
 

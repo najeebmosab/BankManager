@@ -32,7 +32,7 @@ Tensions found, none resolved silently:
 
 | Check (before changes) | Result |
 |---|---|
-| Root | `C:\Dev\BankManager` |
+| Root | `<repo>` |
 | Branch | `rebuild/v2` |
 | Commit | `8c26b86755196befa296dbaf2ec78e815b241025`, as expected |
 | Working tree | Clean; only `.local/` ignored |

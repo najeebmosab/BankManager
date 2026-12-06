@@ -29,7 +29,7 @@
 6. Complete the legacy credential remediation and confirm it ([closure report §21](../reports/STAGE_01_CLOSURE_REPORT.md#21-owner-actions-required); required before any publication).
 7. Before any deployment: decide the compromised-password source ([S4-9](STAGE_04_DECISION_REGISTER.md#s4-9--blocklist-source-and-format)); apply the Node.js 24.x security release once published (pre-announced for 2026-12-09).
 8. Before Stage 10: R4-2 (audit action for a session replaced at sign-in), or accept.
-9. Optional: restrict the permissions of `C:\Dev` ([closure §7](../reports/STAGE_04A_FINAL_CLOSURE_REPORT.md#7-remaining-risks-and-open-items)).
+9. Optional: restrict the permissions of `<dev-root>` ([closure §7](../reports/STAGE_04A_FINAL_CLOSURE_REPORT.md#7-remaining-risks-and-open-items)).
 
 ## Agent
 
@@ -38,7 +38,7 @@
 
 ## Maintenance
 
-- Optional cleanup: `C:\Dev\tools\verify-stage04a` and `verify-stage04a-lock` (superseded).
+- Optional cleanup: `<dev-root>\tools\verify-stage04a` and `verify-stage04a-lock` (superseded).
 - Remove the `ajv` override when [npm/cli#10086](https://github.com/npm/cli/issues/10086) is fixed ([details](../reports/STAGE_04A_DEPENDENCY_PROPOSAL.md#5-npm-ls-root-cause-and-resolution)).
 
 ## Carried to later stages

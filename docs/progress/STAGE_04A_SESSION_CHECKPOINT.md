@@ -10,7 +10,7 @@ Saved at the end of the working day, 2026-11-29. Resume with the [resume plan](S
 
 | Item | Value |
 |---|---|
-| Repository | `C:\Dev\BankManager` |
+| Repository | `<repo>` |
 | Branch | `rebuild/v2` |
 | HEAD | `ad48e762ad39cc55c7199d0e9878514768d9ec11` (as expected) |
 | Staged / stashed / deleted | None / none / none |
@@ -34,9 +34,9 @@ Saved at the end of the working day, 2026-11-29. Resume with the [resume plan](S
 
 | Item | Value |
 |---|---|
-| Runtime | Node.js 24.22.3, npm 11.19.1, `C:\Dev\tools\node-v24.22.3-win-x64` |
-| Activation, every terminal | `. C:\Dev\tools\use-bankmanager-node.ps1` (Git Bash: [runtime report §2](../reports/STAGE_04A_RUNTIME_VERIFICATION.md#2-activation-and-verification)) |
-| npm prefix and cache | `C:\Dev\tools\npm-prefix-bankmanager`, `npm-cache-bankmanager` |
+| Runtime | Node.js 24.22.3, npm 11.19.1, `<dev-root>\tools\node-v24.22.3-win-x64` |
+| Activation, every terminal | `. <dev-root>\tools\use-bankmanager-node.ps1` (Git Bash: [runtime report §2](../reports/STAGE_04A_RUNTIME_VERIFICATION.md#2-activation-and-verification)) |
+| npm prefix and cache | `<dev-root>\tools\npm-prefix-bankmanager`, `npm-cache-bankmanager` |
 | Global installation | 24.8.0, unchanged; refused by this project |
 | Inherited user setting | `NODE_OPTIONS=--max-old-space-size=4096`, unchanged |
 
@@ -167,7 +167,7 @@ At the checkpoint. **Deleted files: none.**
 | `server/vitest.config.ts` | |
 | `server/vitest.db.config.ts` | |
 
-SHA-256 of every changed and added file: `C:\Dev\tools\verify-stage04a-final\checkpoint-hashes.txt`.
+SHA-256 of every changed and added file: `<dev-root>\tools\verify-stage04a-final\checkpoint-hashes.txt`.
 
 ## 11. Verified test results
 
@@ -194,9 +194,9 @@ Latest run on 2026-11-29, Node.js 24.22.3, on the code and lockfile above (only 
 | Runtime and test evidence | [STAGE_04A_RUNTIME_VERIFICATION.md](../reports/STAGE_04A_RUNTIME_VERIFICATION.md) |
 | Dependencies and `npm ls` | [STAGE_04A_DEPENDENCY_PROPOSAL.md](../reports/STAGE_04A_DEPENDENCY_PROPOSAL.md) |
 | Decisions; plan | [register](STAGE_04_DECISION_REGISTER.md); [plan](STAGE_04_PLAN.md) |
-| Final logs, browser results, memory samples, file hashes | `C:\Dev\tools\verify-stage04a-final\` |
-| Reproduction and probe scripts copied from the temporary session folder | `C:\Dev\tools\verify-stage04a-final\scratch-evidence\` |
-| Superseded first run | `C:\Dev\tools\verify-stage04a\`, `verify-stage04a-lock\` |
-| Runtime download and signatures | `C:\Dev\tools\downloads\node-v24.22.3\` |
+| Final logs, browser results, memory samples, file hashes | `<dev-root>\tools\verify-stage04a-final\` |
+| Reproduction and probe scripts copied from the temporary session folder | `<dev-root>\tools\verify-stage04a-final\scratch-evidence\` |
+| Superseded first run | `<dev-root>\tools\verify-stage04a\`, `verify-stage04a-lock\` |
+| Runtime download and signatures | `<dev-root>\tools\downloads\node-v24.22.3\` |
 
 Nothing was deleted at the checkpoint. These folders are local and not tracked.

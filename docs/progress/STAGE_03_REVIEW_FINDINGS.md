@@ -102,7 +102,7 @@ Not checked: spec 11 and the ADRs directly; `interaction.mjs`, `smoke.mjs`, `wir
 
 ### Independent review 2 (read-only, static; nothing run except one `git status`)
 
-Paths are relative to `C:\Dev\BankManager\docs\design` unless they start with `docs/`. `tx` = `prototype/js/screens/transactions.js`.
+Paths are relative to `<repo>\docs\design` unless they start with `docs/`. `tx` = `prototype/js/screens/transactions.js`.
 
 **Result:** no HIGH found. 3 MEDIUM, 10 LOW. Of the original findings, 10 are FIXED, #10 is PARTIAL, #6 is NOT FIXED. The extra note is FIXED.
 
@@ -202,7 +202,7 @@ Also changed: save-outcome messages of customers and accounts use the title and 
 
 ### Independent Stage 03 design review (read-only; no files changed, nothing executed)
 
-Evidence is from captures, JSON results and source reading. Items marked "code" follow from the source and were not reproduced in a browser. Paths are relative to C:\Dev\BankManager\docs\design.
+Evidence is from captures, JSON results and source reading. Items marked "code" follow from the source and were not reproduced in a browser. Paths are relative to <repo>\docs\design.
 
 #### HIGH
 

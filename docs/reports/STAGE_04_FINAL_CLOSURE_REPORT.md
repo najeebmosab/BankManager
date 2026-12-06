@@ -47,8 +47,8 @@ Prepared on 2026-12-01, without opening any secret:
 In PowerShell 7, one time:
 
 ```powershell
-cd C:\Dev\BankManager
-. C:\Dev\tools\use-bankmanager-node.ps1
+cd <repo>
+. <dev-root>\tools\use-bankmanager-node.ps1
 npm run db:start
 $env:SEED_ADMIN_EMAIL = 'admin@bank.example'
 $env:SEED_ADMIN_PASSWORD = Read-Host -MaskInput 'Administrator password'

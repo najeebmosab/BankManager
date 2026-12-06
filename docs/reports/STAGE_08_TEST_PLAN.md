@@ -85,9 +85,9 @@ T-FIN-20 was completed in Stage 07 and stays in the regression.
 
 ## 4. Execution manifest (filled during execution)
 
-Gates run through `C:\Dev\tools\verify-stage08\run-gate.ps1`, one at a time. For each gate, the manifest records: batch name, exact command, list of spec or test files, counts passed, failed, skipped, duration, minimum free memory, and the log path. The list of files in all batches of a gate is compared with the full list returned by the runner (`vitest list`, `playwright test --list`); any difference is a `FAIL` of the manifest, not of a test.
+Gates run through `<dev-root>\tools\verify-stage08\run-gate.ps1`, one at a time. For each gate, the manifest records: batch name, exact command, list of spec or test files, counts passed, failed, skipped, duration, minimum free memory, and the log path. The list of files in all batches of a gate is compared with the full list returned by the runner (`vitest list`, `playwright test --list`); any difference is a `FAIL` of the manifest, not of a test.
 
-Evidence folders: `C:\Dev\tools\verify-stage08\out\g3-ui3` (final, fresh), `g3-resume` (fresh earlier the same evening, reused where stated). **Fresh** means run on the final source. **Reused** means run on a source whose later changes cannot affect the result; the reason is given in the table.
+Evidence folders: `<dev-root>\tools\verify-stage08\out\g3-ui3` (final, fresh), `g3-resume` (fresh earlier the same evening, reused where stated). **Fresh** means run on the final source. **Reused** means run on a source whose later changes cannot affect the result; the reason is given in the table.
 
 | Gate | Batches | Files | Passed | Failed | Skipped | Result | Evidence |
 |---|---|---|---|---|---|---|---|

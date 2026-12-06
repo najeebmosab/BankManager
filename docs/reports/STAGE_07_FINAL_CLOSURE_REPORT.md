@@ -22,7 +22,7 @@ Date: 2026-12-03. Branch `rebuild/v2`. **Not pushed. Stage 08 is not started.**
 
 ## 3. Verification
 
-### 3.1 Closure checks (run fresh at closure, `C:\Dev\tools\verify-stage07\closure`)
+### 3.1 Closure checks (run fresh at closure, `<dev-root>\tools\verify-stage07\closure`)
 
 One gate at a time under the memory guard (stop below 450 MB for 15 s, unchanged), on the final source after the owner's acceptance; only documents changed since the combined regression.
 
@@ -41,7 +41,7 @@ One gate at a time under the memory guard (stop below 450 MB for 15 s, unchanged
 
 ### 3.2 Reused evidence (not run again at closure)
 
-No source or test file changed after the combined regression of 2026-12-03 (`C:\Dev\tools\verify-stage07\final`): the newest code change is the whitespace-only formatting of `tests/e2e/accounts-visual.spec.ts` at 20:25, followed by a passing format check; only documents changed afterwards.
+No source or test file changed after the combined regression of 2026-12-03 (`<dev-root>\tools\verify-stage07\final`): the newest code change is the whitespace-only formatting of `tests/e2e/accounts-visual.spec.ts` at 20:25, followed by a passing format check; only documents changed afterwards.
 
 | Evidence | Result | Why reused |
 |---|---|---|

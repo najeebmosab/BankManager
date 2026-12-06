@@ -3051,7 +3051,7 @@
       "id": "index",
       "name": "document links are listed",
       "pass": true,
-      "detail": "file:///C:/Dev/BankManager/docs/design/references/visual-moodboard.html, file:///C:/Dev/BankManager/docs/design/wireframes/index.html, file:///C:/Dev/BankManager/docs/design/high-fidelity/index.html",
+      "detail": "file:///<repo>/docs/design/references/visual-moodboard.html, file:///<repo>/docs/design/wireframes/index.html, file:///<repo>/docs/design/high-fidelity/index.html",
       "run": "studio"
     },
     {

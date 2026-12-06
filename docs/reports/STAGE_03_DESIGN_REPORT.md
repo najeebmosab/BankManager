@@ -11,7 +11,7 @@
 | Production code, database | Not changed by Stage 03 |
 | Git | Nothing staged, committed, or pushed |
 
-Open the Design Studio from disk: `C:\Dev\BankManager\docs\design\prototype\index.html`. It needs no server, network, or database. Start of the record: [design master reference](../design/DESIGN_MASTER_REFERENCE.md). Decisions: [approval status](../design/DESIGN_APPROVAL_STATUS.md).
+Open the Design Studio from disk: `<repo>\docs\design\prototype\index.html`. It needs no server, network, or database. Start of the record: [design master reference](../design/DESIGN_MASTER_REFERENCE.md). Decisions: [approval status](../design/DESIGN_APPROVAL_STATUS.md).
 
 ## 1. Package
 

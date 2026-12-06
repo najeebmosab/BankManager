@@ -33,7 +33,7 @@ Rules: BR-ACC-01 to 07, BR-ID-01, BR-CON-02, 03, BR-RBAC-08, BR-AUD-01 to 03, BR
 | 4 | Independent backend security and frontend QA reviews; fixes; re-review | Read-only sub-agents |
 | 5 | Combined Stage 06 and 07 regression; consolidated manual checklist | Main |
 
-Memory: one heavy process at a time through `C:\Dev\tools\verify-stage07\run-gate.ps1` (copy of the Stage 06 runner, same thresholds); project processes stopped after each task.
+Memory: one heavy process at a time through `<dev-root>\tools\verify-stage07\run-gate.ps1` (copy of the Stage 06 runner, same thresholds); project processes stopped after each task.
 
 ## 4. Decisions
 

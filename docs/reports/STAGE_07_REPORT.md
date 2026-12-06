@@ -48,7 +48,7 @@ Reported by the frontend agent and accepted by the reviewer; none is a redesign.
 
 ## 5. Verification
 
-Windows 11, isolated Node.js 24.22.3, MongoDB 8.0.38 test replica set, installed Microsoft Edge. One gate at a time under the memory guard (stop below 450 MB for 15 s, unchanged). Evidence: `C:\Dev\tools\verify-stage07\final` (outside the repository). All results below were executed on 2026-12-03 after every review fix, unless marked otherwise.
+Windows 11, isolated Node.js 24.22.3, MongoDB 8.0.38 test replica set, installed Microsoft Edge. One gate at a time under the memory guard (stop below 450 MB for 15 s, unchanged). Evidence: `<dev-root>\tools\verify-stage07\final` (outside the repository). All results below were executed on 2026-12-03 after every review fix, unless marked otherwise.
 
 | Check | Result |
 |---|---|

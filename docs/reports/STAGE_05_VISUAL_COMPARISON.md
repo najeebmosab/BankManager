@@ -10,7 +10,7 @@ Date: 2026-12-03, updated the same day after the owner's final corrections (§6)
   - checks for page overflow and cut-off controls (`inspectLayout`).
 - The same file checks the keyboard path: opening a dialog with Enter, focus on the first field, Escape, return of focus to the trigger, and the row action menu.
 - `tests/e2e/administration.spec.ts` runs the complete flow (§4).
-- The captures (39 PNG files) and `report.jsonl` are kept outside the repository at `C:\Dev\tools\verify-stage05\g2\`. They contain synthetic data only.
+- The captures (39 PNG files) and `report.jsonl` are kept outside the repository at `<dev-root>\tools\verify-stage05\g2\`. They contain synthetic data only.
 - Comparison was done by eye, pair by pair, with the reference. No pixel-difference tool is installed, and none was added. Automation is not a WCAG conformance claim.
 
 ## 2. Results
@@ -77,4 +77,4 @@ No difference changes a financial, security or permission behaviour. V4, V8 to V
 | Totals on EMP-01 and ROL-01; breadcrumbs of ROL-03 and ROL-02 (at 1440 and 820) | **PASS** (asserted) |
 | Keyboard path | **PASS** |
 
-Captures (43 PNG) and `report.jsonl`: `C:\Dev\tools\verify-stage05\final3\captures` (synthetic data only). The ROL-D1, ROL-03, EMP-01 and ROL-02 captures were compared with the references by eye after the corrections.
+Captures (43 PNG) and `report.jsonl`: `<dev-root>\tools\verify-stage05\final3\captures` (synthetic data only). The ROL-D1, ROL-03, EMP-01 and ROL-02 captures were compared with the references by eye after the corrections.

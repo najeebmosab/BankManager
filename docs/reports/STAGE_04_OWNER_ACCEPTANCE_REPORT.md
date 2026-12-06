@@ -44,7 +44,7 @@ All 15 agreed checks passed, as reported by the owner.
 
 ## 4. Agent verification on the closure day
 
-Source state: identical to the final Stage 04 source manifest `C:\Dev\tools\verify-stage04\checkpoint5\source-manifest.sha256` (476 files; `sha256sum -c` PASS; no new or missing source file except the recorded deletion of `client/src/app/session-fixture.ts`). No source file changed during closure. Evidence: `C:\Dev\tools\verify-stage04\closure`.
+Source state: identical to the final Stage 04 source manifest `<dev-root>\tools\verify-stage04\checkpoint5\source-manifest.sha256` (476 files; `sha256sum -c` PASS; no new or missing source file except the recorded deletion of `client/src/app/session-fixture.ts`). No source file changed during closure. Evidence: `<dev-root>\tools\verify-stage04\closure`.
 
 | Check | Result |
 |---|---|

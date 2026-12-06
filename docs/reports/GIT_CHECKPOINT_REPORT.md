@@ -13,7 +13,7 @@ Stage 04 was committed as `08bc653c8a1c8671eaabb7b475eb4bbec71b22d0` on 2026-12-
 
 | Check before the Stage 05 commit | Result |
 |---|---|
-| Repository, branch, parent | `C:\Dev\BankManager`, `rebuild/v2`, `4452366` |
+| Repository, branch, parent | `<repo>`, `rebuild/v2`, `4452366` |
 | Path inventory of the staged files | Only `client/src`, `server/src`, `tests/e2e`, `docs/`, `CLAUDE.md`. No dependency, build, test output, `.local/` (mail outbox), `.env`, secret, key, log, or database file |
 | `package.json` files and `package-lock.json` | Unchanged |
 | T-SEC-18 pattern scan of every trackable file | PASS: the same 12 synthetic matches in test fixtures and one error-code constant |

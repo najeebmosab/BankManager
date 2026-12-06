@@ -123,7 +123,7 @@ Threats and rate limiting (R1) and MongoDB integrity and isolation (R4) were not
 
 ## R3 — Client architecture, UI, and accessibility — round 1 (2026-12-01T12:03Z)
 
-**R3 review of Stage 04 client: PASS** (no Critical or High findings). Static, read-only review: no tests, build or browser run, no files changed, and `.env` and secrets not opened. `test-results/ui-captures` does not exist, so I did no visual re-comparison. Paths are under `C:\Dev\BankManager\client\src\`.
+**R3 review of Stage 04 client: PASS** (no Critical or High findings). Static, read-only review: no tests, build or browser run, no files changed, and `.env` and secrets not opened. `test-results/ui-captures` does not exist, so I did no visual re-comparison. Paths are under `<repo>\client\src\`.
 
 **Findings**
 
@@ -213,7 +213,7 @@ Threats and rate limiting (R1) and MongoDB integrity and isolation (R4) were not
 
 **Overall: PASS.** No Critical, High or Medium findings. This was a static, read-only review. Nothing was executed, so runtime behaviour and test results are NOT_TESTED by me.
 
-Paths are under `C:\Dev\BankManager\`.
+Paths are under `<repo>\`.
 
 ### Findings
 

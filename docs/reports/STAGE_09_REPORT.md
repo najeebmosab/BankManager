@@ -30,7 +30,7 @@ The owner authorized Stage 09 on 2026-12-05 and delegated routine decisions ([re
 
 ## 4. Verification (final, G3)
 
-Gates one at a time under the memory guard; evidence in `C:\Dev\tools\verify-stage09\out\g3`, `g3-ui`, `g3-e2e`. All results are fresh on the final source unless stated.
+Gates one at a time under the memory guard; evidence in `<dev-root>\tools\verify-stage09\out\g3`, `g3-ui`, `g3-e2e`. All results are fresh on the final source unless stated.
 
 | Gate | Result |
 |---|---|
@@ -47,7 +47,7 @@ Full manifest, interruptions, and reruns: [test plan §2](STAGE_09_TEST_PLAN.md#
 
 ## 5. Visual evidence
 
-80 captures (DSH-01: empty, default, chart table, quick deposit, restricted to customers, restricted to accounts, no figures; RPT-01 to 04: empty, default, range-invalid; RPT-01: range-too-long; each at 1440, 768, 390, 320 px) with axe (no blocking violation) and no page overflow: `C:\Dev\tools\verify-stage09\captures` (with `report.jsonl`). Compared with the approved references (`docs/design/screenshots/DSH-01`, `RPT-01`): layout, components, order, and states match. Differences come from data and branding (the footer reads "Educational project …"; bars group per day only where a day has several types). Recorded deviations: the chart is built from HTML elements with CSS fills (as the prototype), the chart tables show full dates, the report browser titles name the report, the subtitle "Figures as of" appears once the summary has loaded, and the out-of-range summary state shows no time.
+80 captures (DSH-01: empty, default, chart table, quick deposit, restricted to customers, restricted to accounts, no figures; RPT-01 to 04: empty, default, range-invalid; RPT-01: range-too-long; each at 1440, 768, 390, 320 px) with axe (no blocking violation) and no page overflow: `<dev-root>\tools\verify-stage09\captures` (with `report.jsonl`). Compared with the approved references (`docs/design/screenshots/DSH-01`, `RPT-01`): layout, components, order, and states match. Differences come from data and branding (the footer reads "Educational project …"; bars group per day only where a day has several types). Recorded deviations: the chart is built from HTML elements with CSS fills (as the prototype), the chart tables show full dates, the report browser titles name the report, the subtitle "Figures as of" appears once the summary has loaded, and the out-of-range summary state shows no time.
 
 ## 6. Limitations and open items
 

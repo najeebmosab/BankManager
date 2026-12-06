@@ -26,25 +26,25 @@ Keyring file SHA-256: `610b8d249da3d5733f5a128def2dd0294dbbf5b5713e6ca2529db8db4
 
 | Path (outside the repository) | Content |
 |---|---|
-| `C:\Dev\tools\node-v24.22.3-win-x64\` | Runtime, about 102 MB |
-| `C:\Dev\tools\use-bankmanager-node.ps1` | Activation script |
-| `C:\Dev\tools\npm-prefix-bankmanager\`, `npm-cache-bankmanager\` | Separate npm prefix and cache |
-| `C:\Dev\tools\downloads\node-v24.22.3\` | Archive, checksum lists, keyring |
+| `<dev-root>\tools\node-v24.22.3-win-x64\` | Runtime, about 102 MB |
+| `<dev-root>\tools\use-bankmanager-node.ps1` | Activation script |
+| `<dev-root>\tools\npm-prefix-bankmanager\`, `npm-cache-bankmanager\` | Separate npm prefix and cache |
+| `<dev-root>\tools\downloads\node-v24.22.3\` | Archive, checksum lists, keyring |
 
 **PowerShell**, in every terminal used for BankManager, including IDE terminals (note the leading dot):
 
 ```powershell
-. C:\Dev\tools\use-bankmanager-node.ps1
+. <dev-root>\tools\use-bankmanager-node.ps1
 node -v                      # v24.22.3
 npm -v                       # 11.19.1
-(Get-Command node).Source    # C:\Dev\tools\node-v24.22.3-win-x64\node.exe
+(Get-Command node).Source    # <dev-root>\tools\node-v24.22.3-win-x64\node.exe
 ```
 
 **Git Bash:**
 
 ```bash
 export PATH="/c/Dev/tools/node-v24.22.3-win-x64:$PATH"
-export npm_config_prefix='C:\Dev\tools\npm-prefix-bankmanager' npm_config_cache='C:\Dev\tools\npm-cache-bankmanager' npm_config_update_notifier=false
+export npm_config_prefix='<dev-root>\tools\npm-prefix-bankmanager' npm_config_cache='<dev-root>\tools\npm-cache-bankmanager' npm_config_update_notifier=false
 node -v && npm -v
 ```
 
@@ -125,6 +125,6 @@ Earlier results (batches 1 to 5 in a copy, before these changes) were **not reus
 
 ## 6. Evidence and leftovers
 
-`C:\Dev\tools\verify-stage04a-final\` (local, not tracked): command logs, `runtime-scenarios.log`, `browser-summary.txt`, per-batch JSON results and memory samples. After the runs no project Node.js or MongoDB process and no listener on the test ports remained.
+`<dev-root>\tools\verify-stage04a-final\` (local, not tracked): command logs, `runtime-scenarios.log`, `browser-summary.txt`, per-batch JSON results and memory samples. After the runs no project Node.js or MongoDB process and no listener on the test ports remained.
 
-Folders `C:\Dev\tools\verify-stage04a` and `verify-stage04a-lock` hold the superseded first run and may be deleted.
+Folders `<dev-root>\tools\verify-stage04a` and `verify-stage04a-lock` hold the superseded first run and may be deleted.

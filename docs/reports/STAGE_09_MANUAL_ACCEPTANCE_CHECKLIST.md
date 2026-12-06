@@ -6,7 +6,7 @@ These checks use the real client, API, and **development** database, with the re
 
 ## 1. Start
 
-1. In PowerShell, in `C:\Dev\BankManager`, run `. C:\Dev\tools\use-bankmanager-node.ps1`.
+1. In PowerShell, in `<repo>`, run `. <dev-root>\tools\use-bankmanager-node.ps1`.
 2. If `npm run dev` is still open from the Stage 08 acceptance, stop it with Ctrl+C. Then run `npm run db:start` (if `npm run db:status` says `stopped`) and `npm run dev`.
 3. Open `http://localhost:5173` in Chrome and sign in as the administrator.
 

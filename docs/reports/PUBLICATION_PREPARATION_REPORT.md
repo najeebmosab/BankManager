@@ -41,7 +41,7 @@ Scope: every tracked file at `HEAD` and every file in all 31 reachable commits (
 | Environment files | `.env` and `.local/` are ignored and untracked; `.env.example` and `client/.env.example` hold placeholders only |
 | Real email addresses | none; all addresses end in `.example`, `.example.test`, or `bank.example` |
 | Personal information | the GitHub handle `najeebmosab` appears in 5 documents (remote URL) and in every commit author line (`najeebmosab <najeebmosab@gmail.com>`; the author email is part of the Git commit metadata and will be public) |
-| Local paths | many documents mention `C:\Dev\BankManager` and `C:\Dev\tools`; 5 early reports mention the Windows user-profile folder name. No credential. Low sensitivity; optional scrub (§10, D6) |
+| Local paths | many documents mention `<repo>` and `<dev-root>\tools`; 5 early reports mention the Windows user-profile folder name. No credential. Low sensitivity; optional scrub (§10, D6) |
 | Binary assets | 597 tracked images, all design prototype captures and evidence of synthetic data; fonts and icons carry their own licenses in the repository (`docs/design/prototype/vendor/*/LICENSE`) |
 | Third-party code | Inter (SIL OFL) and Lucide licenses present |
 | AI attribution | all 31 commits carry `Co-Authored-By: Claude …`; this is honest disclosure of AI-assisted development, keep unless the owner prefers otherwise (D7) |
@@ -146,7 +146,7 @@ No account was created and nothing was deployed or purchased.
 
 ## 13. Exact proposed GitHub commands (not executed)
 
-Run only after B1 is confirmed and D1 to D4 are decided. PowerShell, from `C:\Dev\BankManager`:
+Run only after B1 is confirmed and D1 to D4 are decided. PowerShell, from `<repo>`:
 
 ```powershell
 # 1. Final local check

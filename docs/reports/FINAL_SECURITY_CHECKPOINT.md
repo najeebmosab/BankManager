@@ -21,7 +21,7 @@ Date: 2026-11-28. Local repository only. This is not a penetration test. Commit-
 
 On 2026-11-27 two temporary verification scripts read credential, key, and development environment files, against a project rule ([record](STAGE_02_SECURITY_REVIEW.md#rule-breach-during-verification)). The record states that only counts and statuses were printed. This cannot be re-verified without opening protected material, which was not done. The closure of 2026-11-28 opened, printed, and copied no secret; the project tooling and tests load credential files by design, and the rotation test creates its own throwaway secrets in a temporary folder that it removes.
 
-**Required owner action** (not executed by any agent). In a terminal of your own, from `C:\Dev\BankManager`, with the application server and tests stopped:
+**Required owner action** (not executed by any agent). In a terminal of your own, from `<repo>`, with the application server and tests stopped:
 
 ```powershell
 npm run db:rotate -- development
@@ -31,7 +31,7 @@ npm run db:verify
 npm run db:stop
 ```
 
-Expected output names three users and the key file for each instance, never a value. Data is kept; the command was proven on a throwaway instance only. Then remove any `MONGODB_*` password you may have set in the root `.env` or the shell. Details and recovery: [procedure](../database/09_LOCAL_DATABASE_SETUP.md#rotating-credentials-and-the-key-file). Optional precaution before the first run: stop both instances and copy `C:\Dev\data\bankmanager` to a protected folder yourself; the copy contains the old secrets, so delete it afterwards.
+Expected output names three users and the key file for each instance, never a value. Data is kept; the command was proven on a throwaway instance only. Then remove any `MONGODB_*` password you may have set in the root `.env` or the shell. Details and recovery: [procedure](../database/09_LOCAL_DATABASE_SETUP.md#rotating-credentials-and-the-key-file). Optional precaution before the first run: stop both instances and copy `<dev-root>\data\bankmanager` to a protected folder yourself; the copy contains the old secrets, so delete it afterwards.
 
 Also decide whether such checks may ever be authorized again; until then the rule in `CLAUDE.md` stands.
 

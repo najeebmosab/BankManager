@@ -193,7 +193,7 @@ $env:npm_config_prefix = "C:\path\to\npm-prefix-bankmanager"
 node -v; npm -v     # v24.22.3 or later 24.x; 11.19.1 or later
 ```
 
-A version manager reading `.nvmrc` works as well. On the owner's computer the activation script is `. C:\Dev\tools\use-bankmanager-node.ps1` ([details](docs/reports/STAGE_04A_RUNTIME_VERIFICATION.md#2-activation-and-verification)). The errors `EBADDEVENGINES` and `Unsupported Node.js` mean the terminal is not activated.
+A version manager reading `.nvmrc` works as well. On the owner's computer the activation script is `. <dev-root>\tools\use-bankmanager-node.ps1` ([details](docs/reports/STAGE_04A_RUNTIME_VERIFICATION.md#2-activation-and-verification)). The errors `EBADDEVENGINES` and `Unsupported Node.js` mean the terminal is not activated.
 
 ## Local setup
 

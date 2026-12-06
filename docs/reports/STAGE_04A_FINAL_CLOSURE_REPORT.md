@@ -112,7 +112,7 @@ Accepted or recorded, not changed: another local account could alter tooling fil
 | Item | State |
 |---|---|
 | Owner decisions [D1 to D4](../progress/STAGE_04_PLAN.md#open-owner-decisions): rate-limit order, forgot-password errors, seed rule, interim password wording | OWNER_ACTION_REQUIRED during Stage 04 |
-| `C:\Dev`, including the repository, the MongoDB binaries, and the database home, grants `Authenticated Users: Modify`. The `secrets`, `logs`, and instance folders are restricted to the owner | Residual risk if other accounts or untrusted services exist. Changing system permissions needs approval |
+| `<dev-root>`, including the repository, the MongoDB binaries, and the database home, grants `Authenticated Users: Modify`. The `secrets`, `logs`, and instance folders are restricted to the owner | Residual risk if other accounts or untrusted services exist. Changing system permissions needs approval |
 | No production blocklist source | Production start impossible by design |
 | In-memory rate limits; one instance (planned) | Accepted limit |
 | Runtime enforcement does not cover every entry point, including the server itself; outdated global Node.js remains installed | Accepted limit ([runtime report §3](STAGE_04A_RUNTIME_VERIFICATION.md#3-runtime-enforcement)) |
@@ -127,7 +127,7 @@ All changes are in the working tree; nothing staged, committed, stashed, pushed,
 
 ## 9. Evidence
 
-Local, untracked: `C:\Dev\tools\verify-stage04a-closure\` (gate logs, browser results, rotation checks, `old-credentials.log`, integrity digests, evidence scripts). It contains no secret value. Earlier evidence: `C:\Dev\tools\verify-stage04a-final\`.
+Local, untracked: `<dev-root>\tools\verify-stage04a-closure\` (gate logs, browser results, rotation checks, `old-credentials.log`, integrity digests, evidence scripts). It contains no secret value. Earlier evidence: `<dev-root>\tools\verify-stage04a-final\`.
 
 ## 10. Next
 

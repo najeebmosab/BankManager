@@ -8,7 +8,7 @@ Companion documents: [financial architecture review](../reports/STAGE_08_FINANCI
 
 | Item | Evidence |
 |---|---|
-| Repository | `C:\Dev\BankManager`, branch `rebuild/v2`, HEAD `0d8dc1c` (Stage 07 closure), parent `db85ca9` (Stage 06 closure); working tree clean; ignored only `.env`, `.local/`, `node_modules/`, `dist/`, `test-results/` |
+| Repository | `<repo>`, branch `rebuild/v2`, HEAD `0d8dc1c` (Stage 07 closure), parent `db85ca9` (Stage 06 closure); working tree clean; ignored only `.env`, `.local/`, `node_modules/`, `dist/`, `test-results/` |
 | Remote | `origin` configured, never fetched or pushed |
 | Runtime | Isolated Node.js 24.22.3, npm 11.19.1 (activation script); `npm ls` clean |
 | Processes | No project `node` or `mongod` process running; the owner's Chrome and Edge are open and are not touched |
@@ -45,7 +45,7 @@ Companion documents: [financial architecture review](../reports/STAGE_08_FINANCI
 | Error code `TRANSACTION_OUTCOME_UNKNOWN`, `CONCURRENT_MODIFICATION`, account and customer codes | `server/src/shared/errors.ts` | Present |
 | API-22 account history (server and `AccountHistory.tsx`) | accounts module | Built in Stage 07 |
 | Client components: `MoneyInput`, `MoneyField`, `money-schema`, `ReviewSummary`, `Money`, `UnresolvedOperationWarning` (no dismiss), `FormDialog`, `ConfirmDialog`, DataTable, FilterBar, DateRange, Pagination | `client/src/components/` | Built and visually approved (03B) |
-| Gate runner with memory guard (450 MB for 15 s) | `C:\Dev\tools\verify-stage07\run-gate.ps1` | Reused as `verify-stage08` |
+| Gate runner with memory guard (450 MB for 15 s) | `<dev-root>\tools\verify-stage07\run-gate.ps1` | Reused as `verify-stage08` |
 
 ## 4. Missing implementation
 
@@ -138,7 +138,7 @@ Full matrix and manifest: [test plan](../reports/STAGE_08_TEST_PLAN.md).
 
 The 0.2.0 change has **not** been seen by the owner. No visual approval is claimed for it.
 
-1. Open `C:\Dev\BankManager\docs\design\prototype\index.html` in Edge or Chrome (no server needed).
+1. Open `<repo>\docs\design\prototype\index.html` in Edge or Chrome (no server needed).
 2. Open the screens directly: `docs/design/prototype/app.html#/TXN-03`, `#/TXN-D1`, `#/TXN-D2`, `#/TXN-D3`; use the state switcher of each screen.
 3. Inspect in particular:
 
@@ -157,7 +157,7 @@ The 0.2.0 change has **not** been seen by the owner. No visual approval is claim
 | Before each heavy run | Read free physical and commit memory; list project `node`, `mongod`, Vite, Playwright, and Edge-for-test processes by command line; stop only stale processes started by this project's tools |
 | Never touched | The owner's browsers and any process not started for this project; pagefile, registry, security software, global Node.js |
 | One heavy process at a time | build, `test`, `test:db`, `test:ui`, `test:e2e`, Vite dev server, and a MongoDB test replica set never overlap |
-| Gate runner | `C:\Dev\tools\verify-stage08\run-gate.ps1`, a copy of the Stage 07 runner, unchanged guard (stop below 450 MB for 15 s); evidence outside the repository |
+| Gate runner | `<dev-root>\tools\verify-stage08\run-gate.ps1`, a copy of the Stage 07 runner, unchanged guard (stop below 450 MB for 15 s); evidence outside the repository |
 | Partitioning | `test:e2e` and `test:ui` in complete, non-overlapping spec batches with fresh processes; `test:db` per file group when free memory is below about 1.2 GB; a manifest lists every spec and test file with its batch and result, and the union is compared with the full list so nothing is omitted |
 | Workers | One Playwright worker; Vitest thread limits as already configured; never reduced coverage |
 | After each batch | Confirm the test replica set and browsers started by the run have exited |
