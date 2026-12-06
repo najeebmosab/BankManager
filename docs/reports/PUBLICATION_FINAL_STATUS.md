@@ -15,7 +15,7 @@ Date: 2026-12-06. Branch `rebuild/v2`.
 
 ## 2. Legacy repository and credentials
 
-- The legacy repository (`najeebmosab/BankManeger`) was public and the signed-in GitHub account administers it. The owner approved making it private (2026-12-06); GitHub requires a two-factor confirmation code for that change, which only the owner can enter, so the change is **pending the owner's code** unless done manually (Settings, Danger Zone, Change visibility).
+- The legacy repository (`najeebmosab/BankManeger`) was public and the signed-in GitHub account administers it. The owner approved making it private and it is now **private** (verified 2026-12-06: anonymous access returns 404). It was not deleted. This does not revoke any credential.
 - The owner explicitly accepted the remaining credential risk and granted a one-time exception to gate B1 for this independent publication.
 - The legacy repository stays separate: no legacy commit, branch, or tag is imported; no exposed credential was tested.
 - Making it private **does not revoke** anything that was exposed since 2023-03-26. Revocation of the legacy database user, network access, and signing secret remains **unverified**.
