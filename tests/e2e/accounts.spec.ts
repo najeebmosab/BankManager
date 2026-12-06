@@ -86,7 +86,7 @@ test('an account is opened, found, frozen, unfrozen, and closed', async ({ page 
     'accountType',
     'customerId',
   ]);
-  await expect(page.getByText('Account opened with a balance of ₪0.00')).toBeVisible();
+  await expect(page.getByText('Account opened with a balance of ₪0.00').first()).toBeVisible();
 
   const [account] = accountState(customer.id).accounts;
   if (account === undefined) throw new Error('No account was opened.');
@@ -116,7 +116,7 @@ test('an account is opened, found, frozen, unfrozen, and closed', async ({ page 
   expect(
     (await lifecycle(page, 'Freeze', 'Freeze account', 'Freeze account', '/freeze')).status(),
   ).toBe(200);
-  await expect(page.getByText('Account frozen')).toBeVisible();
+  await expect(page.getByText('Account frozen').first()).toBeVisible();
   // A frozen account offers no closure (ACC-04).
   await expect(page.getByRole('button', { name: 'Close account', exact: true })).toHaveCount(0);
   expect(
@@ -129,7 +129,7 @@ test('an account is opened, found, frozen, unfrozen, and closed', async ({ page 
       await lifecycle(page, 'Close account', 'Close account', 'Close account permanently', '/close')
     ).status(),
   ).toBe(200);
-  await expect(page.getByText('Account closed')).toBeVisible();
+  await expect(page.getByText('Account closed').first()).toBeVisible();
   // A closed account offers no action at all.
   for (const name of ['Freeze', 'Unfreeze', 'Close account']) {
     await expect(page.getByRole('button', { name, exact: true })).toHaveCount(0);
