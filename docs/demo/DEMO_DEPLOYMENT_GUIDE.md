@@ -51,8 +51,9 @@ paste a password or a connection string into chat, an issue, or a file in this r
 2. `https://<service>/` shows "Explore the demo"; `http://` redirects to https.
 3. Choose a role: the dashboard shows data; make a deposit; refresh a deep link such as
    `/customers`; the browser console shows no CSP violation.
-4. Sign-in from two networks: the rate limiter must key on the real address (many sign-ins
-   from one address end with a 429 and not a server error).
+4. Sign-in from two networks: the rate limiter must key on the real address (more than 20 role
+   entries in 15 minutes from one address end with a 429 and not a server error; repeat from a
+   second network to prove the two addresses are counted separately).
 5. Try a refused action (Administrator → Employees → add): the demo notice appears.
 
 ## 5. Operations
