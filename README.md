@@ -6,19 +6,20 @@ An internal bank management system for **bank employees**, being rebuilt from a 
 
 ## Current status
 
-**Authentication and authorization (Stage 04): closed on 2026-12-02 with the owner's approval; not production ready.** Employees can sign in, stay signed in across reloads and tabs, sign out, recover a password, and activate an account (through a local mail folder); the server enforces permissions and writes audit entries. The banking pages are placeholders: **there is no business functionality** (customers, accounts, transactions, and administration come in later stages).
+**Development complete (2026-12-06): Stages 00 to 11 are closed locally. Not production ready, not published.** Stages 08 to 11 were closed with owner acceptance exceptions (manual checks waived and recorded as such). The application covers sign-in and recovery, dashboard, customers, bank accounts, deposits, withdrawals and internal transfers with server-side recovery, employees and dynamic roles, four reports, settings, an audit log viewer, and the employee's own profile. All 55 API operations are implemented. See the [delivery report](docs/reports/FINAL_DELIVERY_REPORT.md) and the [project status](docs/progress/PROJECT_STATUS.md).
 
 | Stage | Name | Status |
 |---|---|---|
-| 00A | Read-only legacy discovery | Complete (static analysis only) |
-| 00B | Repository preparation and engineering documentation | Complete |
-| 01 | Project foundation | Complete and closed, verified locally; see [project status](docs/progress/PROJECT_STATUS.md), the [report](docs/reports/STAGE_01_REPORT.md), and the [closure report](docs/reports/STAGE_01_CLOSURE_REPORT.md) |
-| 02 | Database foundation | Closed, verified locally: [report](docs/reports/STAGE_02_REPORT.md), [final closure](docs/reports/STAGE_02_FINAL_CLOSURE.md) |
-| 03 | Design | Visual design approved; production part PARTIAL: [closure](docs/reports/STAGE_03_FINAL_CLOSURE.md) |
-| 03B | Production design system and application shell | Closed, verified locally; accessibility partly verified: [final closure](docs/reports/STAGE_03B_FINAL_CLOSURE.md) |
-| 04A | Security and implementation readiness | Closed 2026-11-30 with recorded exceptions: [final closure](docs/reports/STAGE_04A_FINAL_CLOSURE_REPORT.md) |
-| 04 | Authentication and authorization | Closed 2026-12-02 (owner approved; [acceptance](docs/reports/STAGE_04_OWNER_ACCEPTANCE_REPORT.md)): [report](docs/reports/STAGE_04_REPORT.md), [closure](docs/reports/STAGE_04_FINAL_CLOSURE_REPORT.md) |
-| 05–11 | Implementation | Not started; each requires explicit owner approval |
+| 00A–00B | Discovery and repository preparation | Complete |
+| 01–03B | Foundation, database, design, design system and shell | Closed |
+| 04A–04 | Security readiness; authentication and authorization | Closed |
+| 05–07 | Employees and roles; customers; bank accounts | Closed |
+| 08 | Financial operations | Closed with owner acceptance exceptions ([closure](docs/reports/STAGE_08_FINAL_CLOSURE_REPORT.md)) |
+| 09 | Dashboard and reports | Closed with owner acceptance exceptions ([closure](docs/reports/STAGE_09_FINAL_CLOSURE_REPORT.md)) |
+| 10 | Settings and audit logs | Closed with owner acceptance exceptions ([closure](docs/reports/STAGE_10_FINAL_CLOSURE_REPORT.md)) |
+| 11 | Final integration and review | Closed with owner acceptance exceptions ([closure](docs/reports/STAGE_11_FINAL_CLOSURE_REPORT.md)) |
+
+**Publication and deployment are not authorized.** Blockers: legacy credential remediation (owner action), the compromised-password source (S4-9, deferred), no production mail, no shared rate-limit store, no load measurement (AC-PERF-01 to 03), GitHub Actions never run. Details: [delivery report §7](docs/reports/FINAL_DELIVERY_REPORT.md#7-publication-and-deployment-blockers).
 
 ## Requirements
 
@@ -178,7 +179,7 @@ Explicitly out of scope: customer portal, multiple branches, cards, loans, overd
 | [05 UI/UX specification](docs/specifications/05_UI_UX_SPECIFICATION.md) | Shell, pages, interactions |
 | [06 System architecture](docs/specifications/06_SYSTEM_ARCHITECTURE.md) | Modular monolith |
 | [07 Project structure](docs/specifications/07_PROJECT_STRUCTURE.md) | Layout and conventions |
-| [08 Database design](docs/specifications/08_DATABASE_DESIGN.md) | Nine collections |
+| [08 Database design](docs/specifications/08_DATABASE_DESIGN.md) | Ten collections |
 | [09 Business rules](docs/specifications/09_BUSINESS_RULES.md) | Identified rules |
 | [10 API contracts](docs/specifications/10_API_CONTRACTS.md) | Endpoints and permissions |
 | [11 Security architecture](docs/specifications/11_SECURITY_ARCHITECTURE.md) | Threats and controls |
@@ -187,6 +188,8 @@ Explicitly out of scope: customer portal, multiple branches, cards, loans, overd
 | [Database documentation](docs/database/README.md) | As-built data layer, setup, and testing |
 | [Design record](docs/design/README.md) | Visual references and approval process (Stage 03) |
 | [Decisions](docs/decisions/README.md) | Architecture decision records |
+| [Final delivery report](docs/reports/FINAL_DELIVERY_REPORT.md) | Architecture, API inventory, permission matrix, database inventory, test summary, security and financial review, visual report, blockers |
+| [Portfolio summary](docs/reports/PORTFOLIO_SUMMARY.md) | Short summary for readers |
 
 ## Publication notice
 

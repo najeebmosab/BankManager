@@ -328,7 +328,7 @@ Stage 03B, as of the [final closure](../reports/STAGE_03B_FINAL_CLOSURE.md) of 2
 | AC-UI-02 | 03B | PASS in installed Edge; physical devices and other browsers NOT_TESTED |
 | AC-UI-03 | 03B | PARTIAL: component states pass; feature pages and T-UI-12 continue through Stage 10 |
 | AC-A11Y-01, AC-A11Y-02 | 03B | PARTIAL: automated checks pass; manual audit and screen readers NOT_TESTED |
-| AC-PERF-04 | 03B (due 11) | PARTIAL: size limit met; no route-level splitting |
+| AC-PERF-04 | 03B (due 11) | PARTIAL at 03B (no route-level splitting then); resolved in Stage 11, see below |
 
 Stage 05, as of the [final closure](../reports/STAGE_05_FINAL_CLOSURE_REPORT.md) of 2026-12-03 (local results on Windows 11 with installed Edge; owner manual acceptance 16 of 16 PASS, owner-reported; GitHub Actions NOT_TESTED):
 
@@ -385,3 +385,19 @@ Stage 09, engineering verification of 2026-12-05 ([report](../reports/STAGE_09_R
 | T-SEC-18 | 09 | PASS (2 known synthetic fixtures) |
 
 Stage 09, as of the [final closure](../reports/STAGE_09_FINAL_CLOSURE_REPORT.md) of 2026-12-05 (supersedes "owner manual acceptance pending" above): AC-FUN-08 and AC-FUN-09 PASS by automated evidence; the 14 manual checks are NOT_TESTED_MANUALLY / OWNER_WAIVED; OI-05, OI-06, OI-15 APPROVED (D9-01); AC-UI-01 for DSH-01 and RPT-01 to 04 NOT_TESTED_MANUALLY (owner visual check waived).
+
+Stage 10, as of the [final closure](../reports/STAGE_10_FINAL_CLOSURE_REPORT.md) of 2026-12-06 (local results; owner manual checks OWNER_WAIVED):
+
+| Item | Stage | Status |
+|---|---|---|
+| AC-FUN-05 (settings), AC-FUN-10 (audit viewer), AC-FUN-11, AC-FUN-12 (profile and password); T-DOM-08, T-DOM-09, T-DOM-12, T-SEC-26 | 10 | PASS (automated: unit, database, component, end to end, UI); manual checks OWNER_WAIVED |
+| AC-SEC-03; T-SEC-08 route walker | 04–10 | PASS: 54 guarded routes |
+
+Stage 11, as of the [final report](../reports/STAGE_11_FINAL_CLOSURE_REPORT.md) of 2026-12-06:
+
+| Item | Stage | Status |
+|---|---|---|
+| AC-PERF-04 | 11 | PASS: every section route is lazy; the initial JavaScript, including the preloaded chunks of `index.html`, is 268,065 bytes gzipped (limit 300 KB) |
+| AC-PERF-01, AC-PERF-02, AC-PERF-03 | 11 | NOT_TESTED: no p95 measurement under load was run. Index evidence (`explain`) exists for customers and accounts only. Required before any deployment |
+| AC-UI-02, AC-UI-03, AC-A11Y-01, AC-A11Y-02 | 11 | PARTIAL: automated checks pass for every route (axe, keyboard, touch, responsive 320 to 2560); human accessibility audit, screen readers, other browsers, and physical devices NOT_TESTED |
+| AC-FUN-01, AC-SEC-02 | 11 | PARTIAL: S4-9 compromised-password source DEFERRED |

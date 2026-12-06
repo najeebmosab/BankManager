@@ -1,5 +1,7 @@
 # Next Tasks
 
+**2026-12-06: Stages 10 and 11 CLOSED WITH OWNER ACCEPTANCE EXCEPTIONS; development is complete.** No agent task remains. Owner: decide the blockers in the [delivery report §7](../reports/FINAL_DELIVERY_REPORT.md#7-publication-and-deployment-blockers) before any push or deployment, optionally perform the waived manual checks, and authorize any follow-up work explicitly.
+
 **2026-12-06: Stage 10 CLOSED WITH OWNER ACCEPTANCE EXCEPTIONS** ([closure](../reports/STAGE_10_FINAL_CLOSURE_REPORT.md)); committed locally, not pushed. Stage 11 (final integration and review) runs under the owner's combined authorization.
 
 **2026-12-05: Stage 08 CLOSED WITH OWNER ACCEPTANCE EXCEPTIONS** ([closure](../reports/STAGE_08_FINAL_CLOSURE_REPORT.md)); committed locally, not pushed. **Stage 09 (Dashboard and reports) CLOSED WITH OWNER ACCEPTANCE EXCEPTIONS** ([closure](../reports/STAGE_09_FINAL_CLOSURE_REPORT.md); 14 manual checks waived; D9-01 approved); committed locally, not pushed. **Stages 10 and 11 not started.** Starting point: [handoff 2026-12-06](SESSION_HANDOFF_2026-12-06.md).

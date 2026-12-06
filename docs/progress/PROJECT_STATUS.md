@@ -4,6 +4,8 @@ Last updated: 2026-12-06
 
 ## Current state
 
+- **Latest (2026-12-06, final), supersedes every line below: Stage 11 is CLOSED WITH OWNER ACCEPTANCE EXCEPTIONS and BankManager DEVELOPMENT IS COMPLETE** ([closure](../reports/STAGE_11_FINAL_CLOSURE_REPORT.md), [delivery report](../reports/FINAL_DELIVERY_REPORT.md)). Local commits only; nothing pushed; publication and deployment are NOT authorized (blockers in the delivery report §7).
+
 - **Latest (2026-12-06), supersedes every line below: Stage 10 (Settings and audit logs) is CLOSED WITH OWNER ACCEPTANCE EXCEPTIONS** ([closure](../reports/STAGE_10_FINAL_CLOSURE_REPORT.md)): API-47 to 49, SET-01, AUD-01/02, CUS-05, PRF-01/02, AUTH-01 `password-changed`, bank name in the shell; R4-2 accepted. All 55 operations are implemented. 10 manual checks OWNER_WAIVED. Not pushed. Stage 11 follows under the owner's combined authorization.
 
 - **Latest (2026-12-05, closure), supersedes every line below: Stage 09 is CLOSED WITH OWNER ACCEPTANCE EXCEPTIONS.** The owner approved closure on the automated evidence; the 14 manual checks are NOT_TESTED_MANUALLY / OWNER_WAIVED; D9-01 APPROVED (OI-05, 06, 15) after verification ([owner acceptance](../reports/STAGE_09_OWNER_ACCEPTANCE_REPORT.md), [final closure](../reports/STAGE_09_FINAL_CLOSURE_REPORT.md)). Closure gates fresh (typecheck, format); G3 reused on the unchanged source. Local closure commit; not pushed. **Stages 10 and 11 not started**; starting point: [handoff 2026-12-06](SESSION_HANDOFF_2026-12-06.md). Development environment stopped. Blockers unchanged; production readiness not claimed.

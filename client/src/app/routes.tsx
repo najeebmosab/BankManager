@@ -23,7 +23,7 @@ function page(path: string, element: ReactElement, handle: RouteHandle): RouteOb
 
 /**
  * Sections that exist, each loaded with its route so that the first download stays
- * small; the others are placeholders until their stage. The module arrives before the
+ * small. The module arrives before the
  * navigation completes, so the page heading is there to receive focus.
  */
 const SECTION_MODULES: Readonly<Record<string, () => Promise<Pick<RouteObject, 'Component'>>>> = {
