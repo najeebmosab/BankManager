@@ -58,6 +58,25 @@ Render; database values are entered in the Render dashboard and the Atlas user i
 one database. The logger never prints configuration values. No outbox, token, or hash is
 returned by any demo route (tested). The legacy credentials are not used anywhere.
 
+## 6a. Independent review (2026-12-06) and its outcome
+
+A separate read-only reviewer examined the demo diff. Findings and their handling:
+
+| Finding | Severity | Outcome |
+|---|---|---|
+| The deny list compared paths case-sensitively while Express routing is case-insensitive (`PATCH /Settings` bypassed it) | High | **Fixed**; mixed-case unit and database tests |
+| `/demo/session` was only counted on failures, so successful entries were unlimited (session and audit growth) | Medium | **Fixed**: its own limiter counts every entry (20 per 15 minutes per address); database test |
+| One employee id per persona shares the per-employee limit (1,000 per 15 minutes) among all visitors of a role | Medium | Accepted: a script can make a role return 429 for 15 minutes; the reset bounds the harm |
+| Reset and seed are not atomic; two instances (a deploy overlap) may race | Medium | Mitigated: the wipe runs twice with sessions first, a duplicate persona is tolerated. A cross-instance lease is not implemented (single Free instance; the overlap lasts seconds) |
+| The previous demo session is not revoked on re-entry (cookie path) | Low | Accepted: sessions end after 2 hours and the reset deletes them |
+| Client address and `X-Forwarded-Proto` depend on Render's proxy chain | Low | First-deployment check 4 stays mandatory |
+
+Verified as sound by the reviewer: the demo route cannot be reached in the standard profile
+(registration, service check, environment rules), strict persona schema, origin and CSRF
+checks, HTTPS redirect target, static hosting (no traversal, no source maps, API not
+shadowed), cookie flags, absolute 2-hour sessions, reset target guards, secrets, and the
+injected-clock timestamps (no request field reaches them).
+
 ## 7. Open items before a public launch (gates)
 
 1. Node.js: the security release announced for 2026-12-09 must be published, its version

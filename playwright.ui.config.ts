@@ -24,8 +24,9 @@ export default defineConfig({
   captureGitInfo: { commit: false, diff: false },
   reporter: [['list'], ['json', { outputFile: 'test-results/ui-reports/results.json' }]],
   use: {
-    ...devices['Desktop Edge'],
-    channel: 'msedge',
+    ...devices['Desktop Chrome'],
+    // Installed Microsoft Edge locally; CI (no PLAYWRIGHT_CHANNEL) uses Chromium.
+    channel: process.env['PLAYWRIGHT_CHANNEL'] ?? 'msedge',
     baseURL: devUrl,
     trace: 'retain-on-failure',
   },

@@ -17,6 +17,7 @@ import { type SeedTimeline, seedDemoData } from '../seeds/demo-data.js';
 import { seedReferenceData } from '../seeds/reference-data.js';
 import { runTransactionWithIdentifier } from '../shared/identifiers.js';
 import type { Logger } from '../shared/logger.js';
+import { duplicateKeyFields } from '../shared/database-errors.js';
 import { odm } from '../shared/odm.js';
 import { seedDemoExtras } from './dataset.js';
 import { DEMO_PERSONAS, type DemoPersona } from './personas.js';
@@ -40,6 +41,16 @@ export function assertDemoTarget(
 }
 
 async function ensurePersona(persona: DemoPersona, auth: AuthDependencies): Promise<boolean> {
+  try {
+    return await createPersona(persona, auth);
+  } catch (error) {
+    // Another instance (a deploy overlap) created it first: that is the desired state.
+    if (duplicateKeyFields(error) !== undefined) return false;
+    throw error;
+  }
+}
+
+async function createPersona(persona: DemoPersona, auth: AuthDependencies): Promise<boolean> {
   if ((await EmployeeModel.exists({ email: persona.email })) !== null) return false;
   // The plain value is never stored, shown, or returned: nobody can sign in with it.
   const passwordHash = await auth.passwords.hash(randomBytes(32).toString('base64url'));
@@ -160,8 +171,12 @@ export async function emptyDemoCollections(db: NonNullable<Connection['db']>): P
   const existing = new Set(
     (await db.listCollections({}, { nameOnly: true }).toArray()).map((entry) => entry.name),
   );
-  for (const name of RESETTABLE) {
-    if (existing.has(name)) await db.collection(name).deleteMany({});
+  // Sessions go first, so no new request is authenticated. The second pass removes what a
+  // request already in flight wrote while the first pass was running.
+  for (let pass = 0; pass < 2; pass += 1) {
+    for (const name of RESETTABLE) {
+      if (existing.has(name)) await db.collection(name).deleteMany({});
+    }
   }
 }
 

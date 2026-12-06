@@ -15,6 +15,8 @@ export interface RateLimitSettings {
   readonly windowMs: number;
   readonly loginPerIpAndEmail: number;
   readonly loginPerIp: number;
+  /** Hosted demo persona entries per address; every entry counts, successful or not. */
+  readonly demoEntryPerIp?: number;
   readonly forgotPasswordPerIpAndEmail: number;
   readonly forgotPasswordPerIp: number;
   readonly resetPasswordPerIp: number;
@@ -107,6 +109,7 @@ export function createRateLimiters(settings: RateLimitSettings, logger: Logger) 
 
   return {
     loginByIp: limiter(settings.loginPerIp, SIGN_IN_COUNTING),
+    demoEntryByIp: limiter(settings.demoEntryPerIp ?? 20),
     loginByIpAndEmail: byAddressAndEmail(settings.loginPerIpAndEmail, SIGN_IN_COUNTING),
     forgotPasswordByIp: limiter(settings.forgotPasswordPerIp),
     forgotPasswordByIpAndEmail: byAddressAndEmail(settings.forgotPasswordPerIpAndEmail),

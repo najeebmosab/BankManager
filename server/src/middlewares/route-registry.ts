@@ -14,7 +14,8 @@ export interface ApiRoute {
   readonly path: string;
   readonly access: RouteAccess<PermissionKey>;
   /** Set only for a route with its own address limit in 11, section 11. */
-  readonly ipLimit?: 'login' | 'refresh' | 'logout' | 'forgotPassword' | 'resetPassword';
+  readonly ipLimit?:
+    'login' | 'demoEntry' | 'refresh' | 'logout' | 'forgotPassword' | 'resetPassword';
   /** Further limits, validation, and the controller, in this order. */
   readonly handlers: readonly RequestHandler[];
 }

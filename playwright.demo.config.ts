@@ -18,8 +18,9 @@ export default defineConfig({
   captureGitInfo: { commit: false, diff: false },
   reporter: [['list']],
   use: {
-    ...devices['Desktop Edge'],
-    channel: 'msedge',
+    ...devices['Desktop Chrome'],
+    // PLAYWRIGHT_CHANNEL=msedge uses an installed browser; CI leaves it unset (Chromium).
+    ...(process.env['PLAYWRIGHT_CHANNEL'] ? { channel: process.env['PLAYWRIGHT_CHANNEL'] } : {}),
     baseURL: `http://localhost:${PORT}`,
     trace: 'off',
   },

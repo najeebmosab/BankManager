@@ -23,7 +23,9 @@ const REFUSED_ROUTES: readonly (readonly [method: string, path: string])[] = [
 const READ_METHODS = new Set(['GET', 'HEAD', 'OPTIONS']);
 
 function isRestricted(method: string, path: string): boolean {
-  const normalized = path.length > 1 && path.endsWith('/') ? path.slice(0, -1) : path;
+  // Express matches routes without regard to case, so the deny list must not either.
+  const lower = path.toLowerCase();
+  const normalized = lower.length > 1 && lower.endsWith('/') ? lower.slice(0, -1) : lower;
   if (REFUSED_ROUTES.some(([m, p]) => m === method && p === normalized)) return true;
   if (READ_METHODS.has(method)) return false;
   return READ_ONLY_PREFIXES.some(

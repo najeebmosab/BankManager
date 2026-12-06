@@ -56,7 +56,7 @@ export function demoRoutes(auth: AuthDependencies, logger: Logger): ApiRoute[] {
       method: 'post',
       path: '/demo/session',
       access: { kind: 'public', csrf: true },
-      ipLimit: 'login',
+      ipLimit: 'demoEntry',
       handlers: [session],
     },
   ];

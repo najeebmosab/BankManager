@@ -89,6 +89,7 @@ export function ipRateLimits({
 }): RequestHandler {
   const byRule: Readonly<Record<NonNullable<ApiRoute['ipLimit']>, RequestHandler>> = {
     login: limiters.loginByIp,
+    demoEntry: limiters.demoEntryByIp,
     refresh: limiters.refreshByIp,
     logout: limiters.logoutByIp,
     forgotPassword: limiters.forgotPasswordByIp,

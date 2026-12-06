@@ -18,6 +18,13 @@ describe('demo restrictions', () => {
     ['PATCH', '/settings'],
     ['PUT', '/settings/'],
     ['POST', '/auth/login/'],
+    // Express routing ignores case: so must the deny list.
+    ['PATCH', '/Settings'],
+    ['PUT', '/ROLES/abc'],
+    ['POST', '/Employees/abc/role'],
+    ['DELETE', '/EMPLOYEES/abc/'],
+    ['POST', '/Auth/Change-Password'],
+    ['PATCH', '/AUTH/ME'],
   ])('refuses %s %s', (method, path) => {
     expect(isRestrictedInDemo(method, path)).toBe(true);
   });

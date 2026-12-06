@@ -48,7 +48,10 @@ function demoEnv() {
 const logger = createLogger('silent', (line) => lines.push(line));
 const clock = createClock();
 
-async function startDemoApp(profile: 'demo' | 'standard') {
+async function startDemoApp(
+  profile: 'demo' | 'standard',
+  limits?: { readonly demoEntryPerIp?: number },
+) {
   const config = parseEnv(
     profile === 'demo'
       ? {
@@ -80,6 +83,7 @@ async function startDemoApp(profile: 'demo' | 'standard') {
         authenticatedPerEmployee: 10_000,
         otherPerIp: 10_000,
         loginPerIp: 10_000,
+        demoEntryPerIp: limits?.demoEntryPerIp ?? 10_000,
         loginPerIpAndEmail: 10_000,
       },
     },
@@ -159,6 +163,35 @@ describe('demo entry', () => {
       expect((await refresh()).status).toBe(401);
     } finally {
       clock.reset();
+    }
+  });
+
+  it('counts every persona entry against the address limit, successful or not', async () => {
+    const limited = await startDemoApp('demo', { demoEntryPerIp: 3 });
+    try {
+      const entry = () =>
+        request(limited.listening).post(api('/demo/session')).set(CSRF).send({ persona: 'teller' });
+      for (let i = 0; i < 3; i += 1) expect((await entry()).status).toBe(200);
+      const refused = await entry();
+      expect(refused.status).toBe(429);
+      expect((refused.body as { error: { code: string } }).error.code).toBe('RATE_LIMITED');
+    } finally {
+      limited.listening.closeAllConnections();
+      limited.listening.close();
+    }
+  });
+
+  it('refuses restricted changes whatever the letter case of the path', async () => {
+    const { token } = await enter('administrator');
+    for (const [method, path] of [
+      ['patch', '/Settings'],
+      ['post', '/EMPLOYEES'],
+      ['delete', '/Roles/000000000000000000000001'],
+      ['patch', '/Auth/Me'],
+    ] as const) {
+      const response = await request(server)[method](api(path)).set(bearer(token)).send({});
+      expect(response.status, `${method} ${path}`).toBe(403);
+      expect((response.body as { error: { code: string } }).error.code).toBe('DEMO_RESTRICTED');
     }
   });
 
