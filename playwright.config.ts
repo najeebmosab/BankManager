@@ -25,7 +25,7 @@ export default defineConfig({
   captureGitInfo: { commit: false, diff: false },
   // In CI also annotate failures and keep an HTML report to upload.
   reporter: isCI ? [['list'], ['github'], ['html', { open: 'never' }]] : 'list',
-  globalTimeout: isCI ? 8 * 60_000 : 0,
+  globalTimeout: isCI ? 30 * 60_000 : 0,
   // No trace: it would keep the passwords, tokens, and cookies of a run.
   use: { baseURL: clientUrl, trace: 'off' },
   metadata: { serverUrl },

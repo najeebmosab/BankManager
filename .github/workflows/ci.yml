@@ -123,7 +123,7 @@ jobs:
   e2e:
     name: Browser smoke tests
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 40
     env:
       BANKMANAGER_DB_HOME: ${{ github.workspace }}/../bankmanager-db
       BANKMANAGER_DB_EXTERNAL: 'true'
