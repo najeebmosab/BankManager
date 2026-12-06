@@ -1,5 +1,7 @@
 # Next Tasks
 
+**2026-12-06: Stage 10 CLOSED WITH OWNER ACCEPTANCE EXCEPTIONS** ([closure](../reports/STAGE_10_FINAL_CLOSURE_REPORT.md)); committed locally, not pushed. Stage 11 (final integration and review) runs under the owner's combined authorization.
+
 **2026-12-05: Stage 08 CLOSED WITH OWNER ACCEPTANCE EXCEPTIONS** ([closure](../reports/STAGE_08_FINAL_CLOSURE_REPORT.md)); committed locally, not pushed. **Stage 09 (Dashboard and reports) CLOSED WITH OWNER ACCEPTANCE EXCEPTIONS** ([closure](../reports/STAGE_09_FINAL_CLOSURE_REPORT.md); 14 manual checks waived; D9-01 approved); committed locally, not pushed. **Stages 10 and 11 not started.** Starting point: [handoff 2026-12-06](SESSION_HANDOFF_2026-12-06.md).
 
 **2026-12-04, night: Stage 08 ENGINEERING COMPLETE — READY FOR OWNER MANUAL ACCEPTANCE** ([report](../reports/STAGE_08_REPORT.md), [checklist](../reports/STAGE_08_MANUAL_ACCEPTANCE_CHECKLIST.md), [handoff](SESSION_HANDOFF_2026-12-04.md)). Not closed; nothing pushed; Stage 09 not started.
