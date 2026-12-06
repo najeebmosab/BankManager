@@ -11,6 +11,7 @@ const PAGES: readonly (readonly [string, string])[] = [
   ['shell-account-detail', '/accounts/example'],
   ['shell-profile', '/profile'],
   ['shell-settings', '/settings'],
+  ['shell-audit-logs', '/audit-logs'],
   ['shell-403', '/403'],
   ['shell-404', '/no-such-page'],
   ...SECTIONS.map((section) => [`showcase-${section}`, `/showcase/${section}`] as const),

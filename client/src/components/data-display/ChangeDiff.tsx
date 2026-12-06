@@ -3,6 +3,8 @@ import { cn } from '@/lib/utils';
 
 /** One recorded field of an audit entry: before, after, or only that it changed. */
 export interface ChangeRow {
+  /** The stored field name; the readable `field` is only a label. */
+  id?: string;
   /** A readable field name. */
   field: string;
   /** `redacted`: the value was never recorded (BR-AUD-03). */
@@ -43,7 +45,7 @@ export function ChangeDiff({ rows, className }: ChangeDiffProps) {
         </thead>
         <tbody>
           {rows.map((row) => (
-            <tr key={row.field} className="border-t border-border-subtle align-top">
+            <tr key={row.id ?? row.field} className="border-t border-border-subtle align-top">
               <th scope="row" className="py-2 pe-3 font-medium wrap-anywhere">
                 {row.field}
               </th>

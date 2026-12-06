@@ -186,6 +186,56 @@ export async function stubSession(
     if (path === '/transactions/operations/pending' && signedIn) {
       return route.fulfill(success({ operation: null }));
     }
+    // The bank name (API-48) is read by the shell and by SET-01 (Stage 10).
+    if (path === '/settings' && signedIn && route.request().method() === 'GET') {
+      return route.fulfill(
+        success({
+          bankName: 'BankManager',
+          currency: 'ILS',
+          timezone: 'Asia/Jerusalem',
+          updatedBy: null,
+          updatedAt: '2026-12-01T08:00:00.000Z',
+        }),
+      );
+    }
+    // AUD-01 (Stage 10): two synthetic entries, one without an employee, one redacted.
+    if (path === '/audit-logs' && signedIn && route.request().method() === 'GET') {
+      const entries = [
+        {
+          id: '0000000000000000000000a1',
+          employee: {
+            id: STUB_USER.id,
+            employeeNumber: STUB_USER.employeeNumber,
+            firstName: STUB_USER.firstName,
+            lastName: STUB_USER.lastName,
+          },
+          action: 'customer.updated',
+          entityType: 'Customer',
+          entityId: '0000000000000000000000c1',
+          changes: { email: '[REDACTED]', firstName: { from: 'Lina', to: 'Leena' } },
+          requestId: 'req-synthetic-1',
+          createdAt: '2026-12-05T09:30:00.000Z',
+        },
+        {
+          id: '0000000000000000000000a2',
+          employee: null,
+          action: 'auth.login.failed',
+          entityType: 'Employee',
+          entityId: null,
+          changes: null,
+          requestId: 'req-synthetic-2',
+          createdAt: '2026-12-05T09:00:00.000Z',
+        },
+      ];
+      return route.fulfill({
+        status: 200,
+        json: {
+          success: true,
+          data: entries,
+          pagination: { page: 1, pageSize: 20, totalItems: 2, totalPages: 1 },
+        },
+      });
+    }
     // DSH-01 and RPT-01 to 04 (Stage 09) read their figures on arrival: an empty bank.
     if (signedIn && route.request().method() === 'GET') {
       const figures = emptyFigures(path, new URL(route.request().url()).searchParams);

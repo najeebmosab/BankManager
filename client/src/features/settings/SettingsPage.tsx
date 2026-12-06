@@ -67,9 +67,10 @@ function SettingsForm({ settings }: { settings: Settings }) {
   const [unknownOutcome, setUnknownOutcome] = useState(false);
   const { isDirty } = form.formState;
 
-  // After a save, or a reload, the saved value becomes the clean state.
+  // The saved value becomes the clean state, but never over what the person is typing:
+  // a background refetch that brings another name leaves unsaved input untouched.
   useEffect(() => {
-    form.reset({ bankName: settings.bankName });
+    if (!form.formState.isDirty) form.reset({ bankName: settings.bankName });
   }, [form, settings.bankName]);
 
   const submission = useFormSubmission({

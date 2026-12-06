@@ -166,11 +166,12 @@ export function changeRows(changes: AuditLogEntry['changes']): ChangeRow[] {
   if (changes === null) return [];
   return Object.entries(changes).map(([field, change]) => {
     const label = fieldLabel(field);
-    if (change === REDACTED_MARK) return { field: label, redacted: true };
+    const id = field;
+    if (change === REDACTED_MARK) return { id, field: label, redacted: true };
     if (typeof change === 'object' && change !== null) {
       const { from, to } = change as { from?: unknown; to?: unknown };
-      return { field: label, before: textOf(from), after: textOf(to) };
+      return { id, field: label, before: textOf(from), after: textOf(to) };
     }
-    return { field: label, redacted: true };
+    return { id, field: label, redacted: true };
   });
 }

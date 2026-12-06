@@ -31,6 +31,7 @@ import {
   newId,
   protectedRoleDocument,
   roleDocument,
+  settingsDocument,
 } from '../database/support/fixtures.js';
 import { assertSafeTestDatabase } from '../database/support/safety.js';
 import { addCalendarDays, businessDate, businessDayStart } from '../../shared/business-date.js';
@@ -169,6 +170,8 @@ async function run(command: Command): Promise<unknown> {
       await raw('permissions').insertMany(
         PERMISSION_CATALOG.map((entry) => ({ _id: newId(), ...entry })),
       );
+      // The seed inserts the one settings record (08 §9); every journey reads it.
+      await raw('settings').insertOne(settingsDocument({ bankName: 'BankManager' }));
       return {};
     }
 
