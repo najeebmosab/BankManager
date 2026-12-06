@@ -14,10 +14,10 @@ Statuses follow CLAUDE.md; anything not executed is `NOT_TESTED`.
 | `test:db -- demo-profile` (final) | PASS | 15 passed, including history spread, ledger chain consistency, 2-hour persona session end |
 | `npm run test:demo` (new, Edge, no server) | PASS | 8 passed: role chooser, persona session without `/auth/login`, keyboard order and Enter, rate-limit and unavailable messages, axe (ready and focused), no horizontal overflow and button size at 320, 768, 1280 px |
 | `test:e2e` parts 1 and 2 (sign-in, access, session, multi-tab, recovery, session-end) | PASS | exit 0 (224 s and 160 s) after the demo auth changes |
-| `test:e2e` parts 3 to 13 | NOT_TESTED | the batch was stopped by the system for low memory (about 1 GB free during part 1); not restarted |
-| `test:ui` (visual, axe, responsive suites of the application) | NOT_TESTED | same reason |
+| `test:e2e` parts 3 to 13 locally | NOT_TESTED | stopped for low memory; covered by GitHub Actions instead (next row) |
+| GitHub Actions run #9, commit `24215c6`, branch `demo/live-preparation` | PASS (run) | run conclusion Success: database integration job, dependency audit, quality gate matrix, and the browser job with **90 e2e tests passed** and the demo entry tests. Job-level conclusions were read from the public run page, which does not show per-job words or logs |
+| `test:ui` (visual, axe, responsive suites of the application) | NOT_TESTED / FAIL in CI (informational) | not run locally (memory). The CI job (Chromium, written for Edge) ended with exit code 1; the logs need a GitHub sign-in and were not read. Treat as unresolved: run locally with Edge before any claim |
 | GitHub Actions `b5d517e` on `main` | PASS | run #6 succeeded (public page, read 2026-12-06) |
-| GitHub Actions for the demo branch | NOT_TESTED | not pushed |
 | Real Atlas Free: transactions; Render: `X-Forwarded-Proto`, client address | NOT_TESTED | first-deployment checks (guide section 4) |
 | Screen-reader and physical-device checks | NOT_TESTED | |
 
@@ -38,3 +38,15 @@ Statuses follow CLAUDE.md; anything not executed is `NOT_TESTED`.
 
 - Concurrency of many visitors on one Atlas Free cluster is not load tested.
 - Audit-log entries of the seeded history show the seeding time (documented limit).
+
+## 4. Independent security review
+
+A separate read-only reviewer found one high (mixed-case paths bypassed the deny list) and two
+medium issues (uncounted successful persona entries; reset races). The first two are fixed and
+tested; the others are mitigated or accepted. See `DEMO_SECURITY_REVIEW.md` section 6a.
+
+## 5. CI findings fixed in this phase
+
+Two flaky checks found by CI were corrected: a database test that matched "555" inside a random
+request id, and an end-to-end check of a duplicated toast. The test-database start step now
+detects a stopped container and retries once (an earlier run had failed there).

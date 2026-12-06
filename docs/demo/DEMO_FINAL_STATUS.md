@@ -9,10 +9,9 @@ Date: 2026-12-06. **Not deployed. Not pushed. Not publicly exposed.**
   no version numbers published on 2026-12-06. No public exposure before it is applied
   (`NODE_VERSION`, `engines.node`, `.nvmrc`, CI matrix together).
 - Gate 2, first deployment checks on real Atlas and Render: **OPEN** (needs the owner's accounts).
-- Gate 3, CI on the final code: **OPEN** (needs the owner's approval to push the branch).
-- Gate 4, remaining browser suites (`test:ui`, `test:e2e` parts 3 to 13): **OPEN** (memory).
+- Gate 3, CI on the final code: **MET for run #9** (branch pushed to `publish` with the owner's approval, not merged; `main` is still `b5d517e`). Informational UI suite failed in CI and is unresolved.
+- Gate 4, browser suites: e2e **MET** in CI (90 passed); `test:ui` **OPEN** (not run locally for memory; CI job failed informationally).
 - S4-9 stays DEFERRED for real deployments; the demo has no password input.
-- Independent final security review: the review in `DEMO_SECURITY_REVIEW.md` was written by the
-  implementing agent; an independent reviewer pass has **not** been performed.
+- Independent final security review: **done** (read-only reviewer, section 6a of the review); the high finding and the entry-limit finding are fixed and tested. Residual accepted risks are listed there.
 
 Owner steps: see `DEMO_DEPLOYMENT_GUIDE.md` (Atlas, Render). Nothing is purchased; no card.
