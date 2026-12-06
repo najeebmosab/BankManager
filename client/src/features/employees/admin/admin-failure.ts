@@ -32,6 +32,13 @@ export const OUTCOME_UNKNOWN: Copy = {
 };
 
 const COPY: Readonly<Record<string, Copy>> = {
+  DEMO_RESTRICTED: {
+    title: 'Not available in the public demo',
+    message:
+      'Changes to employees, roles, settings, and profiles are turned off in this demo. You can still browse them.',
+    tone: 'warning',
+    blocking: true,
+  },
   PRIVILEGE_ESCALATION_DENIED: {
     title: 'This change is beyond your authority',
     message:

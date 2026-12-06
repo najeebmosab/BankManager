@@ -42,6 +42,13 @@ export function ChangePasswordDialog({ onOpenChange }: { onOpenChange: (open: bo
               focusField: 'currentPassword',
             };
           }
+          if (error instanceof ApiError && error.code === 'DEMO_RESTRICTED') {
+            return {
+              title: 'Not available in the public demo',
+              message: 'Passwords cannot be changed in this demo.',
+              tone: 'warning',
+            };
+          }
           switch (authFailureOf(error)) {
             case 'password-policy':
               return {

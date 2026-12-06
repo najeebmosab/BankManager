@@ -19,8 +19,24 @@ export interface SignInInput {
   rememberMe: boolean;
 }
 
+/** The public demo roles (docs/demo/DEMO_ARCHITECTURE.md). Hosted demo builds only. */
+export const demoPersonaSchema = z.object({
+  key: z.string(),
+  title: z.string(),
+  summary: z.string(),
+});
+export type DemoPersona = z.infer<typeof demoPersonaSchema>;
+const demoConfigSchema = z.object({
+  enabled: z.literal(true),
+  personas: z.array(demoPersonaSchema),
+});
+
 export interface AuthApi {
   login(input: SignInInput): Promise<Credentials>;
+  /** Hosted demo only: the roles a visitor may enter as. */
+  demoPersonas(): Promise<DemoPersona[]>;
+  /** Hosted demo only: a session for one seeded role, without a password. */
+  enterDemo(persona: string): Promise<Credentials>;
   refresh(): Promise<Credentials>;
   logout(): Promise<void>;
   /** Resolves for every well-formed request, whether or not the account exists. */
@@ -59,6 +75,19 @@ export function createAuthApi(transport: ApiClient, timeoutMs = AUTH_TIMEOUT_MS)
       post('/auth/login', {
         ...cookieRoute(credentialsSchema),
         body: { email, password, rememberMe },
+      }),
+    demoPersonas: async () => {
+      const config = await transport.request('/demo/config', {
+        schema: demoConfigSchema,
+        credentials: 'omit',
+      });
+      return config.personas;
+    },
+    enterDemo: (persona) =>
+      transport.request('/demo/session', {
+        ...cookieRoute(credentialsSchema),
+        method: 'POST',
+        body: { persona },
       }),
     refresh: () => post('/auth/refresh', cookieRoute(credentialsSchema)),
     logout: async () => {

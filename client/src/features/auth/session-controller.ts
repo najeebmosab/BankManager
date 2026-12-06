@@ -11,7 +11,7 @@
 import type { ApiClient, RequestOptions } from '@/lib/api-client';
 import { ApiError, sessionChangedError } from '@/lib/api-error';
 import { isUnexpectedFailure, reportUnexpectedError } from '@/lib/error-reporting';
-import { type AuthApi, createAuthApi, type SignInInput } from './auth-api';
+import { type AuthApi, createAuthApi, type DemoPersona, type SignInInput } from './auth-api';
 import { type Credentials, type Me, meSchema } from './me';
 import type { SessionMessage, TabCoordinator } from './tab-coordination';
 
@@ -44,6 +44,9 @@ export interface SessionController {
   retry: () => void;
   /** Rejects with the `ApiError` of the refusal; the state then stays as it was. */
   signIn: (input: SignInInput) => Promise<void>;
+  /** Hosted demo only: signs in as one seeded role. */
+  enterDemo: (persona: string) => Promise<void>;
+  demoPersonas: () => Promise<DemoPersona[]>;
   /** Signed out only when the server confirmed it; otherwise nothing changes. */
   signOut: () => Promise<SignOutResult>;
   dismissPermissionsNotice: () => void;
@@ -344,6 +347,18 @@ export function createSessionController({
         }),
       );
     },
+    enterDemo(persona) {
+      listen();
+      return reported(
+        tabs.withLock(async () => {
+          const credentials = await auth.enterDemo(persona);
+          epoch += 1;
+          adopt(credentials);
+          tabs.announce({ type: 'signed-in', employeeId: credentials.user.id });
+        }),
+      );
+    },
+    demoPersonas: () => auth.demoPersonas(),
     signOut() {
       if (leaving) return leaving;
       const owner = cookieOwner;

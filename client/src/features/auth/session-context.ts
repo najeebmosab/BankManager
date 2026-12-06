@@ -23,6 +23,8 @@ export function useSessionController(): SessionController {
 export interface Session {
   state: SessionState;
   signIn: SessionController['signIn'];
+  enterDemo: SessionController['enterDemo'];
+  demoPersonas: SessionController['demoPersonas'];
   signOut: SessionController['signOut'];
   retry: SessionController['retry'];
 }
@@ -34,6 +36,8 @@ export function useSession(): Session {
     () => ({
       state,
       signIn: controller.signIn,
+      enterDemo: controller.enterDemo,
+      demoPersonas: controller.demoPersonas,
       signOut: controller.signOut,
       retry: controller.retry,
     }),

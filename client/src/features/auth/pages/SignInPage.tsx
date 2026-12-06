@@ -21,6 +21,7 @@ import { signInSchema } from '../auth-form-schemas';
 import { authFailureOf } from '../auth-failure';
 import { useSession } from '../session-context';
 import { type SignInContextValue, useSignInContext } from '../use-sign-in-context';
+import { DemoSignIn, isDemoBuild } from './DemoSignIn';
 
 const COPY: FailureCopy = {
   rateLimited: {
@@ -80,7 +81,7 @@ function Notice({ id, notice, returnPageTitle }: SignInContextValue & { id: stri
   }
 }
 
-export function SignInPage() {
+function PasswordSignIn() {
   useDocumentTitle('Sign in');
   const { signIn } = useSession();
   const context = useSignInContext();
@@ -149,4 +150,9 @@ export function SignInPage() {
       </div>
     </AuthLayout>
   );
+}
+
+/** The hosted portfolio demo replaces the password form with a role chooser. */
+export function SignInPage() {
+  return isDemoBuild() ? <DemoSignIn /> : <PasswordSignIn />;
 }
