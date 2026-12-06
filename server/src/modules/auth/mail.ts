@@ -14,3 +14,10 @@ export interface MailSender {
   /** Call only after the transaction that stored the token hash has committed. */
   send(message: CredentialMail): Promise<void>;
 }
+
+/** The demo profile sends nothing: a call is a defect, because the flows are disabled. */
+export const disabledMailSender: MailSender = {
+  send() {
+    return Promise.reject(new Error('Mail is disabled in the demo profile.'));
+  },
+};

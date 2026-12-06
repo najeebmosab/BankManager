@@ -75,9 +75,9 @@ export const DEMO_CUSTOMERS: readonly DemoCustomer[] = [
 });
 
 /** An account of the plan: customer index and the position of the account. */
-type Slot = readonly [customer: number, account: number];
+export type Slot = readonly [customer: number, account: number];
 
-type DemoOperation =
+export type DemoOperation =
   | { readonly operation: 'deposit'; readonly to: Slot; readonly amountMinor: number }
   | { readonly operation: 'withdrawal'; readonly from: Slot; readonly amountMinor: number }
   | {
@@ -130,10 +130,10 @@ export interface DemoDataSummary {
   readonly operationsReplayed: number;
 }
 
-const requestIdOf = (step: string) => `demo-data-${step}`;
+export const requestIdOf = (step: string) => `demo-data-${step}`;
 
 /** The active, activated holder of the protected role (OI-18 seed). */
-async function findAdministrator(): Promise<Types.ObjectId> {
+export async function findAdministrator(): Promise<Types.ObjectId> {
   const role = await RoleModel.findOne({ systemKey: SYSTEM_ADMINISTRATOR_KEY }, { _id: 1 }).lean();
   const administrator =
     role === null
@@ -153,7 +153,7 @@ async function findAdministrator(): Promise<Types.ObjectId> {
 }
 
 /** A session of the administrator for this run only; revoked by the caller. */
-async function openSession(
+export async function openSession(
   employeeId: Types.ObjectId,
   now: () => Date,
 ): Promise<AuthenticatedActor> {
@@ -180,7 +180,7 @@ async function openSession(
   return actor;
 }
 
-function requestOf(
+export function requestOf(
   operation: DemoOperation,
   accountIdOf: (slot: Slot) => string,
   index: number,

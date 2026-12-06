@@ -36,6 +36,15 @@ const envSchema = z
     CLIENT_ORIGIN: text
       .refine(isOrigin, 'must be an http(s) origin without a path or trailing slash')
       .optional(),
+    // The portfolio live demo (docs/demo/DEMO_ARCHITECTURE.md). Only "demo" changes behavior.
+    DEPLOYMENT_PROFILE: z
+      .enum(['standard', 'demo'], { error: 'must be "standard" or "demo" when it is set' })
+      .default('standard'),
+    // The number of reverse-proxy hops in front of the server; demo profile only.
+    TRUSTED_PROXY_HOPS: text
+      .refine((value) => /^[1-3]$/.test(value), 'must be 1, 2, or 3')
+      .transform(Number)
+      .optional(),
   })
   .superRefine((env, context) => {
     // Development and test servers have no deployment hardening, so they stay local.
@@ -44,6 +53,20 @@ const envSchema = z
         code: 'custom',
         path: ['HOST'],
         message: 'must be a loopback address outside production',
+      });
+    }
+    if (env.DEPLOYMENT_PROFILE === 'demo' && env.NODE_ENV !== 'production') {
+      context.addIssue({
+        code: 'custom',
+        path: ['DEPLOYMENT_PROFILE'],
+        message: 'the demo profile runs only with NODE_ENV=production',
+      });
+    }
+    if (env.DEPLOYMENT_PROFILE !== 'demo' && env.TRUSTED_PROXY_HOPS !== undefined) {
+      context.addIssue({
+        code: 'custom',
+        path: ['TRUSTED_PROXY_HOPS'],
+        message: 'is accepted only with the demo profile',
       });
     }
     if (env.NODE_ENV === 'production' && env.CLIENT_ORIGIN === undefined) {
@@ -60,6 +83,9 @@ const envSchema = z
     port: env.PORT,
     logLevel: env.LOG_LEVEL,
     clientOrigin: env.CLIENT_ORIGIN ?? DEFAULT_CLIENT_ORIGIN,
+    deploymentProfile: env.DEPLOYMENT_PROFILE,
+    /** 0: no proxy is trusted (the default everywhere except the hosted demo). */
+    trustedProxyHops: env.DEPLOYMENT_PROFILE === 'demo' ? (env.TRUSTED_PROXY_HOPS ?? 1) : 0,
   }));
 
 export type AppConfig = z.output<typeof envSchema>;

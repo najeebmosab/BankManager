@@ -14,6 +14,8 @@ import { requestLogger } from './middlewares/request-logger.js';
 import { type ApiRoute, buildRouter } from './middlewares/route-registry.js';
 import { corsPolicy, securityHeaders } from './middlewares/security.js';
 import type { AuthDependencies } from './modules/auth/dependencies.js';
+import { demoRestrictions } from './demo/restrictions.js';
+import { clientSite, clientSiteExists, requireHttps } from './demo/site.js';
 import { healthRouter } from './modules/health/health.routes.js';
 import type { Logger } from './shared/logger.js';
 import { allowMiddleware } from './shared/route-access.js';
@@ -38,8 +40,10 @@ export function createApp(
 ): Express {
   const app = express();
   app.disable('x-powered-by');
-  // No proxy is configured, so forwarding headers never change the client address.
-  app.set('trust proxy', false);
+  // No proxy is trusted unless the demo profile names the hosting proxy's hop count, so
+  // forwarding headers never change the client address anywhere else.
+  app.set('trust proxy', config.trustedProxyHops);
+  const isDemo = config.deploymentProfile === 'demo';
 
   // The counters belong to this instance.
   const limiters = createRateLimiters(auth.rateLimits, logger);
@@ -48,6 +52,10 @@ export function createApp(
   // Order follows docs/specifications/06_SYSTEM_ARCHITECTURE.md, section 3 (D1).
   app.use(allowMiddleware(requestId));
   app.use(allowMiddleware(requestLogger(logger)));
+  if (isDemo) {
+    app.use(allowMiddleware(requireHttps(config)));
+    if (clientSiteExists()) for (const handler of clientSite()) app.use(allowMiddleware(handler));
+  }
   app.use(allowMiddleware(securityHeaders(config)));
   app.use(allowMiddleware(corsPolicy(config)));
   app.use(API_V1_PATH, allowMiddleware(noStore));
@@ -72,6 +80,7 @@ export function createApp(
 
   app.use(healthRouter());
   if (config.nodeEnv !== 'production') app.use(docsRouter());
+  if (isDemo) app.use(API_V1_PATH, allowMiddleware(demoRestrictions()));
   app.use(
     API_V1_PATH,
     buildRouter(routes, {

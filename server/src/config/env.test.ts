@@ -19,6 +19,8 @@ describe('environment validation', () => {
       port: 3000,
       logLevel: 'info',
       clientOrigin: 'http://localhost:5173',
+      deploymentProfile: 'standard',
+      trustedProxyHops: 0,
     });
   });
 

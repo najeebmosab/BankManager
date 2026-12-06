@@ -30,10 +30,10 @@ const LOCAL_ONLY_DIRECTORY = path.join(REPOSITORY_ROOT, '.local');
 export type BlocklistConfig =
   { readonly mode: 'rules-only' } | { readonly mode: 'index'; readonly indexPath: string };
 
-export interface MailConfig {
-  readonly transport: 'file';
-  readonly outboxDirectory: string;
-}
+export type MailConfig =
+  | { readonly transport: 'file'; readonly outboxDirectory: string }
+  /** The demo profile sends no mail at all; every flow that needs it is disabled. */
+  | { readonly transport: 'disabled' };
 
 /**
  * Authentication settings. The secrets are key objects, so serializing or printing the
@@ -41,6 +41,7 @@ export interface MailConfig {
  */
 export interface AuthConfig {
   readonly nodeEnv: AppConfig['nodeEnv'];
+  readonly deploymentProfile: AppConfig['deploymentProfile'];
   readonly appBaseUrl: string;
   /** False only for explicit loopback HTTP in development or test (11, section 5). */
   readonly secureCookies: boolean;
@@ -89,10 +90,10 @@ function authSchema(nodeEnv: AppConfig['nodeEnv']) {
     PASSWORD_BLOCKLIST_PATH: text
       .refine((value) => path.isAbsolute(value), 'must be an absolute path')
       .optional(),
-    MAIL_TRANSPORT: z.enum(['file'], {
-      error: 'is required and must be "file"; there is no default',
+    MAIL_TRANSPORT: z.enum(['file', 'disabled'], {
+      error: 'is required and must be "file" (or "disabled" in the demo profile)',
     }),
-    MAIL_OUTBOX_DIR: text,
+    MAIL_OUTBOX_DIR: text.optional(),
   });
 }
 
@@ -127,6 +128,7 @@ const blocklistOf = (indexPath: string | undefined): BlocklistConfig =>
 function crossChecks(
   env: z.output<ReturnType<typeof authSchema>>,
   nodeEnv: AppConfig['nodeEnv'],
+  profile: AppConfig['deploymentProfile'],
 ): Problem[] {
   const problems: Problem[] = [];
   const url = new URL(env.APP_BASE_URL);
@@ -137,6 +139,12 @@ function crossChecks(
     problems.push(['REFRESH_TOKEN_HMAC_SECRET', 'must differ from JWT_ACCESS_SECRET']);
   }
   problems.push(...blocklistChoice(mode, indexPath));
+
+  if (profile === 'demo') return [...problems, ...demoChecks(env, url)];
+  if (env.MAIL_TRANSPORT !== 'file' || env.MAIL_OUTBOX_DIR === undefined) {
+    problems.push(['MAIL_TRANSPORT', 'must be "file" with MAIL_OUTBOX_DIR outside the demo profile']);
+    return problems;
+  }
 
   if (nodeEnv === 'production') {
     // S4-9 is deferred: no approved source exists, so no variable or file can satisfy
@@ -162,6 +170,26 @@ function crossChecks(
   return problems;
 }
 
+/**
+ * The demo profile (docs/demo/DEMO_SECURITY_REVIEW.md). It is production with exactly
+ * three differences: no mail, rules-only password screening, and no password a visitor
+ * could set. Every other production requirement stays: https, secrets, issuer, audience.
+ */
+function demoChecks(env: z.output<ReturnType<typeof authSchema>>, url: URL): Problem[] {
+  const problems: Problem[] = [];
+  if (url.protocol !== 'https:') problems.push(['APP_BASE_URL', 'must use https in production']);
+  if (env.MAIL_TRANSPORT !== 'disabled') {
+    problems.push(['MAIL_TRANSPORT', 'must be "disabled" in the demo profile']);
+  }
+  if (env.MAIL_OUTBOX_DIR !== undefined) {
+    problems.push(['MAIL_OUTBOX_DIR', 'must not be set in the demo profile']);
+  }
+  if (env.PASSWORD_BLOCKLIST_MODE !== 'rules-only') {
+    problems.push(['PASSWORD_BLOCKLIST_MODE', 'must be "rules-only" in the demo profile']);
+  }
+  return problems;
+}
+
 function invalidConfiguration(problems: readonly Problem[]): EnvValidationError {
   const lines = problems.map(([variable, message]) => `  - ${variable}: ${message}`);
   return new EnvValidationError(`Invalid environment configuration:\n${lines.join('\n')}`);
@@ -181,6 +209,7 @@ export function assertSameClientOrigin(appBaseUrl: string, clientOrigin: string)
 export function parseAuthEnv(
   source: Readonly<Record<string, string | undefined>>,
   nodeEnv: AppConfig['nodeEnv'],
+  profile: AppConfig['deploymentProfile'] = 'standard',
 ): AuthConfig {
   const result = authSchema(nodeEnv).safeParse(source);
   if (!result.success) {
@@ -190,11 +219,12 @@ export function parseAuthEnv(
   }
 
   const env = result.data;
-  const problems = crossChecks(env, nodeEnv);
+  const problems = crossChecks(env, nodeEnv, profile);
   if (problems.length > 0) throw invalidConfiguration(problems);
 
   return {
     nodeEnv,
+    deploymentProfile: profile,
     appBaseUrl: env.APP_BASE_URL,
     secureCookies: new URL(env.APP_BASE_URL).protocol === 'https:' || nodeEnv === 'production',
     accessTokenSecret: createSecretKey(env.JWT_ACCESS_SECRET, 'utf8'),
@@ -203,10 +233,13 @@ export function parseAuthEnv(
     audience: env.JWT_AUDIENCE,
     bcryptCost: env.BCRYPT_COST,
     blocklist: blocklistOf(env.PASSWORD_BLOCKLIST_PATH),
-    mail: {
-      transport: env.MAIL_TRANSPORT,
-      outboxDirectory: path.resolve(REPOSITORY_ROOT, env.MAIL_OUTBOX_DIR),
-    },
+    mail:
+      env.MAIL_TRANSPORT === 'file' && env.MAIL_OUTBOX_DIR !== undefined
+        ? {
+            transport: 'file',
+            outboxDirectory: path.resolve(REPOSITORY_ROOT, env.MAIL_OUTBOX_DIR),
+          }
+        : { transport: 'disabled' },
   };
 }
 

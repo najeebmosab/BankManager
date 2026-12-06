@@ -32,7 +32,8 @@ export class DatabaseStartupError extends Error {
   }
 }
 
-export function connectionUri(config: Pick<DatabaseConfig, 'host' | 'port'>): string {
+export function connectionUri(config: Pick<DatabaseConfig, 'host' | 'port' | 'srv'>): string {
+  if (config.srv === true) return `mongodb+srv://${config.host}/`;
   return `mongodb://${config.host}:${String(config.port)}/`;
 }
 
@@ -41,7 +42,8 @@ export function connectionOptions(config: DatabaseConfig): ConnectOptions {
     dbName: config.database,
     auth: { username: config.username, password: config.password },
     authSource: config.authSource,
-    replicaSet: config.replicaSet,
+    // A hosted demo cluster names its own replica set through DNS.
+    ...(config.srv === true ? { tls: true } : { replicaSet: config.replicaSet }),
     connectTimeoutMS: config.connectTimeoutMs,
     serverSelectionTimeoutMS: config.serverSelectionTimeoutMs,
     readPreference: 'primary',
@@ -61,8 +63,12 @@ export interface HelloResponse {
 }
 
 export function supportsTransactions(hello: HelloResponse, replicaSet: string): boolean {
+  const named =
+    replicaSet === ''
+      ? typeof hello.setName === 'string' && hello.setName !== ''
+      : hello.setName === replicaSet;
   return (
-    hello.setName === replicaSet &&
+    named &&
     hello.isWritablePrimary === true &&
     hello.logicalSessionTimeoutMinutes !== undefined &&
     hello.logicalSessionTimeoutMinutes !== null

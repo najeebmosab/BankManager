@@ -21,11 +21,14 @@ export async function createSession(
     readonly refreshTokenHash: string;
     readonly rememberMe: boolean;
     readonly now: Date;
+    /** Shorter than the standard lifetime only; the hosted demo uses it. */
+    readonly lifetimeMs?: number;
   },
   session: ClientSession,
 ): Promise<{ readonly expiresAt: Date }> {
   // Absolute: rotation never extends it.
-  const lifetime = fields.rememberMe ? REMEMBERED_SESSION_MS : SESSION_MS;
+  const standard = fields.rememberMe ? REMEMBERED_SESSION_MS : SESSION_MS;
+  const lifetime = Math.min(standard, fields.lifetimeMs ?? standard);
   const expiresAt = new Date(fields.now.getTime() + lifetime);
   const document = new SessionModel({
     _id: fields.id,

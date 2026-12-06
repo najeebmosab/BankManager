@@ -27,7 +27,7 @@ export class MailError extends Error {
 }
 
 export interface FileMailOptions {
-  readonly config: MailConfig;
+  readonly config: Extract<MailConfig, { readonly transport: 'file' }>;
   readonly appBaseUrl: string;
   readonly nodeEnv: string | undefined;
   /** For tests of the folder checks only; the application never passes it. */

@@ -54,6 +54,9 @@ export interface SignInInput {
   readonly requestId: string;
 }
 
+/** Demo profile only: an absolute, short session lifetime. */
+export const DEMO_SESSION_MS = 2 * 60 * 60 * 1000;
+
 export function createAuthService(dependencies: AuthDependencies, logger: Logger) {
   const { now, passwords, accessTokens, refreshTokens } = dependencies;
 
@@ -63,7 +66,7 @@ export function createAuthService(dependencies: AuthDependencies, logger: Logger
   type SignInEmployee = NonNullable<Awaited<ReturnType<typeof findForSignIn>>>;
 
   /** `undefined`: the employee changed after being read; nothing was written. */
-  const openSession = (employee: SignInEmployee, input: SignInInput) =>
+  const openSession = (employee: SignInEmployee, input: SignInInput, lifetimeMs?: number) =>
     runInTransaction(odm.connection, async (session) => {
       const at = now();
       if (!(await claimSignIn(employee._id, employee.version, at, session))) return undefined;
@@ -80,6 +83,7 @@ export function createAuthService(dependencies: AuthDependencies, logger: Logger
           refreshTokenHash: refresh.hash,
           rememberMe: input.rememberMe,
           now: at,
+          ...(lifetimeMs === undefined ? {} : { lifetimeMs }),
         },
         session,
       );
@@ -131,6 +135,40 @@ export function createAuthService(dependencies: AuthDependencies, logger: Logger
           throw new AppError(401, 'INVALID_CREDENTIALS', 'The email or password is incorrect.');
         }
         const opened = await openSession(employee, input);
+        if (opened === undefined) continue;
+        const access = await accessTokens.issue({
+          employeeId: opened.user.id,
+          sessionId: opened.sessionId,
+        });
+        return {
+          accessToken: access.token,
+          expiresInSeconds: access.expiresInSeconds,
+          user: opened.user,
+          refresh: opened.refresh,
+        };
+      }
+      throw concurrentModification();
+    },
+
+    /**
+     * The demo profile's controlled entry (docs/demo/DEMO_SECURITY_REVIEW.md): a session
+     * for one seeded persona, with no password. Without the demo profile it always fails,
+     * so no other deployment can ever reach it.
+     */
+    async signInDemoPersona(
+      email: string,
+      input: Omit<SignInInput, 'email' | 'password' | 'rememberMe'>,
+    ): Promise<Credentials> {
+      if (dependencies.config.deploymentProfile !== 'demo') {
+        throw new AppError(404, 'ROUTE_NOT_FOUND', 'The requested resource was not found.');
+      }
+      const full: SignInInput = { ...input, email, password: '', rememberMe: false };
+      for (let attempt = 1; attempt <= MAX_SIGN_IN_ATTEMPTS; attempt += 1) {
+        const employee = await findForSignIn(email);
+        if (employee === null || !mayUseSessions(employee)) {
+          throw new AppError(503, 'DEMO_UNAVAILABLE', 'The demo is not ready. Try again shortly.');
+        }
+        const opened = await openSession(employee, full, DEMO_SESSION_MS);
         if (opened === undefined) continue;
         const access = await accessTokens.issue({
           employeeId: opened.user.id,

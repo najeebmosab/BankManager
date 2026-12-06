@@ -20,6 +20,7 @@ import { reportRoutes } from './modules/reports/report.routes.js';
 import { createReportService } from './modules/reports/report.service.js';
 import { roleRoutes } from './modules/roles/role.routes.js';
 import { createRoleService } from './modules/roles/role.service.js';
+import { demoRoutes } from './demo/demo.routes.js';
 import type { AuthDependencies } from './modules/auth/dependencies.js';
 import type { Logger } from './shared/logger.js';
 
@@ -42,5 +43,6 @@ export function apiV1Routes(
     ...reportRoutes(createReportService(auth)),
     ...auditLogRoutes(createAuditLogService()),
     ...settingsRoutes(createSettingsService(auth)),
+    ...(auth.config.deploymentProfile === 'demo' ? demoRoutes(auth, logger) : []),
   ];
 }
