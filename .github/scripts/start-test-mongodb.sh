@@ -20,7 +20,7 @@ docker run --detach --name bankmanager-test-mongodb --network host \
   mongod --replSet rs0 --bind_ip 127.0.0.1 --port "$PORT" --auth \
   --keyFile /etc/mongodb.keyfile --wiredTigerCacheSizeGB 0.25 --oplogSize 128
 
-for _ in $(seq 1 60); do
+for _ in $(seq 1 120); do
   if docker exec bankmanager-test-mongodb mongosh --quiet --port "$PORT" \
     --eval 'db.adminCommand({ ping: 1 }).ok' >/dev/null 2>&1; then
     echo "MongoDB is ready."
