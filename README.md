@@ -1,25 +1,174 @@
 # BankManager
 
-An internal bank management system for **bank employees**, being rebuilt from a legacy MERN project as a portfolio software engineering project.
+**A full-stack bank back-office application for employees, built as a software engineering portfolio project.** TypeScript end to end: React 19, Express 5, and MongoDB 8 on a replica set, with dynamic role-based access control, transactional money movement, idempotent and recoverable financial operations, an audit trail, and about 4,500 automated test executions.
 
-> **Educational disclaimer.** BankManager uses simulated money and synthetic data only. It is not a certified, regulated, or production-ready banking platform and must not be used to handle real funds or real personal data.
+> **Simulated banking system.** BankManager uses simulated money and synthetic data only. It is not a certified, regulated, or production-ready banking platform and must never handle real funds or real personal data.
 
-## Current status
+| Source code | Live demo |
+|---|---|
+| This repository | _Not available yet._ A hosted demo is being evaluated; see [Live demo](#live-demo). |
 
-**Development complete (2026-12-06): Stages 00 to 11 are closed locally. Not production ready, not published.** Stages 08 to 11 were closed with owner acceptance exceptions (manual checks waived and recorded as such). The application covers sign-in and recovery, dashboard, customers, bank accounts, deposits, withdrawals and internal transfers with server-side recovery, employees and dynamic roles, four reports, settings, an audit log viewer, and the employee's own profile. All 55 API operations are implemented. See the [delivery report](docs/reports/FINAL_DELIVERY_REPORT.md) and the [project status](docs/progress/PROJECT_STATUS.md).
+![Overview dashboard](docs/images/dashboard.png)
 
-| Stage | Name | Status |
-|---|---|---|
-| 00A–00B | Discovery and repository preparation | Complete |
-| 01–03B | Foundation, database, design, design system and shell | Closed |
-| 04A–04 | Security readiness; authentication and authorization | Closed |
-| 05–07 | Employees and roles; customers; bank accounts | Closed |
-| 08 | Financial operations | Closed with owner acceptance exceptions ([closure](docs/reports/STAGE_08_FINAL_CLOSURE_REPORT.md)) |
-| 09 | Dashboard and reports | Closed with owner acceptance exceptions ([closure](docs/reports/STAGE_09_FINAL_CLOSURE_REPORT.md)) |
-| 10 | Settings and audit logs | Closed with owner acceptance exceptions ([closure](docs/reports/STAGE_10_FINAL_CLOSURE_REPORT.md)) |
-| 11 | Final integration and review | Closed with owner acceptance exceptions ([closure](docs/reports/STAGE_11_FINAL_CLOSURE_REPORT.md)) |
+<table>
+<tr>
+<td width="50%"><img src="docs/images/transactions.png" alt="Transactions"></td>
+<td width="50%"><img src="docs/images/customer-profile.png" alt="Customer profile"></td>
+</tr>
+<tr>
+<td><img src="docs/images/roles.png" alt="Roles and permissions"></td>
+<td><img src="docs/images/audit-logs.png" alt="Audit logs"></td>
+</tr>
+</table>
 
-**Publication and deployment are not authorized.** Blockers: legacy credential remediation (owner action), the compromised-password source (S4-9, deferred), no production mail, no shared rate-limit store, no load measurement (AC-PERF-01 to 03), GitHub Actions never run. Details: [delivery report §7](docs/reports/FINAL_DELIVERY_REPORT.md#7-publication-and-deployment-blockers).
+<p>
+<img src="docs/images/mobile-dashboard.png" width="240" alt="Mobile overview">
+<img src="docs/images/mobile-customers.png" width="240" alt="Mobile customers">
+<img src="docs/images/mobile-transactions.png" width="240" alt="Mobile transactions">
+</p>
+
+More captures (login, accounts, account details, employees, reports, settings) are in [`docs/images`](docs/images). Every screenshot shows synthetic data from an isolated test database.
+
+## Purpose
+
+BankManager is a clean rebuild of an earlier MERN prototype, written to demonstrate engineering practice rather than to be sold or operated: specification-first work (requirements, ADRs, API contracts, acceptance criteria), a security-conscious design, and honest, evidence-based reporting (`PASS`, `NOT_TESTED`, `OWNER_WAIVED`). The rebuild has an independent Git history; the legacy project was not modified.
+
+## Features
+
+- **Authentication:** sign-in with rotating refresh sessions, password recovery and activation by single-use links, per-IP and per-account rate limits.
+- **Dynamic RBAC:** 26 permission keys, five default roles, custom roles; protected System Administrator role and last-administrator safeguards.
+- **Customers and accounts:** customer lifecycle (active, suspended, inactive), current and savings accounts, freeze and close rules.
+- **Financial operations:** deposit, withdrawal, and internal transfer with review step, idempotency, and server-side recovery of unresolved operations.
+- **Dashboard and reports:** figures and four reports on Asia/Jerusalem business days.
+- **Administration:** employees, roles, settings, own profile, and a read-only, redacted audit log.
+- **Interface:** the "Midnight Indigo" design system, responsive from 320 to 2560 px, keyboard and axe-checked.
+
+Out of scope by design: customer portal, multiple branches, cards, loans, interest, overdraft, external transfers, currency exchange, payment integrations, KYC, approval or reversal workflows.
+
+## Technology stack
+
+| Area | Technology |
+|---|---|
+| Client | React 19, TypeScript 6, Vite 8, Tailwind CSS 4, React Router 8 (data router), TanStack Query and Table, React Hook Form with Zod, Radix primitives, Motion, Lucide |
+| Server | Node.js 24, Express 5, Mongoose 9, Zod 4, Helmet, bcrypt, jose (JWT), express-rate-limit, OpenAPI with Swagger UI (development only) |
+| Database | MongoDB Community 8.0 single-node replica set (transactions), JSON-schema validators |
+| Quality | Vitest, React Testing Library, Supertest, Playwright, axe-core, ESLint (zero warnings), Prettier, GitHub Actions |
+
+Exact versions are pinned in the manifests.
+
+## Architecture
+
+A modular monolith in an npm-workspaces monorepo. Each server module follows routes (declared access) → controller → service → model.
+
+```mermaid
+flowchart LR
+  subgraph Client["client/ (React 19 SPA)"]
+    UI["Feature pages and design-system components"]
+    Q["TanStack Query, route guards (display only)"]
+  end
+  subgraph Server["server/ (Express 5)"]
+    MW["Middleware: Helmet, CORS, CSRF header, body limit, rate limit, authenticate, permissions"]
+    MOD["Modules: auth, employees, roles, customers, accounts, transactions, dashboard, reports, audit-logs, settings, health"]
+    TX["runInTransaction + shared/money.ts"]
+  end
+  DB[("MongoDB 8 replica set<br/>10 collections")]
+  UI --> Q -->|"/api/v1, JSON, cookie + bearer"| MW --> MOD --> TX --> DB
+```
+
+Authorization is decided by the server only; the client's permission-aware display is presentation. Specifications: [06 architecture](docs/specifications/06_SYSTEM_ARCHITECTURE.md), [07 structure](docs/specifications/07_PROJECT_STRUCTURE.md), [10 API contracts](docs/specifications/10_API_CONTRACTS.md) (55 operations).
+
+## Database architecture
+
+Ten collections: employees, roles, permissions, sessions, customers, accounts, transactions, audit logs, settings, and financial operations. Validators and indexes are defined only in each model's collection definition; initialization never drops anything. Money is stored as int64 minor units through one module (`shared/money.ts`). Details: [database documentation](docs/database/README.md).
+
+```mermaid
+erDiagram
+    CUSTOMER ||--o{ ACCOUNT : owns
+    ROLE ||--o{ EMPLOYEE : "is assigned to"
+    ROLE }o--o{ PERMISSION : grants
+    EMPLOYEE ||--o{ SESSION : "signs in with"
+    EMPLOYEE ||--o{ TRANSACTION : performs
+    EMPLOYEE ||--o{ FINANCIAL_OPERATION : registers
+    EMPLOYEE |o--o{ AUDIT_LOG : "acts in"
+    ACCOUNT |o--o{ TRANSACTION : "source or destination of"
+    FINANCIAL_OPERATION |o--o| TRANSACTION : "executes as"
+    EMPLOYEE |o--o| SETTINGS : "last updates"
+```
+
+## Authentication and dynamic RBAC
+
+- Short-lived signed access tokens and **rotating** refresh tokens in an HttpOnly cookie; only a SHA-256 hash of the refresh token is stored; reuse of a rotated token revokes the session and is audited; absolute session expiry.
+- Passwords: bcrypt with enforced cost, constant-time comparison for unknown users, rules-based screening (see [limitations](#known-limitations)).
+- **Deny by default.** Every route declares its access (`authenticated` or required permissions); a route-inventory test lists all 54 guarded routes and fails on any undeclared one. No authorization logic uses a role name: roles are data, permissions are the contract.
+- Mutations re-check the actor's live permissions **inside the transaction**, so a revoked permission cannot be used by an in-flight request.
+
+## Financial transaction integrity
+
+- Every balance change, ledger entry, audit record, and coordination document commits in **one MongoDB transaction**; business conditions (for example "balance ≥ amount", "account active") are part of the update filter, so concurrent requests cannot overdraw an account.
+- No balance is ever written directly outside the ledger service; closed accounts always have a zero balance (database validator).
+- Unknown commit results are never retried blindly.
+
+### Idempotency and financial recovery
+
+```mermaid
+sequenceDiagram
+  participant C as Client
+  participant S as Server
+  participant D as MongoDB
+  C->>S: Register operation (idempotency key, payload)
+  S->>D: Insert financialOperations record (status pending)
+  C->>S: Execute (same key)
+  S->>D: Transaction: conditional balance update + ledger entry + audit + record to executed
+  S-->>C: Transaction number
+  Note over C,S: Connection lost: the key lives on the server.<br/>The client asks for the record and receives executed, rejected, or cancelled.<br/>Only a terminal answer allows a new operation.
+```
+
+The key and payload fingerprint are stored server-side (ADR-014, option B+), so a lost tab, another computer, or an interrupted session never causes a duplicate or a lost payment. The same key with a different payload is refused. See [ADR-007](docs/decisions/ADR-007-financial-idempotency.md) and [ADR-014](docs/decisions/ADR-014-server-side-financial-recovery.md).
+
+## Testing strategy
+
+| Layer | Recorded result |
+|---|---|
+| Server unit and API (Vitest, Supertest) | 1274 passed, 1 skipped |
+| Client unit and component | 1002 passed |
+| Database integration on a **real replica set** (transactions, validators, concurrency) | 1376 passed |
+| Browser UI with a stubbed API: every route, 320 to 2560 px, axe, keyboard, touch, reduced motion | 769 runs passed |
+| End to end against the real server and database | 90 passed |
+| Typecheck, lint (zero warnings), format, build | clean |
+
+4,511 is the sum of executions; distinct tests are fewer (about 4,150), because the browser layer repeats tests across viewports. Evidence and gates: [Stage 11 test plan](docs/reports/STAGE_11_TEST_PLAN.md). Database guarantees are proven against the real replica set, not mocks. Heavy suites run in sequential batches (one browser worker).
+
+## Synthetic demo data
+
+The demo data command creates six synthetic customers, eight accounts, and 18 money movements **through the application's own services** (no direct balance writes):
+
+```powershell
+# After db:setup and db:seed-admin (see Local setup). Development database needs explicit confirmation.
+$env:SEED_DEMO_DATA_CONFIRM = 'add-synthetic-data'
+npm run db:seed-demo
+Remove-Item Env:SEED_DEMO_DATA_CONFIRM
+```
+
+It is additive and repeatable (fixed idempotency keys). The README screenshots were produced on the isolated **test** database with `npm run test:e2e -- -c playwright.showcase.config.ts` (set `PLAYWRIGHT_CHANNEL=msedge` or `chrome` to use an installed browser).
+
+## Live demo
+
+No public demo is running, and no URL is claimed. The application is deliberately **not** deployable to production as-is: production start is refused until a compromised-password source (decision S4-9) and a mail transport exist. A demo strategy is in the [publication preparation report](docs/reports/PUBLICATION_PREPARATION_REPORT.md#11-online-demo-strategy).
+
+## Known limitations
+
+- Educational scope; not a certified or production-ready system; no security certification is claimed.
+- **S4-9 deferred:** compromised-password screening is not provided; development and test run in `rules-only` mode, production start is refused.
+- No production mail delivery (password recovery writes a file in development only).
+- Rate limits are per process and in memory.
+- Performance targets (AC-PERF-01 to 03) were not measured; human accessibility audit, screen readers, other browsers, and physical devices were not tested.
+- Owner manual acceptance: Stage 08 checks T01 to T14 were performed by hand (with documented limits) and T15 to T25 waived; Stages 09 to 11 manual checks were waived. See the [delivery report](docs/reports/FINAL_DELIVERY_REPORT.md#7-publication-and-deployment-blockers).
+- GitHub Actions workflows exist but have never run.
+- One low-severity advisory in a development-only dependency (`minimatch`, reached through ESLint); `npm audit --omit=dev` reports none.
+
+## Status
+
+Development complete: Stages 00 to 11 closed locally (Stages 08 to 11 with recorded owner acceptance exceptions). Details: [delivery report](docs/reports/FINAL_DELIVERY_REPORT.md), [project status](docs/progress/PROJECT_STATUS.md), [portfolio summary](docs/reports/PORTFOLIO_SUMMARY.md).
 
 ## Requirements
 
@@ -148,26 +297,6 @@ The workflow has read-only repository permission, keeps no checkout credentials,
 
 **Dependency audit policy.** Any advisory, in any production or development dependency, at any severity, fails the audit job. Findings are not suppressed, and `--force` upgrades are not used. A fix is a reviewed dependency change with its reason recorded. If no fix exists, the job stays failed until the owner records an explicit, time-limited acceptance of that advisory in the repository and approves the way it is excluded. The audit covers known advisories only; it does not cover the Node.js runtime.
 
-## Technology stack
-
-Installed in Stage 01 (exact versions are pinned in the manifests):
-
-| Area | Packages |
-|---|---|
-| Client | React 19.3, TypeScript 6.0, Vite 8.3, Tailwind CSS 4.3, React Router 8.5, TanStack Query 5.107, Zod 4.6 |
-| Server | Express 5.3, Zod 4.6, Helmet 8.3, CORS 2.8, Swagger UI Express 5.0 |
-| Database (Stage 02) | MongoDB Community 8.0.38, Mongoose 9.13.1 |
-| Client components (Stage 03B) | Radix 1.8, Lucide 1.73, Motion 14.14, React Hook Form 7.92, TanStack Table 9.3, Inter (self-hosted) |
-| Quality | Vitest 5.1, React Testing Library 16.3, Supertest 7.3, Playwright 1.65, ESLint 10.15, Prettier 3.10, GitHub Actions |
-
-Authentication (installed in Stage 04A, used since Stage 04): bcrypt 6.0, jose 6.2, express-rate-limit 8.7, cookie 2.0. Planned for later stages: Recharts. shadcn-style components are owned source in `client/src/components/ui`.
-
-## Approved product scope
-
-Single-branch, employee-only application with: authentication, dashboard, customers and customer profiles, bank accounts, financial transactions (deposit, withdrawal, internal transfer), employees, dynamic roles and permissions, reports, audit logs, bank settings, and an employee profile.
-
-Explicitly out of scope: customer portal, multiple branches, cards, loans, overdraft, interest, advanced accounting, external transfers, currency exchange, payment integrations, KYC document processing, HR and payroll, approval or reversal workflows. See [requirements and scope](docs/specifications/03_REQUIREMENTS_AND_SCOPE.md).
-
 ## Documentation
 
 | Document | Content |
@@ -193,4 +322,4 @@ Explicitly out of scope: customer portal, multiple branches, cards, loans, overd
 
 ## Publication notice
 
-Do not push or publish this repository until the owner actions described in the [legacy audit](docs/specifications/02_LEGACY_PROJECT_AUDIT.md#7-security-findings-sanitized) have been completed.
+The legacy repository exposed credentials in the past (see the [legacy audit](docs/specifications/02_LEGACY_PROJECT_AUDIT.md#7-security-findings-sanitized)). Publication is governed by the [publication preparation report](docs/reports/PUBLICATION_PREPARATION_REPORT.md).

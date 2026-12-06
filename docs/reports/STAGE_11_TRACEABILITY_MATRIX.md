@@ -14,7 +14,7 @@
 | Settings, audit, profile | FR-SET, FR-AUD, FR-ME, AC-FUN-05, 10, 11, 12 | `modules/settings`, `modules/audit-logs`, profile | D (34), C, E | PASS |
 | Database | AC-DB-01..06 | `server/src/database`, models | D | PASS |
 | API documentation | AC-DOC, 55 operations | `server/src/docs` | U (`docs.test.ts`) | PASS |
-| UI and design | AC-UI-01..06 | `client/src/components`, features | UI (769 runs) | PARTIAL: owner visual approval of Stages 08 to 11 waived |
+| UI and design | AC-UI-01..06 | `client/src/components`, features | UI (769 runs) | PARTIAL: owner visual approval of Stages 08 to 11 waived (Stage 08 functional checks T01 to T14 were performed by hand; only the visual check T25 was waived) |
 | Accessibility | AC-A11Y-01, 02 | components | UI (axe, keyboard, touch) | PARTIAL: manual audit, screen readers `NOT_TESTED` |
 | Performance | AC-PERF-04 | route-level lazy | build output: 268,065 B gzipped | PASS |
 | Performance | AC-PERF-01..03 | indexes | `explain` for customers and accounts only | NOT_TESTED (p95) |

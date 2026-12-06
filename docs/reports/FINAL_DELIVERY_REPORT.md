@@ -36,7 +36,7 @@ Ten collections: employees, roles, permissions, sessions, customers, bank accoun
 | End to end, real server | 90 passed (13 parts) |
 | Typecheck, lint (no warnings), format, build | clean |
 
-Details and gate table: [Stage 11 test plan](STAGE_11_TEST_PLAN.md).
+4,511 is the sum of executions recorded in the table. Distinct test definitions are fewer (about 4,150): the browser layer repeats the same test across viewports and projects (406 distinct titles in 758 listed runs today; the recorded 769 runs come from the Stage 11 verification). Details and gate table: [Stage 11 test plan](STAGE_11_TEST_PLAN.md).
 
 ## 6. Security and financial review
 
@@ -53,7 +53,7 @@ Details and gate table: [Stage 11 test plan](STAGE_11_TEST_PLAN.md).
 7. Human accessibility audit, screen readers, other browsers, physical devices: `NOT_TESTED`.
 8. Node.js security release pre-announced for 2026-12-09: the isolated runtime update needs approval.
 9. The dev-only `minimatch` low advisory: fix needs a dependency change, which needs approval.
-10. Owner manual acceptance of Stages 08 to 11 was waived, not performed; the visual design of the implemented screens was never inspected by the owner.
+10. Owner manual acceptance. **Stage 08:** checks T01 to T14 were performed by the owner to the documented degree (T01 to T13 accepted; T14 accepted with the final balance and the single record not separately confirmed by hand; results and limits in the [owner acceptance report](STAGE_08_OWNER_ACCEPTANCE_REPORT.md)); T15 to T25 were waived, including the visual check T25. **Stages 09 to 11:** the manual checks were waived, not performed. The visual design of the Stage 08 to 11 screens (including the 0.2.0 financial safety screens) was never accepted by the owner.
 
 ## 8. Visual report
 

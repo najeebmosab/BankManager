@@ -10,7 +10,9 @@
   "include": [
     "playwright.config.ts",
     "playwright.ui.config.ts",
+    "playwright.showcase.config.ts",
     "tests/e2e/**/*.ts",
+    "tests/showcase/**/*.ts",
     "tests/ui/**/*.ts"
   ]
 }

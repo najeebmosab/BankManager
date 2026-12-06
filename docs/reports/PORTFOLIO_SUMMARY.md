@@ -7,7 +7,7 @@ An internal bank-management system for employees, rebuilt from a legacy MERN pro
 **Engineering highlights.**
 - Money as int64 minor units end to end; every balance change, ledger entry and audit record commits in one transaction, with business conditions in the update filter.
 - Deny-by-default API (55 operations) proven by a route-inventory test; live permission re-check inside mutations.
-- ~4,700 automated checks: 1274 server, 1002 client, 1376 against a real MongoDB replica set, 769 browser runs (axe, keyboard, touch, responsive 320 to 2560), 90 end-to-end journeys.
+- 4,511 recorded automated test executions (about 4,150 distinct tests; the browser layer repeats tests across viewports): 1274 server, 1002 client, 1376 against a real MongoDB replica set, 769 browser runs (axe, keyboard, touch, responsive 320 to 2560), 90 end-to-end journeys.
 - Approved design system (Midnight Indigo), reusable component library, route-level code splitting (268 KB gzipped initial JavaScript).
 - Decisions recorded as ADRs and stage registers; honest statuses (`PASS`, `NOT_TESTED`, `OWNER_WAIVED`).
 

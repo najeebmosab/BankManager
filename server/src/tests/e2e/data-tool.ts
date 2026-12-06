@@ -13,6 +13,9 @@ import { z } from 'zod';
 import { createPasswordService } from '../../modules/auth/password.service.js';
 import { PERMISSION_CATALOG } from '../../modules/roles/permission-catalog.js';
 import { describeDatabaseError } from '../../shared/database-errors.js';
+import { connectDatabase, disconnectDatabase } from '../../config/database.js';
+import { seedDemoData } from '../../seeds/demo-data.js';
+import { seedReferenceData } from '../../seeds/reference-data.js';
 import { Types } from '../../shared/odm.js';
 import {
   cleanDatabase,
@@ -43,6 +46,26 @@ const permissions = z.array(z.enum(PERMISSION_CATALOG.map((entry) => entry.key))
 const commandSchema = z.discriminatedUnion('command', [
   /** Empties the test database and writes the permission catalog. */
   z.object({ command: z.literal('reset') }),
+  /**
+   * Portfolio screenshots only (tests/showcase): after a reset, the reference data (default
+   * roles), one administrator, the ledger-based demo data, and a few synthetic employees
+   * with default roles. Test database only; passes the same guard as every command.
+   */
+  z.object({
+    command: z.literal('showcase-data'),
+    adminEmail: email,
+    adminPassword: z.string().min(15),
+    employees: z
+      .array(
+        z.object({
+          firstName: z.string().min(1).max(50),
+          lastName: z.string().min(1).max(50),
+          email,
+          roleName: z.string().min(1).max(60),
+        }),
+      )
+      .max(20),
+  }),
   /** An employee with a role of its own. A pending one has no password yet. */
   z.object({
     command: z.literal('employee'),
@@ -173,6 +196,51 @@ async function run(command: Command): Promise<unknown> {
       // The seed inserts the one settings record (08 §9); every journey reads it.
       await raw('settings').insertOne(settingsDocument({ bankName: 'BankManager' }));
       return {};
+    }
+
+    if (command.command === 'showcase-data') {
+      const passwords = await createPasswordService({ cost: BCRYPT_COST, nodeEnv: 'test' });
+      const ownerConfig = testConfig('owner');
+      await disconnectDatabase().catch(() => undefined);
+      await connectDatabase(ownerConfig);
+      await seedReferenceData();
+      await disconnectDatabase();
+      const protectedRole = await raw('roles').findOne({ systemKey: 'SYSTEM_ADMINISTRATOR' });
+      if (protectedRole === null) throw new Error('The protected role was not created.');
+      const activated = new Date('2026-01-15T10:00:00.000Z');
+      await raw('employees').insertOne(
+        employeeDocument({
+          employeeNumber: businessNumber('EMP', 1),
+          firstName: 'Noor',
+          lastName: 'Haddad',
+          email: command.adminEmail,
+          passwordHash: await passwords.hash(command.adminPassword),
+          activatedAt: activated,
+          roleId: storedId(protectedRole._id),
+        }),
+      );
+      await connectDatabase(testConfig('app'));
+      const summary = await seedDemoData({ now: () => new Date() });
+      await disconnectDatabase();
+      let number = 2;
+      for (const person of command.employees) {
+        const role = await raw('roles').findOne({ name: person.roleName });
+        if (role === null) throw new Error('A showcase role does not exist.');
+        await raw('employees').insertOne(
+          employeeDocument({
+            employeeNumber: businessNumber('EMP', number),
+            firstName: person.firstName,
+            lastName: person.lastName,
+            email: person.email,
+            // Nobody signs in as these people; the hash is of a value that is never kept.
+            passwordHash: await passwords.hash(`Unused ${String(randomInt(1e9, 9e9))} synthetic`),
+            activatedAt: activated,
+            roleId: storedId(role._id),
+          }),
+        );
+        number += 1;
+      }
+      return summary;
     }
 
     if (command.command === 'customers') {
