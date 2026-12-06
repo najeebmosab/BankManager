@@ -13,7 +13,7 @@ import { EmployeeModel } from '../modules/employees/employee.model.js';
 import { takeAdministrationGuard, touchRole } from '../modules/roles/role.coordination.js';
 import { RoleModel } from '../modules/roles/role.model.js';
 import { CustomerModel } from '../modules/customers/customer.model.js';
-import { seedDemoData } from '../seeds/demo-data.js';
+import { type SeedTimeline, seedDemoData } from '../seeds/demo-data.js';
 import { seedReferenceData } from '../seeds/reference-data.js';
 import { runTransactionWithIdentifier } from '../shared/identifiers.js';
 import type { Logger } from '../shared/logger.js';
@@ -88,6 +88,31 @@ export interface BootstrapSummary {
   readonly customers: number;
 }
 
+/** How many days of history the synthetic ledger covers. */
+export const HISTORY_DAYS = 30;
+
+/**
+ * A clock for seeding that starts `days` ago and is moved forward by the seeds, one
+ * ledger operation at a time, ending at the real clock. Each call is a millisecond later
+ * than the last, so records keep a strict order; it never passes the real clock.
+ */
+export function createHistoryClock(real: () => Date, days: number = HISTORY_DAYS): SeedTimeline {
+  const end = real().getTime();
+  const start = end - days * 86_400_000;
+  let base = start;
+  let ticks = 0;
+  return {
+    now: () => {
+      ticks += 1;
+      return new Date(Math.min(base + ticks, real().getTime()));
+    },
+    at: (progress) => {
+      base = Math.max(base, start + Math.min(Math.max(progress, 0), 1) * (end - start));
+      ticks = 0;
+    },
+  };
+}
+
 /** Reference data, personas, and the synthetic ledger; the target was already checked. */
 export async function seedDemoDatabase(
   auth: AuthDependencies,
@@ -98,8 +123,9 @@ export async function seedDemoDatabase(
   for (const persona of DEMO_PERSONAS) {
     if (await ensurePersona(persona, auth)) personasCreated += 1;
   }
-  await seedDemoData({ now: auth.now });
-  await seedDemoExtras({ now: auth.now });
+  const timeline = createHistoryClock(auth.now);
+  await seedDemoData({ now: auth.now, timeline, range: [0, 0.5] });
+  await seedDemoExtras({ now: auth.now, timeline, range: [0.5, 1] });
   const customers = await CustomerModel.countDocuments();
   logger.info('demo database ready', { personasCreated, customers });
   return { personasCreated, customers };
@@ -167,8 +193,6 @@ export interface MaintenanceOptions {
   readonly intervalMs?: number;
 }
 
-const FIRST_DEMO_NATIONAL_ID = '990000001';
-
 /** Starts the periodic check. The timer never keeps the process alive. */
 export function startDemoMaintenance({
   config,
@@ -183,10 +207,11 @@ export function startDemoMaintenance({
     if (running) return;
     running = true;
     try {
-      const seeded = await CustomerModel.findOne(
-        { nationalId: FIRST_DEMO_NATIONAL_ID },
-        { createdAt: 1 },
-      ).lean();
+      // The age of a seed is the age of its first employee: seeded customers and ledger
+      // rows are back-dated on purpose (createHistoryClock), employees never are.
+      const seeded = await EmployeeModel.findOne({}, { createdAt: 1 })
+        .sort({ createdAt: 1, _id: 1 })
+        .lean();
       const transactions = await odm.connection.collection('transactions').estimatedDocumentCount();
       const stale = seeded === null || auth.now().getTime() - seeded.createdAt.getTime() > maxAgeMs;
       if (stale || transactions > maxTransactions) {

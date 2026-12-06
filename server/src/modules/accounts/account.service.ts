@@ -303,6 +303,7 @@ export function createAccountService({ now }: Pick<AuthDependencies, 'now'>) {
           if (customer === null) throw customerNotFound();
           if (customer.status !== 'active') throw customerNotActive();
           if (!(await touchActiveCustomer(customerId, session))) throw customerNotActive();
+          const createdAt = new Date(now().getTime());
           const [account] = await AccountModel.create(
             [
               {
@@ -310,6 +311,10 @@ export function createAccountService({ now }: Pick<AuthDependencies, 'now'>) {
                 customerId,
                 accountType,
                 openedBy: actor.employeeId,
+                // The injected clock stamps the record (the demo back-dates its history); Mongoose types the
+                // timestamp field with an internal Date brand that no ordinary Date satisfies.
+                // eslint-disable-next-line @typescript-eslint/no-unsafe-class-instance-assignment
+                createdAt,
               },
             ],
             { session },

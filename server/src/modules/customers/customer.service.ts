@@ -226,6 +226,7 @@ export function createCustomerService({ now }: Pick<AuthDependencies, 'now'>) {
         'CUS',
         async (session, customerNumber) => {
           const actor = await confirmLiveActor(requester, ['customers.create'], now(), session);
+          const createdAt = new Date(now().getTime());
           const [customer] = await CustomerModel.create(
             [
               {
@@ -239,6 +240,10 @@ export function createCustomerService({ now }: Pick<AuthDependencies, 'now'>) {
                 address: input.address,
                 status: 'active',
                 createdBy: actor.employeeId,
+                // The injected clock stamps the record (the demo back-dates its history); Mongoose types the
+                // timestamp field with an internal Date brand that no ordinary Date satisfies.
+                // eslint-disable-next-line @typescript-eslint/no-unsafe-class-instance-assignment
+                createdAt,
               },
             ],
             { session },

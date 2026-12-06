@@ -423,6 +423,7 @@ export function createFinancialService(
         if (change === undefined) throw new FinancialIntegrityError('snapshot');
         return { accountId, ...change };
       });
+    const createdAt = new Date(now().getTime());
     const [created] = await TransactionModel.create(
       [
         {
@@ -436,6 +437,10 @@ export function createFinancialService(
           idempotencyKey: record.idempotencyKey,
           requestFingerprint: fingerprint,
           description,
+          // The injected clock stamps the record (the demo back-dates its history); Mongoose types the
+          // timestamp field with an internal Date brand that no ordinary Date satisfies.
+          // eslint-disable-next-line @typescript-eslint/no-unsafe-class-instance-assignment
+          createdAt,
         },
       ],
       { session },
@@ -658,6 +663,7 @@ export function createFinancialService(
             status: 'pending',
           }).session(session);
           if (pending !== null) throw unresolvedOperationExists();
+          const createdAt = new Date(now().getTime());
           const [created] = await FinancialOperationModel.create(
             [
               {
@@ -671,6 +677,10 @@ export function createFinancialService(
                 currency: CURRENCY,
                 description: request.description,
                 status: 'pending',
+                // The injected clock stamps the record (the demo back-dates its history); Mongoose types the
+                // timestamp field with an internal Date brand that no ordinary Date satisfies.
+                // eslint-disable-next-line @typescript-eslint/no-unsafe-class-instance-assignment
+                createdAt,
               },
             ],
             { session },

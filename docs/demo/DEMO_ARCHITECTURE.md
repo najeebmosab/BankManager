@@ -73,9 +73,20 @@ suspended, inactive), 17 accounts (active, frozen, closed; current and savings),
 and the audit entries those operations write. A database test proves that every balance equals
 its ledger and that a second seed adds nothing.
 
-Known limit: the application stamps records with the real clock, so all history is created at
-seed time and reports show activity on the seeding day, not a spread over weeks. Back-dating
-ledger rows was rejected: it would write timestamps outside the services that guarantee them.
+History over time (changed 2026-12-06): the services stamp customers, accounts, ledger
+transactions, and financial operations with the clock they are given (`createdAt`), which in
+production is the real clock. The demo seed gives them a clock that starts 30 days ago and is
+moved forward one ledger operation at a time, ending at the real clock
+(`createHistoryClock` in `server/src/demo/bootstrap.ts`). History is therefore created
+through the same services and guarantees as live activity; no stored timestamp is rewritten.
+Customers and accounts exist at the start of their part of the history, so no record predates
+what it depends on (a database test proves this, and that each account's balance chain follows
+its transactions). The seeding administrator's session is reopened as the clock moves, so it
+never expires mid-run.
+
+Known limits: audit entries, employees, and `updatedAt` values keep the real time (the audit
+writer has no clock; the audit log shows the seeding time). The age of a seed for the 6-hour
+reset is measured by its first employee, which is never back-dated.
 
 ## 6. Reset safeguards
 

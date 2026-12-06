@@ -212,11 +212,61 @@ export function requestOf(
   }
 }
 
+/**
+ * A back-dated clock for the hosted demo (docs/demo/DEMO_ARCHITECTURE.md §5). Progress 0 is
+ * the start of the history and 1 is now. The services stamp their records with the clock
+ * they are given, so history is created through them and no stored timestamp is rewritten.
+ */
+export interface SeedTimeline {
+  readonly now: () => Date;
+  /** Moves the clock to `progress` (0 to 1) of the history. Never moves past now. */
+  at(progress: number): void;
+}
+
+export interface SeedOptions extends Pick<AuthDependencies, 'now'> {
+  readonly timeline?: SeedTimeline;
+  /** The part of the history this seed covers, as progress values. */
+  readonly range?: readonly [from: number, to: number];
+}
+
+/**
+ * The seeding administrator's session, reopened when the (possibly back-dated) clock has
+ * moved far from the moment it was opened, so it never expires in the middle of a run.
+ */
+export function createActorHolder(adminId: Types.ObjectId, now: () => Date) {
+  let actor: AuthenticatedActor | undefined;
+  let openedAt = 0;
+  const close = async () => {
+    if (actor === undefined) return;
+    const { sessionId } = actor;
+    actor = undefined;
+    await runInTransaction(odm.connection, (session) =>
+      revokeSession(sessionId, 'logout', now(), session),
+    );
+  };
+  return {
+    async get(): Promise<AuthenticatedActor> {
+      const at = now().getTime();
+      if (actor === undefined || at < openedAt || at - openedAt > 30 * 60_000) {
+        await close();
+        actor = await openSession(adminId, now);
+        openedAt = at;
+      }
+      return actor;
+    },
+    close,
+  };
+}
+
 export async function seedDemoData({
-  now,
-}: Pick<AuthDependencies, 'now'>): Promise<DemoDataSummary> {
-  const actor = await openSession(await findAdministrator(), now);
+  now: realNow,
+  timeline,
+  range = [0, 0.5],
+}: SeedOptions): Promise<DemoDataSummary> {
+  const now = timeline?.now ?? realNow;
+  const holder = createActorHolder(await findAdministrator(), now);
   try {
+    timeline?.at(range[0]);
     const customers = createCustomerService({ now });
     const accounts = createAccountService({ now });
     const money = createFinancialService({ now });
@@ -241,7 +291,7 @@ export async function seedDemoData({
       let customerId = existing?._id;
       if (customerId === undefined) {
         const created = await customers.create(
-          actor,
+          await holder.get(),
           createCustomerBodySchema.parse({
             firstName: demo.firstName,
             lastName: demo.lastName,
@@ -261,7 +311,7 @@ export async function seedDemoData({
         .lean();
       for (const accountType of demo.accounts.slice(opened.length)) {
         const account = await accounts.open(
-          actor,
+          await holder.get(),
           customerId,
           accountType,
           requestIdOf(`account-${String(index + 1)}`),
@@ -281,6 +331,8 @@ export async function seedDemoData({
     let operationsExecuted = 0;
     let operationsReplayed = 0;
     for (const [index, operation] of DEMO_OPERATIONS.entries()) {
+      timeline?.at(range[0] + ((range[1] - range[0]) * (index + 1)) / DEMO_OPERATIONS.length);
+      const actor = await holder.get();
       const key = demoOperationKey(index);
       const request = requestOf(operation, accountIdOf, index);
       const requestId = requestIdOf(`operation-${String(index + 1)}`);
@@ -300,8 +352,6 @@ export async function seedDemoData({
     }
     return { customersCreated, accountsOpened, operationsExecuted, operationsReplayed };
   } finally {
-    await runInTransaction(odm.connection, (session) =>
-      revokeSession(actor.sessionId, 'logout', now(), session),
-    );
+    await holder.close();
   }
 }

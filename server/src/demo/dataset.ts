@@ -9,23 +9,21 @@ import { createHash } from 'node:crypto';
 import type { Types } from 'mongoose';
 import { AccountModel } from '../modules/accounts/account.model.js';
 import { createAccountService } from '../modules/accounts/account.service.js';
-import type { AuthDependencies } from '../modules/auth/dependencies.js';
 import { CustomerModel } from '../modules/customers/customer.model.js';
 import { createCustomerBodySchema } from '../modules/customers/customer.schemas.js';
 import { createCustomerService } from '../modules/customers/customer.service.js';
 import { createFinancialService } from '../modules/transactions/financial.service.js';
-import { odm, Types as ObjectIds } from '../shared/odm.js';
+import { Types as ObjectIds } from '../shared/odm.js';
 import {
+  createActorHolder,
   DemoDataError,
   type DemoOperation,
   findAdministrator,
-  openSession,
   requestIdOf,
   requestOf,
+  type SeedOptions,
   type Slot,
 } from '../seeds/demo-data.js';
-import { runInTransaction } from '../shared/transaction-runner.js';
-import { revokeSession } from '../modules/auth/session.service.js';
 
 type AccountType = 'current' | 'savings';
 interface ExtraCustomer {
@@ -116,10 +114,14 @@ export interface ExtraDatasetSummary {
 }
 
 export async function seedDemoExtras({
-  now,
-}: Pick<AuthDependencies, 'now'>): Promise<ExtraDatasetSummary> {
-  const actor = await openSession(await findAdministrator(), now);
+  now: realNow,
+  timeline,
+  range = [0.5, 1],
+}: SeedOptions): Promise<ExtraDatasetSummary> {
+  const now = timeline?.now ?? realNow;
+  const holder = createActorHolder(await findAdministrator(), now);
   try {
+    timeline?.at(range[0]);
     const customers = createCustomerService({ now });
     const accounts = createAccountService({ now });
     const money = createFinancialService({ now });
@@ -137,7 +139,7 @@ export async function seedDemoExtras({
       let customerId = existing?._id;
       if (customerId === undefined) {
         const created = await customers.create(
-          actor,
+          await holder.get(),
           createCustomerBodySchema.parse({
             firstName: extra.firstName,
             lastName: extra.lastName,
@@ -158,7 +160,7 @@ export async function seedDemoExtras({
         .lean();
       for (const type of extra.accounts.slice(opened.length)) {
         const account = await accounts.open(
-          actor,
+          await holder.get(),
           customerId,
           type,
           requestIdOf(`extra-account-${String(n)}`),
@@ -175,6 +177,9 @@ export async function seedDemoExtras({
     };
     const plan = planExtraOperations();
     for (const [index, operation] of plan.entries()) {
+      // Customers and accounts exist at the start of this part; the ledger spreads to now.
+      timeline?.at(range[0] + ((range[1] - range[0]) * (index + 1)) / (plan.length + 1));
+      const actor = await holder.get();
       const idempotencyKey = keyOf(index);
       const request = requestOf(operation, accountIdOf, 1_000 + index);
       await money.register(actor, idempotencyKey, request);
@@ -189,7 +194,7 @@ export async function seedDemoExtras({
     const frozen = AccountModel.findById(accountIdOf(FROZEN), { status: 1 }).lean();
     if ((await frozen)?.status === 'active') {
       await accounts.changeStatus(
-        actor,
+        await holder.get(),
         new ObjectIds.ObjectId(accountIdOf(FROZEN)),
         'freeze',
         requestIdOf('extra-freeze'),
@@ -199,7 +204,7 @@ export async function seedDemoExtras({
       const closed = await AccountModel.findById(accountIdOf(slot), { status: 1 }).lean();
       if (closed?.status === 'active') {
         await accounts.changeStatus(
-          actor,
+          await holder.get(),
           new ObjectIds.ObjectId(accountIdOf(slot)),
           'close',
           requestIdOf('extra-close'),
@@ -212,7 +217,7 @@ export async function seedDemoExtras({
       const current = await CustomerModel.findById(id, { status: 1 }).lean();
       if (current?.status === 'active') {
         await customers.changeStatus(
-          actor,
+          await holder.get(),
           id,
           extra.finalStatus,
           requestIdOf(`extra-status-${String(index)}`),
@@ -221,8 +226,6 @@ export async function seedDemoExtras({
     }
     return { customersCreated, operations: plan.length };
   } finally {
-    await runInTransaction(odm.connection, (session) =>
-      revokeSession(actor.sessionId, 'logout', now(), session),
-    );
+    await holder.close();
   }
 }

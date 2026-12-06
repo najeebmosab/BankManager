@@ -138,6 +138,30 @@ describe('demo entry', () => {
     expect(text).not.toMatch(/passwordHash|\$2[aby]\$/);
   });
 
+  it('ends a persona session two hours after it began, however often it is refreshed', async () => {
+    const { response } = await enter('auditor');
+    const cookies = (response.headers['set-cookie'] as unknown as string[]).map(
+      (line) => line.split(';')[0] ?? '',
+    );
+    const stored = await rawCollection(database.owner(), 'sessions')
+      .find({})
+      .sort({ _id: -1 })
+      .limit(1)
+      .next();
+    const lifetime =
+      (stored?.['expiresAt'] as Date).getTime() - (stored?.['createdAt'] as Date).getTime();
+    expect(lifetime).toBeLessThanOrEqual(2 * 60 * 60 * 1000);
+    const refresh = () =>
+      request(server).post(api('/auth/refresh')).set(CSRF).set('Cookie', cookies.join('; '));
+    expect((await refresh()).status).toBe(200);
+    clock.advance(2 * 60 * 60 * 1000 + 60_000);
+    try {
+      expect((await refresh()).status).toBe(401);
+    } finally {
+      clock.reset();
+    }
+  });
+
   it('requires the client origin and the CSRF header', async () => {
     const noHeader = await request(server)
       .post(api('/demo/session'))
@@ -294,6 +318,58 @@ describe('demo money and dataset', () => {
     );
     expect(customerStatuses).toStrictEqual(new Set(['active', 'suspended', 'inactive']));
     expect(transactions.length).toBeGreaterThan(40);
+  });
+
+  it('spreads its history over many days without breaking the ledger', async () => {
+    const owner = database.owner();
+    const transactions = await rawCollection(owner, 'transactions')
+      .find({})
+      .sort({ createdAt: 1, _id: 1 })
+      .toArray();
+    const accounts = new Map(
+      (await rawCollection(owner, 'accounts').find({}).toArray()).map((a) => [String(a['_id']), a]),
+    );
+    const customers = new Map(
+      (await rawCollection(owner, 'customers').find({}).toArray()).map((c) => [
+        String(c['_id']),
+        c,
+      ]),
+    );
+    const day = (value: unknown) => (value as Date).toISOString().slice(0, 10);
+    // At least two weeks of distinct activity days, none in the future.
+    expect(new Set(transactions.map((tx) => day(tx['createdAt']))).size).toBeGreaterThanOrEqual(14);
+    const newest = transactions.at(-1)?.['createdAt'] as Date;
+    expect(newest.getTime()).toBeLessThanOrEqual(Date.now());
+    // A record never predates the things it depends on, and each account's balance chain
+    // follows the order of its own transactions.
+    const running = new Map<string, bigint>();
+    for (const tx of transactions) {
+      for (const snapshot of tx['balanceSnapshots'] as {
+        accountId: unknown;
+        beforeMinor: bigint | number;
+        afterMinor: bigint | number;
+      }[]) {
+        const id = String(snapshot.accountId);
+        const account = accounts.get(id);
+        expect(account, id).toBeDefined();
+        expect((tx['createdAt'] as Date).getTime()).toBeGreaterThanOrEqual(
+          (account?.['createdAt'] as Date).getTime(),
+        );
+        const customer = customers.get(String(account?.['customerId']));
+        expect((account?.['createdAt'] as Date).getTime()).toBeGreaterThanOrEqual(
+          (customer?.['createdAt'] as Date).getTime(),
+        );
+        expect(BigInt(snapshot.beforeMinor), id).toBe(running.get(id) ?? 0n);
+        running.set(id, BigInt(snapshot.afterMinor));
+      }
+    }
+    // Employees are never back-dated: the maintenance timer measures the seed's age by them.
+    const firstEmployee = await rawCollection(owner, 'employees')
+      .find({})
+      .sort({ createdAt: 1 })
+      .limit(1)
+      .next();
+    expect(Date.now() - (firstEmployee?.['createdAt'] as Date).getTime()).toBeLessThan(60 * 60_000);
   });
 
   it('is repeatable: a second seed adds nothing', async () => {

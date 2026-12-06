@@ -71,6 +71,63 @@ describe('environment validation', () => {
     expect(errorMessage(source)).toContain(`- ${variable}:`);
   });
 
+  describe('the demo profile', () => {
+    it('is off unless it is named explicitly, even in production', () => {
+      expect(
+        parseEnv({ NODE_ENV: 'production', CLIENT_ORIGIN: 'https://bank.example.test' })
+          .deploymentProfile,
+      ).toBe('standard');
+      expect(
+        parseEnv({
+          NODE_ENV: 'production',
+          CLIENT_ORIGIN: 'https://bank.example.test',
+          DEPLOYMENT_PROFILE: 'standard',
+        }),
+      ).toMatchObject({
+        deploymentProfile: 'standard',
+        trustedProxyHops: 0,
+      });
+    });
+
+    it('runs only with NODE_ENV=production', () => {
+      for (const nodeEnv of ['development', 'test']) {
+        expect(errorMessage({ NODE_ENV: nodeEnv, DEPLOYMENT_PROFILE: 'demo' })).toContain(
+          'only with NODE_ENV=production',
+        );
+      }
+      expect(
+        parseEnv({
+          NODE_ENV: 'production',
+          CLIENT_ORIGIN: 'https://bank.example.test',
+          DEPLOYMENT_PROFILE: 'demo',
+        }),
+      ).toMatchObject({
+        deploymentProfile: 'demo',
+        trustedProxyHops: 1,
+      });
+    });
+
+    it('is the only profile that accepts a trusted proxy', () => {
+      expect(
+        errorMessage({
+          NODE_ENV: 'production',
+          CLIENT_ORIGIN: 'https://bank.example.test',
+          TRUSTED_PROXY_HOPS: '1',
+        }),
+      ).toContain('accepted only with the demo profile');
+    });
+
+    it('rejects an unknown profile name', () => {
+      expect(
+        errorMessage({
+          NODE_ENV: 'production',
+          CLIENT_ORIGIN: 'https://bank.example.test',
+          DEPLOYMENT_PROFILE: 'Demo',
+        }),
+      ).toContain('must be "standard" or "demo"');
+    });
+  });
+
   it('never includes a rejected value in the message', () => {
     const message = errorMessage({
       NODE_ENV: 'secret-mode',
