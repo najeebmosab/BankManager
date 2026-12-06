@@ -816,7 +816,9 @@ describe('API-12 optimistic concurrency (P6-03)', () => {
       const stale = await edit(actor.token, customer._id, { ...versionAt(customer), ...body });
       expect(stale.status).toBe(409);
       expect(errorOf(stale).code).toBe('CONCURRENT_MODIFICATION');
-      expect(stale.text).not.toMatch(/Stale|Newer|555/);
+      // The request id is random hex and may contain "555" by chance: leave it out.
+      const visible = JSON.stringify({ ...errorOf(stale), requestId: undefined });
+      expect(visible).not.toMatch(/Stale|Newer|555/);
     }
     expect(await stored(customer._id)).toStrictEqual(afterFirst);
     expect(await data.audits('customer.updated')).toHaveLength(1);

@@ -138,7 +138,7 @@ test('changes the profile and the password, and the password ends the session', 
   );
   await page.getByRole('button', { name: 'Save changes' }).click();
   expect((await saved).status()).toBe(200);
-  await expect(page.getByText('Profile saved')).toBeVisible();
+  await expect(page.getByText('Profile saved').first()).toBeVisible();
   await expect(accountMenu(page)).toHaveAttribute('aria-label', /Rima Nasser/);
 
   await page.getByRole('button', { name: 'Change password' }).click();
