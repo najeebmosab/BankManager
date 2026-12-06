@@ -70,6 +70,6 @@ describe('extended demo ledger plan', () => {
         balance.set(key(op.to), (balance.get(key(op.to)) ?? 0) + op.amountMinor);
       }
     }
-    expect(balance.get('2:0')).toBe(0); // the account that is closed is empty
+    expect([balance.get('2:0'), balance.get('4:0')]).toStrictEqual([0, 0]); // closed accounts are empty
   });
 });

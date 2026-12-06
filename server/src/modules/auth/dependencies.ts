@@ -44,7 +44,7 @@ export async function createAuthDependencies(
   return {
     config,
     passwords: await createPasswordService({ cost: config.bcryptCost, nodeEnv }),
-    blocklist: createBlocklistSource(config.blocklist, nodeEnv),
+    blocklist: createBlocklistSource(config.blocklist, nodeEnv, config.deploymentProfile),
     accessTokens: createAccessTokenService({
       secret: config.accessTokenSecret,
       issuer,

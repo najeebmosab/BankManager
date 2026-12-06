@@ -43,9 +43,11 @@ async function readSyntheticIndex(file: string): Promise<ReadonlySet<string>> {
 export function createBlocklistSource(
   config: BlocklistConfig,
   nodeEnv: AppConfig['nodeEnv'],
+  profile: AppConfig['deploymentProfile'] = 'standard',
 ): BlocklistSource {
-  // Configuration parsing refuses production first; this holds if it is bypassed.
-  if (nodeEnv === 'production') {
+  // Configuration parsing refuses production first; this holds if it is bypassed. The
+  // demo profile is the one exception: no password can be set there (S4-9, demo review).
+  if (nodeEnv === 'production' && !(profile === 'demo' && config.mode === 'rules-only')) {
     throw new Error('No approved compromised-password source exists for production.');
   }
   if (config.mode === 'rules-only') {

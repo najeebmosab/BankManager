@@ -88,13 +88,11 @@ export interface BootstrapSummary {
   readonly customers: number;
 }
 
-export async function bootstrapDemoDatabase(
-  config: DatabaseConfig,
+/** Reference data, personas, and the synthetic ledger; the target was already checked. */
+export async function seedDemoDatabase(
   auth: AuthDependencies,
   logger: Logger,
 ): Promise<BootstrapSummary> {
-  assertDemoTarget(config, odm.connection);
-  await initializeSchema(odm.connection);
   await seedReferenceData();
   let personasCreated = 0;
   for (const persona of DEMO_PERSONAS) {
@@ -105,6 +103,16 @@ export async function bootstrapDemoDatabase(
   const customers = await CustomerModel.countDocuments();
   logger.info('demo database ready', { personasCreated, customers });
   return { personasCreated, customers };
+}
+
+export async function bootstrapDemoDatabase(
+  config: DatabaseConfig,
+  auth: AuthDependencies,
+  logger: Logger,
+): Promise<BootstrapSummary> {
+  assertDemoTarget(config, odm.connection);
+  await initializeSchema(odm.connection);
+  return seedDemoDatabase(auth, logger);
 }
 
 /** The collections a reset empties: everything the application writes. */
@@ -119,8 +127,17 @@ const RESETTABLE = [
   'roles',
   'permissions',
   'settings',
-  'counters',
 ] as const;
+
+/** Deletes the documents of every application collection. The caller checked the target. */
+export async function emptyDemoCollections(db: NonNullable<Connection['db']>): Promise<void> {
+  const existing = new Set(
+    (await db.listCollections({}, { nameOnly: true }).toArray()).map((entry) => entry.name),
+  );
+  for (const name of RESETTABLE) {
+    if (existing.has(name)) await db.collection(name).deleteMany({});
+  }
+}
 
 /**
  * Empties the demo database and seeds it again. Visitors lose their sessions and their
@@ -134,10 +151,7 @@ export async function resetDemoDatabase(
   assertDemoTarget(config, odm.connection);
   const db = odm.connection.db;
   if (db === undefined) throw new DemoTargetError('no database connection');
-  const existing = new Set((await db.listCollections({}, { nameOnly: true }).toArray()).map((c) => c.name));
-  for (const name of RESETTABLE) {
-    if (existing.has(name)) await db.collection(name).deleteMany({});
-  }
+  await emptyDemoCollections(db);
   logger.warn('demo database emptied; seeding again', {});
   return bootstrapDemoDatabase(config, auth, logger);
 }
@@ -169,7 +183,10 @@ export function startDemoMaintenance({
     if (running) return;
     running = true;
     try {
-      const seeded = await CustomerModel.findOne({ nationalId: FIRST_DEMO_NATIONAL_ID }, { createdAt: 1 }).lean();
+      const seeded = await CustomerModel.findOne(
+        { nationalId: FIRST_DEMO_NATIONAL_ID },
+        { createdAt: 1 },
+      ).lean();
       const transactions = await odm.connection.collection('transactions').estimatedDocumentCount();
       const stale = seeded === null || auth.now().getTime() - seeded.createdAt.getTime() > maxAgeMs;
       if (stale || transactions > maxTransactions) {

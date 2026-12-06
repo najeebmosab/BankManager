@@ -46,7 +46,12 @@ export function demoRoutes(auth: AuthDependencies, logger: Logger): ApiRoute[] {
   };
 
   return [
-    { method: 'get', path: '/demo/config', access: { kind: 'public', csrf: false }, handlers: [config] },
+    {
+      method: 'get',
+      path: '/demo/config',
+      access: { kind: 'public', csrf: false },
+      handlers: [config],
+    },
     {
       method: 'post',
       path: '/demo/session',

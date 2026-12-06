@@ -142,7 +142,10 @@ function crossChecks(
 
   if (profile === 'demo') return [...problems, ...demoChecks(env, url)];
   if (env.MAIL_TRANSPORT !== 'file' || env.MAIL_OUTBOX_DIR === undefined) {
-    problems.push(['MAIL_TRANSPORT', 'must be "file" with MAIL_OUTBOX_DIR outside the demo profile']);
+    problems.push([
+      'MAIL_TRANSPORT',
+      'must be "file" with MAIL_OUTBOX_DIR outside the demo profile',
+    ]);
     return problems;
   }
 

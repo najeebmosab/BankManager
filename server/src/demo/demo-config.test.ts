@@ -71,9 +71,9 @@ describe('demo profile: authentication settings', () => {
   });
 
   it('still requires https, distinct secrets, and an explicit blocklist mode', () => {
-    expect(refusal(() => parseAuthEnv(authEnv({ APP_BASE_URL: 'http://x.test' }), 'production', 'demo'))).toContain(
-      'https',
-    );
+    expect(
+      refusal(() => parseAuthEnv(authEnv({ APP_BASE_URL: 'http://x.test' }), 'production', 'demo')),
+    ).toContain('https');
     const same = randomBytes(32).toString('base64url');
     expect(
       refusal(() =>
@@ -85,27 +85,37 @@ describe('demo profile: authentication settings', () => {
       ),
     ).toContain('must differ');
     expect(
-      refusal(() => parseAuthEnv(authEnv({ PASSWORD_BLOCKLIST_MODE: undefined }), 'production', 'demo')),
+      refusal(() =>
+        parseAuthEnv(authEnv({ PASSWORD_BLOCKLIST_MODE: undefined }), 'production', 'demo'),
+      ),
     ).toContain('PASSWORD_BLOCKLIST');
   });
 
   it('refuses a mail transport in the demo profile', () => {
     expect(
       refusal(() =>
-        parseAuthEnv(authEnv({ MAIL_TRANSPORT: 'file', MAIL_OUTBOX_DIR: '.local/mail' }), 'production', 'demo'),
+        parseAuthEnv(
+          authEnv({ MAIL_TRANSPORT: 'file', MAIL_OUTBOX_DIR: '.local/mail' }),
+          'production',
+          'demo',
+        ),
       ),
     ).toContain('MAIL_TRANSPORT');
   });
 
   it('keeps ordinary production closed: no blocklist source, no mail transport', () => {
-    const message = refusal(() => parseAuthEnv(authEnv({ MAIL_TRANSPORT: 'file', MAIL_OUTBOX_DIR: '.local/m' }), 'production'));
+    const message = refusal(() =>
+      parseAuthEnv(authEnv({ MAIL_TRANSPORT: 'file', MAIL_OUTBOX_DIR: '.local/m' }), 'production'),
+    );
     expect(message).toContain('no approved compromised-password source exists');
     expect(refusal(() => parseAuthEnv(authEnv(), 'production'))).toContain('MAIL_TRANSPORT');
   });
 
   it('refuses the disabled transport in development', () => {
     expect(
-      refusal(() => parseAuthEnv(authEnv({ APP_BASE_URL: 'http://localhost:5173' }), 'development')),
+      refusal(() =>
+        parseAuthEnv(authEnv({ APP_BASE_URL: 'http://localhost:5173' }), 'development'),
+      ),
     ).toContain('MAIL_TRANSPORT');
   });
 });
@@ -125,21 +135,19 @@ describe('demo profile: database settings', () => {
     expect(JSON.stringify({ ...config, password: '' })).not.toContain('mongodb+srv');
   });
 
-  it.each([
-    ['bankmanager_dev'],
-    ['bankmanager_test'],
-    ['bankmanager'],
-    ['_demo'],
-  ])('refuses the database name %s', (database) => {
-    expect(refusal(() => parseDemoDatabaseEnv(dbEnv({ MONGODB_DEMO_DATABASE: database })))).toContain(
-      'MONGODB_DEMO_DATABASE',
-    );
-  });
+  it.each([['bankmanager_dev'], ['bankmanager_test'], ['bankmanager'], ['_demo']])(
+    'refuses the database name %s',
+    (database) => {
+      expect(
+        refusal(() => parseDemoDatabaseEnv(dbEnv({ MONGODB_DEMO_DATABASE: database }))),
+      ).toContain('MONGODB_DEMO_DATABASE');
+    },
+  );
 
   it('refuses a host that is not an Atlas cluster name', () => {
-    expect(refusal(() => parseDemoDatabaseEnv(dbEnv({ MONGODB_DEMO_SRV_HOST: 'evil.example.com' })))).toContain(
-      'SRV_HOST',
-    );
+    expect(
+      refusal(() => parseDemoDatabaseEnv(dbEnv({ MONGODB_DEMO_SRV_HOST: 'evil.example.com' }))),
+    ).toContain('SRV_HOST');
   });
 
   it('keeps remote hosts refused for every other mode', () => {

@@ -37,7 +37,12 @@ interface ExtraCustomer {
 }
 
 const EXTRA_CUSTOMERS: readonly ExtraCustomer[] = [
-  { firstName: 'Lior', lastName: 'Demo-Mizrahi', accounts: ['current', 'savings'], finalStatus: 'suspended' },
+  {
+    firstName: 'Lior',
+    lastName: 'Demo-Mizrahi',
+    accounts: ['current', 'savings'],
+    finalStatus: 'suspended',
+  },
   { firstName: 'Rana', lastName: 'Demo-Saleh', accounts: ['current'] },
   { firstName: 'Eitan', lastName: 'Demo-Katz', accounts: ['savings'] },
   { firstName: 'Layla', lastName: 'Demo-Haddad', accounts: ['current', 'savings'] },
@@ -46,7 +51,11 @@ const EXTRA_CUSTOMERS: readonly ExtraCustomer[] = [
 ];
 /** Customer index (within the extras) whose single account is frozen / closed at the end. */
 const FROZEN: Slot = [1, 0];
-const CLOSED: Slot = [2, 0];
+/** Emptied and closed; the inactive customer must hold no open account (BR-CUS). */
+const CLOSED: readonly Slot[] = [
+  [2, 0],
+  [4, 0],
+];
 const FIRST_EXTRA_NUMBER = 7;
 
 /** A deterministic ledger: every spend is covered by the simulated balance before it. */
@@ -85,9 +94,12 @@ export function planExtraOperations(): readonly DemoOperation[] {
       balance.set(key(to), (balance.get(key(to)) ?? 0) + amountMinor);
     }
   }
-  // The account that will be closed is emptied first.
-  const remaining = balance.get(key(CLOSED)) ?? 0;
-  if (remaining > 0) operations.push({ operation: 'withdrawal', from: CLOSED, amountMinor: remaining });
+  // The accounts that will be closed are emptied first.
+  for (const slot of CLOSED) {
+    const remaining = balance.get(key(slot)) ?? 0;
+    if (remaining > 0)
+      operations.push({ operation: 'withdrawal', from: slot, amountMinor: remaining });
+  }
   return operations;
 }
 
@@ -145,7 +157,12 @@ export async function seedDemoExtras({
         .sort({ createdAt: 1, _id: 1 })
         .lean();
       for (const type of extra.accounts.slice(opened.length)) {
-        const account = await accounts.open(actor, customerId, type, requestIdOf(`extra-account-${String(n)}`));
+        const account = await accounts.open(
+          actor,
+          customerId,
+          type,
+          requestIdOf(`extra-account-${String(n)}`),
+        );
         opened.push({ _id: new ObjectIds.ObjectId(account.id) });
       }
       accountIds.push(opened.map((account) => account._id.toHexString()));
@@ -161,23 +178,45 @@ export async function seedDemoExtras({
       const idempotencyKey = keyOf(index);
       const request = requestOf(operation, accountIdOf, 1_000 + index);
       await money.register(actor, idempotencyKey, request);
-      await money.executeByKey(actor, idempotencyKey, request, requestIdOf(`extra-op-${String(index)}`));
+      await money.executeByKey(
+        actor,
+        idempotencyKey,
+        request,
+        requestIdOf(`extra-op-${String(index)}`),
+      );
     }
 
     const frozen = AccountModel.findById(accountIdOf(FROZEN), { status: 1 }).lean();
     if ((await frozen)?.status === 'active') {
-      await accounts.changeStatus(actor, new ObjectIds.ObjectId(accountIdOf(FROZEN)), 'freeze', requestIdOf('extra-freeze'));
+      await accounts.changeStatus(
+        actor,
+        new ObjectIds.ObjectId(accountIdOf(FROZEN)),
+        'freeze',
+        requestIdOf('extra-freeze'),
+      );
     }
-    const closed = AccountModel.findById(accountIdOf(CLOSED), { status: 1 }).lean();
-    if ((await closed)?.status === 'active') {
-      await accounts.changeStatus(actor, new ObjectIds.ObjectId(accountIdOf(CLOSED)), 'close', requestIdOf('extra-close'));
+    for (const slot of CLOSED) {
+      const closed = await AccountModel.findById(accountIdOf(slot), { status: 1 }).lean();
+      if (closed?.status === 'active') {
+        await accounts.changeStatus(
+          actor,
+          new ObjectIds.ObjectId(accountIdOf(slot)),
+          'close',
+          requestIdOf('extra-close'),
+        );
+      }
     }
     for (const [index, extra] of EXTRA_CUSTOMERS.entries()) {
       const id = customerIds[index];
       if (extra.finalStatus === undefined || id === undefined) continue;
       const current = await CustomerModel.findById(id, { status: 1 }).lean();
       if (current?.status === 'active') {
-        await customers.changeStatus(actor, id, extra.finalStatus, requestIdOf(`extra-status-${String(index)}`));
+        await customers.changeStatus(
+          actor,
+          id,
+          extra.finalStatus,
+          requestIdOf(`extra-status-${String(index)}`),
+        );
       }
     }
     return { customersCreated, operations: plan.length };

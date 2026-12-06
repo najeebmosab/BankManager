@@ -4,7 +4,13 @@
  * seed stores the hash of 32 random bytes and discards the plain value. Authorization
  * still comes from the role's permissions, never from these keys.
  */
-export const DEMO_PERSONA_KEYS = ['manager', 'teller', 'service', 'auditor', 'administrator'] as const;
+export const DEMO_PERSONA_KEYS = [
+  'manager',
+  'teller',
+  'service',
+  'auditor',
+  'administrator',
+] as const;
 export type DemoPersonaKey = (typeof DEMO_PERSONA_KEYS)[number];
 
 export interface DemoPersona {
