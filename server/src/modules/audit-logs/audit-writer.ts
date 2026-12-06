@@ -151,6 +151,9 @@ const RULES = {
   'role.created': { entityType: 'Role', actor: 'required', fields: ROLE_FIELDS },
   'role.updated': { entityType: 'Role', actor: 'required', fields: ROLE_FIELDS },
   'role.deleted': { entityType: 'Role', actor: 'required', fields: { name: 'text' } },
+  // Stage 10 settings (API-49). The settings record has the string ID `system`, so its
+  // entry has no entity ID (08 §4.8). The bank name may be recorded (BR-AUD-03).
+  'settings.updated': { entityType: 'settings', actor: 'required', fields: { bankName: 'text' } },
 } as const satisfies Partial<Record<AuditLog['action'], ActionRule>>;
 
 export type TransactionalAuditAction = keyof typeof RULES;
@@ -167,8 +170,11 @@ export interface AuditEntry {
   readonly action: TransactionalAuditAction;
   /** The authenticated employee, or `null` when there is none. */
   readonly actorId: AuditId | null;
-  /** The employee, role, customer, or for logout and reuse detection the session, affected. */
-  readonly entityId: AuditId;
+  /**
+   * The employee, role, customer, or for logout and reuse detection the session, affected.
+   * `null` for the settings record only, which has no ObjectId (08 §4.8).
+   */
+  readonly entityId: AuditId | null;
   readonly requestId: string;
   /** A field whose `from` equals its `to` is left out. */
   readonly changes?: Readonly<Record<string, AuditFieldChange>>;
@@ -260,10 +266,13 @@ export function buildAuditRecord(entry: AuditEntry): AuditRecord {
     throw new AuditWriteError('the action is not written by this function');
   }
   const rule: ActionRule = RULES[entry.action];
-  const entityId = objectId(entry.entityId);
+  if ((rule.entityType === 'settings') !== (entry.entityId === null)) {
+    throw new AuditWriteError('the entity does not fit this action');
+  }
+  const entityId = entry.entityId === null ? null : objectId(entry.entityId);
   const employeeId = entry.actorId === null ? null : objectId(entry.actorId);
   const actorAccepted = {
-    self: employeeId?.equals(entityId) === true,
+    self: entityId !== null && employeeId?.equals(entityId) === true,
     required: employeeId !== null,
     none: employeeId === null,
     optional: true,

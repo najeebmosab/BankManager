@@ -49,6 +49,14 @@ const SECTION_MODULES: Readonly<Record<string, () => Promise<Pick<RouteObject, '
     import('@/features/transactions/TransactionsPage').then(({ TransactionsPage }) => ({
       Component: TransactionsPage,
     })),
+  '/audit-logs': () =>
+    import('@/features/audit-logs/AuditLogsPage').then(({ AuditLogsPage }) => ({
+      Component: AuditLogsPage,
+    })),
+  '/settings': () =>
+    import('@/features/settings/SettingsPage').then(({ SettingsPage }) => ({
+      Component: SettingsPage,
+    })),
   '/reports': () =>
     import('@/features/reports/ReportsPage').then(({ ReportsPage }) => ({
       Component: ReportsPage,
@@ -133,15 +141,15 @@ export const routes: RouteObject[] = [
             handle: RECOVERY_PAGE.handle,
             hydrateFallbackElement: <></>,
           },
-          page(
-            PROFILE_PAGE.path,
-            <PlaceholderPage
-              key={PROFILE_PAGE.path}
-              title={PROFILE_PAGE.handle.title}
-              description="Profile details and password changes will be added in a later stage."
-            />,
-            PROFILE_PAGE.handle,
-          ),
+          {
+            path: PROFILE_PAGE.path,
+            lazy: () =>
+              import('@/features/profile/ProfilePage').then(({ ProfilePage }) => ({
+                Component: ProfilePage,
+              })),
+            handle: PROFILE_PAGE.handle,
+            hydrateFallbackElement: <></>,
+          },
           systemPage('403', 'Access denied', <ForbiddenPage />),
           systemPage('*', 'Page not found', <NotFoundPage />, { anonymous: true }),
         ],

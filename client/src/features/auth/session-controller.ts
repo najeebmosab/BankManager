@@ -16,7 +16,8 @@ import { type Credentials, type Me, meSchema } from './me';
 import type { SessionMessage, TabCoordinator } from './tab-coordination';
 
 /** Why the visitor is signed out; `none` is a visit without a session. */
-export type SignedOutReason = 'none' | 'signed-out' | 'session-expired';
+/** `password-changed`: the employee changed their password; every session ended (AUTH-01). */
+export type SignedOutReason = 'none' | 'signed-out' | 'session-expired' | 'password-changed';
 
 export type SessionState =
   | { status: 'restoring' }
@@ -46,6 +47,10 @@ export interface SessionController {
   /** Signed out only when the server confirmed it; otherwise nothing changes. */
   signOut: () => Promise<SignOutResult>;
   dismissPermissionsNotice: () => void;
+  /** The server confirmed new profile data (API-05): the shell shows it at once. */
+  updateUser: (user: Me) => void;
+  /** API-08 revoked every session, this one included: continue at sign-in with a notice. */
+  endAfterPasswordChange: () => void;
   /** For every Bearer request of a feature. */
   readonly api: ApiClient;
   readonly recovery: RecoveryApi;
@@ -361,6 +366,15 @@ export function createSessionController({
         });
       leaving = attempt;
       return attempt;
+    },
+    updateUser(user) {
+      if (state.status === 'signed-in' && state.user.id === user.id) setState({ ...state, user });
+    },
+    endAfterPasswordChange() {
+      if (state.status !== 'signed-in') return;
+      end('password-changed');
+      cookieOwner = null;
+      tabs.announce({ type: 'signed-out' });
     },
     dismissPermissionsNotice() {
       if (state.status === 'signed-in' && state.permissionsChanged) {

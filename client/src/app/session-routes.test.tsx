@@ -278,9 +278,12 @@ describe('permission gates', () => {
       '/customers',
     );
     // The refused page requests no data. The shell asks only for the employee's own
-    // pending operation (API-52, D-07), which every employee may read.
+    // pending operation (API-52, D-07) and the bank name (API-48), which every employee
+    // may read.
     expect(
-      api.sent.map((r) => r.path).filter((path) => path !== '/transactions/operations/pending'),
+      api.sent
+        .map((r) => r.path)
+        .filter((path) => path !== '/transactions/operations/pending' && path !== '/settings'),
     ).toEqual(['/auth/refresh']);
     expect(api.sent.map((r) => r.path)).toContain('/transactions/operations/pending');
   });

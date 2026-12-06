@@ -12,6 +12,10 @@ import { employeeRoutes } from './modules/employees/employee.routes.js';
 import { createFinancialService } from './modules/transactions/financial.service.js';
 import { transactionRoutes } from './modules/transactions/transaction.routes.js';
 import { createTransactionService } from './modules/transactions/transaction.service.js';
+import { auditLogRoutes } from './modules/audit-logs/audit-log.routes.js';
+import { createAuditLogService } from './modules/audit-logs/audit-log.service.js';
+import { settingsRoutes } from './modules/settings/settings.routes.js';
+import { createSettingsService } from './modules/settings/settings.service.js';
 import { reportRoutes } from './modules/reports/report.routes.js';
 import { createReportService } from './modules/reports/report.service.js';
 import { roleRoutes } from './modules/roles/role.routes.js';
@@ -36,5 +40,7 @@ export function apiV1Routes(
     ...roleRoutes(createRoleService(auth)),
     ...dashboardRoutes(createDashboardService(auth)),
     ...reportRoutes(createReportService(auth)),
+    ...auditLogRoutes(createAuditLogService()),
+    ...settingsRoutes(createSettingsService(auth)),
   ];
 }

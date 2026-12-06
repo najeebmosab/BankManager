@@ -30,6 +30,7 @@ const EXPECTED: Readonly<
         | 'Account'
         | 'Transaction'
         | 'FinancialOperation'
+        | 'settings'
       ),
       Actor,
     ]
@@ -65,12 +66,21 @@ const EXPECTED: Readonly<
   'role.created': ['Role', 'other'],
   'role.updated': ['Role', 'other'],
   'role.deleted': ['Role', 'other'],
+  // Stage 10: the settings record has no ObjectId, so its entries have a null entity ID.
+  'settings.updated': ['settings', 'other'],
 };
 
 const ENTITY_IDS: Readonly<
   Record<
-    'Session' | 'Role' | 'Employee' | 'Customer' | 'Account' | 'Transaction' | 'FinancialOperation',
-    InstanceType<typeof Types.ObjectId>
+    | 'Session'
+    | 'Role'
+    | 'Employee'
+    | 'Customer'
+    | 'Account'
+    | 'Transaction'
+    | 'FinancialOperation'
+    | 'settings',
+    InstanceType<typeof Types.ObjectId> | null
   >
 > = {
   Customer: customer,
@@ -80,6 +90,7 @@ const ENTITY_IDS: Readonly<
   Session: sessionId,
   Role: role,
   Employee: employee,
+  settings: null,
 };
 const ACTIONS = Object.keys(EXPECTED) as TransactionalAuditAction[];
 

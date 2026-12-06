@@ -22,8 +22,8 @@ describe('T-API-02 unknown routes', () => {
   it.each([
     ['get', '/missing'],
     ['get', '/api/v1'],
-    // Not implemented before Stage 10 (the dashboard and reports exist since Stage 09).
-    ['get', '/api/v1/audit-logs'],
+    // No audit entry route exists beside the list (BR-AUD-05).
+    ['get', '/api/v1/audit-logs/unknown/entry'],
     // A path that exists, with a method that does not.
     ['get', '/api/v1/auth/login'],
     ['post', '/api/v1/auth/unknown'],

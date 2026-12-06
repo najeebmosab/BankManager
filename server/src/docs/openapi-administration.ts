@@ -24,7 +24,15 @@ export interface AdministrationOperation {
   readonly operationId: string;
   readonly summary: string;
   readonly tag:
-    'Customers' | 'Accounts' | 'Transactions' | 'Employees' | 'Roles' | 'Dashboard' | 'Reports';
+    | 'Customers'
+    | 'Accounts'
+    | 'Transactions'
+    | 'Employees'
+    | 'Roles'
+    | 'Dashboard'
+    | 'Reports'
+    | 'Audit logs'
+    | 'Settings';
   readonly permission: string;
   readonly path?: 'id';
   readonly query?: z.ZodObject;

@@ -59,6 +59,12 @@ function Notice({ id, notice, returnPageTitle }: SignInContextValue & { id: stri
   switch (notice) {
     case 'signed-out':
       return <Alert id={id} tone="success" title="You are signed out" live />;
+    case 'password-changed':
+      return (
+        <Alert id={id} tone="success" title="Your password was changed" live>
+          <p>Sign in with your new password. You were signed out on every device.</p>
+        </Alert>
+      );
     case 'session-expired':
       return (
         <Alert id={id} tone="info" title="Your session ended" live>

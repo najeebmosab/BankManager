@@ -3,6 +3,7 @@ import { useLocation } from 'react-router';
 import { Banner } from '@/components/feedback/Banner';
 import { PermissionsChangedBanner } from '@/components/feedback/PermissionsChangedBanner';
 import { useSessionController, useSignedIn } from '@/features/auth/session-context';
+import { useSettings } from '@/features/settings/settings-api';
 import { PendingOperationWarning } from '@/features/transactions/PendingOperationWarning';
 import { useOptionalToast } from '@/hooks/use-toast';
 import { PRODUCT_NAME } from '@/layouts/shell-session';
@@ -14,6 +15,9 @@ export const SIGN_OUT_FAILED =
 /** The shell of the signed-in employee, filled from `/auth/me`. */
 export function AppShell() {
   const { user, permissionsChanged } = useSignedIn();
+  // API-48: any active employee may read it; until it arrives, or if it fails, the
+  // product name is shown.
+  const settings = useSettings();
   const controller = useSessionController();
   const toast = useOptionalToast();
   const { pathname } = useLocation();
@@ -56,8 +60,7 @@ export function AppShell() {
         lastName: user.lastName,
         email: user.email,
         roleName: user.role.name,
-        // The configured bank name arrives with API-48 (Stage 10).
-        bankName: PRODUCT_NAME,
+        bankName: settings.data?.bankName ?? PRODUCT_NAME,
       }}
       permissions={permissions}
       banner={

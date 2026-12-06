@@ -44,6 +44,9 @@ beforeAll(async () => {
     import('@/features/accounts/AccountDetailsPage'),
     import('@/features/dashboard/DashboardPage'),
     import('@/features/reports/ReportsPage'),
+    import('@/features/audit-logs/AuditLogsPage'),
+    import('@/features/settings/SettingsPage'),
+    import('@/features/profile/ProfilePage'),
   ]);
 });
 
@@ -94,22 +97,13 @@ describe('application routes', () => {
   });
 
   it.each([
-    ['/audit-logs', 'Audit Logs'],
-    ['/settings', 'Settings'],
-    ['/profile', 'My profile'],
-  ])('shows the placeholder page at %s', async (path, title) => {
-    renderAt(path);
-
-    expect(await heading(title)).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Not available yet' })).toBeInTheDocument();
-    expect(document.title).toBe(`${title} · BankManager`);
-  });
-
-  it.each([
     ['/employees', 'Employees'],
     ['/roles', 'Roles & Permissions'],
     ['/accounts', 'Accounts'],
     ['/transactions', 'Transactions'],
+    ['/audit-logs', 'Audit Logs'],
+    ['/settings', 'Settings'],
+    ['/profile', 'My profile'],
   ])('shows the implemented page at %s instead of a placeholder', async (path, title) => {
     renderAt(path);
 

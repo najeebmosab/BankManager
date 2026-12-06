@@ -54,6 +54,8 @@ describe('API documentation (OI-14)', () => {
       '/api/v1/reports/customers',
       '/api/v1/reports/accounts',
       '/api/v1/reports/employees',
+      '/api/v1/audit-logs',
+      '/api/v1/settings',
     ]);
     expect(document.info.version).toBe(packageJson.version);
   });
@@ -155,7 +157,7 @@ describe('API-01 to 13 and 28 to 39 in the document', () => {
     );
 
     expect(operations.map(({ name }) => name).sort()).toStrictEqual(registered.sort());
-    expect(operations).toHaveLength(52);
+    expect(operations).toHaveLength(55);
   });
 
   it('closes every request body, with the fields of the validation schema', () => {
@@ -226,6 +228,7 @@ describe('API-01 to 13 and 28 to 39 in the document', () => {
       'patch /api/v1/employees/{id}/role': ['roleId'],
       'post /api/v1/roles': ['name', 'description', 'permissionKeys'],
       'patch /api/v1/roles/{id}': ['name', 'description', 'permissionKeys'],
+      'patch /api/v1/settings': ['bankName'],
     });
   });
 
@@ -281,6 +284,9 @@ describe('API-01 to 13 and 28 to 39 in the document', () => {
       'get /api/v1/reports/customers',
       'get /api/v1/reports/accounts',
       'get /api/v1/reports/employees',
+      'get /api/v1/audit-logs',
+      'get /api/v1/settings',
+      'patch /api/v1/settings',
     ]);
   });
 

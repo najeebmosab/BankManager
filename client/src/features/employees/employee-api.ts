@@ -59,7 +59,7 @@ export function employeeListPath(params: EmployeeListParams): `/${string}` {
 
 const employeePath = (id: string): `/${string}` => `/employees/${encodeURIComponent(id)}`;
 
-export function useEmployeeList(params: EmployeeListParams) {
+export function useEmployeeList(params: EmployeeListParams, options: { enabled?: boolean } = {}) {
   const api = useApiClient();
   return useQuery({
     queryKey: employeeKeys.list(params),
@@ -68,6 +68,7 @@ export function useEmployeeList(params: EmployeeListParams) {
       api.request(employeeListPath(params), { schema: employeePageSchema, envelope: true, signal }),
     // Filter changes keep the previous rows, marked as updating (05, section 6).
     placeholderData: keepPreviousData,
+    enabled: options.enabled ?? true,
   });
 }
 
