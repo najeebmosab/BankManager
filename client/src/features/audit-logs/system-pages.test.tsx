@@ -13,6 +13,7 @@ import {
   renderApp,
   stubLayout,
 } from '@/features/accounts/testing/account-test-kit';
+import { customerDetailDto } from '@/features/customers/testing/customer-test-kit';
 import { ok, refusal } from '@/test/session';
 
 const SETTINGS = 'GET /settings';
@@ -247,5 +248,34 @@ describe('PRF-01 and PRF-02 profile and password', () => {
     );
     await userEvent.click(within(dialog).getByRole('button', { name: 'Change password' }));
     expect(await screen.findByText('The current password is not correct.')).toBeVisible();
+  });
+});
+
+describe('CUS-05 customer activity', () => {
+  const customer = customerDetailDto(1);
+  const profile = `GET /customers/${customer.id}`;
+
+  it('is absent, and requests nothing, without auditLogs.view', async () => {
+    const admin = adminApi(['customers.view'], {
+      [profile]: () => ok(customer),
+      [AUDIT]: () => list([]),
+    });
+    renderApp(`/customers/${customer.id}?section=activity`, admin);
+    await screen.findByRole('navigation', { name: 'Customer sections' });
+    expect(screen.queryByRole('link', { name: 'Activity' })).toBeNull();
+    expect(admin.sent(AUDIT)).toHaveLength(0);
+  });
+
+  it('lists the activity of this customer only, with its record ID and type', async () => {
+    const admin = adminApi(['customers.view', 'auditLogs.view'], {
+      [profile]: () => ok(customer),
+      [AUDIT]: () => list([entry(1, { entityId: customer.id })]),
+    });
+    renderApp(`/customers/${customer.id}?section=activity`, admin);
+    const table = await screen.findByRole('table', { name: 'Activity of this customer' });
+    expect(within(table).getAllByText('Customer updated').length).toBeGreaterThan(0);
+    const request = admin.sent(AUDIT)[0];
+    expect(request?.query.get('entityType')).toBe('Customer');
+    expect(request?.query.get('entityId')).toBe(customer.id);
   });
 });

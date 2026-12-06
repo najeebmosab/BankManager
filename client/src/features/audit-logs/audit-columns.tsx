@@ -54,3 +54,10 @@ export const auditColumns = column.columns([
     cell: (info) => <ClippedCell value={info.getValue()} />,
   }),
 ]);
+
+/** CUS-05: the record is the customer, so only time, action, and employee are shown. */
+export const customerActivityColumns = column.columns([
+  auditColumns[0],
+  auditColumns[1],
+  auditColumns[2],
+]);

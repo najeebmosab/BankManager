@@ -11,6 +11,7 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { StatusBadge } from '@/components/ui/status-badge';
 import { LinkTabs } from '@/components/ui/tabs';
+import { CustomerActivitySection } from '@/features/audit-logs/CustomerActivitySection';
 import { CustomerAccountsSection } from '@/features/accounts/CustomerAccountsSection';
 import { CustomerTransactionsSection } from '@/features/transactions/CustomerTransactionsSection';
 import { customerTransactionsPath } from '@/features/transactions/transaction-api';
@@ -27,7 +28,7 @@ const BACK = { to: '/customers', label: 'Customers' };
 
 /**
  * CUS-02 at /customers/:id, CUS-03 at `?section=accounts`, and CUS-04 at
- * `?section=transactions` (Stage 08). Activity (Stage 10) arrives with its API (S6-01).
+ * `?section=transactions` (Stage 08). CUS-05 (Stage 10) is `?section=activity`.
  */
 export function CustomerProfilePage() {
   const { id = '' } = useParams();
@@ -104,6 +105,7 @@ export function CustomerProfilePage() {
           // A section the person may not open is not shown and requests nothing.
           showAccounts={params.get('section') === 'accounts' && can('accounts.view')}
           showTransactions={params.get('section') === 'transactions' && can('transactions.view')}
+          showActivity={params.get('section') === 'activity' && can('auditLogs.view')}
         />
       ) : query.isError ? (
         <Card>
@@ -150,11 +152,13 @@ function CustomerSections({
   canManage,
   showAccounts,
   showTransactions,
+  showActivity,
 }: {
   customer: CustomerDetail;
   canManage: boolean;
   showAccounts: boolean;
   showTransactions: boolean;
+  showActivity: boolean;
 }) {
   return (
     <>
@@ -180,7 +184,7 @@ function CustomerSections({
           {
             to: customerPath(customer.id),
             label: 'Personal information',
-            current: !showAccounts && !showTransactions,
+            current: !showAccounts && !showTransactions && !showActivity,
           },
           {
             to: customerAccountsPath(customer.id),
@@ -195,12 +199,21 @@ function CustomerSections({
             current: showTransactions,
             permissions: ['transactions.view'],
           },
+          // CUS-05 (Stage 10): present only with `auditLogs.view` (FR-PRF-02).
+          {
+            to: `${customerPath(customer.id)}?section=activity`,
+            label: 'Activity',
+            current: showActivity,
+            permissions: ['auditLogs.view'],
+          },
         ]}
       />
       {showAccounts ? (
         <CustomerAccountsSection customer={customer} />
       ) : showTransactions ? (
         <CustomerTransactionsSection customerId={customer.id} />
+      ) : showActivity ? (
+        <CustomerActivitySection customerId={customer.id} />
       ) : (
         <PersonalInformation customer={customer} />
       )}

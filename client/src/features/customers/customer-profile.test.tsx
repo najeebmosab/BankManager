@@ -75,18 +75,19 @@ describe('CUS-02 customer profile', () => {
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
   });
 
-  it('renders the Personal information, Accounts, and Transactions tabs, the first as the current page', async () => {
+  it('renders the Personal information, Accounts, Transactions, and Activity tabs, the first as the current page', async () => {
     const admin = profileApi();
     renderCustomers(PATH, admin);
     await screen.findByRole('heading', { level: 1, name: 'Given7 Family7' });
 
     const nav = screen.getByRole('navigation', { name: 'Customer sections' });
     const tabs = within(nav).getAllByRole('link');
-    // Transactions (Stage 08) and Activity (Stage 10) arrive with their APIs (S6-01).
+    // Transactions (Stage 08) and Activity (Stage 10, only with auditLogs.view).
     expect(tabs.map((tab) => tab.textContent.trim())).toEqual([
       'Personal information',
       'Accounts',
       'Transactions',
+      'Activity',
     ]);
     expect(tabs[0]).toHaveAttribute('aria-current', 'page');
     // A section that is not shown sends no request.
