@@ -86,8 +86,8 @@ test.describe('demo entry', () => {
     const seen: string[] = [];
     for (let i = 0; i < 12 && seen.length < PERSONAS.length; i++) {
       await page.keyboard.press('Tab');
-      const label = await page.evaluate(
-        () => (document.activeElement as HTMLElement | null)?.textContent?.trim() ?? '',
+      const label = await page.evaluate(() =>
+        (document.activeElement as HTMLElement).textContent.trim(),
       );
       if (label.startsWith('Explore as')) seen.push(label);
     }
