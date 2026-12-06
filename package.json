@@ -35,6 +35,7 @@
     "format:check": "prettier --check .",
     "test": "npm run test --workspaces",
     "test:ui": "playwright test -c playwright.ui.config.ts",
+    "test:demo": "playwright test -c playwright.demo.config.ts",
     "test:db": "tsx server/scripts/db/with-database.ts db-tests",
     "test:e2e": "tsx server/scripts/db/with-database.ts e2e",
     "auth:secrets": "tsx server/scripts/auth/cli.ts",
