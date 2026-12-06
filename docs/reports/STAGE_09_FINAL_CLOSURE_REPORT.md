@@ -51,8 +51,8 @@ Local closure commit on `rebuild/v2` following `a8e5d47`. Not pushed, not merged
 
 ## 6. Development data and processes
 
-Stage 09 reads data only; no development record was created or changed by the agent. The development environment is stopped at the end of the session with the project commands ([handoff](../progress/SESSION_HANDOFF_2026-12-06.md)).
+Stage 09 reads data only; no development record was created or changed by the agent. The development environment is stopped at the end of the session with the project commands ([handoff](../progress/SESSION_HANDOFF_2026-12-06_STAGES_10_11.md)).
 
 ## 7. Next
 
-Stage 10 (settings, profile, audit logs) and Stage 11 (integration and final development review): not started; starting point in the [2026-12-06 handoff](../progress/SESSION_HANDOFF_2026-12-06.md).
+Stage 10 (settings, profile, audit logs) and Stage 11 (integration and final development review): not started; starting point in the [2026-12-06 handoff](../progress/SESSION_HANDOFF_2026-12-06_STAGES_10_11.md).
