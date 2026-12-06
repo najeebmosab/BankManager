@@ -48,7 +48,7 @@ test('saves the bank name, shows it in the shell, and audits it', async ({ page 
   await expect(page.getByLabel('Time zone')).toHaveValue('Asia/Jerusalem');
   await field.fill('Olive Savings');
   await page.getByRole('button', { name: 'Save changes' }).click();
-  await expect(page.getByText('Settings saved')).toBeVisible();
+  await expect(page.getByText('Settings saved', { exact: true })).toBeVisible();
   await expect(
     page.locator('span[title="Olive Savings"]').locator('visible=true').first(),
   ).toBeVisible();
@@ -67,7 +67,7 @@ test('shows the previous and the new bank name in the entry details', async ({ p
   await signIn(page, admin, { at: '/settings' });
   await page.getByRole('textbox', { name: 'Bank name' }).fill('Cedar Bank');
   await page.getByRole('button', { name: 'Save changes' }).click();
-  await expect(page.getByText('Settings saved')).toBeVisible();
+  await expect(page.getByText('Settings saved', { exact: true })).toBeVisible();
   await page.goto('/audit-logs?action=settings.updated');
   await heading(page, 'Audit Logs');
   await page.getByRole('table', { name: 'Audit log' }).getByRole('link').first().click();

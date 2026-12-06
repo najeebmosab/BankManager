@@ -56,7 +56,7 @@ describe('CUS-03 customer profile: accounts', () => {
     renderApp(SECTION, admin);
     await screen.findByRole('table', { name: CAPTION });
 
-    expect(sectionTabs()).toEqual(['Personal information', 'Accounts', 'Transactions']);
+    expect(sectionTabs()).toEqual(['Personal information', 'Accounts', 'Transactions', 'Activity']);
     expect(
       within(screen.getByRole('navigation', { name: 'Customer sections' })).getByRole('link', {
         name: 'Accounts',
@@ -80,7 +80,7 @@ describe('CUS-03 customer profile: accounts', () => {
     renderApp(PROFILE, admin);
     await screen.findByRole('region', { name: 'Personal information' });
 
-    expect(sectionTabs()).toEqual(['Personal information', 'Accounts', 'Transactions']);
+    expect(sectionTabs()).toEqual(['Personal information', 'Accounts', 'Transactions', 'Activity']);
     expect(admin.sent(`GET ${API_14}`)).toHaveLength(0);
   });
 
@@ -89,7 +89,7 @@ describe('CUS-03 customer profile: accounts', () => {
     renderApp(SECTION, admin);
     await screen.findByRole('region', { name: 'Personal information' });
 
-    expect(sectionTabs()).toEqual(['Personal information', 'Transactions']);
+    expect(sectionTabs()).toEqual(['Personal information', 'Transactions', 'Activity']);
     expect(admin.requests.some(({ path }) => path.includes('/accounts'))).toBe(false);
   });
 
@@ -195,7 +195,7 @@ describe('CUS-03 customer profile: accounts', () => {
 
     expect(await screen.findByText('Accounts could not be loaded')).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 1, name: 'Given7 Family7' })).toBeInTheDocument();
-    expect(sectionTabs()).toEqual(['Personal information', 'Accounts', 'Transactions']);
+    expect(sectionTabs()).toEqual(['Personal information', 'Accounts', 'Transactions', 'Activity']);
   });
 });
 

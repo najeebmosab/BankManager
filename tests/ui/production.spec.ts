@@ -32,7 +32,8 @@ for (const query of ['?permissions=', '?permissions=customers.view']) {
   test(`${query} is ignored`, async ({ page }) => {
     await open(page, `/settings${query}`);
     await expect(page.getByRole('heading', { level: 1, name: 'Settings' })).toBeVisible();
-    await expect(page.getByText('Not available yet')).toBeVisible();
+    // The real page of the signed-in session (Stage 10), not a placeholder.
+    await expect(page.getByRole('heading', { name: 'Bank information' })).toBeVisible();
     await expect(page.getByRole('complementary').getByRole('link')).toHaveCount(9);
     await expect(page.getByText('Preview permission set')).toHaveCount(0);
   });
