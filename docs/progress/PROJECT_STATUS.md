@@ -1,8 +1,10 @@
 # Project Status
 
-Last updated: 2026-12-06
+Last updated: 2026-12-07
 
 ## Current state
+
+- **Latest (2026-12-07), supersedes every line below: Live Demo prepared; waiting for the deployment gates.** The browser UI suite failures were diagnosed and fixed in the tests (no product change), and GitHub Actions run #13 (`8d97002`) passed all jobs ([test report](../demo/DEMO_TEST_REPORT.md), [status](../demo/DEMO_FINAL_STATUS.md)). `demo/live-preparation` is pushed to `publish`; **not merged, not deployed**. Open: December Node.js security release, real Atlas and Render checks, owner merge approval.
 
 - **Latest (2026-12-06, paused): LIVE DEMO — PAUSED, PROGRESS SAVED, READY TO RESUME** on the local branch `demo/live-preparation` ([handoff](SESSION_HANDOFF_2026-12-06.md), [demo documents](../demo/DEMO_ARCHITECTURE.md)). The demo profile, persona sign-in, restrictions, dataset, client entry, and Render blueprint are implemented and tested (server 1322, client 1006, `test:db` 1389 pass); e2e, ui, real Atlas and Render checks are NOT_TESTED; **not pushed, not merged, not deployed**. Public deployment is blocked until the December 2026 Node.js security release is published and applied. `main` is at `b5d517e` (CI wait raised to 120 s).
 

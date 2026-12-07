@@ -10,7 +10,9 @@ paste a password or a connection string into chat, an issue, or a file in this r
 - [ ] `NODE_VERSION` in `render.yaml` is changed to that release (it must satisfy `^24.22.3`
       and contain the fixes), and the local runtime and the CI matrix are updated to match
       (CLAUDE.md: `engines.node`, `.nvmrc`, CI matrix change together).
-- [ ] The branch `demo/live-preparation` passed GitHub Actions and was merged to `main` after
+- [ ] Every GitHub Actions job passed on the updated branch, **including the informational
+      UI suite** (it does not block a deployment by itself).
+- [ ] The branch `demo/live-preparation` was merged to `main` after
       your explicit approval.
 - [ ] You accept `docs/demo/DEMO_SECURITY_REVIEW.md`, sections 2 and 3.
 

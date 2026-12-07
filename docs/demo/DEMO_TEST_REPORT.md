@@ -1,6 +1,6 @@
 # Demo test report
 
-Date: 2026-12-06. Branch `demo/live-preparation`. Runtime Node.js 24.22.3 (isolated).
+Date: 2026-12-07. Branch `demo/live-preparation`. Runtime Node.js 24.22.3 (isolated).
 Statuses follow CLAUDE.md; anything not executed is `NOT_TESTED`.
 
 ## 1. Results
@@ -8,15 +8,15 @@ Statuses follow CLAUDE.md; anything not executed is `NOT_TESTED`.
 | Check | Status | Detail |
 |---|---|---|
 | `typecheck`, `lint`, `format:check` | PASS | clean after the last change (lint and typecheck re-run after final edits) |
-| Server unit (`npm run test --workspace server`) | PASS (after fix) | first run: 1324 passed, 2 failed. The 2 failures were new `env.test.ts` cases that were edited while the run was in progress; `env.test.ts` re-run alone: 31 passed. A complete server unit run after the fix was not repeated: `PARTIAL` |
-| Client unit | PASS | 1006 passed (58 files) |
+| Server and client unit (`npm run test`) | PASS | GitHub Actions run #13, both Node matrix entries. Supersedes the partial local server run of 2026-12-06 (two test cases edited while it ran) |
+| Client unit, local (2026-12-06) | PASS | 1006 passed (58 files) |
 | `npm run test:db` (real replica set) | PASS | 1390 passed (34 files), run before the session-expiry test was added |
 | `test:db -- demo-profile` (final) | PASS | 15 passed, including history spread, ledger chain consistency, 2-hour persona session end |
 | `npm run test:demo` (new, Edge, no server) | PASS | 8 passed: role chooser, persona session without `/auth/login`, keyboard order and Enter, rate-limit and unavailable messages, axe (ready and focused), no horizontal overflow and button size at 320, 768, 1280 px |
 | `test:e2e` parts 1 and 2 (sign-in, access, session, multi-tab, recovery, session-end) | PASS | exit 0 (224 s and 160 s) after the demo auth changes |
-| `test:e2e` parts 3 to 13 locally | NOT_TESTED | stopped for low memory; covered by GitHub Actions instead (next row) |
-| GitHub Actions run #9, commit `24215c6`, branch `demo/live-preparation` | PASS (run) | run conclusion Success: database integration job, dependency audit, quality gate matrix, and the browser job with **90 e2e tests passed** and the demo entry tests. Job-level conclusions were read from the public run page, which does not show per-job words or logs |
-| `test:ui` (visual, axe, responsive suites of the application) | NOT_TESTED / FAIL in CI (informational) | not run locally (memory). The CI job (Chromium, written for Edge) ended with exit code 1; the logs need a GitHub sign-in and were not read. Treat as unresolved: run locally with Edge before any claim |
+| `test:e2e` parts 3 to 13 locally | NOT_TESTED | stopped for low memory; the whole suite passes in GitHub Actions (next row) |
+| GitHub Actions run #13, commit `8d97002`, branch `demo/live-preparation` | PASS | all six jobs succeeded: quality gate (Node 24.22.3 and latest 24.x), database integration, dependency audit, browser smoke tests (**90 e2e passed** and the demo entry tests), and the browser UI suite |
+| `test:ui` (visual, axe, responsive suites of the application) | PASS in CI | run #13, bundled Chromium on Linux, 758 tests listed in 16 files, job succeeded. Locally on Windows only `overlays`, `popups`, and `forms-table` were run |
 | GitHub Actions `b5d517e` on `main` | PASS | run #6 succeeded (public page, read 2026-12-06) |
 | Real Atlas Free: transactions; Render: `X-Forwarded-Proto`, client address | NOT_TESTED | first-deployment checks (guide section 4) |
 | Screen-reader and physical-device checks | NOT_TESTED | |
@@ -45,8 +45,29 @@ A separate read-only reviewer found one high (mixed-case paths bypassed the deny
 medium issues (uncounted successful persona entries; reset races). The first two are fixed and
 tested; the others are mitigated or accepted. See `DEMO_SECURITY_REVIEW.md` section 6a.
 
-## 5. CI findings fixed in this phase
+## 5. CI findings fixed on 2026-12-06
 
 Two flaky checks found by CI were corrected: a database test that matched "555" inside a random
 request id, and an end-to-end check of a duplicated toast. The test-database start step now
 detects a stopped container and retries once (an earlier run had failed there).
+
+## 6. UI suite diagnosis (2026-12-07)
+
+Run #11 named seven failures once `tests/ci-failure-reporter.mjs` published them as an
+annotation. All were timing assumptions in the tests; no product code was changed.
+
+| Failures | Cause | Fix |
+|---|---|---|
+| 1, `forms-table` (server field error) | The test released the arrow key at once. The radio group moves focus on a timer and checks the radio only while the key is down. Reproduced locally on a headless shell | The key is held for 50 ms |
+| 6, `overlays` and `popups` (tooltip in a dialog) | The test left a tooltip trigger and returned within about 9 ms. The closing tooltip, still mounted, took the reopening for another tooltip and closed it. Shown by a temporary event log in run #12; not reproduced locally | The tests wait for the closed tooltip to leave |
+
+Known product behavior, accepted: a person who left such a trigger and returned before the
+fade-out ended would see no tooltip until the next focus or hover. Tooltips are never the only
+source of information.
+
+**Open: one unexplained failure.** The demo entry step failed once (run #10, a commit that
+changed only documents) and passed in runs #9, #11, and #13, and locally, including with an
+empty Vite cache. Its test name was not recorded then; the reporter now records it.
+
+The UI job stays informational (`continue-on-error`): a red job does not block a deployment, so
+read its result before every merge.

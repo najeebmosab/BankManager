@@ -1,5 +1,7 @@
 # Next Tasks
 
+**2026-12-07 (current): Live Demo ready except the deployment gates** ([demo status](../demo/DEMO_FINAL_STATUS.md)); CI run #13 passed all jobs. Next, in order: (1) once the December Node.js 24.x security release is published, update `NODE_VERSION` in `render.yaml`, `engines.node` and `devEngines`, `.nvmrc`, the CI matrix, and the isolated local runtime (ask the owner before downloading it); (2) CI green again, UI suite included; (3) owner: Atlas and Render accounts, accept the demo security review, approve the merge to `main`; (4) first-deployment checks (guide section 4). No merge or deployment before these.
+
 **2026-12-06 (paused): Live Demo.** Resume from [the handoff](SESSION_HANDOFF_2026-12-06.md), section 4 (write the demo test report and final status, run e2e and ui batches, responsive check, owner prerequisites: Atlas, Render, approvals; apply the December Node release before any public deployment). No push, merge, or deployment without the owner's explicit approval.
 
 **2026-12-06 (publication preparation): local preparation COMPLETE; publication BLOCKED on owner actions.** Owner: complete the legacy credential remediation and decide D1 to D10 in the [publication preparation report](../reports/PUBLICATION_PREPARATION_REPORT.md#14-owner-decisions-required-before-publication). No push, no remote creation, no deployment without explicit approval.
