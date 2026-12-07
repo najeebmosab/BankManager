@@ -1,6 +1,8 @@
 # Next Tasks
 
-**2026-12-07 (latest): waiting for the owner to run `npm run demo:check-atlas`** ([guide section 2a](../demo/DEMO_DEPLOYMENT_GUIDE.md)). After every line passes: record the result, then guide the owner through Render Free. The gates below still apply; no merge or deployment.
+**2026-12-07 (current): paused by the owner.** Resume from [the 2026-12-07 handoff](SESSION_HANDOFF_2026-12-07.md): check CI, diagnose one intermittent client test, wait for the Node.js security release, then the owner gates. Atlas check passed. No merge or deployment.
+
+**2026-12-07 (earlier): waiting for the owner to run `npm run demo:check-atlas`** ([guide section 2a](../demo/DEMO_DEPLOYMENT_GUIDE.md)). After every line passes: record the result, then guide the owner through Render Free. The gates below still apply; no merge or deployment.
 
 **2026-12-07 (earlier): Live Demo ready except the deployment gates** ([demo status](../demo/DEMO_FINAL_STATUS.md)); CI run #15 passed all jobs. Next, in order: (1) once the December Node.js 24.x security release is published, update `NODE_VERSION` in `render.yaml`, `engines.node` and `devEngines`, `.nvmrc`, the CI matrix, and the isolated local runtime (ask the owner before downloading it); (2) CI green again, UI suite included; (3) owner: Atlas and Render accounts, accept the demo security review, approve the merge to `main`; (4) first-deployment checks (guide section 4). No merge or deployment before these.
 

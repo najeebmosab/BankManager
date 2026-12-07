@@ -11,7 +11,8 @@ services:
     # Deploys only after the commit's checks pass.
     autoDeployTrigger: checksPass
     branch: main
-    buildCommand: npm ci && npm run build
+    # NODE_ENV=production also applies to the build, so the build tools must be asked for.
+    buildCommand: npm ci --include=dev && npm run build
     startCommand: npm run start --workspace server
     healthCheckPath: /health
     envVars:

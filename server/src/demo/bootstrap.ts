@@ -13,11 +13,12 @@ import { EmployeeModel } from '../modules/employees/employee.model.js';
 import { takeAdministrationGuard, touchRole } from '../modules/roles/role.coordination.js';
 import { RoleModel } from '../modules/roles/role.model.js';
 import { CustomerModel } from '../modules/customers/customer.model.js';
-import { type SeedTimeline, seedDemoData } from '../seeds/demo-data.js';
+import { DemoDataError, type SeedTimeline, seedDemoData } from '../seeds/demo-data.js';
 import { seedReferenceData } from '../seeds/reference-data.js';
 import { runTransactionWithIdentifier } from '../shared/identifiers.js';
 import type { Logger } from '../shared/logger.js';
 import { duplicateKeyFields } from '../shared/database-errors.js';
+import { AppError } from '../shared/errors.js';
 import { odm } from '../shared/odm.js';
 import { seedDemoExtras } from './dataset.js';
 import { DEMO_PERSONAS, type DemoPersona } from './personas.js';
@@ -142,6 +143,27 @@ export async function seedDemoDatabase(
   return { personasCreated, customers };
 }
 
+/**
+ * Seeds, and when visitors' changes no longer let the seed complete (a renamed customer, a
+ * reopened one), empties the collections and seeds once more: the demo must always start
+ * again. Other failures, a lost connection for example, delete nothing. The caller checked
+ * the target.
+ */
+export async function seedOrRebuildDemoDatabase(
+  db: NonNullable<Connection['db']>,
+  auth: AuthDependencies,
+  logger: Logger,
+): Promise<BootstrapSummary> {
+  try {
+    return await seedDemoDatabase(auth, logger);
+  } catch (error) {
+    if (!(error instanceof DemoDataError || error instanceof AppError)) throw error;
+    logger.warn('demo data no longer matches the seed; rebuilding', { reason: error.name });
+    await emptyDemoCollections(db);
+    return seedDemoDatabase(auth, logger);
+  }
+}
+
 export async function bootstrapDemoDatabase(
   config: DatabaseConfig,
   auth: AuthDependencies,
@@ -149,7 +171,9 @@ export async function bootstrapDemoDatabase(
 ): Promise<BootstrapSummary> {
   assertDemoTarget(config, odm.connection);
   await initializeSchema(odm.connection);
-  return seedDemoDatabase(auth, logger);
+  const db = odm.connection.db;
+  if (db === undefined) throw new DemoTargetError('no database connection');
+  return seedOrRebuildDemoDatabase(db, auth, logger);
 }
 
 /** The collections a reset empties: everything the application writes. */

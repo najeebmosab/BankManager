@@ -15,6 +15,7 @@ import {
   assertDemoTarget,
   DemoTargetError,
   emptyDemoCollections,
+  seedOrRebuildDemoDatabase,
   seedDemoDatabase,
 } from '../../demo/bootstrap.js';
 import { DEMO_PERSONAS } from '../../demo/personas.js';
@@ -457,6 +458,24 @@ describe('demo reset safeguards', () => {
       assertDemoTarget(good, { db: { databaseName: 'other_demo' } } as never);
     }).toThrow(DemoTargetError);
   });
+
+  // The server seeds at every start, and a free host restarts it often: a visitor's edit
+  // of a seeded customer must not stop the demo from starting again.
+  it('rebuilds instead of failing to start after a visitor renamed a seeded customer', async () => {
+    const customers = rawCollection(database.owner(), 'customers');
+    await customers.updateOne({ nationalId: '990000001' }, { $set: { firstName: 'Renamed' } });
+    const demo = await startDemoApp('demo');
+    try {
+      const db = database.owner().db;
+      if (db === undefined) throw new Error('no db');
+      const summary = await seedOrRebuildDemoDatabase(db, demo.auth, logger);
+      expect(summary.customers).toBe(12);
+    } finally {
+      demo.listening.closeAllConnections();
+      demo.listening.close();
+    }
+    expect((await customers.findOne({ nationalId: '990000001' }))?.['firstName']).toBe('Noa');
+  }, 180_000);
 
   it('empties every application collection and seeds the same dataset again', async () => {
     const owner = database.owner();

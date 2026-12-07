@@ -87,3 +87,18 @@ Evidence, all local and on throwaway instances: reproduced with `ttlMonitorSleep
 (same error); the check passes twice with the fix under that setting; the new test in
 `demo-profile.db.test.ts` fails without the fix and passes with it; unit tests, `test:db`
 (1394), lint, format, typecheck, and build pass. Browser suites and CI were not rerun.
+
+**Rerun on Atlas after the fix: `RESULT: PASS`** (run and reported by the owner).
+
+## Render rehearsal and restart safety (2026-12-07)
+
+- A clean copy built with Render's environment failed (`tsc` not found): `NODE_ENV=production`
+  made `npm ci` omit development tools. With `npm ci --include=dev` it builds, and the built
+  server stops at `DATABASE_UNREACHABLE` for a non-existent host. Not run on Render itself.
+- The server seeds at every start. After a seeded customer was renamed, seeding threw and the
+  server could not start again (reproduced on a throwaway instance). Startup now empties the
+  demo collections and seeds again for application-level seed failures only; the new test
+  passes, demo database tests 26 of 26.
+- Local unit tests: server 1333 passed, 1 skipped; client 1006 of 1006 on the last full run.
+  Intermittent and unexplained: `auth-pages.test.tsx` "applies no password rule at sign-in"
+  failed twice (once alone). The full `test:db` (1394) ran before the restart fix.
