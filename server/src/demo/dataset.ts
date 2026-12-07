@@ -119,7 +119,7 @@ export async function seedDemoExtras({
   range = [0.5, 1],
 }: SeedOptions): Promise<ExtraDatasetSummary> {
   const now = timeline?.now ?? realNow;
-  const holder = createActorHolder(await findAdministrator(), now);
+  const holder = createActorHolder(await findAdministrator(), realNow);
   try {
     timeline?.at(range[0]);
     const customers = createCustomerService({ now });

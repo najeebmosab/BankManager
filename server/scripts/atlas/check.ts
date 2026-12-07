@@ -14,9 +14,14 @@ import {
 } from '../../src/config/database.js';
 import { parseDemoDatabaseEnv } from '../../src/config/database-env.js';
 import { EnvValidationError } from '../../src/config/env.js';
-import { describeDatabaseError } from '../../src/shared/database-errors.js';
 import { odm } from '../../src/shared/odm.js';
-import { CheckError, privilegeProblems, type RoleGrant, runDemoDatabaseChecks } from './checks.js';
+import {
+  CheckError,
+  describeFailure,
+  privilegeProblems,
+  type RoleGrant,
+  runDemoDatabaseChecks,
+} from './checks.js';
 
 const DATABASE = 'bankmanager_demo';
 const say = (line: string) => process.stdout.write(`${line}\n`);
@@ -90,7 +95,8 @@ async function main(): Promise<void> {
   });
 
   say('');
-  const pass = (line: string) => say(`PASS  ${line}`);
+  // Lines that start a stage begin with dots; every other line is a passed check.
+  const pass = (line: string) => say(line.startsWith('....') ? line : `PASS  ${line}`);
   const connection = await connectDatabase(config);
   pass('connected over TLS, authenticated, and a transaction is supported');
   const status = await connection.db?.admin().command({ connectionStatus: 1 });
@@ -123,9 +129,7 @@ try {
   } else if (error instanceof CheckError || error instanceof EnvValidationError) {
     say(`\nRESULT: FAIL ${error.message}`);
   } else {
-    const { code } = describeDatabaseError(error);
-    const name = error instanceof Error ? error.name : 'unknown';
-    say(`\nRESULT: FAIL unexpected ${name} (database code ${String(code ?? 'none')})`);
+    say(`\nRESULT: FAIL ${describeFailure(error)}`);
   }
   process.exitCode = 1;
 } finally {

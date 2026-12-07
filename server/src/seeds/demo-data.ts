@@ -230,31 +230,25 @@ export interface SeedOptions extends Pick<AuthDependencies, 'now'> {
 }
 
 /**
- * The seeding administrator's session, reopened when the (possibly back-dated) clock has
- * moved far from the moment it was opened, so it never expires in the middle of a run.
+ * The seeding administrator's session, one per run. It lives by the real clock, never by a
+ * back-dated timeline: MongoDB's TTL monitor deletes a session whose `expiresAt` is really
+ * in the past, which ends a seed that lasts longer than one monitor pass.
  */
-export function createActorHolder(adminId: Types.ObjectId, now: () => Date) {
+export function createActorHolder(adminId: Types.ObjectId, realNow: () => Date) {
   let actor: AuthenticatedActor | undefined;
-  let openedAt = 0;
-  const close = async () => {
-    if (actor === undefined) return;
-    const { sessionId } = actor;
-    actor = undefined;
-    await runInTransaction(odm.connection, (session) =>
-      revokeSession(sessionId, 'logout', now(), session),
-    );
-  };
   return {
     async get(): Promise<AuthenticatedActor> {
-      const at = now().getTime();
-      if (actor === undefined || at < openedAt || at - openedAt > 30 * 60_000) {
-        await close();
-        actor = await openSession(adminId, now);
-        openedAt = at;
-      }
+      actor ??= await openSession(adminId, realNow);
       return actor;
     },
-    close,
+    async close(): Promise<void> {
+      if (actor === undefined) return;
+      const { sessionId } = actor;
+      actor = undefined;
+      await runInTransaction(odm.connection, (session) =>
+        revokeSession(sessionId, 'logout', realNow(), session),
+      );
+    },
   };
 }
 
@@ -264,7 +258,7 @@ export async function seedDemoData({
   range = [0, 0.5],
 }: SeedOptions): Promise<DemoDataSummary> {
   const now = timeline?.now ?? realNow;
-  const holder = createActorHolder(await findAdministrator(), now);
+  const holder = createActorHolder(await findAdministrator(), realNow);
   try {
     timeline?.at(range[0]);
     const customers = createCustomerService({ now });

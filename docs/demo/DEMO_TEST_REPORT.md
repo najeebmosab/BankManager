@@ -73,3 +73,17 @@ passed. The test name of run #10 was not recorded; the same cause is inferred.
 
 The UI job stays informational (`continue-on-error`): a red job does not block a deployment, so
 read its result before every merge.
+
+## Atlas check and the seeding session (2026-12-07)
+
+The seed back-dates 30 days of history and also opened its administrator session with that
+clock, so the session was already expired for the server. MongoDB's TTL monitor (one pass a
+minute) deletes such a session; a seed on Atlas lasts long enough to be hit, a local one did
+not. The next operation answered `SESSION_REVOKED`. A first deployment on Render would have
+failed the same way at startup. Fix: the seeding session lives by the real clock; ledger
+records stay back-dated; no index, privilege, or session check changed.
+
+Evidence, all local and on throwaway instances: reproduced with `ttlMonitorSleepSecs=1`
+(same error); the check passes twice with the fix under that setting; the new test in
+`demo-profile.db.test.ts` fails without the fix and passes with it; unit tests, `test:db`
+(1394), lint, format, typecheck, and build pass. Browser suites and CI were not rerun.

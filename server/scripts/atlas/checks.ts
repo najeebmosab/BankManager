@@ -8,6 +8,7 @@ import { randomBytes, randomUUID } from 'node:crypto';
 import { once } from 'node:events';
 import type { Connection } from 'mongoose';
 import { createApp } from '../../src/app.js';
+import { DatabaseStartupError } from '../../src/config/database.js';
 import { parseAuthEnv } from '../../src/config/auth-env.js';
 import type { DatabaseConfig } from '../../src/config/database-env.js';
 import { parseEnv } from '../../src/config/env.js';
@@ -17,13 +18,17 @@ import {
   assertDemoTarget,
   bootstrapDemoDatabase,
   emptyDemoCollections,
+  DemoTargetError,
 } from '../../src/demo/bootstrap.js';
 import { DEMO_PERSONAS } from '../../src/demo/personas.js';
 import { createAuthDependencies } from '../../src/modules/auth/dependencies.js';
 import { disabledMailSender } from '../../src/modules/auth/mail.js';
+import { DemoDataError } from '../../src/seeds/demo-data.js';
+import { describeDatabaseError } from '../../src/shared/database-errors.js';
+import { AppError } from '../../src/shared/errors.js';
 import { createLogger } from '../../src/shared/logger.js';
 import { mongo } from '../../src/shared/odm.js';
-import { runInTransaction } from '../../src/shared/transaction-runner.js';
+import { runInTransaction, TransactionError } from '../../src/shared/transaction-runner.js';
 
 /** A failed or refused check. The message never carries a credential or a server message. */
 export class CheckError extends Error {
@@ -31,6 +36,39 @@ export class CheckError extends Error {
 }
 
 type Database = NonNullable<Connection['db']>;
+
+/**
+ * What may be printed about a failure: its type, the application's own codes and fixed
+ * messages, the numeric database code, and where in this project it was raised. Driver
+ * messages are never included: they can repeat submitted values or connection details.
+ */
+export function describeFailure(error: unknown): string {
+  if (!(error instanceof Error)) return 'a value that is not an error was thrown';
+  if (error instanceof CheckError) return error.message;
+  const parts = [error.name];
+  if (
+    error instanceof AppError ||
+    error instanceof TransactionError ||
+    error instanceof DatabaseStartupError
+  ) {
+    parts.push(error.code);
+  }
+  if (error instanceof DemoDataError || error instanceof DemoTargetError) {
+    parts.push(`(${error.message})`);
+  }
+  const database = describeDatabaseError(error instanceof TransactionError ? error.cause : error);
+  if (database.code !== undefined) {
+    parts.push(`database code ${String(database.code)} ${database.codeName ?? ''}`.trim());
+  }
+  const frames = (error.stack ?? '')
+    .split('\n')
+    .filter((line) => line.trimStart().startsWith('at ') && !line.includes('node_modules'))
+    .map((line) => /server[\\/]((?:src|scripts)[\\/][^():]+\.ts:\d+)/.exec(line)?.[1])
+    .filter((frame) => frame !== undefined)
+    .slice(0, 4);
+  if (frames.length > 0) parts.push(`at ${frames.join(' < ')}`);
+  return parts.join(' ');
+}
 
 function ensure(condition: boolean, message: string): asserts condition {
   if (!condition) throw new CheckError(message);
@@ -151,6 +189,11 @@ export async function runDemoDatabaseChecks({
   config,
   report,
 }: CheckOptions): Promise<void> {
+  let stage = 'target safety';
+  const begin = (name: string) => {
+    stage = name;
+    report(`.... ${name}`);
+  };
   assertDemoTarget(config, connection);
   const db = connection.db;
   ensure(db !== undefined, 'no database connection');
@@ -159,25 +202,30 @@ export async function runDemoDatabaseChecks({
 
   const { config: appConfig, auth, logger } = await startApplication();
   const server = createApp(appConfig, logger, { auth }).listen(0, '127.0.0.1');
-  let failure: unknown;
+  let failure: CheckError | undefined;
   try {
+    stage = 'local test server';
     await once(server, 'listening');
     const address = server.address();
     ensure(address !== null && typeof address !== 'string', 'the local test server did not start');
     const post = client(`http://127.0.0.1:${String(address.port)}`);
 
     const started = Date.now();
+    begin('schema and synthetic seed (this can take a few minutes)');
     await bootstrapDemoDatabase(config, auth, logger);
+    begin('schema comparison');
     const problems = await findSchemaProblems(connection);
     ensure(problems.length === 0, `schema differs: ${problems.join('; ')}`);
     report('collections, validators, and indexes are exactly as defined');
     report(`synthetic dataset seeded in ${String(Math.round((Date.now() - started) / 1000))} s`);
 
+    begin('financial operations');
     await runFinancialChecks(db, connection, post, report);
+    begin('ledger consistency');
     await verifyLedger(db);
     report('every account balance equals the sum of its ledger entries');
   } catch (error) {
-    failure = error;
+    failure = new CheckError(`during "${stage}": ${describeFailure(error)}`);
   } finally {
     server.closeAllConnections();
     server.close();
@@ -188,11 +236,12 @@ export async function runDemoDatabaseChecks({
     await emptyDemoCollections(db);
     report('check data removed (the server seeds the demo again when it starts)');
   } catch (error) {
-    failure ??= error;
+    const cleanup = `during "removing the check data": ${describeFailure(error)}`;
+    failure = new CheckError(
+      failure === undefined ? cleanup : `${failure.message}; then ${cleanup}`,
+    );
   }
-  if (failure !== undefined) {
-    throw failure instanceof Error ? failure : new CheckError('a check failed');
-  }
+  if (failure !== undefined) throw failure;
 }
 
 async function balanceOf(db: Database, id: string): Promise<bigint> {

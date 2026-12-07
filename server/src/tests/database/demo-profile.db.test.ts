@@ -405,6 +405,18 @@ describe('demo money and dataset', () => {
     expect(Date.now() - (firstEmployee?.['createdAt'] as Date).getTime()).toBeLessThan(60 * 60_000);
   });
 
+  // The ledger is back-dated, sessions are not: the TTL monitor would delete a session that
+  // is born expired, in the middle of a seed on a slower (hosted) database.
+  it('never gives the seed a session that is already expired', async () => {
+    const seeding = await rawCollection(database.owner(), 'sessions')
+      .find({ revokedReason: 'logout' })
+      .toArray();
+    expect(seeding.length).toBeGreaterThanOrEqual(2);
+    for (const session of seeding) {
+      expect((session['expiresAt'] as Date).getTime()).toBeGreaterThan(Date.now());
+    }
+  });
+
   it('is repeatable: a second seed adds nothing', async () => {
     const owner = database.owner();
     const before =
