@@ -54,6 +54,7 @@ describe('project runtime guard', () => {
     'server/scripts/db/cli.ts',
     'server/scripts/db/with-database.ts',
     'server/scripts/auth/cli.ts',
+    'server/scripts/atlas/check.ts',
     'playwright.config.ts',
     'playwright.ui.config.ts',
   ])('is imported by %s', (file) => {

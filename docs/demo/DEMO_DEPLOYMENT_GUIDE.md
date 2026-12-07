@@ -30,6 +30,25 @@ paste a password or a connection string into chat, an issue, or a file in this r
 5. Connect → Drivers → note the cluster host (`cluster0.xxxxx.mongodb.net`). Do not copy the
    full connection string anywhere.
 
+## 2a. Verify the cluster from your computer (before Render)
+
+Your current address must be in Atlas Network Access. In your own PowerShell window (not
+through a chat or agent tool), from the repository root:
+
+```powershell
+. <dev-root>/tools/use-bankmanager-node.ps1
+npm run demo:check-atlas
+```
+
+It asks for the cluster host, the database username, and the password (hidden). Nothing is
+read from or written to a file or the environment, and no local database is used. It checks
+TLS, authentication, transaction support, that the user holds only `readWrite` and
+`dbAdmin` on `bankmanager_demo`, the schema, the synthetic seed, deposit, withdrawal,
+transfer, replay and key reuse, overdraft refusal, concurrent withdrawals, abort, and ledger
+consistency. It writes synthetic data and empties the application collections afterwards, and
+refuses a database holding anything else. **Do not run it against a database that a deployed
+demo is using.** Every line must be `PASS`.
+
 ## 3. Render (https://render.com)
 
 1. Sign in with GitHub. Authorize the Render app for the repository `najeebmosab/BankManager`
