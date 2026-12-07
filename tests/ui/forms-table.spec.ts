@@ -103,7 +103,9 @@ async function fillByKeyboard(page: Page, email: string) {
   await expect(page.getByRole('radio', { name: 'Email' })).toBeFocused();
   await page.keyboard.press('Space');
   await expect(page.getByRole('radio', { name: 'Email' })).toBeChecked();
-  await page.keyboard.press('ArrowDown');
+  // Held like a real key: the radio group moves focus on a timer and checks the radio only
+  // while the arrow is still down, so an instant key-up can leave it unchecked.
+  await page.keyboard.press('ArrowDown', { delay: 50 });
   await expect(page.getByRole('radio', { name: 'Phone' })).toBeFocused();
   await expect(page.getByRole('radio', { name: 'Phone' })).toBeChecked();
   await page.keyboard.press('Tab');

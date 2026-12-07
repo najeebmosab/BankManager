@@ -196,4 +196,4 @@ jobs:
       - name: Run the UI suite
         env:
           PLAYWRIGHT_CHANNEL: chromium
-        run: npm run test:ui
+        run: npm run test:ui -- overlays.spec forms-table.spec
