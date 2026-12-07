@@ -8,15 +8,15 @@ Statuses follow CLAUDE.md; anything not executed is `NOT_TESTED`.
 | Check | Status | Detail |
 |---|---|---|
 | `typecheck`, `lint`, `format:check` | PASS | clean after the last change (lint and typecheck re-run after final edits) |
-| Server and client unit (`npm run test`) | PASS | GitHub Actions run #13, both Node matrix entries. Supersedes the partial local server run of 2026-12-06 (two test cases edited while it ran) |
+| Server and client unit (`npm run test`) | PASS | GitHub Actions run #15, both Node matrix entries. Supersedes the partial local server run of 2026-12-06 (two test cases edited while it ran) |
 | Client unit, local (2026-12-06) | PASS | 1006 passed (58 files) |
 | `npm run test:db` (real replica set) | PASS | 1390 passed (34 files), run before the session-expiry test was added |
 | `test:db -- demo-profile` (final) | PASS | 15 passed, including history spread, ledger chain consistency, 2-hour persona session end |
 | `npm run test:demo` (new, Edge, no server) | PASS | 8 passed: role chooser, persona session without `/auth/login`, keyboard order and Enter, rate-limit and unavailable messages, axe (ready and focused), no horizontal overflow and button size at 320, 768, 1280 px |
 | `test:e2e` parts 1 and 2 (sign-in, access, session, multi-tab, recovery, session-end) | PASS | exit 0 (224 s and 160 s) after the demo auth changes |
 | `test:e2e` parts 3 to 13 locally | NOT_TESTED | stopped for low memory; the whole suite passes in GitHub Actions (next row) |
-| GitHub Actions run #13, commit `8d97002`, branch `demo/live-preparation` | PASS | all six jobs succeeded: quality gate (Node 24.22.3 and latest 24.x), database integration, dependency audit, browser smoke tests (**90 e2e passed** and the demo entry tests), and the browser UI suite |
-| `test:ui` (visual, axe, responsive suites of the application) | PASS in CI | run #13, bundled Chromium on Linux, 758 tests listed in 16 files, job succeeded. Locally on Windows only `overlays`, `popups`, and `forms-table` were run |
+| GitHub Actions run #15, commit `5f46d75`, branch `demo/live-preparation` | PASS | all six jobs succeeded: quality gate (Node 24.22.3 and latest 24.x), database integration, dependency audit, browser smoke tests (**90 e2e passed** and the demo entry tests), and the browser UI suite |
+| `test:ui` (visual, axe, responsive suites of the application) | PASS in CI | runs #13 to #15, bundled Chromium on Linux, 758 tests listed in 16 files, job succeeded. Locally on Windows only `overlays`, `popups`, and `forms-table` were run |
 | GitHub Actions `b5d517e` on `main` | PASS | run #6 succeeded (public page, read 2026-12-06) |
 | Real Atlas Free: transactions; Render: `X-Forwarded-Proto`, client address | NOT_TESTED | first-deployment checks (guide section 4) |
 | Screen-reader and physical-device checks | NOT_TESTED | |
@@ -65,9 +65,11 @@ Known product behavior, accepted: a person who left such a trigger and returned 
 fade-out ended would see no tooltip until the next focus or hover. Tooltips are never the only
 source of information.
 
-**Open: one unexplained failure.** The demo entry step failed once (run #10, a commit that
-changed only documents) and passed in runs #9, #11, and #13, and locally, including with an
-empty Vite cache. Its test name was not recorded then; the reporter now records it.
+**Intermittent demo entry failure, resolved.** The step failed in runs #10 and #14, both on
+commits that changed only documents. Run #14 named it: axe `color-contrast` on the entry page.
+The page fades in, so contrast was sometimes measured on half-transparent text. The test now
+waits for the animations to end (no axe rule is disabled); 10 repeated local runs and run #15
+passed. The test name of run #10 was not recorded; the same cause is inferred.
 
 The UI job stays informational (`continue-on-error`): a red job does not block a deployment, so
 read its result before every merge.

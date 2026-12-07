@@ -9,8 +9,8 @@ Date: 2026-12-07. **Not merged. Not deployed. Not publicly exposed.** The branch
   and 9 December is a target date; no version numbers published on 2026-12-07 (secondary sources). No public exposure before it is applied
   (`NODE_VERSION`, `engines.node`, `.nvmrc`, CI matrix together).
 - Gate 2, first deployment checks on real Atlas and Render: **OPEN** (needs the owner's accounts).
-- Gate 3, CI on the final code: **MET for run #13** (`8d97002`, all six jobs). The Node.js update will change the code, so CI must pass again afterwards.
-- Gate 4, browser suites: e2e **MET** (90 passed) and `test:ui` **MET** in CI. One unexplained demo entry failure remains recorded (test report section 6).
+- Gate 3, CI on the final code: **MET for run #15** (`5f46d75`, all six jobs). The Node.js update will change the code, so CI must pass again afterwards.
+- Gate 4, browser suites: e2e **MET** (90 passed) and `test:ui` **MET** in CI. The intermittent demo entry failure is resolved (test report section 6).
 - S4-9 stays DEFERRED for real deployments; the demo has no password input.
 - Independent final security review: **done** (read-only reviewer, section 6a of the review); the high finding and the entry-limit finding are fixed and tested. Residual accepted risks are listed there.
 
