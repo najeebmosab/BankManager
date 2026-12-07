@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
+import { animationsDone } from '../ui/support.js';
 
 const PERSONAS = [
   { key: 'manager', title: 'Branch Manager', summary: 'Sees everything in the branch.' },
@@ -116,9 +117,12 @@ test.describe('demo entry', () => {
     await stub(page);
     await page.goto('/login');
     await expect(page.getByRole('button', { name: 'Explore as Teller' })).toBeVisible();
+    // The page fades in: contrast measured mid-animation is that of half-transparent text.
+    await animationsDone(page);
     const ready = await new AxeBuilder({ page }).analyze();
     expect(ready.violations.map((v) => v.id)).toEqual([]);
     await page.getByRole('button', { name: 'Explore as Teller' }).focus();
+    await animationsDone(page);
     const focused = await new AxeBuilder({ page }).analyze();
     expect(focused.violations.map((v) => v.id)).toEqual([]);
   });
