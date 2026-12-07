@@ -16,7 +16,7 @@ export default defineConfig({
   retries: 0,
   timeout: 60_000,
   captureGitInfo: { commit: false, diff: false },
-  reporter: [['list']],
+  reporter: [['list'], ['./tests/ci-failure-reporter.mjs']],
   use: {
     ...devices['Desktop Chrome'],
     // PLAYWRIGHT_CHANNEL=msedge uses an installed browser; CI leaves it unset (Chromium).

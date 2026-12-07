@@ -22,7 +22,11 @@ export default defineConfig({
   retries: 0,
   timeout: 120_000,
   captureGitInfo: { commit: false, diff: false },
-  reporter: [['list'], ['json', { outputFile: 'test-results/ui-reports/results.json' }]],
+  reporter: [
+    ['list'],
+    ['json', { outputFile: 'test-results/ui-reports/results.json' }],
+    ['./tests/ci-failure-reporter.mjs'],
+  ],
   use: {
     ...devices['Desktop Chrome'],
     // Installed Microsoft Edge locally; CI (no PLAYWRIGHT_CHANNEL) uses Chromium.
