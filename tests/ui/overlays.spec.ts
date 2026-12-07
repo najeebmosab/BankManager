@@ -97,44 +97,15 @@ for (const [width, height] of [
     test('a tooltip is drawn above the dialog', async ({ page }) => {
       const { dialog } = await openFromRowMenu(page);
       const trigger = page.getByRole('button', { name: 'Inner tooltip button' });
-      // TEMPORARY CI diagnostic: remove with the next commit.
-      await page.evaluate(() => {
-        const log: string[] = [];
-        Object.assign(window, { diag: log });
-        const name = (node: unknown) =>
-          node instanceof Element
-            ? `${node.tagName}:${node.getAttribute('aria-label') ?? node.getAttribute('role') ?? ''}`
-            : 'document';
-        const add = (text: string) => log.push(`${Math.round(performance.now())} ${text}`);
-        for (const type of ['focusin', 'focusout', 'scroll', 'keydown', 'keyup', 'pointermove', 'pointerdown', 'tooltip.open']) {
-          document.addEventListener(type, (event) => add(`${type} ${name(event.target)}`), true);
-        }
-        new MutationObserver((records) => {
-          for (const record of records) {
-            if (record.type === 'attributes') add(`state ${name(record.target)}=${(record.target as Element).getAttribute('data-state')}`);
-            else for (const node of record.addedNodes) add(`added ${name(node)}`);
-          }
-        }).observe(document.body, { subtree: true, childList: true, attributeFilter: ['data-state'] });
-      });
       await trigger.focus();
       await expect(trigger).toBeFocused();
       await page.keyboard.press('Shift+Tab');
       await expect(page.getByRole('button', { name: 'Inner menu' })).toBeFocused();
+      // Come back only after the closed tooltip has faded out: while it is still mounted it
+      // takes the reopening for another tooltip and closes it, faster than a person can tab.
+      await expect(page.getByRole('tooltip', { name: 'Inner tooltip button' })).toHaveCount(0);
       await page.keyboard.press('Tab');
       await expect(trigger).toBeFocused();
-      await page.waitForTimeout(1000);
-      const diag = await page.evaluate(() => ({
-        log: (window as unknown as { diag: string[] }).diag.slice(-60),
-        tooltips: [...document.querySelectorAll('[role="tooltip"]')].map(
-          (node) => `hidden=${node.closest('[aria-hidden="true"]') !== null}`,
-        ),
-        active: document.activeElement?.outerHTML.slice(0, 300),
-        visible: document.visibilityState,
-        focus: document.hasFocus(),
-      }));
-      process.stdout.write(`
-::warning title=diag::${JSON.stringify(diag)}
-`);
       await expect(page.getByRole('tooltip', { name: 'Inner tooltip button' })).toBeAttached();
       const levels = await page.evaluate(() => {
         const level = (node: Element | null | undefined) =>

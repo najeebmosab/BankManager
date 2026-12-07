@@ -229,6 +229,8 @@ for (const [width, height] of [
       await expect(page.getByRole('tooltip')).toBeAttached();
       await page.keyboard.press('Tab');
       await expect(dialog.getByRole('button', { name: 'Show toast' })).toBeFocused();
+      // The closed tooltip must finish fading out first (see overlays.spec.ts).
+      await expect(page.getByRole('tooltip')).toHaveCount(0);
       await page.keyboard.press('Shift+Tab');
       await expect(hinted).toBeFocused();
       await expect(page.getByRole('tooltip')).toBeAttached();
