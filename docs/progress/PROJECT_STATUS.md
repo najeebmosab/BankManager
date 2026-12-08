@@ -1,9 +1,10 @@
 # Project Status
 
-Last updated: 2026-12-07
+Last updated: 2026-12-08
 
 ## Current state
 
+- **Latest (2026-12-08), supersedes every line below: waiting for the Node.js security release** (still pre-announced for 2026-12-09 or shortly after). CI run #16 (`a7fc14d`) passed all six jobs; the intermittent client test is fixed ([test report](../demo/DEMO_TEST_REPORT.md)). Not merged, not deployed. Resume: [handoff](SESSION_HANDOFF_2026-12-08.md).
 - **Latest (2026-12-07, end of day), supersedes every line below: paused by the owner.** Real Atlas check `RESULT: PASS` (reported by the owner); seeding, Render build, and restart defects fixed; `demo/live-preparation` pushed; **not merged, not deployed**; CI on the last commit not yet checked. Resume: [handoff](SESSION_HANDOFF_2026-12-07.md).
 - **Latest (2026-12-07), supersedes every line below: Live Demo prepared; waiting for the deployment gates.** The browser UI suite failures were diagnosed and fixed in the tests (no product change), and GitHub Actions run #15 (`5f46d75`) passed all jobs ([test report](../demo/DEMO_TEST_REPORT.md), [status](../demo/DEMO_FINAL_STATUS.md)). `demo/live-preparation` is pushed to `publish`; **not merged, not deployed**. Open: December Node.js security release, real Atlas and Render checks, owner merge approval.
 

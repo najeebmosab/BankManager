@@ -38,7 +38,10 @@ const offline = () => Promise.reject(new TypeError('offline'));
 /** Everything written to the console, to prove that no secret is among it. */
 let logged: unknown[][] = [];
 
-beforeAll(() => {
+beforeAll(async () => {
+  // Signing in lands on this lazy route. Its first, cold transform can outlast the one
+  // second `findByRole` waits, so it is loaded before the tests start.
+  await import('@/features/dashboard/DashboardPage');
   // jsdom lacks it; the Radix checkbox uses it.
   window.ResizeObserver = class {
     observe() {}

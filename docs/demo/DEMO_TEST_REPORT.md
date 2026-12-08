@@ -102,3 +102,18 @@ Evidence, all local and on throwaway instances: reproduced with `ttlMonitorSleep
 - Local unit tests: server 1333 passed, 1 skipped; client 1006 of 1006 on the last full run.
   Intermittent and unexplained: `auth-pages.test.tsx` "applies no password rule at sign-in"
   failed twice (once alone). The full `test:db` (1394) ran before the restart fix.
+
+## Checks of 2026-12-08
+
+- GitHub Actions run #16, commit `a7fc14d`: all six jobs succeeded, the UI suite included.
+- `auth-pages.test.tsx` intermittent failure, diagnosed: one cold run of five failed two tests
+  with `Unable to find role="heading" and name "Overview"`; the four warm runs passed. Signing
+  in lands on the lazy dashboard route, whose first transform can outlast the one second
+  `findByRole` waits (inferred from that pattern). Test-only fix: the module is loaded in
+  `beforeAll`. The cold failure is intermittent, so passing runs do not prove it gone.
+- After the fix, locally on Node.js 24.22.3: typecheck, format check, lint of the changed file,
+  client unit 1006 passed, server unit 1333 passed and 1 skipped. `test:db`, browser suites,
+  and CI were not rerun locally before the commit.
+- Node.js: https://nodejs.org/en/blog/vulnerability/december-2026-security-releases still
+  announces 26.x, 24.x, and 22.x releases (highest severity HIGH) "on, or shortly after"
+  2026-12-09. Newest 24.x is 24.23.0 (2026-11-30, not a security release).

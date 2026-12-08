@@ -1,6 +1,8 @@
 # Next Tasks
 
-**2026-12-07 (current): paused by the owner.** Resume from [the 2026-12-07 handoff](SESSION_HANDOFF_2026-12-07.md): check CI, diagnose one intermittent client test, wait for the Node.js security release, then the owner gates. Atlas check passed. No merge or deployment.
+**2026-12-08 (current): waiting for the Node.js security release.** Resume from [the 2026-12-08 handoff](SESSION_HANDOFF_2026-12-08.md): apply the release (download approved in advance), CI green, owner gates, then Render. No merge or deployment yet.
+
+**2026-12-07: paused by the owner.** Resume from [the 2026-12-07 handoff](SESSION_HANDOFF_2026-12-07.md): check CI, diagnose one intermittent client test, wait for the Node.js security release, then the owner gates. Atlas check passed. No merge or deployment.
 
 **2026-12-07 (earlier): waiting for the owner to run `npm run demo:check-atlas`** ([guide section 2a](../demo/DEMO_DEPLOYMENT_GUIDE.md)). After every line passes: record the result, then guide the owner through Render Free. The gates below still apply; no merge or deployment.
 
