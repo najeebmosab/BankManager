@@ -8,7 +8,8 @@ Read this first, then [the deployment guide](../demo/DEMO_DEPLOYMENT_GUIDE.md) a
 - Branch `demo/live-preparation`, pushed to the `publish` remote
   (`https://github.com/najeebmosab/BankManager`). `main` is `b5d517e`, unchanged.
 - **Not merged, not deployed. No Render service has been created.**
-- Atlas check `RESULT: PASS` (2026-12-07). CI run #16 (`a7fc14d`) passed all six jobs.
+- Atlas check `RESULT: PASS` (2026-12-07). CI run #17 (`7b8412d`) passed all six jobs,
+  the UI suite included.
 - The intermittent client test is fixed ([test report](../demo/DEMO_TEST_REPORT.md), "Checks of
   2026-12-08").
 - Node.js release: still pre-announced for "on, or shortly after" 2026-12-09.
